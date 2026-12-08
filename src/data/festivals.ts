@@ -30,7 +30,7 @@ export const FESTIVALS_LIST: FestivalItem[] = [
       en: 'The grand annual celestial wedding festival of Lord Satyanarayana Swamy and Goddess Anantha Lakshmi Satyavati Ammavaru, featuring Rathotsavam, Vahana Sevas, and Vedic scholars from across Andhra Pradesh.',
       te: 'వైశాఖ మాసంలో అత్యంత వైభవంగా జరిగే స్వామివారి వార్షిక కల్యాణ మహోత్సవాలు. రథోత్సవం, వాహన సేవలు మరియు వేద పారాయణాలతో రత్నగిరి శోభిల్లుతుంది.',
     },
-    image: '/images/temple/east-gopuram-01.webp',
+    image: '/images/official/DSC_0220.webp',
     sourceUrl: OFFICIAL_PORTALS.devasthanamHome,
     lastVerified: VERIFICATION_DATE,
   },

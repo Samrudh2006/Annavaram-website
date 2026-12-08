@@ -265,4 +265,46 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     category: 'Temple Architecture',
     attribution: 'Official Portal · annavaramdevasthanam.nic.in',
   },
+  {
+    id: 'gal-kalyanam-1',
+    src: '/images/official/DSC_0220.webp',
+    title: {
+      en: 'Sri Swamy Vari Divya Kalyana Mahotsavam',
+      te: 'శ్రీ స్వామివారి దివ్య కల్యాణ మహోత్సవం',
+    },
+    caption: {
+      en: 'Authentic ritual photograph from the annual Vaisakha Kalyana Mahotsavam at Annavaram.',
+      te: 'అన్నవరం వార్షిక వైశాఖ కల్యాణ మహోత్సవ దృశ్యం.',
+    },
+    category: 'Festivals',
+    attribution: 'Official Portal · annavaramdevasthanam.nic.in',
+  },
+  {
+    id: 'gal-kalyanam-2',
+    src: '/images/official/DSC_0185.webp',
+    title: {
+      en: 'Kalyana Mandapam Utsava Murtis',
+      te: 'కల్యాణ మండప ఉత్సవ మూర్తులు',
+    },
+    caption: {
+      en: 'Processional deities adorned for the annual celestial wedding ceremonies.',
+      te: 'కల్యాణ మహోత్సవాల సందర్భంగా అలంకరించబడిన ఉత్సవ మూర్తులు.',
+    },
+    category: 'Divine Moments',
+    attribution: 'Official Portal · annavaramdevasthanam.nic.in',
+  },
+  {
+    id: 'gal-kalyanam-3',
+    src: '/images/official/DSC_0225.webp',
+    title: {
+      en: 'Vedic Priests & Kalyanam Rituals',
+      te: 'వేద పండితుల మంత్రోచ్ఛారణలు',
+    },
+    caption: {
+      en: 'Sacred Vedic chants during Sri Swamy Vari Kalyana Mahotsavam.',
+      te: 'శ్రీ స్వామివారి కల్యాణోత్సవ వేద మంత్రోచ్ఛారణ.',
+    },
+    category: 'Temple Events',
+    attribution: 'Official Portal · annavaramdevasthanam.nic.in',
+  },
 ];
