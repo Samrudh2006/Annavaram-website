@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, MapPin, Phone, PlayCircle, ShieldCheck } from 'lucide-react';
+import { ExternalLink, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS, SOCIAL_CHANNELS, VERIFICATION_DATE } from '../../data/officialLinks';
+import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS, VERIFICATION_DATE } from '../../data/officialLinks';
 
 export const Footer: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -103,28 +103,60 @@ export const Footer: React.FC = () => {
             </ul>
 
             <h4 className="text-xs uppercase tracking-widest text-[#C49A52] mt-6 mb-2.5">
-              {t({ en: 'Verified Broadcasts', te: 'అధికారిక ప్రసారాలు' })}
+              {t({ en: 'Verified Channels', te: 'అధికారిక ఛానల్స్' })}
             </h4>
-            <div className="space-y-2">
-              {SOCIAL_CHANNELS.map((ch) =>
-                ch.verified && ch.url ? (
-                  <a
-                    key={ch.name}
-                    href={ch.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#521B25] hover:bg-[#74502F] text-xs font-medium text-[#F4EBDD] transition-colors"
-                  >
-                    <PlayCircle className="w-4 h-4 text-[#D58A36]" />
-                    <span>{ch.name}: @AnnavaramDevasthanamLive</span>
-                  </a>
-                ) : (
-                  <p key={ch.name} className="text-[11px] text-[#F4EBDD]/55">
-                    {ch.name}: {t({ en: 'Not independently verified', te: 'అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
-                  </p>
-                )
-              )}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={OFFICIAL_PORTALS.youtubeLive}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Verified Official YouTube: @AnnavaramDevasthanamLive"
+                aria-label="Verified Official YouTube Channel"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#521B25] hover:bg-[#74502F] text-xs font-medium text-[#F4EBDD] border border-[#C49A52]/40 transition-colors"
+              >
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#D58A36]" aria-hidden="true">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                </svg>
+                <span>YouTube</span>
+              </a>
+
+              {/* Facebook, Instagram & X: icons shown cleanly without invented URLs */}
+              <span
+                title={t({ en: 'Facebook: Official handle not verified — refer to annavaramdevasthanam.nic.in', te: 'Facebook: అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
+                aria-label="Facebook (official handle not verified)"
+                className="p-2 rounded-lg bg-[#24090F] text-[#F4EBDD]/40 border border-[#C49A52]/15 cursor-not-allowed"
+              >
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                  <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z" />
+                </svg>
+              </span>
+
+              <span
+                title={t({ en: 'Instagram: Official handle not verified — refer to annavaramdevasthanam.nic.in', te: 'Instagram: అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
+                aria-label="Instagram (official handle not verified)"
+                className="p-2 rounded-lg bg-[#24090F] text-[#F4EBDD]/40 border border-[#C49A52]/15 cursor-not-allowed"
+              >
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                  <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                </svg>
+              </span>
+
+              <span
+                title={t({ en: 'X (Twitter): Official handle not verified — refer to annavaramdevasthanam.nic.in', te: 'X (Twitter): అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
+                aria-label="X (official handle not verified)"
+                className="p-2 rounded-lg bg-[#24090F] text-[#F4EBDD]/40 border border-[#C49A52]/15 cursor-not-allowed"
+              >
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </span>
             </div>
+            <p className="mt-2 text-[10px] text-[#F4EBDD]/55">
+              {t({
+                en: 'Only YouTube is officially verified; other social links are withheld to prevent impersonation.',
+                te: 'YouTube మాత్రమే అధికారికంగా ధృవీకరించబడింది.',
+              })}
+            </p>
           </div>
 
           {/* Column 4: Verified Contact Details */}
