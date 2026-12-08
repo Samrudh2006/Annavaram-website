@@ -40,8 +40,8 @@ export const Footer: React.FC = () => {
             </div>
             <p className={`text-sm text-[#FBF7F0]/80 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
               {t({
-                en: 'Sacred hilltop abode of Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam, overlooking the serene Pampa River in Andhra Pradesh.',
-                te: 'ఆంధ్రప్రదేశ్‌లోని రత్నగిరి కొండపై పంపా నది తీరాన కొలువైన శ్రీ వీర వేంకట సత్యనారాయణ స్వామి వారి దివ్య క్షేత్రం.',
+                en: 'Sacred hilltop abode of Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam, Department of Endowments, Government of Andhra Pradesh — Annavaram, Kakinada District.',
+                te: 'ఆంధ్రప్రదేశ్ ప్రభుత్వ దేవాదాయ శాఖ ఆధ్వర్యంలో అన్నవరం, కాకినాడ జిల్లాలోని రత్నగిరి కొండపై కొలువైన శ్రీ వీర వేంకట సత్యనారాయణ స్వామి వారి దివ్య క్షేత్రం.',
               })}
             </p>
           </div>
@@ -220,8 +220,8 @@ export const Footer: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
             <p className={lang === 'te' ? 'font-telugu' : ''}>
               {t({
-                en: `Independent Digital Heritage Experience showcasing Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam. Not an official government payment portal; all bookings redirect to official portals. Information verified as of ${VERIFICATION_DATE}.`,
-                te: `శ్రీ వీర వేంకట సత్యనారాయణ స్వామి వారి దేవస్థానం కోసం రూపొందించిన డిజిటల్ వారసత్వ వెబ్‌సైట్. ఇది అధికారిక చెల్లింపు పోర్టల్ కాదు; అన్ని బుకింగ్‌లు అధికారిక పోర్టల్స్‌కు మళ్ళించబడతాయి. (${VERIFICATION_DATE} నాటికి ధృవీకరించబడింది).`,
+                en: `Independent Digital Heritage Experience showcasing Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam. Primary official reference: annavaramdevasthanam.nic.in (NIC, Kakinada · Department of Endowments, Govt. of AP). Official queries: endow-eoanna@gov.in. Verified ${VERIFICATION_DATE}.`,
+                te: `శ్రీ వీర వేంకట సత్యనారాయణ స్వామి వారి దేవస్థానం కోసం రూపొందించిన డిజిటల్ వారసత్వ వెబ్‌సైట్. అధికారిక మూలం: annavaramdevasthanam.nic.in (NIC, కాకినాడ · దేవాదాయ శాఖ, ఏపీ ప్రభుత్వం). (${VERIFICATION_DATE} నాటికి ధృవీకరించబడింది).`,
               })}
             </p>
           </div>
