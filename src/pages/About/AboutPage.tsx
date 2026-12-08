@@ -77,6 +77,28 @@ export const AboutPage: React.FC = () => {
         image="/images/temple/temple-panorama.webp"
       />
 
+      {/* Quick Jump Table of Contents */}
+      <nav aria-label="About Page Sections" className="bg-[#EAE0D0] border-b border-[#74502F]/25 py-3 px-4">
+        <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-semibold">
+          {[
+            { href: '#history', label: { en: 'Sthala Purana', te: 'స్థల పురాణం' } },
+            { href: '#complex', label: { en: 'Complex Explorer', te: 'ఆలయ విభాగాలు' } },
+            { href: '#architecture', label: { en: 'Chariot & Sundial', te: 'శిల్పకళ & నీడ గడియారం' } },
+            { href: '#timeline', label: { en: '1891–Present Timeline', te: 'చారిత్రక క్రమం' } },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={`px-3.5 py-1.5 rounded-full bg-[#F4EBDD] text-[#351018] border border-[#74502F]/25 hover:border-[#C49A52] hover:text-[#521B25] transition-colors ${
+                lang === 'te' ? 'font-telugu' : ''
+              }`}
+            >
+              {t(item.label)}
+            </a>
+          ))}
+        </div>
+      </nav>
+
       {/* Spiritual Significance */}
       <section id="history" className="py-16 sm:py-24 bg-[#F4EBDD]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -116,7 +138,7 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Interactive Ratnagiri Complex Explorer */}
-      <section className="py-16 sm:py-20 bg-[#EAE0D0]/80 border-t border-[#74502F]/20">
+      <section id="complex" className="py-16 sm:py-20 bg-[#EAE0D0]/80 border-t border-[#74502F]/20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'INTERACTIVE TEMPLE COMPLEX', te: 'ఆలయ ప్రాంగణ దర్శిని' }}

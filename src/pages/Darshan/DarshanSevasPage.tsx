@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
-import { Clock, ExternalLink, Info, Sun } from 'lucide-react';
+import { Clock, ExternalLink, Info, ShieldCheck, Sun, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { DAILY_TEMPLE_SCHEDULE, DARSHAN_OPTIONS } from '../../data/darshan';
-import { SEVAS_LIST } from '../../data/sevas';
+import { SEVAS_LIST, type SevaItem } from '../../data/sevas';
 import { ARCHITECTURE_FEATURES } from '../../data/temple';
 import { OFFICIAL_PORTALS, VERIFICATION_DATE } from '../../data/officialLinks';
 
 export const DarshanSevasPage: React.FC = () => {
   const { t, lang } = useLanguage();
   const [sevaFilter, setSevaFilter] = useState<'All' | 'In-Person' | 'Remote'>('All');
+  const [activeSeva, setActiveSeva] = useState<SevaItem | null>(null);
   const sundial = ARCHITECTURE_FEATURES.find((f) => f.id === 'sundial');
   const prasadam = ARCHITECTURE_FEATURES.find((f) => f.id === 'prasadam');
 
@@ -191,18 +193,27 @@ export const DarshanSevasPage: React.FC = () => {
                     </p>
                   </div>
                 </div>
-                <div className="p-6 pt-3 border-t border-[#74502F]/15 space-y-2 bg-[#EAE0D0]/40">
+                <div className="p-6 pt-3 border-t border-[#74502F]/15 space-y-2.5 bg-[#EAE0D0]/40">
                   <p className="text-xs font-semibold text-[#351018]">{t(seva.rate)}</p>
                   <p className="text-xs text-[#76685A]">{t(seva.timing)}</p>
-                  <a
-                    href={seva.bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#521B25] hover:text-[#D58A36]"
-                  >
-                    <span>{t({ en: 'Book on Official Portal', te: 'అధికారిక పోర్టల్‌లో బుక్ చేయండి' })}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  <div className="pt-1 flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveSeva(seva)}
+                      className="text-xs font-semibold text-[#351018] hover:text-[#D58A36] underline cursor-pointer"
+                    >
+                      {t({ en: 'View Seva Details', te: 'పూర్తి వివరాలు' })}
+                    </button>
+                    <a
+                      href={seva.bookingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#521B25] hover:text-[#D58A36]"
+                    >
+                      <span>{t({ en: 'Official Portal', te: 'అధికారిక పోర్టల్' })}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}
@@ -320,6 +331,86 @@ export const DarshanSevasPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Interactive Seva Detail Modal */}
+      <AnimatePresence>
+        {activeSeva && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t(activeSeva.title)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[75] bg-[#17100F]/85 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setActiveSeva(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-xl rounded-2xl bg-[#F4EBDD] border-2 border-[#C49A52] shadow-2xl overflow-hidden"
+            >
+              <div className="relative h-52">
+                <img
+                  src={activeSeva.image}
+                  alt={t(activeSeva.title)}
+                  className="w-full h-full object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => setActiveSeva(null)}
+                  aria-label="Close seva details"
+                  className="absolute top-3 right-3 p-2 rounded-full bg-[#351018]/90 text-[#F4EBDD] hover:text-[#C49A52] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="p-6 sm:p-7 space-y-3">
+                <span className="text-[11px] uppercase tracking-widest font-semibold text-[#D58A36]">
+                  {t(activeSeva.category)}
+                </span>
+                <h3 className="font-display text-2xl font-semibold text-[#351018]">
+                  {activeSeva.title.en}
+                </h3>
+                <p className="font-telugu text-base font-medium text-[#521B25]">
+                  {activeSeva.title.te}
+                </p>
+                <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  {t(activeSeva.description)}
+                </p>
+                <div className="p-4 rounded-xl bg-[#EAE0D0] space-y-1.5 text-xs text-[#29201B]">
+                  <p><strong>{t({ en: 'Verified Rate:', te: 'రుసుము:' })}</strong> {t(activeSeva.rate)}</p>
+                  <p><strong>{t({ en: 'Schedule:', te: 'సమయం:' })}</strong> {t(activeSeva.timing)}</p>
+                  <p className="flex items-center gap-1.5 text-[#74502F] pt-1">
+                    <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                    <span>Verified: {activeSeva.lastVerified} · Official Portal</span>
+                  </p>
+                </div>
+                <div className="pt-2 flex justify-end gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveSeva(null)}
+                    className="px-4 py-2 rounded-full border border-[#74502F]/40 text-xs font-semibold text-[#351018] cursor-pointer"
+                  >
+                    {t({ en: 'Close', te: 'మూసివేయండి' })}
+                  </button>
+                  <a
+                    href={activeSeva.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#351018] hover:bg-[#521B25] text-[#F4EBDD] text-xs font-semibold"
+                  >
+                    <span>{t({ en: 'Proceed to Official Portal', te: 'అధికారిక పోర్టల్‌కు వెళ్ళండి' })}</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-[#C49A52]" />
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 };

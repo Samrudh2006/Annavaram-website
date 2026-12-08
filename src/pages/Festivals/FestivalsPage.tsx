@@ -92,6 +92,40 @@ export const FestivalsPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Annual Lunar Calendar Overview (No Invented Future Dates) */}
+      <section className="py-16 bg-[#EAE0D0]/70 border-t border-[#74502F]/20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={{ en: 'LUNAR PANCHANGAM TRADITION', te: 'మాసాల వారీ ఉత్సవ పట్టిక' }}
+            title={{ en: 'Recurring Annual Festival Calendar', te: 'వార్షిక తిథి & మాస ఉత్సవ క్రమం' }}
+            subtitle={{
+              en: 'Observed according to the Telugu Lunar Panchangam; exact Gregorian dates each year are announced on annavaramdevasthanam.nic.in.',
+              te: 'తెలుగు పంచాంగ తిథుల ప్రకారం నిర్వహించబడతాయి; ప్రతి సంవత్సరం ఖచ్చితమైన తేదీలు అధికారిక వెబ్‌సైట్‌లో ప్రకటించబడతాయి.',
+            }}
+          />
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#74502F]/30 bg-[#F4EBDD]">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead className="bg-[#351018] text-[#C49A52]">
+                <tr>
+                  <th className="p-4">{t({ en: 'Lunar Timing', te: 'మాసం / తిథి' })}</th>
+                  <th className="p-4">{t({ en: 'Festival / Utsavam', te: 'ఉత్సవం' })}</th>
+                  <th className="p-4">{t({ en: 'Season', te: 'రుతువు' })}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#74502F]/15">
+                {FESTIVALS_LIST.map((f) => (
+                  <tr key={f.id}>
+                    <td className={`p-4 font-semibold text-[#521B25] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(f.lunarTiming)}</td>
+                    <td className={`p-4 font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(f.name)}</td>
+                    <td className="p-4 text-[#76685A]">{f.season}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* Video Highlights */}
       <section className="py-16 bg-[#351018] text-[#F4EBDD]">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6">

@@ -105,7 +105,7 @@ export const SevaMitraWidget: React.FC = () => {
       return {
         id: `m-${Date.now()}`,
         sender: 'mitra',
-        text,
+        text: `${text}\n\n— Source: annavaramdevasthanam.nic.in / aptemples.ap.gov.in`,
         route: nav?.route,
         routeLabel: nav?.label,
       };
@@ -254,7 +254,7 @@ export const SevaMitraWidget: React.FC = () => {
                       className={`flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}`}
                     >
                       <div
-                        className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed ${
+                        className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-line ${
                           m.sender === 'user'
                             ? 'bg-[#351018] text-[#F4EBDD] rounded-br-sm'
                             : 'bg-[#EAE0D0] text-[#29201B] border border-[#74502F]/25 rounded-bl-sm'

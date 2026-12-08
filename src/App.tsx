@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import { AccessibilityProvider } from './context/AccessibilityContext';
 import { Navbar } from './components/Header/Navbar';
+import { ScrollProgress } from './components/Navigation/ScrollProgress';
 import { Footer } from './components/Footer/Footer';
 import { SevaMitraWidget } from './components/SevaMitra/SevaMitraWidget';
 import { AccessibilityPanel } from './components/Accessibility/AccessibilityPanel';
@@ -49,6 +50,7 @@ export function App() {
       <LanguageProvider>
         <BrowserRouter>
           <ScrollManager />
+          <ScrollProgress />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#C49A52] focus:text-[#17100F] focus:font-semibold"

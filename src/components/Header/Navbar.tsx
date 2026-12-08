@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, ExternalLink, Globe, Menu, X } from 'lucide-react';
+import { ChevronDown, ExternalLink, Globe, Menu, Search, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
+import { SiteSearchModal } from '../Navigation/SiteSearchModal';
 
 interface NavItem {
   to: string;
@@ -42,6 +43,18 @@ export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -145,8 +158,18 @@ export const Navbar: React.FC = () => {
             ))}
           </ul>
 
-          {/* Right Controls: Language & Official Booking */}
+          {/* Right Controls: Search, Language & Official Booking */}
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search website (Ctrl+K)"
+              title="Search (Ctrl+K)"
+              className="p-1.5 rounded-full text-[#F4EBDD]/85 hover:text-[#C49A52] hover:bg-[#521B25]/80 border border-[#C49A52]/30 transition-colors cursor-pointer"
+            >
+              <Search className="w-3.5 h-3.5" />
+            </button>
+
             <button
               type="button"
               onClick={toggleLang}
@@ -225,6 +248,8 @@ export const Navbar: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <SiteSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 };

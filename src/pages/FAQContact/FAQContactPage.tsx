@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, MapPin, Phone, Search } from 'lucide-react';
+import { ChevronDown, ExternalLink, MapPin, Phone, Search } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
@@ -11,6 +11,7 @@ export const FAQContactPage: React.FC = () => {
   const { t, lang } = useLanguage();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'All' | 'Darshan' | 'Sevas' | 'Accommodation' | 'Travel'>('All');
+  const [openFaqId, setOpenFaqId] = useState<string | null>(FAQ_LIST[0]?.id ?? null);
 
   const filteredFaqs = FAQ_LIST.filter((item) => {
     const matchesCat = category === 'All' || item.category === category;
@@ -82,19 +83,40 @@ export const FAQContactPage: React.FC = () => {
                 {t({ en: 'No matching FAQ found. Try Seva Mitra assistant or call PRO 08868-239119.', te: 'సరిపోయే సమాధానం దొరకలేదు. సేవా మిత్ర లేదా 08868-239119 ను సంప్రదించండి.' })}
               </p>
             ) : (
-              filteredFaqs.map((faq) => (
-                <article key={faq.id} className="heritage-card p-6 space-y-2">
-                  <span className="text-[10px] uppercase tracking-widest font-semibold text-[#D58A36]">
-                    {faq.category}
-                  </span>
-                  <h3 className={`font-display text-xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
-                    {t(faq.question)}
-                  </h3>
-                  <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
-                    {t(faq.answer)}
-                  </p>
-                </article>
-              ))
+              filteredFaqs.map((faq) => {
+                const isOpen = openFaqId === faq.id || query.trim().length > 0;
+                return (
+                  <article key={faq.id} className="heritage-card overflow-hidden">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
+                      className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer"
+                    >
+                      <div>
+                        <span className="text-[10px] uppercase tracking-widest font-semibold text-[#D58A36]">
+                          {faq.category}
+                        </span>
+                        <h3 className={`font-display text-xl font-semibold text-[#351018] mt-0.5 ${lang === 'te' ? 'font-telugu text-lg' : ''}`}>
+                          {t(faq.question)}
+                        </h3>
+                      </div>
+                      <ChevronDown
+                        className={`w-5 h-5 text-[#74502F] shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 sm:px-6 pb-5 pt-1 border-t border-[#74502F]/15">
+                        <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                          {t(faq.answer)}
+                        </p>
+                      </div>
+                    )}
+                  </article>
+                );
+              })
             )}
           </div>
         </div>
