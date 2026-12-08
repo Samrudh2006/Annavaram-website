@@ -187,7 +187,7 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
 
             <div className="max-h-[60vh] overflow-y-auto divide-y divide-[#2E0B14]/15">
               {results.length === 0 ? (
-                <div className="p-8 text-center text-sm text-[#2E0B14/75]">
+                <div className="p-8 text-center text-sm text-[#2E0B14]/75">
                   {t({
                     en: 'No matching temple information found. Try "Vratham", "Sarva Darshan", "Sundial", or "CRO".',
                     te: 'సరిపోయే సమాచారం దొరకలేదు. "వ్రతం", "దర్శనం", లేదా "వసతి" అని వెతకండి.',
@@ -208,7 +208,7 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
                       <p className={`font-display text-lg font-semibold text-[#2E0B14] truncate ${lang === 'te' ? 'font-telugu text-base' : ''}`}>
                         {t(item.title)}
                       </p>
-                      <p className={`text-xs text-[#2E0B14/75] truncate ${lang === 'te' ? 'font-telugu' : ''}`}>
+                      <p className={`text-xs text-[#2E0B14]/75 truncate ${lang === 'te' ? 'font-telugu' : ''}`}>
                         {t(item.snippet)}
                       </p>
                     </div>

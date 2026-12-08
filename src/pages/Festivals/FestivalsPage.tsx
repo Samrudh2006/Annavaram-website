@@ -69,13 +69,13 @@ export const FestivalsPage: React.FC = () => {
                     <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                       {t(fest.name)}
                     </h3>
-                    <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                       {t(fest.description)}
                     </p>
                   </div>
                 </div>
                 <div className="px-6 pb-5 pt-2 border-t border-[#2E0B14]/15 flex items-center justify-between text-xs">
-                  <span className="text-[#2E0B14/75]">{fest.season}</span>
+                  <span className="text-[#2E0B14]/75">{fest.season}</span>
                   <a
                     href={fest.sourceUrl}
                     target="_blank"
@@ -117,7 +117,7 @@ export const FestivalsPage: React.FC = () => {
                   <tr key={f.id}>
                     <td className={`p-4 font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(f.lunarTiming)}</td>
                     <td className={`p-4 font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(f.name)}</td>
-                    <td className="p-4 text-[#2E0B14/75]">{f.season}</td>
+                    <td className="p-4 text-[#2E0B14]/75">{f.season}</td>
                   </tr>
                 ))}
               </tbody>

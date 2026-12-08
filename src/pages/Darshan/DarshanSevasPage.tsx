@@ -9,6 +9,12 @@ import { DAILY_TEMPLE_SCHEDULE, DARSHAN_OPTIONS } from '../../data/darshan';
 import { SEVAS_LIST, type SevaItem } from '../../data/sevas';
 import { ARCHITECTURE_FEATURES } from '../../data/temple';
 import { OFFICIAL_PORTALS, VERIFICATION_DATE } from '../../data/officialLinks';
+import {
+  ANNADANAM_INFO,
+  CHARITABLE_ACTIVITIES,
+  PERMANENT_SCHEMES,
+  SRI_GOKULAM_INFO,
+} from '../../data/devasthanamServices';
 
 export const DarshanSevasPage: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -58,7 +64,7 @@ export const DarshanSevasPage: React.FC = () => {
                     <span>{t(opt.timings)}</span>
                   </p>
                   <p className="text-sm font-semibold text-[#2E0B14]">{t(opt.rate)}</p>
-                  <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                     {t(opt.description)}
                   </p>
                   <p className="text-xs text-[#2E0B14]">{t(opt.accessDetails)}</p>
@@ -95,7 +101,7 @@ export const DarshanSevasPage: React.FC = () => {
                 {DARSHAN_OPTIONS.map((opt) => (
                   <tr key={opt.id}>
                     <td className={`p-4 font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(opt.name)}</td>
-                    <td className={`p-4 text-[#2E0B14/75] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(opt.timings)}</td>
+                    <td className={`p-4 text-[#2E0B14]/75 ${lang === 'te' ? 'font-telugu' : ''}`}>{t(opt.timings)}</td>
                     <td className="p-4 font-semibold text-[#2E0B14]">{t(opt.rate)}</td>
                   </tr>
                 ))}
@@ -189,14 +195,14 @@ export const DarshanSevasPage: React.FC = () => {
                       {seva.title.en}
                     </h3>
                     <p className="font-telugu text-sm text-[#2E0B14]">{seva.title.te}</p>
-                    <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                       {t(seva.description)}
                     </p>
                   </div>
                 </div>
                 <div className="p-6 pt-3 border-t border-[#2E0B14]/15 space-y-2.5 bg-[#FBF7F0]/40">
                   <p className="text-xs font-semibold text-[#2E0B14]">{t(seva.rate)}</p>
-                  <p className="text-xs text-[#2E0B14/75]">{t(seva.timing)}</p>
+                  <p className="text-xs text-[#2E0B14]/75">{t(seva.timing)}</p>
                   <div className="pt-1 flex items-center justify-between gap-2">
                     <button
                       type="button"
@@ -235,7 +241,7 @@ export const DarshanSevasPage: React.FC = () => {
                 <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(sundial.title)}
                 </h3>
-                <p className={`mt-2 text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <p className={`mt-2 text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(sundial.description)}
                 </p>
                 <SundialExplainer />
@@ -259,7 +265,7 @@ export const DarshanSevasPage: React.FC = () => {
                 <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(prasadam.title)}
                 </h3>
-                <p className={`mt-2 text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <p className={`mt-2 text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(prasadam.description)}
                 </p>
                 <a
@@ -325,11 +331,94 @@ export const DarshanSevasPage: React.FC = () => {
                 <h3 className={`font-display text-xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(fac.title)}
                 </h3>
-                <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(fac.detail)}
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Annadanam, Sri Gokulam, Permanent Schemes & Charitable Activities */}
+      <section className="py-16 bg-[#FBF7F0] border-t border-[#2E0B14]/15">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+          <SectionHeading
+            eyebrow={{ en: 'DEVASTHANAM SEVA TRUSTS', te: 'అన్నదానం, గోకులం & శాశ్వత పథకాలు' }}
+            title={{ en: 'Nitya Annadanam, Sri Gokulam & Charitable Works', te: 'నిత్యాన్నదానం, శ్రీ గోకులం & ధార్మిక సేవలు' }}
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <article className="heritage-card overflow-hidden">
+              <img
+                src={ANNADANAM_INFO.image}
+                alt={t(ANNADANAM_INFO.trustName)}
+                loading="lazy"
+                className="w-full h-56 object-cover"
+              />
+              <div className="p-6 space-y-2">
+                <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  {t(ANNADANAM_INFO.trustName)}
+                </h3>
+                <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  {t(ANNADANAM_INFO.description)}
+                </p>
+              </div>
+            </article>
+
+            <article className="heritage-card overflow-hidden">
+              <img
+                src={SRI_GOKULAM_INFO.image}
+                alt={t(SRI_GOKULAM_INFO.title)}
+                loading="lazy"
+                className="w-full h-56 object-cover"
+              />
+              <div className="p-6 space-y-2">
+                <span className="inline-block px-3 py-0.5 rounded-full bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
+                  Gopooja Ticket: {SRI_GOKULAM_INFO.gopoojaRate}
+                </span>
+                <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  {t(SRI_GOKULAM_INFO.title)}
+                </h3>
+                <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  {t(SRI_GOKULAM_INFO.description)}
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="heritage-card p-6 space-y-3">
+              <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
+                {t({ en: 'Permanent Endowment Schemes', te: 'శాశ్వత పథకాలు' })}
+              </h3>
+              <ul className="divide-y divide-[#2E0B14]/15 text-xs sm:text-sm">
+                {PERMANENT_SCHEMES.map((s) => (
+                  <li key={s.name.en} className="py-2.5 flex justify-between gap-4">
+                    <span className="font-medium text-[#2E0B14]">{t(s.name)}</span>
+                    <span className="font-semibold text-[#2E0B14] shrink-0">{s.amount}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="heritage-card p-6 space-y-4">
+              <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
+                {t({ en: 'Vidyadanam & Pranadanam (Charitable Activities)', te: 'విద్యాదానం & ప్రాణదానం' })}
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-[#2E0B14]/80">
+                {CHARITABLE_ACTIVITIES.map((ca) => (
+                  <div key={ca.category.en} className="space-y-1.5">
+                    <strong className="text-sm text-[#2E0B14] block">{t(ca.category)}</strong>
+                    <ul className="list-disc pl-4 space-y-1">
+                      {ca.items.map((it) => (
+                        <li key={it}>{it}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -379,7 +468,7 @@ export const DarshanSevasPage: React.FC = () => {
                 <p className="font-telugu text-base font-medium text-[#2E0B14]">
                   {activeSeva.title.te}
                 </p>
-                <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(activeSeva.description)}
                 </p>
                 <div className="p-4 rounded-xl bg-[#FBF7F0] space-y-1.5 text-xs text-[#2E0B14]">

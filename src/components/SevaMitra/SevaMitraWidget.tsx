@@ -284,7 +284,7 @@ export const SevaMitraWidget: React.FC = () => {
                   ))}
                   {isTyping && (
                     <div className="flex items-start">
-                      <div className="rounded-2xl rounded-bl-sm px-3.5 py-2 bg-[#FBF7F0] border border-[#2E0B14]/25 text-xs text-[#2E0B14/75]">
+                      <div className="rounded-2xl rounded-bl-sm px-3.5 py-2 bg-[#FBF7F0] border border-[#2E0B14]/25 text-xs text-[#2E0B14]/75">
                         ...
                       </div>
                     </div>

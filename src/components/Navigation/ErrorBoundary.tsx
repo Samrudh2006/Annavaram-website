@@ -18,7 +18,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
           <h1 className="font-display text-3xl font-semibold">
             Something interrupted this view
           </h1>
-          <p className="text-sm text-[#2E0B14/75] max-w-md">
+          <p className="text-sm text-[#2E0B14]/75 max-w-md">
             Please refresh the page or return to the Ratnagiri homepage.
           </p>
           <a

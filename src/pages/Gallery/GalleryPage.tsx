@@ -164,7 +164,7 @@ export const GalleryPage: React.FC = () => {
                   <tr key={item.filename}>
                     <td className="p-3.5 font-mono text-xs text-[#2E0B14]">{item.filename}</td>
                     <td className="p-3.5 text-[#2E0B14]">{item.description}</td>
-                    <td className="p-3.5 text-[#2E0B14/75]">{item.license}</td>
+                    <td className="p-3.5 text-[#2E0B14]/75">{item.license}</td>
                   </tr>
                 ))}
               </tbody>
@@ -175,7 +175,7 @@ export const GalleryPage: React.FC = () => {
             <h3 className="font-display text-lg font-semibold text-[#2E0B14]">
               {t({ en: 'Documented Asset Requirements (No Fabricated Substitutes)', te: 'కావలసిన అసలైన చిత్రాలు' })}
             </h3>
-            <ul className="space-y-1.5 text-xs text-[#2E0B14/75] list-disc pl-5">
+            <ul className="space-y-1.5 text-xs text-[#2E0B14]/75 list-disc pl-5">
               {MISSING_ASSET_REQUIREMENTS.map((req) => (
                 <li key={req.asset}>
                   <strong className="text-[#2E0B14]">{req.asset}:</strong> {req.note} (Current fallback: <code>{req.currentFallback}</code>)

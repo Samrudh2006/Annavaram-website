@@ -69,14 +69,14 @@ export const AnnouncementBand: React.FC = () => {
                   <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#2E0B14] text-[#F5A623]">
                     {t(notice.category)}
                   </span>
-                  <span className="text-[11px] text-[#2E0B14/75]">
+                  <span className="text-[11px] text-[#2E0B14]/75">
                     {t({ en: 'Verified:', te: 'ధృవీకరణ:' })} {notice.verifiedDate}
                   </span>
                 </div>
                 <h3 className={`font-display text-xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(notice.title)}
                 </h3>
-                <p className={`mt-2.5 text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <p className={`mt-2.5 text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(notice.summary)}
                 </p>
               </div>

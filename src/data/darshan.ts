@@ -61,24 +61,24 @@ export const DARSHAN_OPTIONS: DarshanOption[] = [
       te: 'శీఘ్ర / ప్రదక్షిణ దర్శనం',
     },
     badge: {
-      en: 'Priority Queue',
-      te: 'ప్రత్యేక క్యూ',
+      en: 'Priority Queue · ₹200',
+      te: 'శీఘ్ర దర్శనం · ₹200',
     },
     timings: {
       en: '6:00 AM – 12:30 PM & 1:00 PM – 9:00 PM',
       te: 'ఉదయం 6:00 – మధ్యాహ్నం 12:30 & మధ్యాహ్నం 1:00 – రాత్రి 9:00',
     },
     rate: {
-      en: '₹25 – ₹300 (Varies by queue tier)',
-      te: '₹25 – ₹300 (టికెట్ రకాన్ని బట్టి)',
+      en: '₹200 per head (Includes 150g Bhogam / Bhangi Prasadam)',
+      te: '₹200 ఒక్కొక్కరికి (150 గ్రా. భోగం ప్రసాదంతో)',
     },
     rateNote: {
-      en: 'Source note: Public temple references list ₹25–₹300 across Seegra, Pradakshina, and Antaralayam tiers; confirm exact active tier at the official counter or aptemples.ap.gov.in.',
-      te: 'గమనిక: శీఘ్ర, ప్రదక్షిణ, అంతరాలయ దర్శన టికెట్ ధరలు ₹25 నుండి ₹300 వరకు వివిధ శ్రేణులలో ఉంటాయి. ఖచ్చితమైన ధరను అధికారిక పోర్టల్‌లో తనిఖీ చేయండి.',
+      en: 'Source note: NIC portal lists Seegra Darshanam at ₹200 (with 150g Bhangi Prasadam); Darbaru Mandapam ₹40 and Yantralayam Abhishekam ₹100 are also listed.',
+      te: 'గమనిక: అధికారిక పోర్టల్ ప్రకారం శీఘ్ర దర్శనం ₹200 (150 గ్రా. ప్రసాదం); దర్బారు మండపం ₹40, యంత్రాలయం అభిషేకం ₹100.',
     },
     description: {
-      en: 'Expedited darshan queue designed for pilgrims with limited time, seniors, and families wishing for closer sanctum access.',
-      te: 'తక్కువ సమయంలో త్వరితగతిన స్వామివారి దర్శనం చేసుకోవాలనుకునే భక్తులు, వృద్ధులు మరియు కుటుంబాల కోసం ప్రత్యేక శీఘ్ర దర్శన క్యూ.',
+      en: 'Expedited darshan queue designed for pilgrims with limited waiting time, including one packet (150 gms) of sacred Bhogam (Bhangi Prasadam).',
+      te: 'తక్కువ సమయంలో దర్శనం కోసం ప్రత్యేక శీఘ్ర దర్శన క్యూ; టికెట్‌తో పాటు 150 గ్రా. భోగం ప్రసాదం అందజేయబడుతుంది.',
     },
     accessDetails: {
       en: 'Tickets available at Devasthanam counters and online via AP Endowments portal.',
@@ -86,26 +86,26 @@ export const DARSHAN_OPTIONS: DarshanOption[] = [
     },
     bookingUrl: OFFICIAL_PORTALS.apTemplesBooking,
     image: '/images/temple/complex-view.webp',
-    sourceUrl: OFFICIAL_PORTALS.apTemplesBooking,
+    sourceUrl: OFFICIAL_PORTALS.devasthanamHome,
     lastVerified: VERIFICATION_DATE,
   },
   {
     id: 'yantralayam-darshan',
     name: {
-      en: 'Yantralayam & Panchayatana Darshan',
-      te: 'యంత్రాలయం & పంచాయతన దర్శనం',
+      en: 'Sri Swamy Vari Yantralayam',
+      te: 'శ్రీ స్వామివారి యంత్రాలయం',
     },
     badge: {
-      en: 'Ground Sanctum',
-      te: 'క్రింది అంతస్తు',
+      en: 'Ground Sanctum · ₹50',
+      te: 'యంత్రాలయం · ₹50',
     },
     timings: {
-      en: 'Open during main temple hours (3:30 AM – 9:30 PM, excluding ritual breaks)',
-      te: 'ఆలయ సమయాలలో (ఉదయం 3:30 – రాత్రి 9:30 మధ్య నివేదన విరామాలు మినహా)',
+      en: '6:00 AM – 12:30 PM & 1:00 PM – 9:00 PM',
+      te: 'ఉదయం 6:00 – మధ్యాహ్నం 12:30 & మధ్యాహ్నం 1:00 – రాత్రి 9:00',
     },
     rate: {
-      en: 'Included with Main Darshan / Special Archana',
-      te: 'ప్రధాన దర్శనంలో భాగం / ప్రత్యేక అర్చనలు',
+      en: '₹50 per head (Darshan) · ₹100 (Abhishekam 8:00 AM–12:00 PM)',
+      te: '₹50 దర్శనం · ₹100 అభిషేకం (ఉదయం 8:00–12:00)',
     },
     description: {
       en: 'Located on the ground level beneath the main sanctum, Yantralayam houses the sacred Srimathripathvibhutiti Vykunta Maha Narayana Yantra flanked by the Panchayatana deities: Ganapathi, Surya, Bala Tripurasundari, Satyanarayana Swamy, and Maheshwara.',

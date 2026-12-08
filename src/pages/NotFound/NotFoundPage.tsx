@@ -15,7 +15,7 @@ export const NotFoundPage: React.FC = () => {
         <h1 className={`font-display text-3xl sm:text-4xl font-semibold ${lang === 'te' ? 'font-telugu' : ''}`}>
           {t({ en: 'This Path Does Not Exist on Ratnagiri', te: 'ఈ పేజీ అందుబాటులో లేదు' })}
         </h1>
-        <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+        <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
           {t({
             en: 'The link you followed may have moved or been mistyped. Return to the homepage or explore Darshan & Sevas.',
             te: 'మీరు వెతుకుతున్న పేజీ తరలించబడి ఉండవచ్చు. దయచేసి ముఖపేజీకి లేదా దర్శనం & సేవల పేజీకి వెళ్ళండి.',

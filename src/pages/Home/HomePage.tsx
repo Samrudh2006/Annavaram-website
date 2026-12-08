@@ -278,7 +278,7 @@ export const HomePage: React.FC = () => {
                     <Clock className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
                     <span className={lang === 'te' ? 'font-telugu' : ''}>{t(DARSHAN_OPTIONS[0].timings)}</span>
                   </div>
-                  <p className={`text-sm sm:text-base text-[#2E0B14/75] leading-relaxed editorial-prose ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  <p className={`text-sm sm:text-base text-[#2E0B14]/75 leading-relaxed editorial-prose ${lang === 'te' ? 'font-telugu' : ''}`}>
                     {t(DARSHAN_OPTIONS[0].description)}
                   </p>
                 </div>
@@ -330,7 +330,7 @@ export const HomePage: React.FC = () => {
                     <p className="inline-block px-3 py-1 rounded-lg bg-[#2E0B14]/10 text-[#2E0B14] text-xs font-semibold">
                       {t(opt.rate)}
                     </p>
-                    <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                       {t(opt.description)}
                     </p>
                     {opt.rateNote && (
@@ -416,7 +416,7 @@ export const HomePage: React.FC = () => {
                       <p className="font-telugu text-sm font-medium text-[#2E0B14]">
                         {seva.title.te}
                       </p>
-                      <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                      <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                         {t(seva.description)}
                       </p>
                     </div>
@@ -425,7 +425,7 @@ export const HomePage: React.FC = () => {
                     <p className="text-xs font-semibold text-[#2E0B14]">
                       {t({ en: 'Rate:', te: 'రుసుము:' })} {t(seva.rate)}
                     </p>
-                    <p className="text-xs text-[#2E0B14/75]">
+                    <p className="text-xs text-[#2E0B14]/75">
                       {t({ en: 'Timing:', te: 'సమయం:' })} {t(seva.timing)}
                     </p>
                     <a
@@ -501,7 +501,7 @@ export const HomePage: React.FC = () => {
                 <h4 className={`md:w-1/3 font-display text-xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu text-lg' : ''}`}>
                   {t(fest.name)}
                 </h4>
-                <p className={`md:w-5/12 text-xs sm:text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <p className={`md:w-5/12 text-xs sm:text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(fest.description)}
                 </p>
               </div>
@@ -536,7 +536,7 @@ export const HomePage: React.FC = () => {
                   <h3 className="font-display text-lg font-semibold text-[#2E0B14]">
                     {t({ en: 'Hilltop Accommodation', te: 'కొండపై వసతి' })}
                   </h3>
-                  <p className="text-xs text-[#2E0B14/75]">
+                  <p className="text-xs text-[#2E0B14]/75">
                     {GUEST_HOUSES.map((g) => t(g.name)).join(' · ')}
                   </p>
                 </div>
@@ -545,7 +545,7 @@ export const HomePage: React.FC = () => {
                   <h3 className="font-display text-lg font-semibold text-[#2E0B14]">
                     {t({ en: 'Rail, Air & NH-16', te: 'రైలు, విమాన & రోడ్డు మార్గాలు' })}
                   </h3>
-                  <p className="text-xs text-[#2E0B14/75]">
+                  <p className="text-xs text-[#2E0B14]/75">
                     {TRAVEL_CONNECTIVITY.map((tr) => `${t(tr.title)} (${tr.distance})`).join(' · ')}
                   </p>
                 </div>
@@ -555,7 +555,7 @@ export const HomePage: React.FC = () => {
                   <ShieldCheck className="w-4 h-4 text-[#F5A623]" />
                   <span>{t({ en: 'Dress Code & Sanctum Etiquette', te: 'వస్త్రధారణ & ఆలయ నియమాలు' })}</span>
                 </div>
-                <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(DRESS_CODE_AND_ETIQUETTE.dressCode)}
                 </p>
               </div>

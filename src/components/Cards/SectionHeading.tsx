@@ -40,7 +40,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       {subtitle && (
         <p
           className={`text-sm sm:text-base leading-relaxed ${
-            dark ? 'text-[#FBF7F0]/80' : 'text-[#2E0B14/75]'
+            dark ? 'text-[#FBF7F0]/80' : 'text-[#2E0B14]/75'
           } ${lang === 'te' ? 'font-telugu' : ''}`}
         >
           {t(subtitle)}

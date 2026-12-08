@@ -12,6 +12,7 @@ import {
   VERIFIED_MAP_MARKERS,
 } from '../../data/stayGuide';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
+import { CODE_OF_CONDUCT, OFFICIAL_BUS_SCHEDULES } from '../../data/devasthanamServices';
 import { VisitPlanner } from '../../components/Navigation/VisitPlanner';
 
 export const StayGuidePage: React.FC = () => {
@@ -99,7 +100,7 @@ export const StayGuidePage: React.FC = () => {
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#F5A623]">
                   {t(gh.location)}
                 </p>
-                <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(gh.bookingNote)}
                 </p>
               </div>
@@ -138,13 +139,31 @@ export const StayGuidePage: React.FC = () => {
                 {t(DRESS_CODE_AND_ETIQUETTE.dressCode)}
               </p>
             </div>
-            <ul className="space-y-2.5 pl-9 list-disc text-sm text-[#2E0B14/75]">
+            <ul className="space-y-2.5 pl-9 list-disc text-sm text-[#2E0B14]/75">
               {DRESS_CODE_AND_ETIQUETTE.etiquette.map((item, idx) => (
                 <li key={idx} className={lang === 'te' ? 'font-telugu' : ''}>
                   {t(item)}
                 </li>
               ))}
             </ul>
+            <div className="pt-3 border-t border-[#2E0B14]/15 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div>
+                <strong className="text-[#2E0B14] block mb-1.5">{t({ en: 'Official DOs:', te: 'చేయదగినవి:' })}</strong>
+                <ul className="list-disc pl-4 space-y-1 text-[#2E0B14]/75">
+                  {CODE_OF_CONDUCT.dos.map((d, i) => (
+                    <li key={i} className={lang === 'te' ? 'font-telugu' : ''}>{t(d)}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <strong className="text-[#2E0B14] block mb-1.5">{t({ en: 'Official DON’Ts:', te: 'చేయకూడనివి:' })}</strong>
+                <ul className="list-disc pl-4 space-y-1 text-[#2E0B14]/75">
+                  {CODE_OF_CONDUCT.donts.map((d, i) => (
+                    <li key={i} className={lang === 'te' ? 'font-telugu' : ''}>{t(d)}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
 
           {/* Ghat Road vs Stone Steps */}
@@ -156,7 +175,7 @@ export const StayGuidePage: React.FC = () => {
               <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t({ en: 'Ghat Road (Motorable Ascent)', te: 'ఘాట్ రోడ్ మార్గం (వాహన ప్రవేశం)' })}
               </h3>
-              <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t({
                   en: 'Direct paved ghat road ascending Ratnagiri Hill (~300 ft) for cars, autos, and local shuttle buses connecting Annavaram town and Railway Station (ANV) to the hilltop precinct.',
                   te: 'రత్నగిరి కొండపైకి కార్లు, ఆటోలు మరియు బస్సుల ద్వారా నేరుగా చేరుకునే సులభమైన ఘాట్ రోడ్ మార్గం.',
@@ -170,7 +189,7 @@ export const StayGuidePage: React.FC = () => {
               <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t({ en: 'Ratnagiri Stone Steps', te: 'రత్నగిరి మెట్ల మార్గం' })}
               </h3>
-              <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t({
                   en: 'Scenic shaded footpath of carved stone steps climbing the forested slope of Ratnagiri Hill, preferred by devotees walking up as a devotional vow.',
                   te: 'రత్నగిరి కొండ వాలు గుండా ప్రకృతి సోయగాల మధ్య ఆలయానికి చేరుకునే సంప్రదాయ మెట్ల మార్గం.',
@@ -203,7 +222,7 @@ export const StayGuidePage: React.FC = () => {
                 <h3 className={`font-display text-xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(tr.title)}
                 </h3>
-                <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(tr.details)}
                 </p>
               </div>
@@ -226,12 +245,27 @@ export const StayGuidePage: React.FC = () => {
                   <tr key={row.city.en}>
                     <td className={`p-4 font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.city)}</td>
                     <td className="p-4 font-semibold text-[#2E0B14]">{row.roadDistance}</td>
-                    <td className={`p-4 text-[#2E0B14/75] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.railTime)}</td>
-                    <td className={`p-4 text-[#2E0B14/75] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.roadTime)}</td>
+                    <td className={`p-4 text-[#2E0B14]/75 ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.railTime)}</td>
+                    <td className={`p-4 text-[#2E0B14]/75 ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.roadTime)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+
+          {/* Devasthanam Official Shuttle & Temple Bus Services */}
+          <div className="mt-8 heritage-card p-6 space-y-3">
+            <h3 className="font-display text-xl font-semibold text-[#2E0B14]">
+              {t({ en: 'Devasthanam Bus Services (Official Schedule)', te: 'దేవస్థానం బస్సు సౌకర్యాలు' })}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              {OFFICIAL_BUS_SCHEDULES.map((b) => (
+                <div key={b.route.en} className="p-3.5 rounded-xl bg-[#FBF7F0] border border-[#2E0B14]/15 space-y-1">
+                  <strong className="text-[#2E0B14] block">{t(b.route)}</strong>
+                  <span className="text-[#2E0B14]/75">{t(b.timing)}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Interactive OpenStreetMap */}

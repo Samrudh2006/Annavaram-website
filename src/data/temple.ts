@@ -117,12 +117,12 @@ export const RATNAGIRI_STORY = {
     {
       year: '1943',
       title: {
-        en: 'Astronomical Sundial Calibration',
-        te: 'నీడ గడియారం (సూర్య గడియారం) ఖగోళ అమరిక',
+        en: 'Phalabha Yantram (Astronomical Sundial)',
+        te: 'ఫలభా యంత్రం (చారిత్రక నీడ గడియారం)',
       },
       description: {
-        en: 'A calibrated marble Sundial (Needa Gadiyaram) within the temple complex tracks solar time through shadow markings; its astronomical calculations were notably refined around 1943.',
-        te: 'ఆలయ ప్రాంగణంలోని పాలరాతి నీడ గడియారం సూర్యుని నీడ ఆధారంగా కచ్చితమైన సమయాన్ని చూపుతుంది. దీని ఖగోళ గణనలు 1943 ప్రాంతంలో మరింత శుద్ధీకరించబడ్డాయి.',
+        en: 'Rebuilt in July 1943 by Raja Sri Inuganti Venkata Rajagopala Rama Suryaprakash Rayani Bahadur and calibrated on milk-stone by Daivajna Sarvabhauma Jyotishacharya Brahma Sri Pidaparthi Krishnamurti Shastri of Rajahmundry.',
+        te: '1943 జూలైలో రాజా శ్రీ ఇనుగంటి వేంకట రాజగోపాల రామ సూర్యప్రకాశ రాయని బహదూర్ గారిచే పునర్నిర్మించబడి, రాజమండ్రి జ్యోతిషాచార్య శ్రీ పిడపర్తి కృష్ణమూర్తి శాస్త్రి గారిచే పాలరాతిపై ఖగోళ గణనలతో అమర్చబడింది.',
       },
     },
     {
@@ -186,7 +186,7 @@ export const ARCHITECTURE_FEATURES: ArchitectureFeature[] = [
       en: 'Set on a carved marble pedestal in the temple courtyard, this heritage sundial accurately indicates local solar time from sunrise to sunset.',
       te: 'ఆలయ ప్రాంగణంలో పాలరాతి పీఠంపై ఏర్పాటు చేయబడిన ఈ నీడ గడియారం సూర్యోదయం నుండి సూర్యాస్తమయం వరకు కచ్చితమైన సమయాన్ని సూచిస్తుంది.',
     },
-    image: '/images/temple/annavaram-sundial.webp',
+    image: '/images/official/sundialMain.webp',
   },
   {
     id: 'prasadam',
@@ -202,6 +202,6 @@ export const ARCHITECTURE_FEATURES: ArchitectureFeature[] = [
       en: 'Prepared with red broken wheat (Godhuma Ravva), jaggery, generous pure ghee, cardamom, and dry fruits, Annavaram’s signature prasadam is cherished across India for its unmistakable aroma and purity.',
       te: 'ఎర్ర గోధుమ రవ్వ, బెల్లం, స్వచ్ఛమైన ఆవు నెయ్యి, యాలకులు మరియు జీడిపప్పులతో తయారు చేయబడే అన్నవరం ప్రసాదం దేశవ్యాప్తంగా ఎంతో ప్రసిద్ధి చెందింది.',
     },
-    image: '/images/temple/simhasana-mandapam.webp',
+    image: '/images/official/prasadam.webp',
   },
 ];

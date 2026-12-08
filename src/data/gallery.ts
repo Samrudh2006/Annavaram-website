@@ -209,4 +209,60 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     category: 'Surroundings',
     attribution: 'Wikimedia Commons · CC BY-SA',
   },
+  {
+    id: 'gal-annadanam',
+    src: '/images/official/annadanam.webp',
+    title: {
+      en: 'Nitya Annadanam Hall',
+      te: 'నిత్యాన్నదాన మందిరం',
+    },
+    caption: {
+      en: 'Sri Satyadeva Annaprasada Distribution Trust serving 2,500–5,000 pilgrims daily.',
+      te: 'ప్రతిరోజూ 2,500–5,000 మంది భక్తులకు ఉచిత భోజన వసతి కల్పించే అన్నదాన సత్రం.',
+    },
+    category: 'Temple Events',
+    attribution: 'Official Portal · annavaramdevasthanam.nic.in',
+  },
+  {
+    id: 'gal-gokulam',
+    src: '/images/official/DSC_0170.webp',
+    title: {
+      en: 'Sri Gokulam Sanctuary',
+      te: 'శ్రీ గోకులం',
+    },
+    caption: {
+      en: 'Temple goshala and Gopala Krishna shrine northeast of the main temple.',
+      te: 'ప్రధాన ఆలయానికి ఈశాన్య దిశలో ఉన్న దేవస్థానం గోశాల.',
+    },
+    category: 'Surroundings',
+    attribution: 'Official Portal · annavaramdevasthanam.nic.in',
+  },
+  {
+    id: 'gal-canteen',
+    src: '/images/official/canteen.webp',
+    title: {
+      en: 'Pilgrim Canteen & Dining Facilities',
+      te: 'భక్తుల క్యాంటీన్ & సౌకర్యాలు',
+    },
+    caption: {
+      en: 'On-hill pilgrim refreshment and dining facilities atop Ratnagiri.',
+      te: 'రత్నగిరి కొండపై యాత్రికుల కోసం ఏర్పాటు చేసిన క్యాంటీన్.',
+    },
+    category: 'Ratnagiri',
+    attribution: 'Official Portal · annavaramdevasthanam.nic.in',
+  },
+  {
+    id: 'gal-accommodation',
+    src: '/images/official/accomdation.webp',
+    title: {
+      en: 'Devasthanam Hilltop Guest Houses',
+      te: 'దేవస్థానం వసతి గృహాలు',
+    },
+    caption: {
+      en: 'Pilgrim choultries and guest houses managed by the Devasthanam.',
+      te: 'రత్నగిరి కొండపై యాత్రికుల బస కోసం ఉన్న అతిథి గృహాలు.',
+    },
+    category: 'Temple Architecture',
+    attribution: 'Official Portal · annavaramdevasthanam.nic.in',
+  },
 ];

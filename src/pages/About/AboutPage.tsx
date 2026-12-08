@@ -182,7 +182,7 @@ export const AboutPage: React.FC = () => {
               <h3 className={`font-display text-3xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t(activeZone.label)}
               </h3>
-              <p className={`text-sm sm:text-base text-[#2E0B14/75] leading-relaxed editorial-prose ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <p className={`text-sm sm:text-base text-[#2E0B14]/75 leading-relaxed editorial-prose ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t(activeZone.detail)}
               </p>
             </div>
@@ -213,7 +213,7 @@ export const AboutPage: React.FC = () => {
                   <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                     {t(feat.title)}
                   </h3>
-                  <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                     {t(feat.description)}
                   </p>
                 </div>

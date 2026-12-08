@@ -51,7 +51,7 @@ export const FAQContactPage: React.FC = () => {
 
           <div className="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-between">
             <div className="relative w-full sm:max-w-sm">
-              <Search className="w-4 h-4 text-[#2E0B14/75] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#2E0B14]/75 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={query}
@@ -81,7 +81,7 @@ export const FAQContactPage: React.FC = () => {
 
           <div className="mt-8 space-y-4">
             {filteredFaqs.length === 0 ? (
-              <p className="text-center text-sm text-[#2E0B14/75] py-8">
+              <p className="text-center text-sm text-[#2E0B14]/75 py-8">
                 {t({ en: 'No matching FAQ found. Try Seva Mitra assistant or call PRO 08868-239119.', te: 'సరిపోయే సమాధానం దొరకలేదు. సేవా మిత్ర లేదా 08868-239119 ను సంప్రదించండి.' })}
               </p>
             ) : (
@@ -119,7 +119,7 @@ export const FAQContactPage: React.FC = () => {
                           className="overflow-hidden border-t border-[#2E0B14]/15"
                         >
                           <div className="px-5 sm:px-6 pb-5 pt-3">
-                            <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                            <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                               {t(faq.answer)}
                             </p>
                           </div>
