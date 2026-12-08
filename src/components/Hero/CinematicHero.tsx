@@ -88,18 +88,30 @@ export const CinematicHero: React.FC = () => {
   return (
     <section className="relative min-h-screen w-full flex items-center overflow-hidden bg-[#2E0B14] text-[#FBF7F0]">
       {/* Full-bleed atmospheric photo of Annavaram Temple */}
-      <motion.img
-        src="/images/temple/complex-view.webp"
+      <img
+        src="/images/temple/hero-gopuram.webp"
         alt="Sri Veera Venkata Satyanarayana Swamy Temple atop Ratnagiri Hill, Annavaram"
         width={1280}
-        height={898}
+        height={720}
         fetchPriority="high"
         decoding="async"
-        initial={reducedMotion ? false : { scale: 1.08 }}
-        animate={reducedMotion ? undefined : { scale: 1.01 }}
-        transition={{ duration: 12, ease: 'easeOut' }}
         className="absolute inset-0 w-full h-full object-cover object-center opacity-70"
       />
+      {!reducedMotion && (
+        <video
+          aria-hidden="true"
+          tabIndex={-1}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/images/temple/hero-gopuram.webp"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-70 pointer-events-none"
+        >
+          <source src="/media/hero-gopuram-pushin.mp4" type="video/mp4" />
+        </video>
+      )}
 
       {/* Dark Maroon Vignette */}
       <div
