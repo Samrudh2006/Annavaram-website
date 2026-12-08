@@ -123,6 +123,7 @@ export const Footer: React.FC = () => {
 
               {/* Facebook, Instagram & X: icons shown cleanly without invented URLs */}
               <span
+                role="img"
                 title={t({ en: 'Facebook: Official handle not verified — refer to annavaramdevasthanam.nic.in', te: 'Facebook: అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
                 aria-label="Facebook (official handle not verified)"
                 className="p-2 rounded-lg bg-[#2E0B14] text-[#FBF7F0]/40 border border-[#F5A623]/15 cursor-not-allowed"
@@ -133,6 +134,7 @@ export const Footer: React.FC = () => {
               </span>
 
               <span
+                role="img"
                 title={t({ en: 'Instagram: Official handle not verified — refer to annavaramdevasthanam.nic.in', te: 'Instagram: అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
                 aria-label="Instagram (official handle not verified)"
                 className="p-2 rounded-lg bg-[#2E0B14] text-[#FBF7F0]/40 border border-[#F5A623]/15 cursor-not-allowed"
@@ -143,6 +145,7 @@ export const Footer: React.FC = () => {
               </span>
 
               <span
+                role="img"
                 title={t({ en: 'X (Twitter): Official handle not verified — refer to annavaramdevasthanam.nic.in', te: 'X (Twitter): అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
                 aria-label="X (official handle not verified)"
                 className="p-2 rounded-lg bg-[#2E0B14] text-[#FBF7F0]/40 border border-[#F5A623]/15 cursor-not-allowed"

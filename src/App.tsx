@@ -82,7 +82,7 @@ const ScrollManager: React.FC = () => {
       canonicalEl.rel = 'canonical';
       document.head.appendChild(canonicalEl);
     }
-    canonicalEl.href = `${window.location.origin}${pathname}`;
+    canonicalEl.href = `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}${pathname === '/' ? '/' : pathname}`;
 
     if (hash) {
       const target = document.getElementById(hash.slice(1));

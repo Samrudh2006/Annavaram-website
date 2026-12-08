@@ -22,7 +22,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
   return (
     <div className={`${isCenter ? 'text-center mx-auto max-w-3xl' : 'text-left max-w-3xl'} space-y-3`}>
-      <p className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#F5A623]">
+      <p className={`text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold ${dark ? 'text-[#F5A623]' : 'text-[#8A5A00]'}`}>
         {t(eyebrow)}
       </p>
       <h2

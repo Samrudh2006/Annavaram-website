@@ -91,6 +91,10 @@ export const CinematicHero: React.FC = () => {
       <motion.img
         src="/images/temple/complex-view.webp"
         alt="Sri Veera Venkata Satyanarayana Swamy Temple atop Ratnagiri Hill, Annavaram"
+        width={1280}
+        height={898}
+        fetchPriority="high"
+        decoding="async"
         initial={reducedMotion ? false : { scale: 1.08 }}
         animate={reducedMotion ? undefined : { scale: 1.01 }}
         transition={{ duration: 12, ease: 'easeOut' }}

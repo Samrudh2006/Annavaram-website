@@ -716,7 +716,9 @@ export const HomePage: React.FC = () => {
             src="/images/brand/sacred-mandala.webp"
             alt=""
             aria-hidden="true"
-            className="w-16 h-16 mx-auto opacity-85"
+            width={64}
+            height={60}
+            className="w-16 h-auto mx-auto opacity-85"
           />
           <p className="font-telugu text-xl sm:text-2xl text-[#F5A623]">
             సత్యం వద · ధర్మం చర · శ్రీ సత్యనారాయణాయ నమః
