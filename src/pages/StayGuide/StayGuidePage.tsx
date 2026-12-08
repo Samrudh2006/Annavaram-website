@@ -11,8 +11,16 @@ import {
   TRAVEL_CONNECTIVITY,
   VERIFIED_MAP_MARKERS,
 } from '../../data/stayGuide';
-import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
-import { CODE_OF_CONDUCT, OFFICIAL_BUS_SCHEDULES } from '../../data/devasthanamServices';
+import { OFFICIAL_CONTACTS } from '../../data/officialLinks';
+import {
+  ACCOMMODATION_BOOKING_PORTAL,
+  ACCOMMODATION_INFO_CENTER,
+  ACCOMMODATION_TARIFF_LIST,
+  CODE_OF_CONDUCT,
+  FACILITIES_SHOWCASE,
+  HALLS_TARIFF_LIST,
+  OFFICIAL_BUS_SCHEDULES,
+} from '../../data/devasthanamServices';
 import { VisitPlanner } from '../../components/Navigation/VisitPlanner';
 
 export const StayGuidePage: React.FC = () => {
@@ -109,18 +117,124 @@ export const StayGuidePage: React.FC = () => {
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a
-              href={OFFICIAL_PORTALS.apTemplesBooking}
+              href={ACCOMMODATION_BOOKING_PORTAL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold"
             >
-              <span>{t({ en: 'Official Booking Portal', te: 'అధికారిక బుకింగ్ పోర్టల్' })}</span>
+              <span>{t({ en: 'Official Accommodation Booking', te: 'అధికారిక వసతి బుకింగ్' })}</span>
               <ExternalLink className="w-4 h-4 text-[#F5A623]" />
             </a>
             <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FBF7F0] text-[#2E0B14] text-sm font-semibold border border-[#2E0B14]/30">
               <Phone className="w-4 h-4 text-[#F5A623]" />
-              <span>CRO: {OFFICIAL_CONTACTS.croAccommodationPhone}</span>
+              <span>Central Info: {ACCOMMODATION_INFO_CENTER} · CRO: {OFFICIAL_CONTACTS.croAccommodationPhone}</span>
             </span>
+          </div>
+
+          {/* Complete Official Room & Hall Tariff Tables */}
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="heritage-card p-6 space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
+                  {t({ en: 'Guest Houses, Cottages & Suites', te: 'అతిథి గృహాలు, కాటేజీలు & సూట్లు' })}
+                </h3>
+                <a
+                  href="https://www.annavaramdevasthanam.nic.in/SideMenu/Accommodation?Length=18"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E0B14] underline"
+                >
+                  <span>NIC</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-[#2E0B14] text-[#F5A623]">
+                    <tr>
+                      <th className="p-2.5">#</th>
+                      <th className="p-2.5">Guest House / Cottage</th>
+                      <th className="p-2.5 text-right">Rooms</th>
+                      <th className="p-2.5 text-right">Rent / Day</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#2E0B14]/15">
+                    {ACCOMMODATION_TARIFF_LIST.map((r) => (
+                      <tr key={r.sl}>
+                        <td className="p-2.5 font-mono text-[#2E0B14]/70">{r.sl}</td>
+                        <td className="p-2.5 font-medium text-[#2E0B14]">{r.name}</td>
+                        <td className="p-2.5 text-right text-[#2E0B14]/75">{r.rooms}</td>
+                        <td className="p-2.5 text-right font-semibold text-[#2E0B14]">₹{r.rentRs}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[11px] text-[#2E0B14]/75 leading-relaxed">
+                Advance reservation (1 day rent + 50% additional) available via Meeseva / AP Temples portal or DD (30 days prior, excluding Prakash Sadan). Marriage parties may reserve 2 rooms & a hall 30 days in advance with 5 ID copies & sumuhurtham paper (temple does not issue marriage registration).
+              </p>
+            </div>
+
+            <div className="heritage-card p-6 space-y-4">
+              <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
+                {t({ en: 'Halls & Marriage Mandapams', te: 'హాల్స్ & కల్యాణ మండపాలు' })}
+              </h3>
+              <div className="overflow-x-auto max-h-[420px] overflow-y-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-[#2E0B14] text-[#F5A623] sticky top-0">
+                    <tr>
+                      <th className="p-2.5">#</th>
+                      <th className="p-2.5">Hall / Mandapam</th>
+                      <th className="p-2.5 text-right">Rent / Day</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#2E0B14]/15">
+                    {HALLS_TARIFF_LIST.map((h) => (
+                      <tr key={h.sl}>
+                        <td className="p-2.5 font-mono text-[#2E0B14]/70">{h.sl}</td>
+                        <td className="p-2.5 font-medium text-[#2E0B14]">{h.name}</td>
+                        <td className="p-2.5 text-right font-semibold text-[#2E0B14]">₹{h.rentRs.toLocaleString('en-IN')}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          {/* Facilities Available at Ratnagiri Hills */}
+          <div className="mt-14 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
+                {t({ en: 'Facilities Available at Ratnagiri Hills', te: 'రత్నగిరి కొండపై యాత్రికుల సౌకర్యాలు' })}
+              </h3>
+              <a
+                href="https://www.annavaramdevasthanam.nic.in/SideMenu/Facilities?Length=18"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E0B14] underline"
+              >
+                <span>Official Facilities (NIC)</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {FACILITIES_SHOWCASE.map((fac) => (
+                <div key={fac.name.en} className="heritage-card overflow-hidden">
+                  <img
+                    src={fac.image}
+                    alt={t(fac.name)}
+                    loading="lazy"
+                    className="w-full h-44 object-cover"
+                  />
+                  <div className="p-4">
+                    <h4 className={`font-display text-lg font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                      {t(fac.name)}
+                    </h4>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

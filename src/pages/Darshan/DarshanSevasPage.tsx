@@ -10,12 +10,18 @@ import { SEVAS_LIST, type SevaItem } from '../../data/sevas';
 import { ARCHITECTURE_FEATURES } from '../../data/temple';
 import { OFFICIAL_PORTALS, VERIFICATION_DATE } from '../../data/officialLinks';
 import {
+  ANNADANAM_DONOR_TIERS,
+  ANNADANAM_EXTRA_DETAILS,
   ANNADANAM_INFO,
   CHARITABLE_ACTIVITIES,
+  COTTAGE_DONOR_CONDITIONS,
+  COTTAGE_SCHEMES,
   OFFICIAL_BANK_ACCOUNTS,
+  OFFICIAL_UPI_QRS,
   PAROKSHA_CONTACT,
   PERMANENT_SCHEMES,
   SRI_GOKULAM_INFO,
+  TRUST_BOARD_DETAILS,
 } from '../../data/devasthanamServices';
 
 export const DarshanSevasPage: React.FC = () => {
@@ -358,40 +364,104 @@ export const DarshanSevasPage: React.FC = () => {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <article className="heritage-card overflow-hidden">
-              <img
-                src={ANNADANAM_INFO.image}
-                alt={t(ANNADANAM_INFO.trustName)}
-                loading="lazy"
-                className="w-full h-56 object-cover"
-              />
-              <div className="p-6 space-y-2">
-                <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
-                  {t(ANNADANAM_INFO.trustName)}
-                </h3>
-                <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
-                  {t(ANNADANAM_INFO.description)}
-                </p>
+            <article className="heritage-card overflow-hidden flex flex-col justify-between">
+              <div>
+                <img
+                  src={ANNADANAM_INFO.image}
+                  alt={t(ANNADANAM_INFO.trustName)}
+                  loading="lazy"
+                  className="w-full h-56 object-cover"
+                />
+                <div className="grid grid-cols-3 gap-1 bg-[#2E0B14]/10 p-1">
+                  {ANNADANAM_EXTRA_DETAILS.galleryImages.map((imgSrc, idx) => (
+                    <img
+                      key={imgSrc}
+                      src={imgSrc}
+                      alt={`Annadanam Hall ${idx + 1}`}
+                      loading="lazy"
+                      className="w-full h-20 object-cover rounded"
+                    />
+                  ))}
+                </div>
+                <div className="p-6 space-y-3">
+                  <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    {t(ANNADANAM_INFO.trustName)}
+                  </h3>
+                  <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    {t(ANNADANAM_INFO.description)}
+                  </p>
+                  <p className="text-xs text-[#2E0B14]/75">{ANNADANAM_EXTRA_DETAILS.fdrCorpus}</p>
+                  <div className="grid grid-cols-2 gap-2 text-xs pt-1">
+                    {ANNADANAM_DONOR_TIERS.map((d) => (
+                      <div key={d.sl} className="rounded-lg bg-[#2E0B14]/5 px-2.5 py-1.5">
+                        <strong className="text-[#2E0B14] block">{d.tier}</strong>
+                        <span className="text-[#2E0B14]/75">{d.amount}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="text-xs text-[#2E0B14]/80 space-y-1 pt-1">
+                    <p>{ANNADANAM_EXTRA_DETAILS.annualMealNote}</p>
+                    <p>
+                      <strong>Pulihora & Dadhojanam:</strong> Patron (Saswata) Rs. 558 · Simple Rs. 58
+                    </p>
+                    <p className="font-semibold text-[#2E0B14]">{ANNADANAM_EXTRA_DETAILS.taxNote}</p>
+                  </div>
+                </div>
+              </div>
+              <div className="px-6 pb-4">
+                <a
+                  href="https://www.annavaramdevasthanam.nic.in/SideMenu/Annadhanam?Length=18"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E0B14] underline hover:text-[#F5A623]"
+                >
+                  <span>{t({ en: 'Official Nitya Annadanam Page', te: 'నిత్యాన్నదానం అధికారిక పేజీ' })}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </article>
 
-            <article className="heritage-card overflow-hidden">
-              <img
-                src={SRI_GOKULAM_INFO.image}
-                alt={t(SRI_GOKULAM_INFO.title)}
-                loading="lazy"
-                className="w-full h-56 object-cover"
-              />
-              <div className="p-6 space-y-2">
-                <span className="inline-block px-3 py-0.5 rounded-full bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
-                  Gopooja Ticket: {SRI_GOKULAM_INFO.gopoojaRate}
-                </span>
-                <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
-                  {t(SRI_GOKULAM_INFO.title)}
-                </h3>
-                <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
-                  {t(SRI_GOKULAM_INFO.description)}
-                </p>
+            <article className="heritage-card overflow-hidden flex flex-col justify-between">
+              <div>
+                <img
+                  src={SRI_GOKULAM_INFO.image}
+                  alt={t(SRI_GOKULAM_INFO.title)}
+                  loading="lazy"
+                  className="w-full h-56 object-cover"
+                />
+                <div className="grid grid-cols-3 gap-1 bg-[#2E0B14]/10 p-1">
+                  {SRI_GOKULAM_INFO.galleryImages.map((imgSrc, idx) => (
+                    <img
+                      key={imgSrc}
+                      src={imgSrc}
+                      alt={`Sri Gokulam ${idx + 1}`}
+                      loading="lazy"
+                      className="w-full h-20 object-cover rounded"
+                    />
+                  ))}
+                </div>
+                <div className="p-6 space-y-2.5">
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
+                    Gopooja Ticket: {SRI_GOKULAM_INFO.gopoojaRate}
+                  </span>
+                  <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    {t(SRI_GOKULAM_INFO.title)}
+                  </h3>
+                  <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    {t(SRI_GOKULAM_INFO.description)}
+                  </p>
+                </div>
+              </div>
+              <div className="px-6 pb-4">
+                <a
+                  href={SRI_GOKULAM_INFO.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E0B14] underline hover:text-[#F5A623]"
+                >
+                  <span>{t({ en: 'Official Sri Gokulam Page', te: 'శ్రీ గోకులం అధికారిక పేజీ' })}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </article>
           </div>
@@ -430,15 +500,97 @@ export const DarshanSevasPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Official Donation Bank Accounts & Paroksha Guidance */}
-          <div className="heritage-card p-6 space-y-4">
+          {/* Cottage Schemes & Trust Board */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="heritage-card p-6 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
+                  {t({ en: 'Donor Cottage Schemes', te: 'దాతల కాటేజ్ పథకాలు' })}
+                </h3>
+                <a
+                  href="https://www.annavaramdevasthanam.nic.in/SideMenu/PermanentScheme?Length=18"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E0B14] underline"
+                >
+                  <span>NIC</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+              <ul className="divide-y divide-[#2E0B14]/15 text-xs sm:text-sm">
+                {COTTAGE_SCHEMES.map((cs) => (
+                  <li key={cs.sl} className="py-2 flex justify-between gap-4">
+                    <span className="font-medium text-[#2E0B14]">{cs.name} ({cs.periodicity})</span>
+                    <span className="font-semibold text-[#2E0B14] shrink-0">{cs.amount}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-[#2E0B14]/75 leading-relaxed">{COTTAGE_DONOR_CONDITIONS.summary}</p>
+              <p className="text-xs font-semibold text-[#2E0B14]">
+                Enquiry: {COTTAGE_DONOR_CONDITIONS.phone} · Executive Engineer: {COTTAGE_DONOR_CONDITIONS.eeMobile}
+              </p>
+            </div>
+
+            <div className="heritage-card p-6 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
+                  {t({ en: 'Constitution of Trust Board', te: 'దేవస్థానం ట్రస్ట్ బోర్డు' })}
+                </h3>
+                <a
+                  href={TRUST_BOARD_DETAILS.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E0B14] underline"
+                >
+                  <span>NIC</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+              <p className="text-xs text-[#2E0B14]/75 leading-relaxed">{TRUST_BOARD_DETAILS.heading}</p>
+              <div className="divide-y divide-[#2E0B14]/15 text-xs sm:text-sm">
+                {TRUST_BOARD_DETAILS.members.map((m) => (
+                  <div key={m.sl} className="py-2.5 flex justify-between gap-4">
+                    <span className="font-semibold text-[#2E0B14]">{m.sl}. {m.name}</span>
+                    <span className="text-[#2E0B14]/80 text-right">{m.designation}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Official Donation Bank Accounts, UPI QR Banner & Paroksha Guidance */}
+          <div className="heritage-card p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
-                {t({ en: 'Official Donation Bank Accounts & Paroksha Helpline', te: 'అధికారిక బ్యాంకు ఖాతాలు & పరోక్ష సేవ సహాయం' })}
+                {t({ en: 'Official Donation Bank Accounts, UPI QRs & Paroksha Helpline', te: 'అధికారిక బ్యాంకు ఖాతాలు, UPI QR & పరోక్ష సేవ సహాయం' })}
               </h3>
               <span className="text-xs text-[#2E0B14]/75">
                 Paroksha Queries: <a href={`tel:${PAROKSHA_CONTACT.enquiryPhone}`} className="font-semibold underline">{PAROKSHA_CONTACT.enquiryPhone}</a> · WhatsApp Gotram: <a href={`tel:${PAROKSHA_CONTACT.whatsappGotramPhone}`} className="font-semibold underline">{PAROKSHA_CONTACT.whatsappGotramPhone}</a>
               </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+              <img
+                src="/images/official/upi-qr-banner.webp"
+                alt="Official Annavaram Devasthanam SBI UPI QR Codes (Gosamrakshana, e-Hundi, Nitya Annadanam)"
+                loading="lazy"
+                className="w-full rounded-xl border border-[#2E0B14]/20 shadow-sm"
+              />
+              <div className="grid grid-cols-1 gap-3">
+                {OFFICIAL_UPI_QRS.map((q) => (
+                  <div key={q.upiId} className="rounded-xl border border-[#2E0B14]/20 bg-[#2E0B14]/5 p-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <strong className={`text-sm text-[#2E0B14] block ${lang === 'te' ? 'font-telugu' : ''}`}>
+                        {t(q.title)}
+                      </strong>
+                      <span className="text-xs text-[#2E0B14]/75">Send details to WhatsApp: {q.whatsapp}</span>
+                    </div>
+                    <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#2E0B14] text-[#F5A623]">
+                      {q.upiId}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">

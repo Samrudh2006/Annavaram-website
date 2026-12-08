@@ -17,12 +17,17 @@ export const ANNADANAM_INFO = {
 export const SRI_GOKULAM_INFO = {
   title: { en: 'Sri Gokulam (Temple Goshala)', te: 'శ్రీ గోకులం (దేవస్థానం గోశాల)' },
   description: {
-    en: 'Located northeast of the main temple, Sri Gokulam shelters diverse cow breeds around a shrine of Lord Gopala Krishna. Pilgrims can visit and perform Gopooja (₹116 ticket) or support cow protection.',
-    te: 'ప్రధాన ఆలయానికి ఈశాన్య దిశలో ఉన్న శ్రీ గోకులంలో శ్రీ గోపాలకృష్ణ స్వామి సన్నిధి మరియు వివిధ జాతుల గోవులు ఉన్నాయి. భక్తులు ₹116 టికెట్‌తో గోపూజ చేసుకోవచ్చు.',
+    en: 'Located northeast of the main temple, Sri Gokulam shelters diverse cow breeds around Lord Gopala Krishna. Pilgrims can visit and offer pooja by paying ₹116/-, donate cows to Sri Swamy Vari Devasthanam, or contribute toward Saswatha (permanent) Gopooja.',
+    te: 'ప్రధాన ఆలయానికి ఈశాన్య దిశలో ఉన్న శ్రీ గోకులంలో వివిధ జాతుల గోవుల మధ్య శ్రీ గోపాలకృష్ణ స్వామి కొలువై ఉన్నారు. భక్తులు ₹116/- టికెట్‌తో గోపూజ నిర్వహించవచ్చు, గోదానం లేదా శాశ్వత గోపూజకు విరాళం ఇవ్వవచ్చు.',
   },
   gopoojaRate: '₹116',
-  image: '/images/official/DSC_0170.webp',
-  sourceUrl: OFFICIAL_PORTALS.devasthanamHome,
+  image: '/images/official/p1.webp',
+  galleryImages: [
+    '/images/official/p1.webp',
+    '/images/official/gokulam-p2.webp',
+    '/images/official/gokulam-p3.webp',
+  ],
+  sourceUrl: 'https://www.annavaramdevasthanam.nic.in/SideMenu/SriGokulam?Length=18',
 };
 
 export const PERMANENT_SCHEMES = [
@@ -68,13 +73,21 @@ export const OFFICIAL_BUS_SCHEDULES = [
 
 export const CODE_OF_CONDUCT = {
   dos: [
-    { en: 'Observe silence inside the sanctum and chant "Om Sri SatyaDevaya Namah".', te: 'ఆలయంలో నిశ్శబ్దం పాటిస్తూ "ఓం శ్రీ సత్యదేవాయ నమః" అని స్మరించండి.' },
-    { en: 'Perform Pradakshinam (keeping the shrine to your right) with devotion.', te: 'భక్తితో ప్రదక్షిణం చేసి క్యూ పద్ధతిని పాటించండి.' },
-    { en: 'Deposit offerings in the official Hundi only.', te: 'కానుకలను అధికారిక హుండీలో మాత్రమే వేయండి.' },
+    { en: 'Observe absolute silence inside the temple and chant "Om Sri SatyaDevaya Namah" to yourself.', te: 'ఆలయంలో పూర్తి నిశ్శబ్దం పాటిస్తూ "ఓం శ్రీ సత్యదేవాయ నమః" అని స్మరించండి.' },
+    { en: 'Respect and promote religious sentiments among co-pilgrims.', te: 'సహ భక్తుల మతపరమైన భావాలను గౌరవించండి.' },
+    { en: 'Contact any of the Annavaram Devasthanam Enquiry Offices for temple and worship information.', te: 'సమాచారం కోసం దేవస్థానం విచారణ కార్యాలయాలను సంప్రదించండి.' },
+    { en: 'Perform Pradakshinam (keeping the shrine to your right) with devotion before entering.', te: 'ఆలయ ప్రవేశానికి ముందు భక్తితో ప్రదక్షిణం చేయండి.' },
+    { en: 'Follow temple procedures and wait for your turn for darshan of the Lord.', te: 'ఆలయ నియమాలను పాటిస్తూ క్యూ పద్ధతిలో దర్శనం చేసుకోండి.' },
+    { en: 'Deposit your offerings in the official Hundi only.', te: 'కానుకలను అధికారిక హుండీలో మాత్రమే వేయండి.' },
   ],
   donts: [
-    { en: 'Do not bring non-vegetarian food, alcohol, or intoxicants onto Ratnagiri Hill.', te: 'రత్నగిరి కొండపైకి మాంసాహారం మరియు మద్యం తీసుకురాకూడదు.' },
-    { en: 'Do not carry mobile phones or cameras inside the Garbhalaya and Yantralayam.', te: 'గర్భాలయం మరియు యంత్రాలయంలో మొబైల్ ఫోన్లు, కెమెరాలు నిషేధం.' },
+    { en: 'Do not eat non-vegetarian food or consume liquor or other intoxicants.', te: 'మాంసాహారం, మద్యం లేదా ఇతర మత్తుపదార్థాలు సేవించరాదు.' },
+    { en: 'Do not wear footwear or move around in vehicles in and around the temple premises.', te: 'ఆలయ ప్రాంగణంలో పాదరక్షలు ధరించరాదు.' },
+    { en: 'Do not approach touts for quick darshan or accommodation.', te: 'త్వరిత దర్శనం లేదా వసతి కోసం దళారులను ఆశ్రయించవద్దు.' },
+    { en: 'Do not rush in for darshan; move calmly along the queue. Do not prostrate (Sastanga Danda Pranamam) inside the temple.', te: 'క్యూలో తొందరపడవద్దు; ఆలయం లోపల సాష్టాంగ నమస్కారం చేయరాదు.' },
+    { en: 'Do not buy spurious prasadam from street vendors or throw away prasadam and teertham.', te: 'వీధి వ్యాపారుల వద్ద నకిలీ ప్రసాదాలు కొనవద్దు; ప్రసాదం, తీర్థం పారవేయవద్దు.' },
+    { en: 'Do not wear helmets, caps, turbans, hats, or carry weapons inside the temple premises.', te: 'హెల్మెట్లు, టోపీలు, తలపాగాలు లేదా ఆయుధాలతో ఆలయంలోకి రాకూడదు.' },
+    { en: 'Do not sit with your back facing the Deity, pay obeisance with one hand, quarrel, or sleep in the temple premises.', te: 'స్వామివారి వైపు వీపు చూపుతూ కూర్చోవద్దు, ఒంటిచేతితో నమస్కరించవద్దు, నిద్రించవద్దు.' },
   ],
 };
 
@@ -175,4 +188,144 @@ export const DEPARTMENT_DIRECTORY: Array<{
   { sl: 20, section: 'TRANSPORT / GOSALA', designation: 'Superintendent', phone: '7013858713' },
   { sl: 21, section: 'SANITARY', designation: 'Superintendent', phone: '8096177999' },
   { sl: 22, section: 'HOSPITAL', designation: 'Doctor', phone: '9392908616' },
+];
+
+export const OFFICIAL_FESTIVAL_CALENDAR_13: Array<{
+  sl: number;
+  festival: string;
+  ritual: string;
+}> = [
+  { sl: 1, festival: 'Ugadi', ritual: 'Panchangasravanam' },
+  { sl: 2, festival: 'Sri Rama Navami', ritual: 'Sri Sitarama Kalyanotsavams' },
+  { sl: 3, festival: 'Chaitra Bahula Shasti to Amavasya', ritual: 'Sri Kanaka Durgamma Vari Jatara Mahotsavams' },
+  { sl: 4, festival: '1st April', ritual: 'Sri Saraswathi Pooja' },
+  { sl: 5, festival: 'Sri Krishna Jayanti', ritual: 'Utla Sambaram' },
+  { sl: 6, festival: 'Sri Vinayaka Chavithi', ritual: 'Ganapathi Navaratra Utsavams' },
+  { sl: 7, festival: 'Sri Devi Navaratrulu', ritual: 'Mahanyasa Abhishekam and Laksha Kumkumarchana at Yantralayam' },
+  { sl: 8, festival: 'Vijaya Dasami', ritual: 'Jammi Pooja' },
+  { sl: 9, festival: 'Divali', ritual: 'Deepotsavam' },
+  { sl: 10, festival: 'Karthika Sudda Dwadasi', ritual: 'Boat Festival at Pampa River' },
+  { sl: 11, festival: 'Karthika Pournami', ritual: 'Giri Pradakshina & Jwala Toranam' },
+  { sl: 12, festival: 'Kanuma Utsavam', ritual: 'Prabha Utsavam conducted in village' },
+  { sl: 13, festival: 'Mahasivaratri', ritual: 'Mahanyasa Poorvaka Abhishekam & Laksha Bilwarchana in Main Temple' },
+];
+
+export const TRUST_BOARD_DETAILS = {
+  heading: 'Endowments Department · Section 15(1), AP Charitable & Hindu Religious Institutions & Endowments Act, 1987 (Orders dated 06.02.2023)',
+  members: [
+    { sl: 1, name: 'Sri I.V. Rohit', designation: 'Founder Family Member & Chair Person' },
+    { sl: 2, name: 'Sri V. Subbarao', designation: 'Deputy Collector and Executive Officer' },
+  ],
+  sourceUrl: 'https://www.annavaramdevasthanam.nic.in/SideMenu/TrustBoard?Length=18',
+};
+
+export const COTTAGE_SCHEMES = [
+  { sl: 1, name: 'Hari Hara Sadan', amount: 'Rs. 5,00,000/-', periodicity: '30 Days in a year' },
+  { sl: 2, name: 'Individual Guest Houses', amount: 'Actual Construction Cost', periodicity: '30 Days in a year' },
+  { sl: 3, name: 'Siva Sadan', amount: 'Rs. 10,00,000/-', periodicity: '30 Days in a year' },
+  { sl: 4, name: 'Cottage Donations Scheme', amount: 'As per scheme norms', periodicity: '25 years validity' },
+];
+
+export const COTTAGE_DONOR_CONDITIONS = {
+  summary:
+    'Donor pays 50% of expenditure on each suite/room. Allotted to donor/authorized person for 30 days in a year (on rush days, allotted only to spouse, parents, and children of donor). Applicable for 25 years from allotment.',
+  phone: '+91-08868-238395',
+  eeMobile: '9491249967',
+};
+
+export const ANNADANAM_DONOR_TIERS = [
+  { sl: 1, tier: 'Maharajaposhakulu', amount: 'Rs. 1,00,000 and above' },
+  { sl: 2, tier: 'Rajaposhakulu', amount: 'Rs. 50,000 to Rs. 1,00,000' },
+  { sl: 3, tier: 'Poshakulu', amount: 'Rs. 10,000 to Rs. 50,000' },
+  { sl: 4, tier: 'Daatalu', amount: 'Rs. 1,000 to Rs. 10,000' },
+];
+
+export const ANNADANAM_EXTRA_DETAILS = {
+  annualMealNote: 'Donating Rs. 1,116/- enables free meal distribution in the donor’s name once every year on their selected day.',
+  pulihoraDadhojanam: [
+    { type: 'Patron (Saswata) Contribution', amount: 'Rs. 558' },
+    { type: 'Simple Contribution', amount: 'Rs. 58' },
+  ],
+  taxNote: 'Donations to the Annadana Prasadam Scheme are exempted from Income Tax under Section 80G of the IT Act.',
+  address: 'Executive Officer, SVVSS Devasthanam, Annavaram - 533406, East Godavari / Kakinada District, Andhra Pradesh',
+  fdrCorpus: 'Backed by ~Rs. 22 Crores in nationalized bank FDRs serving 2,500 to 5,000 devotees daily.',
+  galleryImages: ['/images/official/annadanam.webp', '/images/official/annadanam-hall-2.webp', '/images/official/annadanam-hall-3.webp'],
+};
+
+export const OFFICIAL_UPI_QRS = [
+  {
+    title: { en: 'Gosamrakshana Padhakam Trust', te: 'గో సంరక్షణ పథకం ట్రస్ట్' },
+    upiId: 'eoanvgosala@sbi',
+    whatsapp: '9491249981',
+  },
+  {
+    title: { en: 'Official e-Hundi', te: 'ఈ-హుండీ' },
+    upiId: 'eosvvsd@sbi',
+    whatsapp: '9491249990',
+  },
+  {
+    title: { en: 'Nitya Annadanam Trust', te: 'నిత్య అన్నదానం ట్రస్ట్' },
+    upiId: 'satyadevanityannadanam@sbi',
+    whatsapp: '9491249981',
+  },
+];
+
+export const FACILITIES_SHOWCASE = [
+  { name: { en: 'Nitya Annadanam Hall', te: 'నిత్యాన్నదానం' }, image: '/images/official/annadanam-hall-2.webp' },
+  { name: { en: 'Devasthanam Canteen', te: 'క్యాంటీన్' }, image: '/images/official/canteen.webp' },
+  { name: { en: 'Free Dispensary', te: 'ఉచిత వైద్యశాల' }, image: '/images/official/facility-dispensary.webp' },
+  { name: { en: 'Sahaja Yoga Nature Cure Hospital (40 Beds)', te: 'సహజ యోగ ప్రకృతి చికిత్సాలయం' }, image: '/images/official/facility-sahaja-yoga.webp' },
+  { name: { en: 'Devasthanam Bus & Transport', te: 'దేవస్థానం రవాణా సౌకర్యం' }, image: '/images/official/transport.webp' },
+  { name: { en: 'Hilltop Accommodation', te: 'రత్నగిరి వసతి గృహాలు' }, image: '/images/official/accommodation-1.webp' },
+];
+
+export const ACCOMMODATION_BOOKING_PORTAL =
+  'https://www.aptemples.ap.gov.in/en-in/devotee-app/online-booking/accommodations';
+
+export const ACCOMMODATION_INFO_CENTER = '+91-8868-239999';
+
+export const ACCOMMODATION_TARIFF_LIST: Array<{
+  sl: number;
+  name: string;
+  rooms: number;
+  rentRs: number;
+}> = [
+  { sl: 1, name: 'Sri Seetha Rama Choultry', rooms: 94, rentRs: 200 },
+  { sl: 2, name: 'Old Centenary Cottages', rooms: 64, rentRs: 400 },
+  { sl: 3, name: 'New Centenary Cottages', rooms: 32, rentRs: 500 },
+  { sl: 4, name: 'Sri Vana Durga Choultry', rooms: 12, rentRs: 200 },
+  { sl: 5, name: 'Satya Niketan (Down Hill)', rooms: 62, rentRs: 200 },
+  { sl: 6, name: 'Prakash Sadan Ordinary Room', rooms: 41, rentRs: 650 },
+  { sl: 7, name: 'Prakash Sadan A.C. Room', rooms: 44, rentRs: 1050 },
+  { sl: 8, name: 'Prakash Sadan Double Room', rooms: 1, rentRs: 1600 },
+  { sl: 9, name: 'Hari Hara Sadan', rooms: 51, rentRs: 600 },
+  { sl: 10, name: 'Hari Hara Sadan Single Rooms', rooms: 5, rentRs: 400 },
+  { sl: 11, name: 'Hari Hara Sadan AC Rooms', rooms: 84, rentRs: 950 },
+  { sl: 12, name: 'Siva Sadan', rooms: 116, rentRs: 1680 },
+  { sl: 13, name: 'Siva Sadan Suite', rooms: 20, rentRs: 2500 },
+];
+
+export const HALLS_TARIFF_LIST: Array<{
+  sl: number;
+  name: string;
+  rentRs: number;
+}> = [
+  { sl: 1, name: 'Sri Seetha Rama Choultry Halls (2 Nos.)', rentRs: 5000 },
+  { sl: 2, name: 'Sri Seetha Rama Stage (1 No.)', rentRs: 5000 },
+  { sl: 3, name: 'Prakash Sadan Canteen Hall (1 No.)', rentRs: 15000 },
+  { sl: 4, name: 'Prakash Sadan South Road (1 No.)', rentRs: 25000 },
+  { sl: 5, name: 'Prakash Sadan North Road (1 No.)', rentRs: 15000 },
+  { sl: 6, name: 'Vayavya Vrata Mandapam (1 No.)', rentRs: 50000 },
+  { sl: 7, name: 'Nairuthi Vrata Mandapam (1 No.)', rentRs: 50000 },
+  { sl: 8, name: 'Vishnu Sadan Hall (Big · 12 Nos.)', rentRs: 5000 },
+  { sl: 9, name: 'Vishnu Sadan Hall (Small · 26 Halls)', rentRs: 3000 },
+  { sl: 10, name: 'Vishnu Sadan Hall (Cellar · 1 No.)', rentRs: 4000 },
+  { sl: 11, name: 'Old CC Stage (2 Nos.)', rentRs: 5000 },
+  { sl: 12, name: 'New CC Stage (1 No.)', rentRs: 10000 },
+  { sl: 13, name: 'Old Kalyana Mandapam - I & II (Each)', rentRs: 35000 },
+  { sl: 14, name: 'Hari Hara Sadan Parking Place', rentRs: 25000 },
+  { sl: 15, name: 'Public Amenities Center Hall No. 7 (Pampa Choultry Down Hill)', rentRs: 3000 },
+  { sl: 16, name: 'Public Amenities Center Hall Nos. 1, 2, 3 & 6 (Down Hill)', rentRs: 1000 },
+  { sl: 17, name: 'Public Amenities Center Hall Nos. 4 & 5 (Down Hill)', rentRs: 700 },
+  { sl: 18, name: 'Satya Niketan Choultry Backside Place (1 No.)', rentRs: 1500 },
 ];

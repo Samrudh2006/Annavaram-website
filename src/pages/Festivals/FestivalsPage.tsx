@@ -4,6 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { FESTIVALS_LIST } from '../../data/festivals';
+import { OFFICIAL_FESTIVAL_CALENDAR_13 } from '../../data/devasthanamServices';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 
 export const FestivalsPage: React.FC = () => {
@@ -107,21 +108,32 @@ export const FestivalsPage: React.FC = () => {
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#2E0B14] text-[#F5A623]">
                 <tr>
-                  <th className="p-4">{t({ en: 'Lunar Timing', te: 'మాసం / తిథి' })}</th>
-                  <th className="p-4">{t({ en: 'Festival / Utsavam', te: 'ఉత్సవం' })}</th>
-                  <th className="p-4">{t({ en: 'Season', te: 'రుతువు' })}</th>
+                  <th className="p-4 w-16">#</th>
+                  <th className="p-4">{t({ en: 'Festival / Lunar Occasion', te: 'ఉత్సవం / తిథి' })}</th>
+                  <th className="p-4">{t({ en: 'Function Held on Festival Day', te: 'నిర్వహించే విశేష పూజలు' })}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#2E0B14]/15">
-                {FESTIVALS_LIST.map((f) => (
-                  <tr key={f.id}>
-                    <td className={`p-4 font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(f.lunarTiming)}</td>
-                    <td className={`p-4 font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(f.name)}</td>
-                    <td className="p-4 text-[#2E0B14]/75">{f.season}</td>
+                {OFFICIAL_FESTIVAL_CALENDAR_13.map((row) => (
+                  <tr key={row.sl}>
+                    <td className="p-4 font-mono font-semibold text-[#2E0B14]/75">{row.sl}</td>
+                    <td className="p-4 font-semibold text-[#2E0B14]">{row.festival}</td>
+                    <td className="p-4 text-[#2E0B14]/80">{row.ritual}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="mt-4 text-right">
+            <a
+              href="https://www.annavaramdevasthanam.nic.in/SideMenu/FairsFestivals?Length=18"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E0B14] underline hover:text-[#F5A623]"
+            >
+              <span>{t({ en: 'Official Fairs & Festivals Page (NIC)', te: 'అధికారిక ఉత్సవాల పేజీ (NIC)' })}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </section>
