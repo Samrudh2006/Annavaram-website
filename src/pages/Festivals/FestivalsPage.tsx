@@ -24,7 +24,7 @@ export const FestivalsPage: React.FC = () => {
           te: 'వైశాఖ కల్యాణ మహోత్సవం, కార్తీక మాస పంపా నది తెప్పోత్సవం, శ్రీ జయంతి మరియు దేవీ నవరాత్రుల విశేషాలు.',
         }}
         breadcrumb={{ en: 'Festivals', te: 'ఉత్సవాలు' }}
-        image="/images/official/DSC_0220.webp"
+        image="/images/official/kalyanam-utsav-1.webp"
       />
 
       {/* Filter & Festival Cards */}
