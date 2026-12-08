@@ -108,6 +108,7 @@ body {
 
 .heritage-card {
   background-color: #FBF7F0;
+  background-image: linear-gradient(rgba(46, 11, 20, 0.035), rgba(46, 11, 20, 0.035));
   border: 1px solid rgba(46, 11, 20, 0.16);
   border-radius: var(--radius-md);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
