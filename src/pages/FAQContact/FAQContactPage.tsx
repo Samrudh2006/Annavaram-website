@@ -42,7 +42,7 @@ export const FAQContactPage: React.FC = () => {
       />
 
       {/* Searchable FAQ */}
-      <section className="py-16 sm:py-24 bg-[#F4EBDD]">
+      <section className="py-16 sm:py-24 bg-[#FBF7F0]">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'CURATED KNOWLEDGE BASE', te: 'సందేహ నివృత్తి' }}
@@ -51,13 +51,13 @@ export const FAQContactPage: React.FC = () => {
 
           <div className="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-between">
             <div className="relative w-full sm:max-w-sm">
-              <Search className="w-4 h-4 text-[#76685A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#2E0B14/75] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t({ en: 'Search darshan, vratham, rooms...', te: 'దర్శనం, వ్రతం, గదులు వెతకండి...' })}
-                className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#EAE0D0] border border-[#74502F]/35 text-sm text-[#29201B] focus:outline-none focus:border-[#C49A52]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#FBF7F0] border border-[#2E0B14]/35 text-sm text-[#2E0B14] focus:outline-none focus:border-[#F5A623]"
               />
             </div>
 
@@ -69,8 +69,8 @@ export const FAQContactPage: React.FC = () => {
                   onClick={() => setCategory(cat)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     category === cat
-                      ? 'bg-[#351018] text-[#C49A52]'
-                      : 'bg-[#EAE0D0] text-[#29201B] hover:bg-[#351018]/10'
+                      ? 'bg-[#2E0B14] text-[#F5A623]'
+                      : 'bg-[#FBF7F0] text-[#2E0B14] hover:bg-[#2E0B14]/10'
                   }`}
                 >
                   {cat}
@@ -81,7 +81,7 @@ export const FAQContactPage: React.FC = () => {
 
           <div className="mt-8 space-y-4">
             {filteredFaqs.length === 0 ? (
-              <p className="text-center text-sm text-[#76685A] py-8">
+              <p className="text-center text-sm text-[#2E0B14/75] py-8">
                 {t({ en: 'No matching FAQ found. Try Seva Mitra assistant or call PRO 08868-239119.', te: 'సరిపోయే సమాధానం దొరకలేదు. సేవా మిత్ర లేదా 08868-239119 ను సంప్రదించండి.' })}
               </p>
             ) : (
@@ -96,15 +96,15 @@ export const FAQContactPage: React.FC = () => {
                       className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer"
                     >
                       <div>
-                        <span className="text-[10px] uppercase tracking-widest font-semibold text-[#D58A36]">
+                        <span className="text-[10px] uppercase tracking-widest font-semibold text-[#F5A623]">
                           {faq.category}
                         </span>
-                        <h3 className={`font-display text-xl font-semibold text-[#351018] mt-0.5 ${lang === 'te' ? 'font-telugu text-lg' : ''}`}>
+                        <h3 className={`font-display text-xl font-semibold text-[#2E0B14] mt-0.5 ${lang === 'te' ? 'font-telugu text-lg' : ''}`}>
                           {t(faq.question)}
                         </h3>
                       </div>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#74502F] shrink-0 transition-transform duration-200 ${
+                        className={`w-5 h-5 text-[#2E0B14] shrink-0 transition-transform duration-200 ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                       />
@@ -116,10 +116,10 @@ export const FAQContactPage: React.FC = () => {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.22 }}
-                          className="overflow-hidden border-t border-[#74502F]/15"
+                          className="overflow-hidden border-t border-[#2E0B14]/15"
                         >
                           <div className="px-5 sm:px-6 pb-5 pt-3">
-                            <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                            <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                               {t(faq.answer)}
                             </p>
                           </div>
@@ -135,21 +135,21 @@ export const FAQContactPage: React.FC = () => {
       </section>
 
       {/* Official Contact Directory */}
-      <section className="py-16 bg-[#351018] text-[#F4EBDD]">
+      <section className="py-16 bg-[#2E0B14] text-[#FBF7F0]">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="rounded-2xl bg-[#521B25]/60 border border-[#C49A52]/35 p-6 sm:p-8 space-y-4">
-            <h3 className="font-display text-2xl font-semibold text-[#C49A52]">
+          <div className="rounded-2xl bg-[#2E0B14]/60 border border-[#F5A623]/35 p-6 sm:p-8 space-y-4">
+            <h3 className="font-display text-2xl font-semibold text-[#F5A623]">
               {t({ en: 'Devasthanam Helplines', te: 'దేవస్థానం ఫోన్ నంబర్లు' })}
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li className="flex items-center gap-2.5 flex-wrap">
-                <Phone className="w-4 h-4 text-[#C49A52] shrink-0" />
+                <Phone className="w-4 h-4 text-[#F5A623] shrink-0" />
                 <span>
                   General Enquiry:{' '}
                   {OFFICIAL_CONTACTS.primaryPhones.map((ph, idx) => (
                     <React.Fragment key={ph}>
                       {idx > 0 && ', '}
-                      <a href={`tel:+91${ph.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline">
+                      <a href={`tel:+91${ph.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline">
                         {ph}
                       </a>
                     </React.Fragment>
@@ -157,28 +157,28 @@ export const FAQContactPage: React.FC = () => {
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#C49A52] shrink-0" />
+                <Phone className="w-4 h-4 text-[#F5A623] shrink-0" />
                 <span>
                   CRO (Accommodation):{' '}
-                  <a href={`tel:+91${OFFICIAL_CONTACTS.croAccommodationPhone.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline">
+                  <a href={`tel:+91${OFFICIAL_CONTACTS.croAccommodationPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline">
                     {OFFICIAL_CONTACTS.croAccommodationPhone}
                   </a>
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#C49A52] shrink-0" />
+                <Phone className="w-4 h-4 text-[#F5A623] shrink-0" />
                 <span>
                   PRO / Info Centre:{' '}
-                  <a href={`tel:+91${OFFICIAL_CONTACTS.informationProPhone.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline">
+                  <a href={`tel:+91${OFFICIAL_CONTACTS.informationProPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline">
                     {OFFICIAL_CONTACTS.informationProPhone}
                   </a>
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#C49A52] shrink-0" />
+                <Phone className="w-4 h-4 text-[#F5A623] shrink-0" />
                 <span>
                   Vrathams Section:{' '}
-                  <a href={`tel:+91${OFFICIAL_CONTACTS.vrathamsSectionPhone.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline">
+                  <a href={`tel:+91${OFFICIAL_CONTACTS.vrathamsSectionPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline">
                     {OFFICIAL_CONTACTS.vrathamsSectionPhone}
                   </a>
                 </span>
@@ -186,12 +186,12 @@ export const FAQContactPage: React.FC = () => {
             </ul>
           </div>
 
-          <div className="rounded-2xl bg-[#521B25]/60 border border-[#C49A52]/35 p-6 sm:p-8 space-y-4">
-            <h3 className="font-display text-2xl font-semibold text-[#C49A52]">
+          <div className="rounded-2xl bg-[#2E0B14]/60 border border-[#F5A623]/35 p-6 sm:p-8 space-y-4">
+            <h3 className="font-display text-2xl font-semibold text-[#F5A623]">
               {t({ en: 'Postal Address & Portals', te: 'చిరునామా & అధికారిక పోర్టల్స్' })}
             </h3>
-            <div className="flex items-start gap-2.5 text-sm text-[#F4EBDD]/90">
-              <MapPin className="w-4 h-4 text-[#C49A52] shrink-0 mt-1" />
+            <div className="flex items-start gap-2.5 text-sm text-[#FBF7F0]/90">
+              <MapPin className="w-4 h-4 text-[#F5A623] shrink-0 mt-1" />
               <p className={lang === 'te' ? 'font-telugu' : ''}>
                 {t(OFFICIAL_CONTACTS.executiveOfficerTitle)} — {t(OFFICIAL_CONTACTS.address)}
               </p>
@@ -201,7 +201,7 @@ export const FAQContactPage: React.FC = () => {
                 href={OFFICIAL_PORTALS.devasthanamHome}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C49A52] text-[#17100F] text-xs font-semibold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5A623] text-[#2E0B14] text-xs font-semibold"
               >
                 <span>annavaramdevasthanam.nic.in</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -210,7 +210,7 @@ export const FAQContactPage: React.FC = () => {
                 href={OFFICIAL_PORTALS.apTemplesBooking}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#351018] text-[#F4EBDD] border border-[#C49A52]/45 text-xs font-semibold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/45 text-xs font-semibold"
               >
                 <span>aptemples.ap.gov.in</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -223,7 +223,7 @@ export const FAQContactPage: React.FC = () => {
       <AnnouncementBand />
 
       {/* Source Transparency Register */}
-      <section className="py-16 bg-[#F4EBDD] border-t border-[#74502F]/20">
+      <section className="py-16 bg-[#FBF7F0] border-t border-[#2E0B14]/20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'SOURCE TRANSPARENCY', te: 'సమాచార ప్రామాణికత' }}
@@ -233,26 +233,26 @@ export const FAQContactPage: React.FC = () => {
               te: 'ప్రతి ముఖ్య సమయం, రుసుము మరియు చారిత్రక అంశం దాని ధృవీకరణ తేదీ మరియు మూలంతో నమోదు చేయబడింది.',
             }}
           />
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#74502F]/30 bg-[#EAE0D0]/45">
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#2E0B14]/30 bg-[#FBF7F0]/45">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#351018] text-[#C49A52]">
+              <thead className="bg-[#2E0B14] text-[#F5A623]">
                 <tr>
                   <th className="p-3.5">{t({ en: 'Verified Fact', te: 'అంశం' })}</th>
                   <th className="p-3.5">{t({ en: 'Status', te: 'స్థితి' })}</th>
                   <th className="p-3.5">{t({ en: 'Source', te: 'మూలం' })}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#74502F]/15">
+              <tbody className="divide-y divide-[#2E0B14]/15">
                 {SOURCE_REGISTER.map((rec) => (
                   <tr key={rec.id}>
-                    <td className={`p-3.5 text-[#29201B] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(rec.fact)}</td>
-                    <td className="p-3.5 font-semibold text-[#521B25] whitespace-nowrap">{rec.status}</td>
+                    <td className={`p-3.5 text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(rec.fact)}</td>
+                    <td className="p-3.5 font-semibold text-[#2E0B14] whitespace-nowrap">{rec.status}</td>
                     <td className="p-3.5">
                       <a
                         href={rec.sourceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#351018] hover:text-[#D58A36] underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E0B14] hover:text-[#F5A623] underline"
                       >
                         <span>Official ({rec.verifiedDate})</span>
                         <ExternalLink className="w-3 h-3" />

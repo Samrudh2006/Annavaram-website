@@ -46,11 +46,11 @@ export const StatCounter: React.FC<StatCounterProps> = ({ value, suffix = '', la
 
   return (
     <div ref={ref} className="text-center px-4 py-3">
-      <p className="font-display text-3xl sm:text-4xl font-semibold text-[#C49A52]">
+      <p className="font-display text-3xl sm:text-4xl font-semibold text-[#F5A623]">
         {display}
         <span className="text-xl sm:text-2xl">{suffix}</span>
       </p>
-      <p className={`mt-1 text-xs sm:text-sm text-[#F4EBDD]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>
+      <p className={`mt-1 text-xs sm:text-sm text-[#FBF7F0]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>
         {t(label)}
       </p>
     </div>

@@ -14,16 +14,16 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F4EBDD] text-[#351018] flex flex-col items-center justify-center p-6 text-center space-y-4">
+        <div className="min-h-screen bg-[#FBF7F0] text-[#2E0B14] flex flex-col items-center justify-center p-6 text-center space-y-4">
           <h1 className="font-display text-3xl font-semibold">
             Something interrupted this view
           </h1>
-          <p className="text-sm text-[#76685A] max-w-md">
+          <p className="text-sm text-[#2E0B14/75] max-w-md">
             Please refresh the page or return to the Ratnagiri homepage.
           </p>
           <a
             href="/"
-            className="px-6 py-2.5 rounded-full bg-[#351018] text-[#C49A52] text-sm font-semibold"
+            className="px-6 py-2.5 rounded-full bg-[#2E0B14] text-[#F5A623] text-sm font-semibold"
           >
             Return Home
           </a>

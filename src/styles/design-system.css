@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  /* Ratnagiri Royal Heritage Palette */
-  --color-maroon: #351018;
-  --color-wine: #521B25;
-  --color-deep-dark: #17100F;
-  --color-gold: #C49A52;
-  --color-saffron: #D58A36;
-  --color-ivory: #F4EBDD;
-  --color-card: #EAE0D0;
-  --color-text: #29201B;
-  --color-text-muted: #76685A;
-  --color-bronze: #74502F;
+  /* Strict 3-Color Ratnagiri Heritage System */
+  --color-maroon: #2E0B14;
+  --color-wine: #2E0B14;
+  --color-deep-dark: #2E0B14;
+  --color-gold: #F5A623;
+  --color-saffron: #F5A623;
+  --color-ivory: #FBF7F0;
+  --color-card: #FBF7F0;
+  --color-text: #2E0B14;
+  --color-text-muted: rgba(46, 11, 20, 0.72);
+  --color-bronze: rgba(46, 11, 20, 0.22);
 
   /* Typography */
   --font-display: 'Cormorant Garamond', Georgia, serif;
@@ -24,8 +24,8 @@
   --radius-lg: 1.5rem;
   --radius-pill: 9999px;
 
-  --shadow-heritage: 0 18px 45px -15px rgba(23, 16, 15, 0.22);
-  --shadow-gold-glow: 0 0 32px rgba(196, 154, 82, 0.18);
+  --shadow-heritage: 0 18px 45px -15px rgba(46, 11, 20, 0.18);
+  --shadow-gold-glow: 0 0 32px rgba(245, 166, 35, 0.22);
 
   /* Font scaling */
   --font-scale: 1;
@@ -50,11 +50,11 @@ html[data-font-scale="xl"] {
 }
 
 html[data-contrast="high"] {
-  --color-ivory: #FFFDF8;
-  --color-card: #F3EAD8;
-  --color-text: #110B09;
-  --color-text-muted: #4A3D33;
-  --color-bronze: #5A3B1F;
+  --color-ivory: #FFFFFF;
+  --color-card: #FFFFFF;
+  --color-text: #1A040A;
+  --color-text-muted: #2E0B14;
+  --color-bronze: #2E0B14;
 }
 
 html[data-reduced-motion="true"] *,
@@ -101,16 +101,14 @@ body {
   line-height: 1.75;
 }
 
-/* Subtle gold hairline divider */
 .gold-hairline {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  background: linear-gradient(90deg, transparent, #F5A623, transparent);
 }
 
-/* Heritage card surface */
 .heritage-card {
-  background-color: var(--color-card);
-  border: 1px solid rgba(116, 80, 47, 0.3);
+  background-color: #FBF7F0;
+  border: 1px solid rgba(46, 11, 20, 0.16);
   border-radius: var(--radius-md);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -118,36 +116,33 @@ body {
 }
 
 .heritage-card:hover {
-  border-color: var(--color-gold);
+  border-color: #F5A623;
   box-shadow: var(--shadow-heritage);
 }
 
-/* Focus visibility for keyboard accessibility */
 :focus-visible {
-  outline: 2px solid var(--color-saffron);
+  outline: 2px solid #F5A623;
   outline-offset: 3px;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-ivory);
+  background: #FBF7F0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-bronze);
+  background: rgba(46, 11, 20, 0.45);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-maroon);
+  background: #2E0B14;
 }
 
-/* Marquee animation for announcement ticker */
 @keyframes heritage-marquee {
   0% {
     transform: translateX(0%);
@@ -175,20 +170,19 @@ html[data-reduced-motion="true"] .animate-marquee {
   justify-content: center;
 }
 
-/* Leaflet map heritage container */
 .leaflet-container {
   font-family: var(--font-body);
   z-index: 1;
 }
 
-/* Swiper Ratnagiri Royal Heritage Theme Overrides */
+/* Swiper Ratnagiri 3-Color Theme Overrides */
 :root {
-  --swiper-theme-color: #C49A52;
-  --swiper-navigation-color: #351018;
+  --swiper-theme-color: #F5A623;
+  --swiper-navigation-color: #2E0B14;
   --swiper-navigation-size: 18px;
-  --swiper-pagination-color: #351018;
-  --swiper-pagination-bullet-inactive-color: #74502F;
-  --swiper-pagination-bullet-inactive-opacity: 0.4;
+  --swiper-pagination-color: #2E0B14;
+  --swiper-pagination-bullet-inactive-color: #2E0B14;
+  --swiper-pagination-bullet-inactive-opacity: 0.3;
 }
 
 .swiper-button-prev,
@@ -196,14 +190,14 @@ html[data-reduced-motion="true"] .animate-marquee {
   width: 40px !important;
   height: 40px !important;
   border-radius: 9999px;
-  background-color: rgba(244, 235, 221, 0.94);
-  border: 1px solid rgba(196, 154, 82, 0.65);
-  box-shadow: 0 8px 20px rgba(23, 16, 15, 0.18);
+  background-color: #FBF7F0;
+  border: 1px solid rgba(245, 166, 35, 0.85);
+  box-shadow: 0 8px 20px rgba(46, 11, 20, 0.16);
   transition: transform 0.25s ease, background-color 0.25s ease;
 }
 
 .swiper-button-prev:hover,
 .swiper-button-next:hover {
-  background-color: #C49A52;
+  background-color: #F5A623;
   transform: scale(1.06);
 }

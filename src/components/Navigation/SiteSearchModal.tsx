@@ -151,7 +151,7 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[80] bg-[#17100F]/80 backdrop-blur-sm flex items-start justify-center pt-20 sm:pt-28 px-4"
+          className="fixed inset-0 z-[80] bg-[#2E0B14]/80 backdrop-blur-sm flex items-start justify-center pt-20 sm:pt-28 px-4"
           onClick={onClose}
         >
           <motion.div
@@ -160,10 +160,10 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-2xl bg-[#F4EBDD] border-2 border-[#C49A52] shadow-2xl overflow-hidden"
+            className="w-full max-w-2xl rounded-2xl bg-[#FBF7F0] border-2 border-[#F5A623] shadow-2xl overflow-hidden"
           >
-            <div className="flex items-center gap-3 px-4 py-3.5 bg-[#351018] text-[#F4EBDD]">
-              <Search className="w-5 h-5 text-[#C49A52] shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3.5 bg-[#2E0B14] text-[#FBF7F0]">
+              <Search className="w-5 h-5 text-[#F5A623] shrink-0" />
               <input
                 ref={inputRef}
                 type="search"
@@ -173,21 +173,21 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
                   en: 'Search darshan, vratham, rooms, sundial, festivals...',
                   te: 'దర్శనం, వ్రతం, గదులు, నీడ గడియారం, ఉత్సవాలు వెతకండి...',
                 })}
-                className="flex-1 bg-transparent text-sm text-[#F4EBDD] placeholder:text-[#F4EBDD]/60 focus:outline-none"
+                className="flex-1 bg-transparent text-sm text-[#FBF7F0] placeholder:text-[#FBF7F0]/60 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close search"
-                className="p-1.5 rounded-full hover:bg-[#521B25] text-[#C49A52] cursor-pointer"
+                className="p-1.5 rounded-full hover:bg-[#2E0B14] text-[#F5A623] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="max-h-[60vh] overflow-y-auto divide-y divide-[#74502F]/15">
+            <div className="max-h-[60vh] overflow-y-auto divide-y divide-[#2E0B14]/15">
               {results.length === 0 ? (
-                <div className="p-8 text-center text-sm text-[#76685A]">
+                <div className="p-8 text-center text-sm text-[#2E0B14/75]">
                   {t({
                     en: 'No matching temple information found. Try "Vratham", "Sarva Darshan", "Sundial", or "CRO".',
                     te: 'సరిపోయే సమాచారం దొరకలేదు. "వ్రతం", "దర్శనం", లేదా "వసతి" అని వెతకండి.',
@@ -199,20 +199,20 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
                     key={item.id}
                     type="button"
                     onClick={() => handleSelect(item.route)}
-                    className="w-full text-left px-5 py-3.5 hover:bg-[#EAE0D0] transition-colors flex items-center justify-between gap-4 cursor-pointer"
+                    className="w-full text-left px-5 py-3.5 hover:bg-[#FBF7F0] transition-colors flex items-center justify-between gap-4 cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <span className="text-[10px] uppercase tracking-widest font-semibold text-[#D58A36]">
+                      <span className="text-[10px] uppercase tracking-widest font-semibold text-[#F5A623]">
                         {t(item.category)}
                       </span>
-                      <p className={`font-display text-lg font-semibold text-[#351018] truncate ${lang === 'te' ? 'font-telugu text-base' : ''}`}>
+                      <p className={`font-display text-lg font-semibold text-[#2E0B14] truncate ${lang === 'te' ? 'font-telugu text-base' : ''}`}>
                         {t(item.title)}
                       </p>
-                      <p className={`text-xs text-[#76685A] truncate ${lang === 'te' ? 'font-telugu' : ''}`}>
+                      <p className={`text-xs text-[#2E0B14/75] truncate ${lang === 'te' ? 'font-telugu' : ''}`}>
                         {t(item.snippet)}
                       </p>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[#C49A52] shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-[#F5A623] shrink-0" />
                   </button>
                 ))
               )}

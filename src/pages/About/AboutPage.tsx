@@ -78,7 +78,7 @@ export const AboutPage: React.FC = () => {
       />
 
       {/* Quick Jump Table of Contents */}
-      <nav aria-label="About Page Sections" className="bg-[#EAE0D0] border-b border-[#74502F]/25 py-3 px-4">
+      <nav aria-label="About Page Sections" className="bg-[#FBF7F0] border-b border-[#2E0B14]/25 py-3 px-4">
         <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-semibold">
           {[
             { href: '#history', label: { en: 'Sthala Purana', te: 'స్థల పురాణం' } },
@@ -89,7 +89,7 @@ export const AboutPage: React.FC = () => {
             <a
               key={item.href}
               href={item.href}
-              className={`px-3.5 py-1.5 rounded-full bg-[#F4EBDD] text-[#351018] border border-[#74502F]/25 hover:border-[#C49A52] hover:text-[#521B25] transition-colors ${
+              className={`px-3.5 py-1.5 rounded-full bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/25 hover:border-[#F5A623] hover:text-[#2E0B14] transition-colors ${
                 lang === 'te' ? 'font-telugu' : ''
               }`}
             >
@@ -100,7 +100,7 @@ export const AboutPage: React.FC = () => {
       </nav>
 
       {/* Spiritual Significance */}
-      <section id="history" className="py-16 sm:py-24 bg-[#F4EBDD]">
+      <section id="history" className="py-16 sm:py-24 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <SectionHeading
@@ -108,7 +108,7 @@ export const AboutPage: React.FC = () => {
               title={TEMPLE_INTRO.heading}
               align="left"
             />
-            <div className={`space-y-4 text-[#29201B]/90 editorial-prose ${lang === 'te' ? 'font-telugu' : ''}`}>
+            <div className={`space-y-4 text-[#2E0B14]/90 editorial-prose ${lang === 'te' ? 'font-telugu' : ''}`}>
               {TEMPLE_INTRO.paragraphs.map((p, idx) => (
                 <p key={idx}>{t(p)}</p>
               ))}
@@ -119,26 +119,26 @@ export const AboutPage: React.FC = () => {
             <img
               src="/images/temple/sanctum-deities.webp"
               alt="Sanctum Deities of Annavaram"
-              className="rounded-2xl col-span-2 h-72 w-full object-cover border border-[#C49A52]/40 shadow-lg"
+              className="rounded-2xl col-span-2 h-72 w-full object-cover border border-[#F5A623]/40 shadow-lg"
             />
             <img
               src="/images/temple/ratnagiri-hill-view.webp"
               alt="Ratnagiri Hill View"
               loading="lazy"
-              className="rounded-xl h-44 w-full object-cover border border-[#74502F]/30"
+              className="rounded-xl h-44 w-full object-cover border border-[#2E0B14]/30"
             />
             <img
               src="/images/temple/hills-pampa-river.webp"
               alt="Pampa River Valley"
               loading="lazy"
-              className="rounded-xl h-44 w-full object-cover border border-[#74502F]/30"
+              className="rounded-xl h-44 w-full object-cover border border-[#2E0B14]/30"
             />
           </div>
         </div>
       </section>
 
       {/* Interactive Ratnagiri Complex Explorer */}
-      <section id="complex" className="py-16 sm:py-20 bg-[#EAE0D0]/80 border-t border-[#74502F]/20">
+      <section id="complex" className="py-16 sm:py-20 bg-[#FBF7F0]/80 border-t border-[#2E0B14]/20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'INTERACTIVE TEMPLE COMPLEX', te: 'ఆలయ ప్రాంగణ దర్శిని' }}
@@ -157,8 +157,8 @@ export const AboutPage: React.FC = () => {
                 onClick={() => setActiveZoneId(z.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   activeZoneId === z.id
-                    ? 'bg-[#351018] text-[#C49A52] shadow-md'
-                    : 'bg-[#F4EBDD] text-[#29201B] border border-[#74502F]/30 hover:border-[#C49A52]'
+                    ? 'bg-[#2E0B14] text-[#F5A623] shadow-md'
+                    : 'bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/30 hover:border-[#F5A623]'
                 } ${lang === 'te' ? 'font-telugu' : ''}`}
               >
                 <Compass className="w-3.5 h-3.5" />
@@ -167,7 +167,7 @@ export const AboutPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="mt-8 heritage-card bg-[#F4EBDD] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div className="mt-8 heritage-card bg-[#FBF7F0] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-6 h-64 sm:h-80 lg:h-auto">
               <img
                 src={activeZone.image}
@@ -176,13 +176,13 @@ export const AboutPage: React.FC = () => {
               />
             </div>
             <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center space-y-3">
-              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#D58A36]">
+              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#F5A623]">
                 {t(activeZone.level)}
               </span>
-              <h3 className={`font-display text-3xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <h3 className={`font-display text-3xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t(activeZone.label)}
               </h3>
-              <p className={`text-sm sm:text-base text-[#76685A] leading-relaxed editorial-prose ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <p className={`text-sm sm:text-base text-[#2E0B14/75] leading-relaxed editorial-prose ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t(activeZone.detail)}
               </p>
             </div>
@@ -191,7 +191,7 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Architecture & Heritage Features */}
-      <section id="architecture" className="py-16 sm:py-24 bg-[#EAE0D0]/50 border-y border-[#74502F]/20">
+      <section id="architecture" className="py-16 sm:py-24 bg-[#FBF7F0]/50 border-y border-[#2E0B14]/20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'SACRED ARCHITECTURE', te: 'ఆలయ శిల్పకళ' }}
@@ -199,7 +199,7 @@ export const AboutPage: React.FC = () => {
           />
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
             {ARCHITECTURE_FEATURES.map((feat) => (
-              <article key={feat.id} className="heritage-card bg-[#F4EBDD] overflow-hidden">
+              <article key={feat.id} className="heritage-card bg-[#FBF7F0] overflow-hidden">
                 <img
                   src={feat.image}
                   alt={t(feat.title)}
@@ -207,13 +207,13 @@ export const AboutPage: React.FC = () => {
                   className="w-full h-60 object-cover"
                 />
                 <div className="p-6 space-y-2">
-                  <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#D58A36]">
+                  <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#F5A623]">
                     {t(feat.subtitle)}
                   </p>
-                  <h3 className={`font-display text-2xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                     {t(feat.title)}
                   </h3>
-                  <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                     {t(feat.description)}
                   </p>
                 </div>
@@ -224,7 +224,7 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Historical Timeline */}
-      <section id="timeline" className="py-16 sm:py-24 bg-[#351018] text-[#F4EBDD]">
+      <section id="timeline" className="py-16 sm:py-24 bg-[#2E0B14] text-[#FBF7F0]">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'CHRONICLE OF RATNAGIRI', te: 'కాలక్రమం' }}
@@ -235,16 +235,16 @@ export const AboutPage: React.FC = () => {
             {RATNAGIRI_STORY.timeline.map((item) => (
               <div
                 key={item.year}
-                className="rounded-2xl bg-[#521B25]/60 border border-[#C49A52]/35 p-6 sm:p-7 flex flex-col sm:flex-row gap-4 sm:gap-8 items-start"
+                className="rounded-2xl bg-[#2E0B14]/60 border border-[#F5A623]/35 p-6 sm:p-7 flex flex-col sm:flex-row gap-4 sm:gap-8 items-start"
               >
-                <span className="shrink-0 px-4 py-1.5 rounded-full bg-[#C49A52] text-[#17100F] font-bold text-xs tracking-wider">
+                <span className="shrink-0 px-4 py-1.5 rounded-full bg-[#F5A623] text-[#2E0B14] font-bold text-xs tracking-wider">
                   {item.year}
                 </span>
                 <div>
-                  <h3 className={`font-display text-2xl font-semibold text-[#F4EBDD] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  <h3 className={`font-display text-2xl font-semibold text-[#FBF7F0] ${lang === 'te' ? 'font-telugu' : ''}`}>
                     {t(item.title)}
                   </h3>
-                  <p className={`mt-2 text-sm text-[#F4EBDD]/85 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  <p className={`mt-2 text-sm text-[#FBF7F0]/85 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                     {t(item.description)}
                   </p>
                 </div>
@@ -255,14 +255,14 @@ export const AboutPage: React.FC = () => {
           <div className="mt-12 flex flex-wrap justify-center gap-4">
             <Link
               to="/darshan-sevas"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C49A52] text-[#17100F] text-sm font-semibold"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F5A623] text-[#2E0B14] text-sm font-semibold"
             >
               <span>{t({ en: 'Explore Darshan & Sevas', te: 'దర్శనం & సేవలు చూడండి' })}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               to="/stay-guide"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#521B25] text-[#F4EBDD] border border-[#C49A52]/40 text-sm font-semibold"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/40 text-sm font-semibold"
             >
               <span>{t({ en: 'Plan Your Visit', te: 'యాత్రా మార్గదర్శి' })}</span>
               <ArrowRight className="w-4 h-4" />

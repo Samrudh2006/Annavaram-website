@@ -92,7 +92,7 @@ const ScrollManager: React.FC = () => {
 };
 
 const RouteFallback: React.FC = () => (
-  <div className="min-h-[60vh] flex items-center justify-center bg-[#F4EBDD] text-[#351018] text-sm">
+  <div className="min-h-[60vh] flex items-center justify-center bg-[#FBF7F0] text-[#2E0B14] text-sm">
     Loading sacred heritage view...
   </div>
 );
@@ -106,7 +106,7 @@ export function App() {
           <ScrollProgress />
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#C49A52] focus:text-[#17100F] focus:font-semibold"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#F5A623] focus:text-[#2E0B14] focus:font-semibold"
           >
             Skip to main content
           </a>

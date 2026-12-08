@@ -50,17 +50,17 @@ export const VisitPlanner: React.FC = () => {
   };
 
   return (
-    <div id="visit-planner" className="rounded-2xl border-2 border-[#C49A52]/45 bg-[#EAE0D0]/70 p-6 sm:p-8 shadow-lg">
+    <div id="visit-planner" className="rounded-2xl border-2 border-[#F5A623]/45 bg-[#FBF7F0]/70 p-6 sm:p-8 shadow-lg">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#D58A36]">
+          <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#F5A623]">
             {t({ en: 'INTERACTIVE PILGRIMAGE PLANNER', te: 'యాత్రా ప్రణాళిక' })}
           </span>
-          <h3 className={`font-display text-2xl sm:text-3xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+          <h3 className={`font-display text-2xl sm:text-3xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
             {t({ en: 'Plan Your Ratnagiri Visit', te: 'మీ రత్నగిరి యాత్రను సిద్ధం చేసుకోండి' })}
           </h3>
         </div>
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#351018] text-[#C49A52] text-[11px] font-semibold">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2E0B14] text-[#F5A623] text-[11px] font-semibold">
           <Sparkles className="w-3.5 h-3.5" />
           <span>{t({ en: 'Verified Reference Only', te: 'ధృవీకరించబడిన సమాచారం మాత్రమే' })}</span>
         </span>
@@ -70,31 +70,31 @@ export const VisitPlanner: React.FC = () => {
         {/* Controls */}
         <div className="lg:col-span-6 space-y-4">
           <div>
-            <label htmlFor="visit-date" className="block text-xs font-semibold text-[#351018] mb-1.5">
+            <label htmlFor="visit-date" className="block text-xs font-semibold text-[#2E0B14] mb-1.5">
               {t({ en: 'Intended Visit Date (Personal Reference)', te: 'యాత్ర తేదీ (వ్యక్తిగత సూచన)' })}
             </label>
             <div className="relative">
-              <Calendar className="w-4 h-4 text-[#74502F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Calendar className="w-4 h-4 text-[#2E0B14] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="visit-date"
                 type="date"
                 value={visitDate}
                 onChange={(e) => setVisitDate(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F4EBDD] border border-[#74502F]/35 text-sm text-[#29201B]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FBF7F0] border border-[#2E0B14]/35 text-sm text-[#2E0B14]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="darshan-select" className="block text-xs font-semibold text-[#351018] mb-1.5">
+              <label htmlFor="darshan-select" className="block text-xs font-semibold text-[#2E0B14] mb-1.5">
                 {t({ en: 'Darshan Pathway', te: 'దర్శన విధానం' })}
               </label>
               <select
                 id="darshan-select"
                 value={darshan}
                 onChange={(e) => setDarshan(e.target.value as typeof darshan)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F4EBDD] border border-[#74502F]/35 text-xs sm:text-sm text-[#29201B]"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#FBF7F0] border border-[#2E0B14]/35 text-xs sm:text-sm text-[#2E0B14]"
               >
                 <option value="sarva">{t({ en: 'Sarva Darshanam (Free)', te: 'సర్వ దర్శనం (ఉచితం)' })}</option>
                 <option value="seegra">{t({ en: 'Seegra / Pradakshina', te: 'శీఘ్ర / ప్రదక్షిణ' })}</option>
@@ -103,14 +103,14 @@ export const VisitPlanner: React.FC = () => {
             </div>
 
             <div>
-              <label htmlFor="seva-select" className="block text-xs font-semibold text-[#351018] mb-1.5">
+              <label htmlFor="seva-select" className="block text-xs font-semibold text-[#2E0B14] mb-1.5">
                 {t({ en: 'Seva / Vratham', te: 'సేవ / వ్రతం' })}
               </label>
               <select
                 id="seva-select"
                 value={seva}
                 onChange={(e) => setSeva(e.target.value as typeof seva)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F4EBDD] border border-[#74502F]/35 text-xs sm:text-sm text-[#29201B]"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#FBF7F0] border border-[#2E0B14]/35 text-xs sm:text-sm text-[#2E0B14]"
               >
                 <option value="vratham">{t({ en: 'Satyanarayana Vratham', te: 'సత్యనారాయణ వ్రతం' })}</option>
                 <option value="kalyanam">{t({ en: 'Nitya Kalyanam (9:30 AM)', te: 'నిత్య కల్యాణం (9:30 AM)' })}</option>
@@ -122,14 +122,14 @@ export const VisitPlanner: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="origin-select" className="block text-xs font-semibold text-[#351018] mb-1.5">
+              <label htmlFor="origin-select" className="block text-xs font-semibold text-[#2E0B14] mb-1.5">
                 {t({ en: 'Travelling From', te: 'ప్రయాణ ప్రారంభం' })}
               </label>
               <select
                 id="origin-select"
                 value={origin}
                 onChange={(e) => setOrigin(e.target.value as typeof origin)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F4EBDD] border border-[#74502F]/35 text-xs sm:text-sm text-[#29201B]"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#FBF7F0] border border-[#2E0B14]/35 text-xs sm:text-sm text-[#2E0B14]"
               >
                 <option value="rajahmundry">{t({ en: 'Rajahmundry (RJY / RJA)', te: 'రాజమండ్రి' })}</option>
                 <option value="kakinada">{t({ en: 'Kakinada (CCT / COA)', te: 'కాకినాడ' })}</option>
@@ -138,14 +138,14 @@ export const VisitPlanner: React.FC = () => {
             </div>
 
             <div>
-              <label htmlFor="stay-select" className="block text-xs font-semibold text-[#351018] mb-1.5">
+              <label htmlFor="stay-select" className="block text-xs font-semibold text-[#2E0B14] mb-1.5">
                 {t({ en: 'Hilltop Stay', te: 'వసతి అవసరం' })}
               </label>
               <select
                 id="stay-select"
                 value={stayNeeded}
                 onChange={(e) => setStayNeeded(e.target.value as typeof stayNeeded)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F4EBDD] border border-[#74502F]/35 text-xs sm:text-sm text-[#29201B]"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#FBF7F0] border border-[#2E0B14]/35 text-xs sm:text-sm text-[#2E0B14]"
               >
                 <option value="day">{t({ en: 'Day Pilgrimage', te: 'ఒకరోజు యాత్ర' })}</option>
                 <option value="stay">{t({ en: 'Overnight on Ratnagiri', te: 'కొండపై బస' })}</option>
@@ -155,30 +155,30 @@ export const VisitPlanner: React.FC = () => {
         </div>
 
         {/* Structured Visit Overview */}
-        <div className="lg:col-span-6 rounded-2xl bg-[#351018] text-[#F4EBDD] p-6 space-y-4 border border-[#C49A52]/40">
-          <h4 className="font-display text-xl font-semibold text-[#C49A52]">
+        <div className="lg:col-span-6 rounded-2xl bg-[#2E0B14] text-[#FBF7F0] p-6 space-y-4 border border-[#F5A623]/40">
+          <h4 className="font-display text-xl font-semibold text-[#F5A623]">
             {t({ en: 'Your Verified Visit Summary', te: 'మీ యాత్రా సారాంశం' })}
             {visitDate ? ` · ${visitDate}` : ''}
           </h4>
-          <ul className={`space-y-2.5 text-xs sm:text-sm text-[#F4EBDD]/90 ${lang === 'te' ? 'font-telugu' : ''}`}>
+          <ul className={`space-y-2.5 text-xs sm:text-sm text-[#FBF7F0]/90 ${lang === 'te' ? 'font-telugu' : ''}`}>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#C49A52] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
               <span>
                 <strong>{t(darshanMap[darshan].label)}</strong> — {t(darshanMap[darshan].timing)}
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#C49A52] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
               <span>
                 <strong>{t(sevaMap[seva].label)}</strong> — {t(sevaMap[seva].note)}
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#C49A52] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
               <span>{t(originMap[origin])}</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#C49A52] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
               <span>
                 {stayNeeded === 'stay'
                   ? t({
@@ -193,8 +193,8 @@ export const VisitPlanner: React.FC = () => {
             </li>
           </ul>
 
-          <div className="p-3 rounded-xl bg-[#24090F] border border-[#C49A52]/25 flex items-start gap-2 text-[11px] text-[#F4EBDD]/75">
-            <Info className="w-4 h-4 text-[#C49A52] shrink-0 mt-0.5" />
+          <div className="p-3 rounded-xl bg-[#2E0B14] border border-[#F5A623]/25 flex items-start gap-2 text-[11px] text-[#FBF7F0]/75">
+            <Info className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
             <span>
               {t({
                 en: 'This planner does not check live slot availability or process reservations. Confirm active dates and book tickets directly on the official portal.',
@@ -219,16 +219,16 @@ export const VisitPlanner: React.FC = () => {
                 setCopied(true);
                 window.setTimeout(() => setCopied(false), 2400);
               }}
-              className="sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#521B25] hover:bg-[#74502F] text-[#F4EBDD] border border-[#C49A52]/40 text-xs font-semibold transition-colors cursor-pointer"
+              className="sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/40 text-xs font-semibold transition-colors cursor-pointer"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-[#C49A52]" /> : <Copy className="w-3.5 h-3.5 text-[#C49A52]" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-[#F5A623]" /> : <Copy className="w-3.5 h-3.5 text-[#F5A623]" />}
               <span>{copied ? t({ en: 'Copied for WhatsApp!', te: 'కాపీ చేయబడింది!' }) : t({ en: 'Copy Itinerary', te: 'ప్రణాళిక కాపీ చేయండి' })}</span>
             </button>
             <a
               href={OFFICIAL_PORTALS.apTemplesBooking}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C49A52] hover:bg-[#D58A36] text-[#17100F] text-xs font-semibold transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#F5A623] hover:bg-[#F5A623] text-[#2E0B14] text-xs font-semibold transition-colors"
             >
               <span>{t({ en: 'Confirm & Book on Official Portal', te: 'అధికారిక పోర్టల్‌లో బుక్ చేయండి' })}</span>
               <ExternalLink className="w-3.5 h-3.5" />

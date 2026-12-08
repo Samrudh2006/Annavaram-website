@@ -176,21 +176,21 @@ export const SevaMitraWidget: React.FC = () => {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="mb-3 w-[calc(100vw-2.5rem)] sm:w-96 rounded-2xl bg-[#F4EBDD] border-2 border-[#C49A52] shadow-2xl overflow-hidden flex flex-col"
+            className="mb-3 w-[calc(100vw-2.5rem)] sm:w-96 rounded-2xl bg-[#FBF7F0] border-2 border-[#F5A623] shadow-2xl overflow-hidden flex flex-col"
           >
             {/* Header */}
-            <div className="bg-[#351018] text-[#F4EBDD] px-4 py-3 flex items-center justify-between">
+            <div className="bg-[#2E0B14] text-[#FBF7F0] px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <img
                   src="/images/brand/seva-mitra-garuda.webp"
                   alt="Seva Mitra Garuda"
-                  className="w-9 h-9 rounded-full bg-[#F4EBDD] p-0.5 object-contain border border-[#C49A52]"
+                  className="w-9 h-9 rounded-full bg-[#FBF7F0] p-0.5 object-contain border border-[#F5A623]"
                 />
                 <div>
-                  <h2 className="font-display text-lg font-semibold leading-none text-[#F4EBDD]">
+                  <h2 className="font-display text-lg font-semibold leading-none text-[#FBF7F0]">
                     Seva Mitra
                   </h2>
-                  <span className="text-[10px] text-[#C49A52] tracking-wider uppercase">
+                  <span className="text-[10px] text-[#F5A623] tracking-wider uppercase">
                     Verified Pilgrim Guide
                   </span>
                 </div>
@@ -201,7 +201,7 @@ export const SevaMitraWidget: React.FC = () => {
                   onClick={() => setMessages([{ id: `greet-${Date.now()}`, sender: 'mitra', text: GREETINGS[mitraLang] }])}
                   aria-label="Reset conversation"
                   title="Reset conversation"
-                  className="p-1.5 rounded-full hover:bg-[#521B25] text-[#C49A52] cursor-pointer"
+                  className="p-1.5 rounded-full hover:bg-[#2E0B14] text-[#F5A623] cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                 </button>
@@ -209,7 +209,7 @@ export const SevaMitraWidget: React.FC = () => {
                   type="button"
                   onClick={() => setMinimized((m) => !m)}
                   aria-label="Minimize Seva Mitra"
-                  className="p-1.5 rounded-full hover:bg-[#521B25] text-[#F4EBDD] cursor-pointer"
+                  className="p-1.5 rounded-full hover:bg-[#2E0B14] text-[#FBF7F0] cursor-pointer"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
@@ -217,7 +217,7 @@ export const SevaMitraWidget: React.FC = () => {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close Seva Mitra"
-                  className="p-1.5 rounded-full hover:bg-[#521B25] text-[#F4EBDD] cursor-pointer"
+                  className="p-1.5 rounded-full hover:bg-[#2E0B14] text-[#FBF7F0] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -227,7 +227,7 @@ export const SevaMitraWidget: React.FC = () => {
             {!minimized && (
               <>
                 {/* Language Switcher */}
-                <div className="px-3 py-2 bg-[#EAE0D0] border-b border-[#74502F]/20 flex items-center justify-between gap-2">
+                <div className="px-3 py-2 bg-[#FBF7F0] border-b border-[#2E0B14]/20 flex items-center justify-between gap-2">
                   <div className="flex gap-1">
                     {(['en', 'te', 'tenglish'] as const).map((l) => (
                       <button
@@ -236,8 +236,8 @@ export const SevaMitraWidget: React.FC = () => {
                         onClick={() => handleLangChange(l)}
                         className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
                           mitraLang === l
-                            ? 'bg-[#351018] text-[#C49A52]'
-                            : 'bg-[#F4EBDD] text-[#29201B] hover:bg-[#351018]/10'
+                            ? 'bg-[#2E0B14] text-[#F5A623]'
+                            : 'bg-[#FBF7F0] text-[#2E0B14] hover:bg-[#2E0B14]/10'
                         }`}
                       >
                         {l === 'en' ? 'English' : l === 'te' ? 'తెలుగు' : 'Tenglish'}
@@ -248,7 +248,7 @@ export const SevaMitraWidget: React.FC = () => {
                     href={OFFICIAL_PORTALS.apTemplesBooking}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#521B25] hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2E0B14] hover:underline"
                   >
                     <span>Portal</span>
                     <ExternalLink className="w-3 h-3" />
@@ -256,7 +256,7 @@ export const SevaMitraWidget: React.FC = () => {
                 </div>
 
                 {/* Messages */}
-                <div className="p-3.5 space-y-3 max-h-72 overflow-y-auto bg-[#F4EBDD]">
+                <div className="p-3.5 space-y-3 max-h-72 overflow-y-auto bg-[#FBF7F0]">
                   {messages.map((m) => (
                     <div
                       key={m.id}
@@ -265,8 +265,8 @@ export const SevaMitraWidget: React.FC = () => {
                       <div
                         className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-line ${
                           m.sender === 'user'
-                            ? 'bg-[#351018] text-[#F4EBDD] rounded-br-sm'
-                            : 'bg-[#EAE0D0] text-[#29201B] border border-[#74502F]/25 rounded-bl-sm'
+                            ? 'bg-[#2E0B14] text-[#FBF7F0] rounded-br-sm'
+                            : 'bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/25 rounded-bl-sm'
                         } ${mitraLang === 'te' ? 'font-telugu' : ''}`}
                       >
                         {m.text}
@@ -275,7 +275,7 @@ export const SevaMitraWidget: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => navigate(m.route!)}
-                          className="mt-1.5 text-[11px] font-semibold text-[#521B25] hover:text-[#D58A36] underline cursor-pointer"
+                          className="mt-1.5 text-[11px] font-semibold text-[#2E0B14] hover:text-[#F5A623] underline cursor-pointer"
                         >
                           {m.routeLabel} →
                         </button>
@@ -284,7 +284,7 @@ export const SevaMitraWidget: React.FC = () => {
                   ))}
                   {isTyping && (
                     <div className="flex items-start">
-                      <div className="rounded-2xl rounded-bl-sm px-3.5 py-2 bg-[#EAE0D0] border border-[#74502F]/25 text-xs text-[#76685A]">
+                      <div className="rounded-2xl rounded-bl-sm px-3.5 py-2 bg-[#FBF7F0] border border-[#2E0B14]/25 text-xs text-[#2E0B14/75]">
                         ...
                       </div>
                     </div>
@@ -293,13 +293,13 @@ export const SevaMitraWidget: React.FC = () => {
                 </div>
 
                 {/* Suggested Chips */}
-                <div className="px-3 py-2 flex flex-wrap gap-1.5 bg-[#EAE0D0]/60 border-t border-[#74502F]/15">
+                <div className="px-3 py-2 flex flex-wrap gap-1.5 bg-[#FBF7F0]/60 border-t border-[#2E0B14]/15">
                   {SUGGESTED_CHIPS[mitraLang].map((chip) => (
                     <button
                       key={chip}
                       type="button"
                       onClick={() => handleSend(chip)}
-                      className={`px-2.5 py-1 rounded-full bg-[#F4EBDD] border border-[#74502F]/30 text-[11px] text-[#351018] hover:border-[#C49A52] transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-full bg-[#FBF7F0] border border-[#2E0B14]/30 text-[11px] text-[#2E0B14] hover:border-[#F5A623] transition-colors cursor-pointer ${
                         mitraLang === 'te' ? 'font-telugu' : ''
                       }`}
                     >
@@ -314,7 +314,7 @@ export const SevaMitraWidget: React.FC = () => {
                     e.preventDefault();
                     handleSend();
                   }}
-                  className="p-2.5 bg-[#EAE0D0] border-t border-[#74502F]/25 flex items-center gap-2"
+                  className="p-2.5 bg-[#FBF7F0] border-t border-[#2E0B14]/25 flex items-center gap-2"
                 >
                   <input
                     type="text"
@@ -325,19 +325,19 @@ export const SevaMitraWidget: React.FC = () => {
                         ? 'మీ ప్రశ్నను టైప్ చేయండి...'
                         : 'Ask about darshan, sevas, stay...'
                     }
-                    className="flex-1 px-3 py-2 rounded-full bg-[#F4EBDD] border border-[#74502F]/30 text-xs text-[#29201B] focus:outline-none focus:border-[#C49A52]"
+                    className="flex-1 px-3 py-2 rounded-full bg-[#FBF7F0] border border-[#2E0B14]/30 text-xs text-[#2E0B14] focus:outline-none focus:border-[#F5A623]"
                   />
                   <button
                     type="submit"
                     aria-label="Send message"
-                    className="p-2 rounded-full bg-[#351018] hover:bg-[#521B25] text-[#C49A52] cursor-pointer"
+                    className="p-2 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#F5A623] cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
                   </button>
                 </form>
 
-                <div className="px-3 py-1.5 bg-[#351018] text-[10px] text-[#F4EBDD]/75 flex items-center gap-1.5">
-                  <ShieldAlert className="w-3 h-3 text-[#C49A52] shrink-0" />
+                <div className="px-3 py-1.5 bg-[#2E0B14] text-[10px] text-[#FBF7F0]/75 flex items-center gap-1.5">
+                  <ShieldAlert className="w-3 h-3 text-[#F5A623] shrink-0" />
                   <span>Curated verified info · Never share OTPs or bank details</span>
                 </div>
               </>
@@ -356,8 +356,8 @@ export const SevaMitraWidget: React.FC = () => {
         aria-label="Open Seva Mitra Assistant"
         className="group relative flex items-end gap-1.5 bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-none"
       >
-        <span className="mb-8 sm:mb-10 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#C49A52] group-hover:bg-[#D58A36] text-[#17100F] text-xs font-semibold tracking-wide shadow-[0_10px_24px_rgba(23,16,15,0.45)] border border-[#F4EBDD]/60 transition-all duration-300 group-hover:-translate-y-0.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#351018] animate-pulse" />
+        <span className="mb-8 sm:mb-10 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#F5A623] group-hover:bg-[#F5A623] text-[#2E0B14] text-xs font-semibold tracking-wide shadow-[0_10px_24px_rgba(23,16,15,0.45)] border border-[#FBF7F0]/60 transition-all duration-300 group-hover:-translate-y-0.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#2E0B14] animate-pulse" />
           <span>{mitraLang === 'te' ? 'సేవా మిత్ర' : 'Seva Mitra'}</span>
         </span>
         <img

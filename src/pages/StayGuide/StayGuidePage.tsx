@@ -35,8 +35,8 @@ export const StayGuidePage: React.FC = () => {
     VERIFIED_MAP_MARKERS.forEach((m) => {
       const marker = L.circleMarker([m.lat, m.lng], {
         radius: 9,
-        fillColor: m.category === 'Sanctum' ? '#D58A36' : '#351018',
-        color: '#C49A52',
+        fillColor: m.category === 'Sanctum' ? '#F5A623' : '#2E0B14',
+        color: '#F5A623',
         weight: 2.5,
         opacity: 1,
         fillOpacity: 0.9,
@@ -44,7 +44,7 @@ export const StayGuidePage: React.FC = () => {
 
       marker.bindPopup(
         `<div style="font-family:Inter,sans-serif;max-width:220px;">
-          <strong style="color:#351018;">${t(m.name)}</strong>
+          <strong style="color:#2E0B14;">${t(m.name)}</strong>
           <p style="margin:4px 0 0;font-size:12px;color:#555;">${t(m.description)}</p>
         </div>`
       );
@@ -71,14 +71,14 @@ export const StayGuidePage: React.FC = () => {
       />
 
       {/* Interactive Visit Planner */}
-      <section className="py-14 bg-[#F4EBDD]">
+      <section className="py-14 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <VisitPlanner />
         </div>
       </section>
 
       {/* Accommodation */}
-      <section className="py-16 sm:py-24 bg-[#F4EBDD]">
+      <section className="py-16 sm:py-24 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'DEVASTHANAM ACCOMMODATION', te: 'దేవస్థానం వసతి గృహాలు' }}
@@ -92,14 +92,14 @@ export const StayGuidePage: React.FC = () => {
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
             {GUEST_HOUSES.map((gh) => (
               <div key={gh.name.en} className="heritage-card p-6 space-y-3">
-                <Hotel className="w-6 h-6 text-[#D58A36]" />
-                <h3 className={`font-display text-2xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <Hotel className="w-6 h-6 text-[#F5A623]" />
+                <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(gh.name)}
                 </h3>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#C49A52]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#F5A623]">
                   {t(gh.location)}
                 </p>
-                <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(gh.bookingNote)}
                 </p>
               </div>
@@ -111,13 +111,13 @@ export const StayGuidePage: React.FC = () => {
               href={OFFICIAL_PORTALS.apTemplesBooking}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#351018] text-[#F4EBDD] text-sm font-semibold"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold"
             >
               <span>{t({ en: 'Official Booking Portal', te: 'అధికారిక బుకింగ్ పోర్టల్' })}</span>
-              <ExternalLink className="w-4 h-4 text-[#C49A52]" />
+              <ExternalLink className="w-4 h-4 text-[#F5A623]" />
             </a>
-            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#EAE0D0] text-[#351018] text-sm font-semibold border border-[#74502F]/30">
-              <Phone className="w-4 h-4 text-[#D58A36]" />
+            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FBF7F0] text-[#2E0B14] text-sm font-semibold border border-[#2E0B14]/30">
+              <Phone className="w-4 h-4 text-[#F5A623]" />
               <span>CRO: {OFFICIAL_CONTACTS.croAccommodationPhone}</span>
             </span>
           </div>
@@ -125,20 +125,20 @@ export const StayGuidePage: React.FC = () => {
       </section>
 
       {/* Dress Code & Etiquette + Ghat Road vs Stone Steps */}
-      <section className="py-16 bg-[#EAE0D0]/70 border-y border-[#74502F]/20">
+      <section className="py-16 bg-[#FBF7F0]/70 border-y border-[#2E0B14]/20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
           <SectionHeading
             eyebrow={{ en: 'SACRED ETIQUETTE & ASCENT', te: 'ఆలయ నియమావళి & కొండపైకి మార్గాలు' }}
             title={{ en: 'Dress Code, Etiquette & Hilltop Ascent', te: 'వస్త్రధారణ & ఘాట్ రోడ్ / మెట్ల మార్గ వివరాలు' }}
           />
-          <div className="heritage-card bg-[#F4EBDD] p-6 sm:p-8 space-y-4">
+          <div className="heritage-card bg-[#FBF7F0] p-6 sm:p-8 space-y-4">
             <div className="flex items-start gap-3">
-              <ShieldCheck className="w-6 h-6 text-[#D58A36] shrink-0 mt-0.5" />
-              <p className={`text-base text-[#29201B] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <ShieldCheck className="w-6 h-6 text-[#F5A623] shrink-0 mt-0.5" />
+              <p className={`text-base text-[#2E0B14] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t(DRESS_CODE_AND_ETIQUETTE.dressCode)}
               </p>
             </div>
-            <ul className="space-y-2.5 pl-9 list-disc text-sm text-[#76685A]">
+            <ul className="space-y-2.5 pl-9 list-disc text-sm text-[#2E0B14/75]">
               {DRESS_CODE_AND_ETIQUETTE.etiquette.map((item, idx) => (
                 <li key={idx} className={lang === 'te' ? 'font-telugu' : ''}>
                   {t(item)}
@@ -149,28 +149,28 @@ export const StayGuidePage: React.FC = () => {
 
           {/* Ghat Road vs Stone Steps */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="heritage-card bg-[#F4EBDD] p-6 space-y-2">
-              <span className="text-[11px] uppercase tracking-widest font-semibold text-[#D58A36]">
+            <div className="heritage-card bg-[#FBF7F0] p-6 space-y-2">
+              <span className="text-[11px] uppercase tracking-widest font-semibold text-[#F5A623]">
                 {t({ en: 'Recommended for Elders & Families', te: 'వృద్ధులు & కుటుంబాలకు అనుకూలం' })}
               </span>
-              <h3 className={`font-display text-2xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t({ en: 'Ghat Road (Motorable Ascent)', te: 'ఘాట్ రోడ్ మార్గం (వాహన ప్రవేశం)' })}
               </h3>
-              <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t({
                   en: 'Direct paved ghat road ascending Ratnagiri Hill (~300 ft) for cars, autos, and local shuttle buses connecting Annavaram town and Railway Station (ANV) to the hilltop precinct.',
                   te: 'రత్నగిరి కొండపైకి కార్లు, ఆటోలు మరియు బస్సుల ద్వారా నేరుగా చేరుకునే సులభమైన ఘాట్ రోడ్ మార్గం.',
                 })}
               </p>
             </div>
-            <div className="heritage-card bg-[#F4EBDD] p-6 space-y-2">
-              <span className="text-[11px] uppercase tracking-widest font-semibold text-[#D58A36]">
+            <div className="heritage-card bg-[#FBF7F0] p-6 space-y-2">
+              <span className="text-[11px] uppercase tracking-widest font-semibold text-[#F5A623]">
                 {t({ en: 'Traditional Pilgrim Path', te: 'సంప్రదాయ కాలినడక మార్గం' })}
               </span>
-              <h3 className={`font-display text-2xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t({ en: 'Ratnagiri Stone Steps', te: 'రత్నగిరి మెట్ల మార్గం' })}
               </h3>
-              <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t({
                   en: 'Scenic shaded footpath of carved stone steps climbing the forested slope of Ratnagiri Hill, preferred by devotees walking up as a devotional vow.',
                   te: 'రత్నగిరి కొండ వాలు గుండా ప్రకృతి సోయగాల మధ్య ఆలయానికి చేరుకునే సంప్రదాయ మెట్ల మార్గం.',
@@ -182,7 +182,7 @@ export const StayGuidePage: React.FC = () => {
       </section>
 
       {/* How to Reach & Interactive Leaflet Map */}
-      <section className="py-16 sm:py-24 bg-[#F4EBDD]">
+      <section className="py-16 sm:py-24 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'TRAVEL & LOCATION', te: 'రవాణా & మ్యాప్' }}
@@ -193,17 +193,17 @@ export const StayGuidePage: React.FC = () => {
             {TRAVEL_CONNECTIVITY.map((tr) => (
               <div key={tr.mode} className="heritage-card p-6 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  {tr.mode === 'Rail' && <Train className="w-6 h-6 text-[#D58A36]" />}
-                  {tr.mode === 'Air' && <Plane className="w-6 h-6 text-[#D58A36]" />}
-                  {tr.mode === 'Road' && <Bus className="w-6 h-6 text-[#D58A36]" />}
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#351018] text-[#C49A52]">
+                  {tr.mode === 'Rail' && <Train className="w-6 h-6 text-[#F5A623]" />}
+                  {tr.mode === 'Air' && <Plane className="w-6 h-6 text-[#F5A623]" />}
+                  {tr.mode === 'Road' && <Bus className="w-6 h-6 text-[#F5A623]" />}
+                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#2E0B14] text-[#F5A623]">
                     {tr.distance}
                   </span>
                 </div>
-                <h3 className={`font-display text-xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <h3 className={`font-display text-xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(tr.title)}
                 </h3>
-                <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(tr.details)}
                 </p>
               </div>
@@ -211,9 +211,9 @@ export const StayGuidePage: React.FC = () => {
           </div>
 
           {/* Distance & Travel Time Matrix */}
-          <div className="mt-10 overflow-x-auto rounded-2xl border border-[#74502F]/30 bg-[#EAE0D0]/55">
+          <div className="mt-10 overflow-x-auto rounded-2xl border border-[#2E0B14]/30 bg-[#FBF7F0]/55">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#351018] text-[#C49A52]">
+              <thead className="bg-[#2E0B14] text-[#F5A623]">
                 <tr>
                   <th className="p-4">{t({ en: 'Origin Hub', te: 'ప్రారంభ నగరం' })}</th>
                   <th className="p-4">{t({ en: 'Road Distance', te: 'రోడ్డు దూరం' })}</th>
@@ -221,13 +221,13 @@ export const StayGuidePage: React.FC = () => {
                   <th className="p-4">{t({ en: 'By Road / Bus', te: 'రోడ్డు / బస్సు' })}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#74502F]/15">
+              <tbody className="divide-y divide-[#2E0B14]/15">
                 {DISTANCE_MATRIX.map((row) => (
                   <tr key={row.city.en}>
-                    <td className={`p-4 font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.city)}</td>
-                    <td className="p-4 font-semibold text-[#521B25]">{row.roadDistance}</td>
-                    <td className={`p-4 text-[#76685A] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.railTime)}</td>
-                    <td className={`p-4 text-[#76685A] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.roadTime)}</td>
+                    <td className={`p-4 font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.city)}</td>
+                    <td className="p-4 font-semibold text-[#2E0B14]">{row.roadDistance}</td>
+                    <td className={`p-4 text-[#2E0B14/75] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.railTime)}</td>
+                    <td className={`p-4 text-[#2E0B14/75] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.roadTime)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -235,10 +235,10 @@ export const StayGuidePage: React.FC = () => {
           </div>
 
           {/* Interactive OpenStreetMap */}
-          <div id="travel-map" className="mt-12 rounded-2xl overflow-hidden border-2 border-[#C49A52]/50 shadow-xl">
-            <div className="bg-[#351018] text-[#F4EBDD] px-5 py-3 flex items-center justify-between flex-wrap gap-3">
+          <div id="travel-map" className="mt-12 rounded-2xl overflow-hidden border-2 border-[#F5A623]/50 shadow-xl">
+            <div className="bg-[#2E0B14] text-[#FBF7F0] px-5 py-3 flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center gap-2 text-sm font-semibold">
-                <MapPin className="w-4 h-4 text-[#C49A52]" />
+                <MapPin className="w-4 h-4 text-[#F5A623]" />
                 <span>{t({ en: 'Verified Ratnagiri & Annavaram Complex Map', te: 'రత్నగిరి & అన్నవరం క్షేత్ర మ్యాప్' })}</span>
               </div>
               <div className="flex items-center gap-3 text-xs">
@@ -246,7 +246,7 @@ export const StayGuidePage: React.FC = () => {
                   href="https://www.openstreetmap.org/?mlat=17.2839&mlon=82.4048#map=16/17.2839/82.4048"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#C49A52] hover:underline"
+                  className="inline-flex items-center gap-1 text-[#F5A623] hover:underline"
                 >
                   <span>OpenStreetMap</span>
                   <ExternalLink className="w-3 h-3" />
@@ -255,14 +255,14 @@ export const StayGuidePage: React.FC = () => {
                   href="https://www.google.com/maps/dir/?api=1&destination=17.2839,82.4048"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#C49A52] text-[#17100F] font-semibold hover:bg-[#D58A36] transition-colors"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#F5A623] text-[#2E0B14] font-semibold hover:bg-[#F5A623] transition-colors"
                 >
                   <span>{t({ en: 'Get Directions', te: 'దారి చూపండి' })}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
             </div>
-            <div ref={mapContainerRef} className="w-full h-[380px] sm:h-[440px] bg-[#EAE0D0]" />
+            <div ref={mapContainerRef} className="w-full h-[380px] sm:h-[440px] bg-[#FBF7F0]" />
           </div>
         </div>
       </section>

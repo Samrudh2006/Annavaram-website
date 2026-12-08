@@ -6,12 +6,12 @@
   </defs>
 
   <!-- Outer Royal Maroon & Antique Gold Seal -->
-  <circle cx="64" cy="64" r="61" fill="#351018" stroke="#C49A52" stroke-width="4" />
-  <circle cx="64" cy="64" r="53" fill="#F4EBDD" />
+  <circle cx="64" cy="64" r="61" fill="#2E0B14" stroke="#F5A623" stroke-width="4" />
+  <circle cx="64" cy="64" r="53" fill="#FBF7F0" />
 
   <g clip-path="url(#inner-seal)">
     <!-- Sacred Sunburst Rays -->
-    <g stroke="#D58A36" stroke-width="2.5" stroke-linecap="round" opacity="0.85">
+    <g stroke="#F5A623" stroke-width="2.5" stroke-linecap="round" opacity="0.85">
       <line x1="64" y1="16" x2="64" y2="25" />
       <line x1="40" y1="22" x2="45" y2="30" />
       <line x1="88" y1="22" x2="83" y2="30" />
@@ -20,19 +20,19 @@
     </g>
 
     <!-- Ratnagiri Hill Silhouette (Cleanly clipped to inner seal) -->
-    <path d="M8 84 Q36 57 64 56 Q92 57 120 84 L120 124 L8 124 Z" fill="#351018" />
+    <path d="M8 84 Q36 57 64 56 Q92 57 120 84 L120 124 L8 124 Z" fill="#2E0B14" />
 
     <!-- Chariot-Shaped Temple Gopuram -->
-    <path d="M56 30 L72 30 L76 48 L80 62 L48 62 L52 48 Z" fill="#C49A52" stroke="#351018" stroke-width="2" />
-    <polygon points="64,20 69,30 59,30" fill="#D58A36" />
-    <rect x="59" y="47" width="10" height="15" rx="2" fill="#351018" />
+    <path d="M56 30 L72 30 L76 48 L80 62 L48 62 L52 48 Z" fill="#F5A623" stroke="#2E0B14" stroke-width="2" />
+    <polygon points="64,20 69,30 59,30" fill="#F5A623" />
+    <rect x="59" y="47" width="10" height="15" rx="2" fill="#2E0B14" />
 
     <!-- Chariot Wheels -->
-    <circle cx="51" cy="64" r="5" fill="#C49A52" stroke="#351018" stroke-width="2" />
-    <circle cx="77" cy="64" r="5" fill="#C49A52" stroke="#351018" stroke-width="2" />
+    <circle cx="51" cy="64" r="5" fill="#F5A623" stroke="#2E0B14" stroke-width="2" />
+    <circle cx="77" cy="64" r="5" fill="#F5A623" stroke="#2E0B14" stroke-width="2" />
 
     <!-- Sacred Lotus Motif -->
-    <g fill="#C49A52" stroke="#351018" stroke-width="1.2">
+    <g fill="#F5A623" stroke="#2E0B14" stroke-width="1.2">
       <path d="M64 74 C69 81 69 90 64 95 C59 90 59 81 64 74 Z" />
       <path d="M51 78 C58 82 61 90 62 95 C55 93 50 86 51 78 Z" />
       <path d="M77 78 C70 82 67 90 66 95 C73 93 78 86 77 78 Z" />
@@ -42,5 +42,5 @@
   </g>
 
   <!-- Crisp Inner Gold Ring on Top -->
-  <circle cx="64" cy="64" r="53" fill="none" stroke="#C49A52" stroke-width="2.5" />
+  <circle cx="64" cy="64" r="53" fill="none" stroke="#F5A623" stroke-width="2.5" />
 </svg>

@@ -27,7 +27,7 @@ export const FestivalsPage: React.FC = () => {
       />
 
       {/* Filter & Festival Cards */}
-      <section className="py-16 sm:py-24 bg-[#F4EBDD]">
+      <section className="py-16 sm:py-24 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'SEASONAL FESTIVAL CALENDAR', te: 'ఉత్సవ క్యాలెండర్' }}
@@ -42,8 +42,8 @@ export const FestivalsPage: React.FC = () => {
                 onClick={() => setSeason(s)}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   season === s
-                    ? 'bg-[#351018] text-[#C49A52]'
-                    : 'bg-[#EAE0D0] text-[#29201B] hover:bg-[#351018]/10'
+                    ? 'bg-[#2E0B14] text-[#F5A623]'
+                    : 'bg-[#FBF7F0] text-[#2E0B14] hover:bg-[#2E0B14]/10'
                 }`}
               >
                 {s}
@@ -62,25 +62,25 @@ export const FestivalsPage: React.FC = () => {
                     className="w-full h-52 object-cover"
                   />
                   <div className="p-6 space-y-2.5">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D58A36]">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5A623]">
                       <Calendar className="w-3.5 h-3.5" />
                       {t(fest.lunarTiming)}
                     </span>
-                    <h3 className={`font-display text-2xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                       {t(fest.name)}
                     </h3>
-                    <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    <p className={`text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                       {t(fest.description)}
                     </p>
                   </div>
                 </div>
-                <div className="px-6 pb-5 pt-2 border-t border-[#74502F]/15 flex items-center justify-between text-xs">
-                  <span className="text-[#76685A]">{fest.season}</span>
+                <div className="px-6 pb-5 pt-2 border-t border-[#2E0B14]/15 flex items-center justify-between text-xs">
+                  <span className="text-[#2E0B14/75]">{fest.season}</span>
                   <a
                     href={fest.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-[#521B25] hover:text-[#D58A36]"
+                    className="inline-flex items-center gap-1 font-semibold text-[#2E0B14] hover:text-[#F5A623]"
                   >
                     <span>{t({ en: 'Official Dates', te: 'తేదీల వివరాలు' })}</span>
                     <ExternalLink className="w-3 h-3" />
@@ -93,7 +93,7 @@ export const FestivalsPage: React.FC = () => {
       </section>
 
       {/* Annual Lunar Calendar Overview (No Invented Future Dates) */}
-      <section className="py-16 bg-[#EAE0D0]/70 border-t border-[#74502F]/20">
+      <section className="py-16 bg-[#FBF7F0]/70 border-t border-[#2E0B14]/20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'LUNAR PANCHANGAM TRADITION', te: 'మాసాల వారీ ఉత్సవ పట్టిక' }}
@@ -103,21 +103,21 @@ export const FestivalsPage: React.FC = () => {
               te: 'తెలుగు పంచాంగ తిథుల ప్రకారం నిర్వహించబడతాయి; ప్రతి సంవత్సరం ఖచ్చితమైన తేదీలు అధికారిక వెబ్‌సైట్‌లో ప్రకటించబడతాయి.',
             }}
           />
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#74502F]/30 bg-[#F4EBDD]">
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#2E0B14]/30 bg-[#FBF7F0]">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#351018] text-[#C49A52]">
+              <thead className="bg-[#2E0B14] text-[#F5A623]">
                 <tr>
                   <th className="p-4">{t({ en: 'Lunar Timing', te: 'మాసం / తిథి' })}</th>
                   <th className="p-4">{t({ en: 'Festival / Utsavam', te: 'ఉత్సవం' })}</th>
                   <th className="p-4">{t({ en: 'Season', te: 'రుతువు' })}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#74502F]/15">
+              <tbody className="divide-y divide-[#2E0B14]/15">
                 {FESTIVALS_LIST.map((f) => (
                   <tr key={f.id}>
-                    <td className={`p-4 font-semibold text-[#521B25] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(f.lunarTiming)}</td>
-                    <td className={`p-4 font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(f.name)}</td>
-                    <td className="p-4 text-[#76685A]">{f.season}</td>
+                    <td className={`p-4 font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(f.lunarTiming)}</td>
+                    <td className={`p-4 font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(f.name)}</td>
+                    <td className="p-4 text-[#2E0B14/75]">{f.season}</td>
                   </tr>
                 ))}
               </tbody>
@@ -127,14 +127,14 @@ export const FestivalsPage: React.FC = () => {
       </section>
 
       {/* Video Highlights */}
-      <section className="py-16 bg-[#351018] text-[#F4EBDD]">
+      <section className="py-16 bg-[#2E0B14] text-[#FBF7F0]">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <SectionHeading
             eyebrow={{ en: 'UTSAVAM VISUALS', te: 'ఉత్సవ దృశ్యాలు' }}
             title={{ en: 'Ratnagiri Temple Film & Official Channel', te: 'రత్నగిరి ఆలయ దృశ్యమాలిక' }}
             dark
           />
-          <div className="rounded-2xl overflow-hidden border border-[#C49A52]/40 bg-[#17100F] shadow-2xl">
+          <div className="rounded-2xl overflow-hidden border border-[#F5A623]/40 bg-[#2E0B14] shadow-2xl">
             <video
               controls
               playsInline
@@ -148,7 +148,7 @@ export const FestivalsPage: React.FC = () => {
             href={OFFICIAL_PORTALS.youtubeLive}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C49A52] text-[#17100F] text-sm font-semibold"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F5A623] text-[#2E0B14] text-sm font-semibold"
           >
             <PlayCircle className="w-4 h-4" />
             <span>{t({ en: 'Watch Festival Archives on @AnnavaramDevasthanamLive', te: 'అధికారిక యూట్యూబ్‌లో ఉత్సవాలు చూడండి' })}</span>

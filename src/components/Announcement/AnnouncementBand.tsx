@@ -8,14 +8,14 @@ export const AnnouncementBand: React.FC = () => {
   const { t, lang } = useLanguage();
 
   return (
-    <section aria-label="Official Temple Notices" className="py-16 bg-[#EAE0D0]/65 border-y border-[#74502F]/25">
+    <section aria-label="Official Temple Notices" className="py-16 bg-[#FBF7F0]/65 border-y border-[#2E0B14]/25">
       {/* Scrolling Verified Ticker */}
-      <div className="bg-[#351018] text-[#F4EBDD] py-2.5 overflow-hidden border-y border-[#C49A52]/35 mb-12">
+      <div className="bg-[#2E0B14] text-[#FBF7F0] py-2.5 overflow-hidden border-y border-[#F5A623]/35 mb-12">
         <div className="animate-marquee flex items-center gap-12 whitespace-nowrap px-4">
           {[...OFFICIAL_ANNOUNCEMENTS, ...OFFICIAL_ANNOUNCEMENTS].map((item, idx) => (
             <span key={`${item.id}-${idx}`} className="inline-flex items-center gap-2.5 text-xs sm:text-sm">
-              <Megaphone className="w-3.5 h-3.5 text-[#C49A52] shrink-0" />
-              <strong className="text-[#C49A52] uppercase tracking-wider text-[11px]">
+              <Megaphone className="w-3.5 h-3.5 text-[#F5A623] shrink-0" />
+              <strong className="text-[#F5A623] uppercase tracking-wider text-[11px]">
                 {t(item.category)}:
               </strong>
               <span className={lang === 'te' ? 'font-telugu' : ''}>{t(item.title)}</span>
@@ -39,17 +39,17 @@ export const AnnouncementBand: React.FC = () => {
             <article key={notice.id} className="heritage-card p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#351018] text-[#C49A52]">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#2E0B14] text-[#F5A623]">
                     {t(notice.category)}
                   </span>
-                  <span className="text-[11px] text-[#76685A]">
+                  <span className="text-[11px] text-[#2E0B14/75]">
                     {t({ en: 'Verified:', te: 'ధృవీకరణ:' })} {notice.verifiedDate}
                   </span>
                 </div>
-                <h3 className={`font-display text-xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <h3 className={`font-display text-xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(notice.title)}
                 </h3>
-                <p className={`mt-2.5 text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <p className={`mt-2.5 text-sm text-[#2E0B14/75] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(notice.summary)}
                 </p>
               </div>
@@ -57,7 +57,7 @@ export const AnnouncementBand: React.FC = () => {
                 href={notice.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#521B25] hover:text-[#D58A36] transition-colors"
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E0B14] hover:text-[#F5A623] transition-colors"
               >
                 <span>{t({ en: 'Verify on Official Portal', te: 'అధికారిక పోర్టల్‌లో చూడండి' })}</span>
                 <ExternalLink className="w-3.5 h-3.5" />

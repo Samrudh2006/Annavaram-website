@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
   const { t, lang } = useLanguage();
 
   return (
-    <footer className="relative bg-[#351018] text-[#F4EBDD] overflow-hidden mt-16 border-t-2 border-[#C49A52]/50">
+    <footer className="relative bg-[#2E0B14] text-[#FBF7F0] overflow-hidden mt-16 border-t-2 border-[#F5A623]/50">
       <div className="gold-hairline w-full" aria-hidden="true" />
 
       {/* Subtle Hanging Bell Ornamentation */}
@@ -30,15 +30,15 @@ export const Footer: React.FC = () => {
                 className="w-14 h-14 rounded-full"
               />
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#F4EBDD] leading-tight">
+                <h2 className="font-display text-xl font-semibold text-[#FBF7F0] leading-tight">
                   {t({ en: 'Annavaram Devasthanam', te: 'అన్నవరం దేవస్థానం' })}
                 </h2>
-                <p className="text-xs text-[#C49A52] tracking-wider uppercase">
+                <p className="text-xs text-[#F5A623] tracking-wider uppercase">
                   {t({ en: 'Ratnagiri · Est. 1891', te: 'రత్నగిరి · స్థాపన 1891' })}
                 </p>
               </div>
             </div>
-            <p className={`text-sm text-[#F4EBDD]/80 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+            <p className={`text-sm text-[#FBF7F0]/80 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
               {t({
                 en: 'Sacred hilltop abode of Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam, overlooking the serene Pampa River in Andhra Pradesh.',
                 te: 'ఆంధ్రప్రదేశ్‌లోని రత్నగిరి కొండపై పంపా నది తీరాన కొలువైన శ్రీ వీర వేంకట సత్యనారాయణ స్వామి వారి దివ్య క్షేత్రం.',
@@ -48,31 +48,31 @@ export const Footer: React.FC = () => {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="font-display text-lg font-semibold text-[#C49A52] mb-4">
+            <h3 className="font-display text-lg font-semibold text-[#F5A623] mb-4">
               {t({ en: 'Explore Heritage', te: 'క్షేత్ర దర్శిని' })}
             </h3>
-            <ul className={`space-y-2.5 text-sm text-[#F4EBDD]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>
-              <li><Link to="/about" className="hover:text-[#C49A52] transition-colors">{t({ en: 'About the Temple', te: 'ఆలయ చరిత్ర & విశేషాలు' })}</Link></li>
-              <li><Link to="/darshan-sevas" className="hover:text-[#C49A52] transition-colors">{t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు' })}</Link></li>
-              <li><Link to="/festivals" className="hover:text-[#C49A52] transition-colors">{t({ en: 'Festivals & Calendar', te: 'ఉత్సవాలు & పంచాంగం' })}</Link></li>
-              <li><Link to="/stay-guide" className="hover:text-[#C49A52] transition-colors">{t({ en: 'Stay & Pilgrim Guide', te: 'వసతి & యాత్రికుల మార్గదర్శి' })}</Link></li>
-              <li><Link to="/gallery" className="hover:text-[#C49A52] transition-colors">{t({ en: 'Heritage Gallery', te: 'చిత్రమాలిక' })}</Link></li>
-              <li><Link to="/faq-contact" className="hover:text-[#C49A52] transition-colors">{t({ en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు' })}</Link></li>
+            <ul className={`space-y-2.5 text-sm text-[#FBF7F0]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <li><Link to="/about" className="hover:text-[#F5A623] transition-colors">{t({ en: 'About the Temple', te: 'ఆలయ చరిత్ర & విశేషాలు' })}</Link></li>
+              <li><Link to="/darshan-sevas" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు' })}</Link></li>
+              <li><Link to="/festivals" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Festivals & Calendar', te: 'ఉత్సవాలు & పంచాంగం' })}</Link></li>
+              <li><Link to="/stay-guide" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Stay & Pilgrim Guide', te: 'వసతి & యాత్రికుల మార్గదర్శి' })}</Link></li>
+              <li><Link to="/gallery" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Heritage Gallery', te: 'చిత్రమాలిక' })}</Link></li>
+              <li><Link to="/faq-contact" className="hover:text-[#F5A623] transition-colors">{t({ en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు' })}</Link></li>
             </ul>
           </div>
 
           {/* Column 3: Official Portals & Verified Social */}
           <div>
-            <h3 className="font-display text-lg font-semibold text-[#C49A52] mb-4">
+            <h3 className="font-display text-lg font-semibold text-[#F5A623] mb-4">
               {t({ en: 'Official Portals', te: 'అధికారిక పోర్టల్స్' })}
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#F4EBDD]/85">
+            <ul className="space-y-2.5 text-sm text-[#FBF7F0]/85">
               <li>
                 <a
                   href={OFFICIAL_PORTALS.devasthanamHome}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#C49A52] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#F5A623] transition-colors"
                 >
                   <span>annavaramdevasthanam.nic.in</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -83,7 +83,7 @@ export const Footer: React.FC = () => {
                   href={OFFICIAL_PORTALS.apTemplesBooking}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#C49A52] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#F5A623] transition-colors"
                 >
                   <span>AP Temples Booking Portal</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -94,7 +94,7 @@ export const Footer: React.FC = () => {
                   href={OFFICIAL_PORTALS.utsavTourism}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#C49A52] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#F5A623] transition-colors"
                 >
                   <span>Utsav Gov.in Reference</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -102,7 +102,7 @@ export const Footer: React.FC = () => {
               </li>
             </ul>
 
-            <h4 className="text-xs uppercase tracking-widest text-[#C49A52] mt-6 mb-2.5">
+            <h4 className="text-xs uppercase tracking-widest text-[#F5A623] mt-6 mb-2.5">
               {t({ en: 'Verified Channels', te: 'అధికారిక ఛానల్స్' })}
             </h4>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -112,9 +112,9 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 title="Verified Official YouTube: @AnnavaramDevasthanamLive"
                 aria-label="Verified Official YouTube Channel"
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#521B25] hover:bg-[#74502F] text-xs font-medium text-[#F4EBDD] border border-[#C49A52]/40 transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#2E0B14] hover:bg-[#2E0B14] text-xs font-medium text-[#FBF7F0] border border-[#F5A623]/40 transition-colors"
               >
-                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#D58A36]" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#F5A623]" aria-hidden="true">
                   <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
                 </svg>
                 <span>YouTube</span>
@@ -124,7 +124,7 @@ export const Footer: React.FC = () => {
               <span
                 title={t({ en: 'Facebook: Official handle not verified — refer to annavaramdevasthanam.nic.in', te: 'Facebook: అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
                 aria-label="Facebook (official handle not verified)"
-                className="p-2 rounded-lg bg-[#24090F] text-[#F4EBDD]/40 border border-[#C49A52]/15 cursor-not-allowed"
+                className="p-2 rounded-lg bg-[#2E0B14] text-[#FBF7F0]/40 border border-[#F5A623]/15 cursor-not-allowed"
               >
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
                   <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z" />
@@ -134,7 +134,7 @@ export const Footer: React.FC = () => {
               <span
                 title={t({ en: 'Instagram: Official handle not verified — refer to annavaramdevasthanam.nic.in', te: 'Instagram: అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
                 aria-label="Instagram (official handle not verified)"
-                className="p-2 rounded-lg bg-[#24090F] text-[#F4EBDD]/40 border border-[#C49A52]/15 cursor-not-allowed"
+                className="p-2 rounded-lg bg-[#2E0B14] text-[#FBF7F0]/40 border border-[#F5A623]/15 cursor-not-allowed"
               >
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
                   <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
@@ -144,14 +144,14 @@ export const Footer: React.FC = () => {
               <span
                 title={t({ en: 'X (Twitter): Official handle not verified — refer to annavaramdevasthanam.nic.in', te: 'X (Twitter): అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
                 aria-label="X (official handle not verified)"
-                className="p-2 rounded-lg bg-[#24090F] text-[#F4EBDD]/40 border border-[#C49A52]/15 cursor-not-allowed"
+                className="p-2 rounded-lg bg-[#2E0B14] text-[#FBF7F0]/40 border border-[#F5A623]/15 cursor-not-allowed"
               >
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
               </span>
             </div>
-            <p className="mt-2 text-[10px] text-[#F4EBDD]/55">
+            <p className="mt-2 text-[10px] text-[#FBF7F0]/55">
               {t({
                 en: 'Only YouTube is officially verified; other social links are withheld to prevent impersonation.',
                 te: 'YouTube మాత్రమే అధికారికంగా ధృవీకరించబడింది.',
@@ -161,23 +161,23 @@ export const Footer: React.FC = () => {
 
           {/* Column 4: Verified Contact Details */}
           <div>
-            <h3 className="font-display text-lg font-semibold text-[#C49A52] mb-4">
+            <h3 className="font-display text-lg font-semibold text-[#F5A623] mb-4">
               {t({ en: 'Verified Contacts', te: 'అధికారిక సంప్రదింపులు' })}
             </h3>
-            <div className="space-y-3 text-sm text-[#F4EBDD]/85">
+            <div className="space-y-3 text-sm text-[#FBF7F0]/85">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#C49A52] shrink-0 mt-1" />
+                <MapPin className="w-4 h-4 text-[#F5A623] shrink-0 mt-1" />
                 <p className={lang === 'te' ? 'font-telugu' : ''}>{t(OFFICIAL_CONTACTS.address)}</p>
               </div>
               <div className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-[#C49A52] shrink-0 mt-1" />
+                <Phone className="w-4 h-4 text-[#F5A623] shrink-0 mt-1" />
                 <div className="space-y-1 text-xs">
                   <p>
                     General:{' '}
                     {OFFICIAL_CONTACTS.primaryPhones.map((ph, idx) => (
                       <React.Fragment key={ph}>
                         {idx > 0 && ', '}
-                        <a href={`tel:+91${ph.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline-offset-2 hover:underline">
+                        <a href={`tel:+91${ph.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
                           {ph}
                         </a>
                       </React.Fragment>
@@ -185,19 +185,19 @@ export const Footer: React.FC = () => {
                   </p>
                   <p>
                     CRO (Rooms):{' '}
-                    <a href={`tel:+91${OFFICIAL_CONTACTS.croAccommodationPhone.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline-offset-2 hover:underline">
+                    <a href={`tel:+91${OFFICIAL_CONTACTS.croAccommodationPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
                       {OFFICIAL_CONTACTS.croAccommodationPhone}
                     </a>
                   </p>
                   <p>
                     PRO / Info:{' '}
-                    <a href={`tel:+91${OFFICIAL_CONTACTS.informationProPhone.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline-offset-2 hover:underline">
+                    <a href={`tel:+91${OFFICIAL_CONTACTS.informationProPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
                       {OFFICIAL_CONTACTS.informationProPhone}
                     </a>
                   </p>
                   <p>
                     Vrathams:{' '}
-                    <a href={`tel:+91${OFFICIAL_CONTACTS.vrathamsSectionPhone.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline-offset-2 hover:underline">
+                    <a href={`tel:+91${OFFICIAL_CONTACTS.vrathamsSectionPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
                       {OFFICIAL_CONTACTS.vrathamsSectionPhone}
                     </a>
                   </p>
@@ -208,9 +208,9 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Legal & Disclaimer */}
-        <div className="mt-12 pt-6 border-t border-[#C49A52]/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#F4EBDD]/70">
+        <div className="mt-12 pt-6 border-t border-[#F5A623]/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#FBF7F0]/70">
           <div className="flex items-start gap-2 max-w-2xl">
-            <ShieldCheck className="w-4 h-4 text-[#C49A52] shrink-0 mt-0.5" />
+            <ShieldCheck className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
             <p className={lang === 'te' ? 'font-telugu' : ''}>
               {t({
                 en: `Independent Digital Heritage Experience showcasing Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam. Not an official government payment portal; all bookings redirect to official portals. Information verified as of ${VERIFICATION_DATE}.`,

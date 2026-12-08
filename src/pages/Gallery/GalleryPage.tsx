@@ -49,7 +49,7 @@ export const GalleryPage: React.FC = () => {
       />
 
       {/* Masonry Photography Grid */}
-      <section className="py-16 sm:py-24 bg-[#F4EBDD]">
+      <section className="py-16 sm:py-24 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center gap-2 mb-10">
             {GALLERY_CATEGORIES.map((cat) => (
@@ -59,8 +59,8 @@ export const GalleryPage: React.FC = () => {
                 onClick={() => setCategory(cat)}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   category === cat
-                    ? 'bg-[#351018] text-[#C49A52]'
-                    : 'bg-[#EAE0D0] text-[#29201B] hover:bg-[#351018]/10'
+                    ? 'bg-[#2E0B14] text-[#F5A623]'
+                    : 'bg-[#FBF7F0] text-[#2E0B14] hover:bg-[#2E0B14]/10'
                 }`}
               >
                 {cat}
@@ -74,7 +74,7 @@ export const GalleryPage: React.FC = () => {
                 key={photo.id}
                 type="button"
                 onClick={() => setLightboxIdx(idx)}
-                className="break-inside-avoid w-full group relative rounded-2xl overflow-hidden border border-[#74502F]/30 bg-[#17100F] text-left cursor-pointer block"
+                className="break-inside-avoid w-full group relative rounded-2xl overflow-hidden border border-[#2E0B14]/30 bg-[#2E0B14] text-left cursor-pointer block"
               >
                 <img
                   src={photo.src}
@@ -82,8 +82,8 @@ export const GalleryPage: React.FC = () => {
                   loading="lazy"
                   className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105 opacity-95 group-hover:opacity-100"
                 />
-                <div className="p-4 bg-[#24090F] text-[#F4EBDD]">
-                  <span className="text-[10px] uppercase tracking-widest text-[#C49A52]">
+                <div className="p-4 bg-[#2E0B14] text-[#FBF7F0]">
+                  <span className="text-[10px] uppercase tracking-widest text-[#F5A623]">
                     {photo.category} · {photo.attribution}
                   </span>
                   <h3 className={`font-display text-lg font-semibold mt-0.5 ${lang === 'te' ? 'font-telugu' : ''}`}>
@@ -97,7 +97,7 @@ export const GalleryPage: React.FC = () => {
       </section>
 
       {/* Video Heritage Showcase */}
-      <section className="py-16 bg-[#351018] text-[#F4EBDD]">
+      <section className="py-16 bg-[#2E0B14] text-[#FBF7F0]">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <SectionHeading
             eyebrow={{ en: 'HERITAGE FILM REEL', te: 'ఆలయ దృశ్య చిత్రం' }}
@@ -116,8 +116,8 @@ export const GalleryPage: React.FC = () => {
                 onClick={() => setActiveFilmId(film.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   activeFilmId === film.id
-                    ? 'bg-[#C49A52] text-[#17100F]'
-                    : 'bg-[#521B25] text-[#F4EBDD] hover:bg-[#74502F]'
+                    ? 'bg-[#F5A623] text-[#2E0B14]'
+                    : 'bg-[#2E0B14] text-[#FBF7F0] hover:bg-[#2E0B14]'
                 } ${lang === 'te' ? 'font-telugu' : ''}`}
               >
                 <Film className="w-3.5 h-3.5" />
@@ -125,7 +125,7 @@ export const GalleryPage: React.FC = () => {
               </button>
             ))}
           </div>
-          <div className="rounded-2xl overflow-hidden border border-[#C49A52]/40 bg-[#17100F] shadow-2xl">
+          <div className="rounded-2xl overflow-hidden border border-[#F5A623]/40 bg-[#2E0B14] shadow-2xl">
             <video
               key={activeFilm.src}
               controls
@@ -140,7 +140,7 @@ export const GalleryPage: React.FC = () => {
       </section>
 
       {/* Digital Heritage Archive Manifest */}
-      <section className="py-16 bg-[#EAE0D0]/75 border-t border-[#74502F]/20">
+      <section className="py-16 bg-[#FBF7F0]/75 border-t border-[#2E0B14]/20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'PROVENANCE & LICENSING', te: 'మూల & లైసెన్స్ వివరాలు' }}
@@ -150,35 +150,35 @@ export const GalleryPage: React.FC = () => {
               te: 'ప్రతి ఛాయాచిత్రం దాని అసలైన మూలం మరియు లైసెన్స్ వివరాలతో నమోదు చేయబడింది.',
             }}
           />
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#74502F]/30 bg-[#F4EBDD]">
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#2E0B14]/30 bg-[#FBF7F0]">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#351018] text-[#C49A52]">
+              <thead className="bg-[#2E0B14] text-[#F5A623]">
                 <tr>
                   <th className="p-3.5">Asset</th>
                   <th className="p-3.5">Description</th>
                   <th className="p-3.5">License</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#74502F]/15">
+              <tbody className="divide-y divide-[#2E0B14]/15">
                 {assetManifest.map((item) => (
                   <tr key={item.filename}>
-                    <td className="p-3.5 font-mono text-xs text-[#521B25]">{item.filename}</td>
-                    <td className="p-3.5 text-[#29201B]">{item.description}</td>
-                    <td className="p-3.5 text-[#76685A]">{item.license}</td>
+                    <td className="p-3.5 font-mono text-xs text-[#2E0B14]">{item.filename}</td>
+                    <td className="p-3.5 text-[#2E0B14]">{item.description}</td>
+                    <td className="p-3.5 text-[#2E0B14/75]">{item.license}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-[#74502F]/30 bg-[#F4EBDD] p-5 space-y-2">
-            <h3 className="font-display text-lg font-semibold text-[#351018]">
+          <div className="mt-8 rounded-2xl border border-[#2E0B14]/30 bg-[#FBF7F0] p-5 space-y-2">
+            <h3 className="font-display text-lg font-semibold text-[#2E0B14]">
               {t({ en: 'Documented Asset Requirements (No Fabricated Substitutes)', te: 'కావలసిన అసలైన చిత్రాలు' })}
             </h3>
-            <ul className="space-y-1.5 text-xs text-[#76685A] list-disc pl-5">
+            <ul className="space-y-1.5 text-xs text-[#2E0B14/75] list-disc pl-5">
               {MISSING_ASSET_REQUIREMENTS.map((req) => (
                 <li key={req.asset}>
-                  <strong className="text-[#351018]">{req.asset}:</strong> {req.note} (Current fallback: <code>{req.currentFallback}</code>)
+                  <strong className="text-[#2E0B14]">{req.asset}:</strong> {req.note} (Current fallback: <code>{req.currentFallback}</code>)
                 </li>
               ))}
             </ul>

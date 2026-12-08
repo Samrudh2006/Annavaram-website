@@ -43,7 +43,7 @@ export const PilgrimQuickAccess: React.FC = () => {
   return (
     <section
       aria-label="Pilgrim Quick Access"
-      className="bg-[#EAE0D0]/90 border-b border-[#74502F]/25 py-5"
+      className="bg-[#FBF7F0]/90 border-b border-[#2E0B14]/25 py-5"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
@@ -53,11 +53,11 @@ export const PilgrimQuickAccess: React.FC = () => {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F4EBDD] hover:bg-[#351018] text-[#351018] hover:text-[#F4EBDD] border border-[#74502F]/30 hover:border-[#C49A52] text-xs font-semibold transition-all duration-200 active:scale-[0.98] ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FBF7F0] hover:bg-[#2E0B14] text-[#2E0B14] hover:text-[#FBF7F0] border border-[#2E0B14]/30 hover:border-[#F5A623] text-xs font-semibold transition-all duration-200 active:scale-[0.98] ${
                   lang === 'te' ? 'font-telugu' : ''
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 text-[#D58A36]" />
+                <Icon className="w-3.5 h-3.5 text-[#F5A623]" />
                 <span>{t(item.label)}</span>
               </Link>
             );
@@ -66,7 +66,7 @@ export const PilgrimQuickAccess: React.FC = () => {
             href={OFFICIAL_PORTALS.apTemplesBooking}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#351018] hover:bg-[#521B25] text-[#C49A52] border border-[#C49A52]/50 text-xs font-semibold transition-all duration-200 active:scale-[0.98] ${
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 text-xs font-semibold transition-all duration-200 active:scale-[0.98] ${
               lang === 'te' ? 'font-telugu' : ''
             }`}
           >

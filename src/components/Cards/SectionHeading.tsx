@@ -22,12 +22,12 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
   return (
     <div className={`${isCenter ? 'text-center mx-auto max-w-3xl' : 'text-left max-w-3xl'} space-y-3`}>
-      <p className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#C49A52]">
+      <p className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#F5A623]">
         {t(eyebrow)}
       </p>
       <h2
         className={`font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.14] ${
-          dark ? 'text-[#F4EBDD]' : 'text-[#351018]'
+          dark ? 'text-[#FBF7F0]' : 'text-[#2E0B14]'
         } ${lang === 'te' ? 'font-telugu !leading-snug' : ''}`}
       >
         {t(title)}
@@ -40,7 +40,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       {subtitle && (
         <p
           className={`text-sm sm:text-base leading-relaxed ${
-            dark ? 'text-[#F4EBDD]/80' : 'text-[#76685A]'
+            dark ? 'text-[#FBF7F0]/80' : 'text-[#2E0B14/75]'
           } ${lang === 'te' ? 'font-telugu' : ''}`}
         >
           {t(subtitle)}

@@ -27,7 +27,7 @@ export const ScrollProgress: React.FC = () => {
       className="fixed top-0 left-0 right-0 h-[2.5px] z-[65] pointer-events-none bg-transparent"
     >
       <div
-        className="h-full bg-gradient-to-r from-[#C49A52] via-[#D58A36] to-[#C49A52] transition-[width] duration-75"
+        className="h-full bg-gradient-to-r from-[#F5A623] via-[#F5A623] to-[#F5A623] transition-[width] duration-75"
         style={{ width: `${progress}%` }}
       />
     </div>
