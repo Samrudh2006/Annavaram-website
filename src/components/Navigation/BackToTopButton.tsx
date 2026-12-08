@@ -21,7 +21,7 @@ export const BackToTopButton: React.FC = () => {
       onClick={() => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}
       aria-label="Back to top"
       title="Back to top"
-      className="fixed bottom-20 left-5 z-[55] p-3 rounded-full bg-[#2E0B14]/90 hover:bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 shadow-lg backdrop-blur-md transition-transform hover:-translate-y-0.5 cursor-pointer"
+      className="fixed bottom-16 left-3 sm:bottom-20 sm:left-5 z-[55] p-3 rounded-full bg-[#2E0B14]/90 hover:bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 shadow-lg backdrop-blur-md transition-transform hover:-translate-y-0.5 cursor-pointer"
     >
       <ArrowUp className="w-4 h-4" />
     </button>

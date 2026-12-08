@@ -169,7 +169,7 @@ export const SevaMitraWidget: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-[60]">
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[60]">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -356,14 +356,14 @@ export const SevaMitraWidget: React.FC = () => {
         aria-label="Open Seva Mitra Assistant"
         className="group relative flex items-end gap-1.5 bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-none"
       >
-        <span className="mb-8 sm:mb-10 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#F5A623] group-hover:bg-[#F5A623] text-[#2E0B14] text-xs font-semibold tracking-wide shadow-[0_10px_24px_rgba(23,16,15,0.45)] border border-[#FBF7F0]/60 transition-all duration-300 group-hover:-translate-y-0.5">
+        <span className="mb-5 sm:mb-10 inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#F5A623] group-hover:bg-[#F5A623] text-[#2E0B14] text-xs font-semibold tracking-wide shadow-[0_10px_24px_rgba(23,16,15,0.45)] border border-[#FBF7F0]/60 transition-all duration-300 group-hover:-translate-y-0.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[#2E0B14] animate-pulse" />
           <span>{mitraLang === 'te' ? 'సేవా మిత్ర' : 'Seva Mitra'}</span>
         </span>
         <img
           src="/images/brand/seva-mitra-garuda-full.webp"
           alt="Seva Mitra Garuda"
-          className="h-28 sm:h-36 w-auto object-contain drop-shadow-[0_16px_28px_rgba(23,16,15,0.55)] transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1 select-none"
+          className="h-20 sm:h-36 w-auto object-contain drop-shadow-[0_16px_28px_rgba(23,16,15,0.55)] transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1 select-none"
         />
       </button>
     </div>

@@ -17,7 +17,7 @@ export const AccessibilityPanel: React.FC = () => {
   const { t } = useLanguage();
 
   return (
-    <div className="fixed bottom-5 left-5 z-[60]">
+    <div className="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-[60]">
       {open && (
         <div
           role="dialog"
@@ -99,7 +99,7 @@ export const AccessibilityPanel: React.FC = () => {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-label="Accessibility options"
-        className="p-3 rounded-full bg-[#2E0B14]/90 hover:bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 shadow-lg backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
+        className="p-2.5 sm:p-3 rounded-full bg-[#2E0B14]/90 hover:bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 shadow-lg backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
       >
         <Accessibility className="w-5 h-5" />
       </button>
