@@ -183,6 +183,15 @@ export const FAQContactPage: React.FC = () => {
                   </a>
                 </span>
               </li>
+              <li className="flex items-center gap-2.5">
+                <span className="text-[#F5A623] font-bold text-xs w-4 text-center">@</span>
+                <span>
+                  Official EO Email:{' '}
+                  <a href={`mailto:${OFFICIAL_CONTACTS.officialEmail}`} className="hover:text-[#F5A623] underline">
+                    {OFFICIAL_CONTACTS.officialEmail}
+                  </a>
+                </span>
+              </li>
             </ul>
           </div>
 

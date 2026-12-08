@@ -58,6 +58,7 @@ export const Footer: React.FC = () => {
               <li><Link to="/stay-guide" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Stay & Pilgrim Guide', te: 'వసతి & యాత్రికుల మార్గదర్శి' })}</Link></li>
               <li><Link to="/gallery" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Heritage Gallery', te: 'చిత్రమాలిక' })}</Link></li>
               <li><Link to="/faq-contact" className="hover:text-[#F5A623] transition-colors">{t({ en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు' })}</Link></li>
+              <li><Link to="/admin" className="text-[#F5A623]/90 hover:text-[#F5A623] transition-colors">{t({ en: 'Devasthanam Admin Portal (Demo)', te: 'దేవస్థానం అడ్మిన్ పోర్టల్ (డెమో)' })}</Link></li>
             </ul>
           </div>
 
@@ -199,6 +200,12 @@ export const Footer: React.FC = () => {
                     Vrathams:{' '}
                     <a href={`tel:+91${OFFICIAL_CONTACTS.vrathamsSectionPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
                       {OFFICIAL_CONTACTS.vrathamsSectionPhone}
+                    </a>
+                  </p>
+                  <p>
+                    Email:{' '}
+                    <a href={`mailto:${OFFICIAL_CONTACTS.officialEmail}`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
+                      {OFFICIAL_CONTACTS.officialEmail}
                     </a>
                   </p>
                 </div>

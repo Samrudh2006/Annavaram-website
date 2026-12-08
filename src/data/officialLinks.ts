@@ -21,6 +21,7 @@ export const OFFICIAL_CONTACTS = {
   croAccommodationPhone: '08868-239173',
   informationProPhone: '08868-239119',
   vrathamsSectionPhone: '08868-239111',
+  officialEmail: 'endow-eoanna@gov.in',
   sourceNote: {
     en: 'Verified against annavaramdevasthanam.nic.in, aptemples.ap.gov.in, and utsav.gov.in on 2026-12-08.',
     te: '2026-12-08 నాటికి అధికారిక పోర్టల్స్ (annavaramdevasthanam.nic.in, aptemples.ap.gov.in, utsav.gov.in) ద్వారా ధృవీకరించబడింది.',

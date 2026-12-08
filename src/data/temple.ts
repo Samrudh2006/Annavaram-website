@@ -35,8 +35,8 @@ export const TEMPLE_INTRO = {
   },
   paragraphs: [
     {
-      en: 'Crowning the verdant Ratnagiri Hill about 300 feet above sea level in Andhra Pradesh, Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam stands as one of South India’s most revered Vaishnavite shrines. Embraced by the gentle Pampa River at its foothills, the temple is a sanctuary of truth (Satya), devotion, and unbroken Vedic ritual.',
-      te: 'ఆంధ్రప్రదేశ్‌లో సముద్ర మట్టానికి సుమారు 300 అడుగుల ఎత్తులో ఉన్న పచ్చని రత్నగిరి కొండపై వెలసిన శ్రీ వీర వేంకట సత్యనారాయణ స్వామి వారి దేవస్థానం దక్షిణ భారతదేశంలోని అత్యంత పవిత్రమైన వైష్ణవ క్షేత్రాలలో ఒకటి. కొండ పాదాల వద్ద ప్రవహించే పవిత్ర పంపానది ఈ క్షేత్రానికి మరింత శోభను చేకూరుస్తుంది.',
+      en: 'Described in the Revakhanda of Skandapuranam and celebrated as one of Andhra Pradesh’s foremost sacred shrines, Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam crowns Ratnagiri Hill—named after Ratnakara, son of Mount Meru. Embraced by the sacred Pampa River at its foothills, the temple is a timeless sanctuary of truth (Satya), devotion, and unbroken Vedic ritual.',
+      te: 'స్కందపురాణంలోని రేవాఖండంలో కీర్తించబడిన ఈ క్షేత్రం, మేరు పర్వత పుత్రుడైన రత్నాకరుని పేరుమీదుగా వెలసిన రత్నగిరి కొండపై కొలువై ఉంది. కొండ పాదాల వద్ద ప్రవహించే పవిత్ర పంపానది ఈ క్షేత్రానికి మరింత శోభను చేకూరుస్తుంది.',
     },
     {
       en: 'Inside the sanctum sanctorum, Lord Satyanarayana Swamy manifests in the rare Trimurtyatmaka form—embodying Brahma, Vishnu, and Shiva—flanked by Goddess Anantha Lakshmi Satyavati Ammavaru and Lord Shiva. Each day, thousands of families gather atop Ratnagiri to perform the sacred Satyanarayana Swamy Vratham, seeking harmony, righteousness, and grace.',

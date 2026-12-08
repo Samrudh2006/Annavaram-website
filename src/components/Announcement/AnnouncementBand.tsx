@@ -1,18 +1,45 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ExternalLink, Megaphone } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { OFFICIAL_ANNOUNCEMENTS } from '../../data/announcements';
 import { SectionHeading } from '../Cards/SectionHeading';
 
+interface DemoNotice {
+  id: string;
+  category: string;
+  title: string;
+  summary: string;
+  date: string;
+}
+
 export const AnnouncementBand: React.FC = () => {
   const { t, lang } = useLanguage();
+
+  const allAnnouncements = useMemo(() => {
+    let custom: DemoNotice[] = [];
+    try {
+      const raw = localStorage.getItem('annavaram-demo-admin-notices');
+      custom = raw ? (JSON.parse(raw) as DemoNotice[]) : [];
+    } catch {
+      custom = [];
+    }
+    const mappedCustom = custom.map((c) => ({
+      id: c.id,
+      category: { en: `${c.category} (Demo)`, te: `${c.category} (డెమో)` },
+      title: { en: c.title, te: c.title },
+      summary: { en: c.summary, te: c.summary },
+      verifiedDate: c.date,
+      link: '/admin',
+    }));
+    return [...mappedCustom, ...OFFICIAL_ANNOUNCEMENTS];
+  }, []);
 
   return (
     <section aria-label="Official Temple Notices" className="py-16 bg-[#FBF7F0]/65 border-y border-[#2E0B14]/25">
       {/* Scrolling Verified Ticker */}
       <div className="bg-[#2E0B14] text-[#FBF7F0] py-2.5 overflow-hidden border-y border-[#F5A623]/35 mb-12">
         <div className="animate-marquee flex items-center gap-12 whitespace-nowrap px-4">
-          {[...OFFICIAL_ANNOUNCEMENTS, ...OFFICIAL_ANNOUNCEMENTS].map((item, idx) => (
+          {[...allAnnouncements, ...allAnnouncements].map((item, idx) => (
             <span key={`${item.id}-${idx}`} className="inline-flex items-center gap-2.5 text-xs sm:text-sm">
               <Megaphone className="w-3.5 h-3.5 text-[#F5A623] shrink-0" />
               <strong className="text-[#F5A623] uppercase tracking-wider text-[11px]">
@@ -35,7 +62,7 @@ export const AnnouncementBand: React.FC = () => {
         />
 
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {OFFICIAL_ANNOUNCEMENTS.map((notice) => (
+          {allAnnouncements.map((notice) => (
             <article key={notice.id} className="heritage-card p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">

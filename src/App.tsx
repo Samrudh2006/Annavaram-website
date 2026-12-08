@@ -17,6 +17,7 @@ const FestivalsPage = lazy(() => import('./pages/Festivals/FestivalsPage').then(
 const StayGuidePage = lazy(() => import('./pages/StayGuide/StayGuidePage').then((m) => ({ default: m.StayGuidePage })));
 const GalleryPage = lazy(() => import('./pages/Gallery/GalleryPage').then((m) => ({ default: m.GalleryPage })));
 const FAQContactPage = lazy(() => import('./pages/FAQContact/FAQContactPage').then((m) => ({ default: m.FAQContactPage })));
+const AdminPortalPage = lazy(() => import('./pages/Admin/AdminPortalPage').then((m) => ({ default: m.AdminPortalPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFound/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
 const ROUTE_META: Record<string, { title: string; description: string }> = {
@@ -54,6 +55,11 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
     title: 'FAQ, Helplines & Source Register | Annavaram Devasthanam',
     description:
       'Searchable pilgrim FAQ, verified Devasthanam telephone helplines, official portals, and source verification register.',
+  },
+  '/admin': {
+    title: 'Devasthanam Admin Portal (Pitch Demo) | Annavaram',
+    description:
+      'Executive Officer and Trust Board demonstration portal for managing announcements, sevas, and payment gateway readiness.',
   },
 };
 
@@ -122,6 +128,7 @@ export function App() {
                   <Route path="/stay-guide" element={<StayGuidePage />} />
                   <Route path="/gallery" element={<GalleryPage />} />
                   <Route path="/faq-contact" element={<FAQContactPage />} />
+                  <Route path="/admin" element={<AdminPortalPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
               </Suspense>
