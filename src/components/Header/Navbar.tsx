@@ -68,9 +68,9 @@ export const Navbar: React.FC = () => {
             aria-label="Annavaram Devasthanam Home"
           >
             <img
-              src="/images/brand/temple-emblem.webp"
+              src="/favicon.svg"
               alt="Annavaram Ratnagiri Temple Emblem"
-              className="w-8 h-8 sm:w-9 sm:h-9 object-contain rounded-full bg-[#F4EBDD]/95 p-0.5 border border-[#C49A52]/60 transition-transform duration-300 group-hover:scale-105"
+              className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-full transition-transform duration-300 group-hover:scale-105"
             />
             <div className="hidden sm:block leading-tight">
               <span className="block font-display text-sm font-semibold tracking-wide text-[#F4EBDD]">

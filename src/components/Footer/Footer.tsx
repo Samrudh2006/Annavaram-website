@@ -25,9 +25,9 @@ export const Footer: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <img
-                src="/images/brand/temple-emblem.webp"
+                src="/favicon.svg"
                 alt="Annavaram Temple Emblem"
-                className="w-14 h-14 rounded-full bg-[#F4EBDD] p-1 border border-[#C49A52]"
+                className="w-14 h-14 rounded-full"
               />
               <div>
                 <h2 className="font-display text-xl font-semibold text-[#F4EBDD] leading-tight">
