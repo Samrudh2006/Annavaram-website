@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar, CheckCircle2, ExternalLink, Info, Sparkles } from 'lucide-react';
+import { Calendar, Check, CheckCircle2, Copy, ExternalLink, Info, Sparkles } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
 
@@ -10,6 +10,7 @@ export const VisitPlanner: React.FC = () => {
   const [seva, setSeva] = useState<'none' | 'vratham' | 'kalyanam' | 'suprabhata'>('vratham');
   const [origin, setOrigin] = useState<'kakinada' | 'rajahmundry' | 'vizag'>('rajahmundry');
   const [stayNeeded, setStayNeeded] = useState<'day' | 'stay'>('day');
+  const [copied, setCopied] = useState(false);
 
   const darshanMap = {
     sarva: {
@@ -202,15 +203,37 @@ export const VisitPlanner: React.FC = () => {
             </span>
           </div>
 
-          <a
-            href={OFFICIAL_PORTALS.apTemplesBooking}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C49A52] hover:bg-[#D58A36] text-[#17100F] text-xs font-semibold transition-colors"
-          >
-            <span>{t({ en: 'Confirm & Book on Official Portal', te: 'అధికారిక పోర్టల్‌లో బుక్ చేయండి' })}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+          <div className="flex flex-col sm:flex-row gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                const summary = [
+                  `Annavaram Devasthanam Visit Plan${visitDate ? ` (${visitDate})` : ''}`,
+                  `• Darshan: ${darshanMap[darshan].label.en} (${darshanMap[darshan].timing.en})`,
+                  `• Seva: ${sevaMap[seva].label.en} — ${sevaMap[seva].note.en}`,
+                  `• Travel: ${originMap[origin].en}`,
+                  `• Stay: ${stayNeeded === 'stay' ? `Overnight (CRO: ${OFFICIAL_CONTACTS.croAccommodationPhone})` : 'Day Pilgrimage (Note 12:00–12:30 PM midday break)'}`,
+                  `• Official Booking: ${OFFICIAL_PORTALS.apTemplesBooking}`,
+                ].join('\n');
+                navigator.clipboard?.writeText(summary);
+                setCopied(true);
+                window.setTimeout(() => setCopied(false), 2400);
+              }}
+              className="sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#521B25] hover:bg-[#74502F] text-[#F4EBDD] border border-[#C49A52]/40 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5 text-[#C49A52]" /> : <Copy className="w-3.5 h-3.5 text-[#C49A52]" />}
+              <span>{copied ? t({ en: 'Copied for WhatsApp!', te: 'కాపీ చేయబడింది!' }) : t({ en: 'Copy Itinerary', te: 'ప్రణాళిక కాపీ చేయండి' })}</span>
+            </button>
+            <a
+              href={OFFICIAL_PORTALS.apTemplesBooking}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C49A52] hover:bg-[#D58A36] text-[#17100F] text-xs font-semibold transition-colors"
+            >
+              <span>{t({ en: 'Confirm & Book on Official Portal', te: 'అధికారిక పోర్టల్‌లో బుక్ చేయండి' })}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </div>
     </div>

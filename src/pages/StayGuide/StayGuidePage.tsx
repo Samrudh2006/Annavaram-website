@@ -124,12 +124,12 @@ export const StayGuidePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Dress Code & Etiquette */}
+      {/* Dress Code & Etiquette + Ghat Road vs Stone Steps */}
       <section className="py-16 bg-[#EAE0D0]/70 border-y border-[#74502F]/20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
           <SectionHeading
-            eyebrow={{ en: 'SACRED ETIQUETTE', te: 'ఆలయ నియమావళి' }}
-            title={{ en: 'Dress Code & Pilgrim Guidelines', te: 'వస్త్రధారణ & భక్తులకు సూచనలు' }}
+            eyebrow={{ en: 'SACRED ETIQUETTE & ASCENT', te: 'ఆలయ నియమావళి & కొండపైకి మార్గాలు' }}
+            title={{ en: 'Dress Code, Etiquette & Hilltop Ascent', te: 'వస్త్రధారణ & ఘాట్ రోడ్ / మెట్ల మార్గ వివరాలు' }}
           />
           <div className="heritage-card bg-[#F4EBDD] p-6 sm:p-8 space-y-4">
             <div className="flex items-start gap-3">
@@ -145,6 +145,38 @@ export const StayGuidePage: React.FC = () => {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Ghat Road vs Stone Steps */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="heritage-card bg-[#F4EBDD] p-6 space-y-2">
+              <span className="text-[11px] uppercase tracking-widest font-semibold text-[#D58A36]">
+                {t({ en: 'Recommended for Elders & Families', te: 'వృద్ధులు & కుటుంబాలకు అనుకూలం' })}
+              </span>
+              <h3 className={`font-display text-2xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                {t({ en: 'Ghat Road (Motorable Ascent)', te: 'ఘాట్ రోడ్ మార్గం (వాహన ప్రవేశం)' })}
+              </h3>
+              <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                {t({
+                  en: 'Direct paved ghat road ascending Ratnagiri Hill (~300 ft) for cars, autos, and local shuttle buses connecting Annavaram town and Railway Station (ANV) to the hilltop precinct.',
+                  te: 'రత్నగిరి కొండపైకి కార్లు, ఆటోలు మరియు బస్సుల ద్వారా నేరుగా చేరుకునే సులభమైన ఘాట్ రోడ్ మార్గం.',
+                })}
+              </p>
+            </div>
+            <div className="heritage-card bg-[#F4EBDD] p-6 space-y-2">
+              <span className="text-[11px] uppercase tracking-widest font-semibold text-[#D58A36]">
+                {t({ en: 'Traditional Pilgrim Path', te: 'సంప్రదాయ కాలినడక మార్గం' })}
+              </span>
+              <h3 className={`font-display text-2xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                {t({ en: 'Ratnagiri Stone Steps', te: 'రత్నగిరి మెట్ల మార్గం' })}
+              </h3>
+              <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                {t({
+                  en: 'Scenic shaded footpath of carved stone steps climbing the forested slope of Ratnagiri Hill, preferred by devotees walking up as a devotional vow.',
+                  te: 'రత్నగిరి కొండ వాలు గుండా ప్రకృతి సోయగాల మధ్య ఆలయానికి చేరుకునే సంప్రదాయ మెట్ల మార్గం.',
+                })}
+              </p>
+            </div>
           </div>
         </div>
       </section>

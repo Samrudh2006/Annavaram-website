@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
+import { SundialExplainer } from '../../components/Cards/SundialExplainer';
 import { DAILY_TEMPLE_SCHEDULE, DARSHAN_OPTIONS } from '../../data/darshan';
 import { SEVAS_LIST, type SevaItem } from '../../data/sevas';
 import { ARCHITECTURE_FEATURES } from '../../data/temple';
@@ -237,6 +238,7 @@ export const DarshanSevasPage: React.FC = () => {
                 <p className={`mt-2 text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(sundial.description)}
                 </p>
+                <SundialExplainer />
               </div>
               <img
                 src={sundial.image}

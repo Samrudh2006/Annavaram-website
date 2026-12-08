@@ -7,6 +7,7 @@ import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { AnnouncementBand } from '../../components/Announcement/AnnouncementBand';
 import { FAQ_LIST } from '../../data/faq';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
+import { SOURCE_REGISTER } from '../../data/sourceRegister';
 
 export const FAQContactPage: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -220,6 +221,50 @@ export const FAQContactPage: React.FC = () => {
       </section>
 
       <AnnouncementBand />
+
+      {/* Source Transparency Register */}
+      <section className="py-16 bg-[#F4EBDD] border-t border-[#74502F]/20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={{ en: 'SOURCE TRANSPARENCY', te: 'సమాచార ప్రామాణికత' }}
+            title={{ en: 'Factual Verification Register', te: 'అధికారిక మూల & ధృవీకరణ పట్టిక' }}
+            subtitle={{
+              en: 'Every key timing, rate, and historical record is tracked with its verification date and whether it is confirmed or flagged for portal check.',
+              te: 'ప్రతి ముఖ్య సమయం, రుసుము మరియు చారిత్రక అంశం దాని ధృవీకరణ తేదీ మరియు మూలంతో నమోదు చేయబడింది.',
+            }}
+          />
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#74502F]/30 bg-[#EAE0D0]/45">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead className="bg-[#351018] text-[#C49A52]">
+                <tr>
+                  <th className="p-3.5">{t({ en: 'Verified Fact', te: 'అంశం' })}</th>
+                  <th className="p-3.5">{t({ en: 'Status', te: 'స్థితి' })}</th>
+                  <th className="p-3.5">{t({ en: 'Source', te: 'మూలం' })}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#74502F]/15">
+                {SOURCE_REGISTER.map((rec) => (
+                  <tr key={rec.id}>
+                    <td className={`p-3.5 text-[#29201B] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(rec.fact)}</td>
+                    <td className="p-3.5 font-semibold text-[#521B25] whitespace-nowrap">{rec.status}</td>
+                    <td className="p-3.5">
+                      <a
+                        href={rec.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#351018] hover:text-[#D58A36] underline"
+                      >
+                        <span>Official ({rec.verifiedDate})</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </main>
   );
 };

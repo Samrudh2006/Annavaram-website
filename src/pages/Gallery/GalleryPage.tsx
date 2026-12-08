@@ -5,6 +5,7 @@ import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { LightboxModal } from '../../components/Gallery/LightboxModal';
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from '../../data/gallery';
+import { MISSING_ASSET_REQUIREMENTS } from '../../data/sourceRegister';
 import assetManifest from '../../data/assetManifest.json';
 
 const HERITAGE_FILMS = [
@@ -168,6 +169,19 @@ export const GalleryPage: React.FC = () => {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-[#74502F]/30 bg-[#F4EBDD] p-5 space-y-2">
+            <h3 className="font-display text-lg font-semibold text-[#351018]">
+              {t({ en: 'Documented Asset Requirements (No Fabricated Substitutes)', te: 'కావలసిన అసలైన చిత్రాలు' })}
+            </h3>
+            <ul className="space-y-1.5 text-xs text-[#76685A] list-disc pl-5">
+              {MISSING_ASSET_REQUIREMENTS.map((req) => (
+                <li key={req.asset}>
+                  <strong className="text-[#351018]">{req.asset}:</strong> {req.note} (Current fallback: <code>{req.currentFallback}</code>)
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

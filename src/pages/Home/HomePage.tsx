@@ -721,6 +721,12 @@ export const HomePage: React.FC = () => {
           <p className="font-telugu text-xl sm:text-2xl text-[#C49A52]">
             సత్యం వద · ధర్మం చర · శ్రీ సత్యనారాయణాయ నమః
           </p>
+          <p className="text-xs sm:text-sm italic text-[#F4EBDD]/75 max-w-xl mx-auto">
+            {t({
+              en: '“Satyam Vada · Dharmam Chara” — Speak the Truth, Walk in Dharma. Salutations to Lord Sri Veera Venkata Satyanarayana Swamy of Ratnagiri.',
+              te: '“సత్యం వద · ధర్మం చర” — సత్యాన్ని పలకండి, ధర్మాన్ని ఆచరించండి. రత్నగిరి నివాసుడైన శ్రీ సత్యనారాయణ స్వామికి నమస్కారములు.',
+            })}
+          </p>
           <h2 className={`font-display text-3xl sm:text-5xl font-semibold ${lang === 'te' ? 'font-telugu' : ''}`}>
             {t({
               en: 'Begin Your Sacred Journey to Ratnagiri',
