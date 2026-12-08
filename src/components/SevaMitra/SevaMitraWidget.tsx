@@ -337,7 +337,7 @@ export const SevaMitraWidget: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Floating Circular Button */}
+      {/* Natural Free-Standing Mascot Trigger (No Box Container) */}
       <button
         type="button"
         onClick={() => {
@@ -345,16 +345,17 @@ export const SevaMitraWidget: React.FC = () => {
           setMinimized(false);
         }}
         aria-label="Open Seva Mitra Assistant"
-        className="group flex items-center gap-2.5 p-1.5 pr-4 rounded-full bg-[#351018] hover:bg-[#521B25] text-[#F4EBDD] border-2 border-[#C49A52] shadow-[0_12px_30px_rgba(23,16,15,0.45)] transition-transform hover:scale-105 cursor-pointer"
+        className="group relative flex items-end gap-1.5 bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-none"
       >
-        <img
-          src="/images/brand/seva-mitra-garuda.webp"
-          alt="Seva Mitra"
-          className="w-11 h-11 rounded-full bg-[#F4EBDD] p-0.5 object-contain"
-        />
-        <span className="text-xs font-semibold tracking-wide text-[#F4EBDD] hidden sm:inline">
-          Seva Mitra
+        <span className="mb-4 sm:mb-5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#C49A52] group-hover:bg-[#D58A36] text-[#17100F] text-xs font-semibold tracking-wide shadow-[0_8px_22px_rgba(23,16,15,0.35)] border border-[#F4EBDD]/70 transition-all duration-300 group-hover:-translate-y-0.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#351018] animate-pulse" />
+          <span>{mitraLang === 'te' ? 'సేవా మిత్ర' : 'Seva Mitra'}</span>
         </span>
+        <img
+          src="/images/brand/seva-mitra-garuda-full.webp"
+          alt="Seva Mitra Garuda"
+          className="h-20 sm:h-24 w-auto object-contain drop-shadow-[0_12px_22px_rgba(23,16,15,0.45)] transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1 select-none"
+        />
       </button>
     </div>
   );

@@ -172,3 +172,30 @@ body {
   font-family: var(--font-body);
   z-index: 1;
 }
+
+/* Swiper Ratnagiri Royal Heritage Theme Overrides */
+:root {
+  --swiper-theme-color: #C49A52;
+  --swiper-navigation-color: #351018;
+  --swiper-navigation-size: 18px;
+  --swiper-pagination-color: #351018;
+  --swiper-pagination-bullet-inactive-color: #74502F;
+  --swiper-pagination-bullet-inactive-opacity: 0.4;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 9999px;
+  background-color: rgba(244, 235, 221, 0.94);
+  border: 1px solid rgba(196, 154, 82, 0.65);
+  box-shadow: 0 8px 20px rgba(23, 16, 15, 0.18);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+  background-color: #C49A52;
+  transform: scale(1.06);
+}
