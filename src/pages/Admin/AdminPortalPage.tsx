@@ -81,7 +81,7 @@ export const AdminPortalPage: React.FC = () => {
           te: 'ఆలయ అధికారులు ప్రకటనలు, దర్శన వేళలు మరియు అధికారిక చెల్లింపు గేట్‌వేలను ఎలా నిర్వహించవచ్చో చూపే డెమో పోర్టల్.',
         }}
         breadcrumb={{ en: 'Admin Portal (Demo)', te: 'అడ్మిన్ పోర్టల్' }}
-        image="/images/temple/complex-view.webp"
+        image="/images/official/darshan2.webp"
       />
 
       <section className="py-16 bg-[#FBF7F0]">

@@ -25,11 +25,15 @@ export const PageHero: React.FC<PageHeroProps> = ({
       <img
         src={image}
         alt={t(title)}
-        className="absolute inset-0 w-full h-full object-cover opacity-40 scale-105"
+        className="absolute inset-0 w-full h-full object-cover object-center opacity-70 brightness-105 scale-105"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#2E0B14]/85 via-[#2E0B14]/75 to-[#2E0B14]"
+        className="absolute inset-0 bg-gradient-to-r from-[#2E0B14]/92 via-[#2E0B14]/60 to-[#2E0B14]/25"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-[#2E0B14]/85 via-transparent to-[#2E0B14]/45"
       />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}

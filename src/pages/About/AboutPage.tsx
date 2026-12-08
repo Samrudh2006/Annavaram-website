@@ -74,7 +74,7 @@ export const AboutPage: React.FC = () => {
           te: '1891 నాటి ఆవిర్భావ గాథ, త్రిమూర్త్యాత్మక గర్భాలయం, రథాకృతి నిర్మాణం మరియు రత్నగిరి వైభవం.',
         }}
         breadcrumb={{ en: 'About the Temple', te: 'ఆలయ విశేషాలు' }}
-        image="/images/temple/temple-panorama.webp"
+        image="/images/official/history.webp"
       />
 
       {/* Quick Jump Table of Contents */}

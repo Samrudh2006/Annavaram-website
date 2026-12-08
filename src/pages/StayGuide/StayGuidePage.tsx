@@ -68,7 +68,7 @@ export const StayGuidePage: React.FC = () => {
           te: 'రత్నగిరి కొండపై దేవస్థానం వసతి గృహాలు, CRO వివరాలు, వస్త్రధారణ మరియు ఇంటరాక్టివ్ మ్యాప్.',
         }}
         breadcrumb={{ en: 'Stay & Guide', te: 'వసతి & మార్గదర్శి' }}
-        image="/images/temple/temple-steps.webp"
+        image="/images/official/accomdation.webp"
       />
 
       {/* Interactive Visit Planner */}

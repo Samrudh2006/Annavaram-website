@@ -39,7 +39,7 @@ export const FAQContactPage: React.FC = () => {
           te: 'దర్శనం, వ్రతాలు, వసతి మరియు ప్రయాణంపై ధృవీకరించబడిన సమాధానాలు మరియు అధికారిక ఫోన్ నంబర్లు.',
         }}
         breadcrumb={{ en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు' }}
-        image="/images/temple/temple-garden.webp"
+        image="/images/temple/pampa-dam-view.webp"
       />
 
       {/* Searchable FAQ */}

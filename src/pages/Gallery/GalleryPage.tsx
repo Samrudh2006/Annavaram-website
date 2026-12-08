@@ -47,7 +47,7 @@ export const GalleryPage: React.FC = () => {
           te: 'శ్రీ సత్యనారాయణ స్వామి వారి ఆలయం, రత్నగిరి కొండ, పంపానది మరియు చారిత్రక కట్టడాల అసలైన ఛాయాచిత్రాలు.',
         }}
         breadcrumb={{ en: 'Gallery', te: 'చిత్రమాలిక' }}
-        image="/images/temple/east-gopuram-02.webp"
+        image="/images/temple/temple-panorama.webp"
       />
 
       {/* Masonry Photography Grid */}
