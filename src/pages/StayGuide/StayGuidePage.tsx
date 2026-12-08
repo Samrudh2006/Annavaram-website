@@ -3,6 +3,7 @@ import L from 'leaflet';
 import { ExternalLink, Hotel, MapPin, Phone, Plane, ShieldCheck, Train, Bus } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
+import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import {
   DISTANCE_MATRIX,
@@ -321,6 +322,15 @@ export const StayGuidePage: React.FC = () => {
             eyebrow={{ en: 'TRAVEL & LOCATION', te: 'రవాణా & మ్యాప్' }}
             title={{ en: 'How to Reach Annavaram', te: 'అన్నవరం చేరుకునే మార్గాలు' }}
           />
+
+          <div className="mx-auto mt-10 max-w-3xl">
+            <IllustrativeVideo
+              src="/media/hill-path-illustrative.mp4"
+              poster="/images/media/hill-path-illustrative.webp"
+              alt="Illustration of a thatched shelter and stone steps on a hill path"
+              caption="AI-made illustration of a hill path with steps. Not an official photo."
+            />
+          </div>
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
             {TRAVEL_CONNECTIVITY.map((tr) => (

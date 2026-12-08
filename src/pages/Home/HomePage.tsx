@@ -1,3 +1,4 @@
+import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -695,6 +696,14 @@ export const HomePage: React.FC = () => {
               <span>{t({ en: 'Official Website', te: 'అధికారిక వెబ్‌సైట్' })}</span>
               <ExternalLink className="w-4 h-4 text-[#F5A623]" />
             </a>
+          </div>
+          <div className="mx-auto max-w-3xl pt-8">
+            <IllustrativeVideo
+              src="/media/lamps-illustrative.mp4"
+              poster="/images/media/lamps-illustrative.webp"
+              alt="Illustration of brass oil lamps and marigold garlands along a carved stone temple wall"
+              caption="AI-made illustration of lamps and flowers at a temple wall. Not a photo of this temple."
+            />
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Calendar, ExternalLink, PlayCircle } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
+import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { FESTIVALS_LIST } from '../../data/festivals';
 import { OFFICIAL_FESTIVAL_CALENDAR_13 } from '../../data/devasthanamServices';
@@ -135,6 +136,22 @@ export const FestivalsPage: React.FC = () => {
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* Teppotsavam illustration */}
+      <section className="py-16 bg-[#FBF7F0]">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6">
+          <SectionHeading
+            eyebrow={{ en: 'KARTIKA MASAM', te: 'కార్తీక మాసం' }}
+            title={{ en: 'Pampa Teppotsavam, Illustrated', te: 'పంపా తెప్పోత్సవం (చిత్రణ)' }}
+          />
+          <IllustrativeVideo
+            src="/media/teppotsavam-illustrative.mp4"
+            poster="/images/media/teppotsavam-illustrative.webp"
+            alt="Illustration of a lit swan-shaped float on the Pampa reservoir at night"
+            caption="AI-made illustration of a lit float on the water. Not an official photo of the event."
+          />
         </div>
       </section>
 
