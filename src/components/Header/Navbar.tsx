@@ -85,11 +85,15 @@ export const Navbar: React.FC = () => {
               alt="Annavaram Ratnagiri Temple Emblem"
               className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-full transition-transform duration-300 group-hover:scale-105"
             />
-            <div className="block leading-tight min-w-0">
-              <span className="block font-display text-[13px] sm:text-sm font-semibold tracking-wide text-[#2E0B14]">
+            <div className="block sm:hidden min-w-0 font-display font-semibold text-[#2E0B14] text-[10px] leading-[1.15] tracking-normal">
+              <span className="block whitespace-nowrap">{t({ en: 'Sri Veera Venkata', te: 'శ్రీ వీర వేంకట' })}</span>
+              <span className="block whitespace-nowrap">{t({ en: 'Satyanarayana Swamy', te: 'సత్యనారాయణ స్వామి' })}</span>
+            </div>
+            <div className="hidden sm:block leading-tight min-w-0">
+              <span className="block font-display text-sm font-semibold tracking-wide text-[#2E0B14]">
                 {t({ en: 'Annavaram', te: 'అన్నవరం' })}
               </span>
-              <span className="block text-[7.5px] sm:text-[9px] uppercase tracking-[0.12em] sm:tracking-[0.18em] whitespace-nowrap text-[#2E0B14]/75 font-semibold">
+              <span className="block text-[9px] uppercase tracking-[0.18em] whitespace-nowrap text-[#2E0B14]/75 font-semibold">
                 {t({ en: 'Ratnagiri Heritage', te: 'రత్నగిరి క్షేత్రం' })}
               </span>
             </div>
