@@ -24,9 +24,9 @@ export const PilgrimQuickAccess: React.FC = () => {
       label: { en: 'Prasadam & Sundial', te: 'ప్రసాదం & నీడ గడియారం' },
     },
     {
-      to: '/stay-guide',
+      to: '/stay-guide#visit-planner',
       icon: Hotel,
-      label: { en: 'Accommodation & CRO', te: 'వసతి & CRO' },
+      label: { en: 'Visit Planner & Stay', te: 'యాత్రా ప్రణాళిక & వసతి' },
     },
     {
       to: '/stay-guide#travel-map',

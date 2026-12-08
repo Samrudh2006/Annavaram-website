@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Minus, Send, ShieldAlert, X } from 'lucide-react';
+import { ExternalLink, Minus, RotateCcw, Send, ShieldAlert, X } from 'lucide-react';
 import { FAQ_LIST } from '../../data/faq';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
 
@@ -196,6 +196,15 @@ export const SevaMitraWidget: React.FC = () => {
                 </div>
               </div>
               <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setMessages([{ id: `greet-${Date.now()}`, sender: 'mitra', text: GREETINGS[mitraLang] }])}
+                  aria-label="Reset conversation"
+                  title="Reset conversation"
+                  className="p-1.5 rounded-full hover:bg-[#521B25] text-[#C49A52] cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
                 <button
                   type="button"
                   onClick={() => setMinimized((m) => !m)}

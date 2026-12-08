@@ -9,6 +9,7 @@ import { FESTIVALS_LIST } from '../../data/festivals';
 import { FAQ_LIST } from '../../data/faq';
 import { GUEST_HOUSES, TRAVEL_CONNECTIVITY } from '../../data/stayGuide';
 import { ARCHITECTURE_FEATURES } from '../../data/temple';
+import { OFFICIAL_ANNOUNCEMENTS } from '../../data/announcements';
 
 interface SearchEntry {
   id: string;
@@ -91,6 +92,15 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
         category: { en: 'FAQ', te: 'సందేహం' },
         title: q.question,
         snippet: q.answer,
+        route: '/faq-contact',
+      })
+    );
+    OFFICIAL_ANNOUNCEMENTS.forEach((ann) =>
+      entries.push({
+        id: `ann-${ann.id}`,
+        category: { en: 'Notice', te: 'ప్రకటన' },
+        title: ann.title,
+        snippet: ann.summary,
         route: '/faq-contact',
       })
     );

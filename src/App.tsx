@@ -5,6 +5,7 @@ import { AccessibilityProvider } from './context/AccessibilityContext';
 import { Navbar } from './components/Header/Navbar';
 import { ScrollProgress } from './components/Navigation/ScrollProgress';
 import { BackToTopButton } from './components/Navigation/BackToTopButton';
+import { ErrorBoundary } from './components/Navigation/ErrorBoundary';
 import { Footer } from './components/Footer/Footer';
 import { SevaMitraWidget } from './components/SevaMitra/SevaMitraWidget';
 import { AccessibilityPanel } from './components/Accessibility/AccessibilityPanel';
@@ -60,16 +61,18 @@ export function App() {
           </a>
           <Navbar />
           <div id="main-content">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/darshan-sevas" element={<DarshanSevasPage />} />
-              <Route path="/festivals" element={<FestivalsPage />} />
-              <Route path="/stay-guide" element={<StayGuidePage />} />
-              <Route path="/gallery" element={<GalleryPage />} />
-              <Route path="/faq-contact" element={<FAQContactPage />} />
-              <Route path="*" element={<HomePage />} />
-            </Routes>
+            <ErrorBoundary>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/darshan-sevas" element={<DarshanSevasPage />} />
+                <Route path="/festivals" element={<FestivalsPage />} />
+                <Route path="/stay-guide" element={<StayGuidePage />} />
+                <Route path="/gallery" element={<GalleryPage />} />
+                <Route path="/faq-contact" element={<FAQContactPage />} />
+                <Route path="*" element={<HomePage />} />
+              </Routes>
+            </ErrorBoundary>
           </div>
           <Footer />
           <BackToTopButton />

@@ -12,6 +12,7 @@ import {
   VERIFIED_MAP_MARKERS,
 } from '../../data/stayGuide';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
+import { VisitPlanner } from '../../components/Navigation/VisitPlanner';
 
 export const StayGuidePage: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -68,6 +69,13 @@ export const StayGuidePage: React.FC = () => {
         breadcrumb={{ en: 'Stay & Guide', te: 'వసతి & మార్గదర్శి' }}
         image="/images/temple/temple-steps.webp"
       />
+
+      {/* Interactive Visit Planner */}
+      <section className="py-14 bg-[#F4EBDD]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <VisitPlanner />
+        </div>
+      </section>
 
       {/* Accommodation */}
       <section className="py-16 sm:py-24 bg-[#F4EBDD]">
