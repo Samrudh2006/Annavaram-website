@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# Annavaram Devasthanam (unofficial fan-made site)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A visitor guide for Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam on Ratnagiri Hill, Annavaram, Andhra Pradesh.
 
-Currently, two official plugins are available:
+**This is an unofficial, fan-made website. It is not run by the Devasthanam.** Always confirm darshan timings, seva rates and festival dates on the official site: https://www.annavaramdevasthanam.nic.in/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Nothing here takes payments. Donations and seva bookings happen only on the official portal.
 
-## React Compiler
+## What is in it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Home, About, Darshan & Sevas, Festivals, Stay & Guide, Gallery, FAQ & Contact, a demo admin page, and a 404 page. The site works in English and Telugu. There is also a small helper chat (Seva Mitra) that answers from a built-in list of verified information.
 
-## Expanding the Oxlint configuration
+## Run it
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+You need Node 20 or newer.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm ci
+npm run dev        # local dev server
+npm run build      # type-check and production build into dist/
+npm run preview    # serve the build locally
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Built with React, TypeScript, Vite, Tailwind CSS, framer-motion, GSAP, Leaflet and Swiper.
+
+## Deploy
+
+A GitHub Actions workflow (`.github/workflows/pages.yml`) builds the site and publishes it to GitHub Pages on every push to `main`. It sets `VITE_BASE=/Annavaram-website/` so assets and routes work under the project path, and copies `index.html` to `404.html` so deep links open.
+
+The Seva Mitra live-AI function in `functions/api/` needs Cloudflare Pages Functions. On GitHub Pages it is not available, and the chat falls back to its built-in answers.
+
+## Data and credits
+
+Rates, timings and festival dates were copied from the official site on 8 December 2026 and have not been re-checked against it yet. Treat them as a snapshot, not as current information. Photos and tariff details come from the official Devasthanam website and other public sources, and their reuse rights are not confirmed. Credits will be added before any public launch.
