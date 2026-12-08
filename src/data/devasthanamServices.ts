@@ -1,4 +1,3 @@
-import type { BilingualText } from '../context/LanguageContext';
 import { OFFICIAL_PORTALS, VERIFICATION_DATE } from './officialLinks';
 
 export const ANNADANAM_INFO = {
