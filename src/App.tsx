@@ -4,6 +4,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { AccessibilityProvider } from './context/AccessibilityContext';
 import { Navbar } from './components/Header/Navbar';
 import { ScrollProgress } from './components/Navigation/ScrollProgress';
+import { BackToTopButton } from './components/Navigation/BackToTopButton';
 import { Footer } from './components/Footer/Footer';
 import { SevaMitraWidget } from './components/SevaMitra/SevaMitraWidget';
 import { AccessibilityPanel } from './components/Accessibility/AccessibilityPanel';
@@ -71,6 +72,7 @@ export function App() {
             </Routes>
           </div>
           <Footer />
+          <BackToTopButton />
           <AccessibilityPanel />
           <SevaMitraWidget />
         </BrowserRouter>

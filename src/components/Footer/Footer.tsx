@@ -140,10 +140,35 @@ export const Footer: React.FC = () => {
               <div className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-[#C49A52] shrink-0 mt-1" />
                 <div className="space-y-1 text-xs">
-                  <p>General: {OFFICIAL_CONTACTS.primaryPhones.join(', ')}</p>
-                  <p>CRO (Rooms): {OFFICIAL_CONTACTS.croAccommodationPhone}</p>
-                  <p>PRO / Info: {OFFICIAL_CONTACTS.informationProPhone}</p>
-                  <p>Vrathams: {OFFICIAL_CONTACTS.vrathamsSectionPhone}</p>
+                  <p>
+                    General:{' '}
+                    {OFFICIAL_CONTACTS.primaryPhones.map((ph, idx) => (
+                      <React.Fragment key={ph}>
+                        {idx > 0 && ', '}
+                        <a href={`tel:+91${ph.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline-offset-2 hover:underline">
+                          {ph}
+                        </a>
+                      </React.Fragment>
+                    ))}
+                  </p>
+                  <p>
+                    CRO (Rooms):{' '}
+                    <a href={`tel:+91${OFFICIAL_CONTACTS.croAccommodationPhone.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline-offset-2 hover:underline">
+                      {OFFICIAL_CONTACTS.croAccommodationPhone}
+                    </a>
+                  </p>
+                  <p>
+                    PRO / Info:{' '}
+                    <a href={`tel:+91${OFFICIAL_CONTACTS.informationProPhone.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline-offset-2 hover:underline">
+                      {OFFICIAL_CONTACTS.informationProPhone}
+                    </a>
+                  </p>
+                  <p>
+                    Vrathams:{' '}
+                    <a href={`tel:+91${OFFICIAL_CONTACTS.vrathamsSectionPhone.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline-offset-2 hover:underline">
+                      {OFFICIAL_CONTACTS.vrathamsSectionPhone}
+                    </a>
+                  </p>
                 </div>
               </div>
             </div>

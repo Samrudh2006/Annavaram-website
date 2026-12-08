@@ -130,21 +130,46 @@ export const FAQContactPage: React.FC = () => {
               {t({ en: 'Devasthanam Helplines', te: 'దేవస్థానం ఫోన్ నంబర్లు' })}
             </h3>
             <ul className="space-y-2.5 text-sm">
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#C49A52]" />
-                <span>General Enquiry: {OFFICIAL_CONTACTS.primaryPhones.join(', ')}</span>
+              <li className="flex items-center gap-2.5 flex-wrap">
+                <Phone className="w-4 h-4 text-[#C49A52] shrink-0" />
+                <span>
+                  General Enquiry:{' '}
+                  {OFFICIAL_CONTACTS.primaryPhones.map((ph, idx) => (
+                    <React.Fragment key={ph}>
+                      {idx > 0 && ', '}
+                      <a href={`tel:+91${ph.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline">
+                        {ph}
+                      </a>
+                    </React.Fragment>
+                  ))}
+                </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#C49A52]" />
-                <span>CRO (Accommodation): {OFFICIAL_CONTACTS.croAccommodationPhone}</span>
+                <Phone className="w-4 h-4 text-[#C49A52] shrink-0" />
+                <span>
+                  CRO (Accommodation):{' '}
+                  <a href={`tel:+91${OFFICIAL_CONTACTS.croAccommodationPhone.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline">
+                    {OFFICIAL_CONTACTS.croAccommodationPhone}
+                  </a>
+                </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#C49A52]" />
-                <span>PRO / Info Centre: {OFFICIAL_CONTACTS.informationProPhone}</span>
+                <Phone className="w-4 h-4 text-[#C49A52] shrink-0" />
+                <span>
+                  PRO / Info Centre:{' '}
+                  <a href={`tel:+91${OFFICIAL_CONTACTS.informationProPhone.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline">
+                    {OFFICIAL_CONTACTS.informationProPhone}
+                  </a>
+                </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#C49A52]" />
-                <span>Vrathams Section: {OFFICIAL_CONTACTS.vrathamsSectionPhone}</span>
+                <Phone className="w-4 h-4 text-[#C49A52] shrink-0" />
+                <span>
+                  Vrathams Section:{' '}
+                  <a href={`tel:+91${OFFICIAL_CONTACTS.vrathamsSectionPhone.replace(/-/g, '')}`} className="hover:text-[#C49A52] underline">
+                    {OFFICIAL_CONTACTS.vrathamsSectionPhone}
+                  </a>
+                </span>
               </li>
             </ul>
           </div>

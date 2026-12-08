@@ -196,12 +196,31 @@ export const StayGuidePage: React.FC = () => {
 
           {/* Interactive OpenStreetMap */}
           <div className="mt-12 rounded-2xl overflow-hidden border-2 border-[#C49A52]/50 shadow-xl">
-            <div className="bg-[#351018] text-[#F4EBDD] px-5 py-3 flex items-center justify-between flex-wrap gap-2">
+            <div className="bg-[#351018] text-[#F4EBDD] px-5 py-3 flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center gap-2 text-sm font-semibold">
                 <MapPin className="w-4 h-4 text-[#C49A52]" />
                 <span>{t({ en: 'Verified Ratnagiri & Annavaram Complex Map', te: 'రత్నగిరి & అన్నవరం క్షేత్ర మ్యాప్' })}</span>
               </div>
-              <span className="text-xs text-[#C49A52]">OpenStreetMap · Click markers for details</span>
+              <div className="flex items-center gap-3 text-xs">
+                <a
+                  href="https://www.openstreetmap.org/?mlat=17.2839&mlon=82.4048#map=16/17.2839/82.4048"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[#C49A52] hover:underline"
+                >
+                  <span>OpenStreetMap</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+                <a
+                  href="https://www.google.com/maps/dir/?api=1&destination=17.2839,82.4048"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#C49A52] text-[#17100F] font-semibold hover:bg-[#D58A36] transition-colors"
+                >
+                  <span>{t({ en: 'Get Directions', te: 'దారి చూపండి' })}</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
             </div>
             <div ref={mapContainerRef} className="w-full h-[380px] sm:h-[440px] bg-[#EAE0D0]" />
           </div>
