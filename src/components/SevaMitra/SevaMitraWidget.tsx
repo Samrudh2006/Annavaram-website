@@ -16,9 +16,9 @@ interface ChatMessage {
 }
 
 const SUGGESTED_CHIPS: Record<MitraLang, string[]> = {
-  en: ['Darshan timings?', 'Satyanarayana Vratham rate?', 'How to book rooms?', 'How to reach?'],
-  te: ['దర్శన సమయాలు?', 'వ్రతం ధరలు?', 'వసతి గదులు?', 'అన్నవరం ఎలా చేరుకోవాలి?'],
-  tenglish: ['Darshan timings enti?', 'Vratham ticket rate?', 'Rooms ela book cheyali?', 'Station nundi distance?'],
+  en: ['Darshan timings?', 'Vratham rates?', 'Book rooms?', 'Prasadam & Sundial?', 'How to reach?', 'Festivals?'],
+  te: ['దర్శన సమయాలు?', 'వ్రతం ధరలు?', 'వసతి గదులు?', 'ప్రసాదం?', 'ఎలా చేరుకోవాలి?', 'ఉత్సవాలు?'],
+  tenglish: ['Darshan timings?', 'Vratham rate?', 'Rooms booking?', 'Prasadam?', 'Travel & Station?', 'Helplines?'],
 };
 
 const GREETINGS: Record<MitraLang, string> = {
@@ -32,10 +32,16 @@ export const SevaMitraWidget: React.FC = () => {
   const [minimized, setMinimized] = useState(false);
   const [mitraLang, setMitraLang] = useState<MitraLang>('en');
   const [input, setInput] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: 'greet', sender: 'mitra', text: GREETINGS.en },
   ]);
+  const messagesEndRef = React.useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+
+  React.useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isTyping]);
 
   const handleLangChange = (next: MitraLang) => {
     setMitraLang(next);
@@ -62,12 +68,23 @@ export const SevaMitraWidget: React.FC = () => {
       };
     }
 
-    const match = FAQ_LIST.find(
-      (f) =>
-        f.keywords.some((k) => q.includes(k)) ||
-        f.question.en.toLowerCase().includes(q) ||
-        f.question.te.includes(query)
-    );
+    // Score-based curated FAQ matching so multi-keyword queries find the exact best answer
+    let bestMatch = null as (typeof FAQ_LIST)[number] | null;
+    let bestScore = 0;
+    for (const item of FAQ_LIST) {
+      let score = 0;
+      for (const k of item.keywords) {
+        if (q.includes(k)) score += 2;
+      }
+      if (item.question.en.toLowerCase().includes(q) || item.question.te.includes(query)) {
+        score += 3;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        bestMatch = item;
+      }
+    }
+    const match = bestScore > 0 ? bestMatch : null;
 
     if (match) {
       const text =
@@ -108,13 +125,47 @@ export const SevaMitraWidget: React.FC = () => {
     };
   };
 
-  const handleSend = (textToSend?: string) => {
+  const handleSend = async (textToSend?: string) => {
     const clean = (textToSend ?? input).trim();
-    if (!clean) return;
+    if (!clean || isTyping) return;
     const userMsg: ChatMessage = { id: `u-${Date.now()}`, sender: 'user', text: clean };
-    const botMsg = resolveReply(clean);
-    setMessages((prev) => [...prev, userMsg, botMsg]);
+    setMessages((prev) => [...prev, userMsg]);
     if (!textToSend) setInput('');
+    setIsTyping(true);
+
+    // Safety guard runs client-side immediately before any network call
+    if (/(otp|pin|card|cvv|upi|pay|bank|password)/.test(clean.toLowerCase())) {
+      setMessages((prev) => [...prev, resolveReply(clean)]);
+      setIsTyping(false);
+      return;
+    }
+
+    try {
+      const resp = await fetch('/api/seva-mitra', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: clean, lang: mitraLang }),
+      });
+      if (resp.ok) {
+        const data = (await resp.json()) as { reply?: string; liveAi?: boolean };
+        if (data.liveAi && data.reply) {
+          setMessages((prev) => [
+            ...prev,
+            { id: `ai-${Date.now()}`, sender: 'mitra', text: data.reply! },
+          ]);
+          setIsTyping(false);
+          return;
+        }
+      }
+    } catch {
+      // Offline / local dev without Cloudflare Worker: fall back seamlessly to curated engine
+    }
+
+    window.setTimeout(() => {
+      const botMsg = resolveReply(clean);
+      setMessages((prev) => [...prev, botMsg]);
+      setIsTyping(false);
+    }, 260);
   };
 
   return (
@@ -222,6 +273,14 @@ export const SevaMitraWidget: React.FC = () => {
                       )}
                     </div>
                   ))}
+                  {isTyping && (
+                    <div className="flex items-start">
+                      <div className="rounded-2xl rounded-bl-sm px-3.5 py-2 bg-[#EAE0D0] border border-[#74502F]/25 text-xs text-[#76685A]">
+                        ...
+                      </div>
+                    </div>
+                  )}
+                  <div ref={messagesEndRef} />
                 </div>
 
                 {/* Suggested Chips */}

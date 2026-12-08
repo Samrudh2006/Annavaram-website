@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Film } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
@@ -6,10 +7,27 @@ import { LightboxModal } from '../../components/Gallery/LightboxModal';
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from '../../data/gallery';
 import assetManifest from '../../data/assetManifest.json';
 
+const HERITAGE_FILMS = [
+  {
+    id: 'ratnagiri-arch',
+    title: { en: 'Ratnagiri Temple Architectural Film', te: 'రత్నగిరి ఆలయ శిల్పకళా చిత్రం' },
+    src: '/media/ratnagiri-heritage-film.mp4',
+    poster: '/images/temple/complex-view.webp',
+  },
+  {
+    id: 'pampa-nature',
+    title: { en: 'Pampa River & Hilltop Ascent', te: 'పంపా నది & రత్నగిరి మెట్ల మార్గం' },
+    src: '/media/pampa-ratnagiri-film.mp4',
+    poster: '/images/temple/pampa-dam-view.webp',
+  },
+];
+
 export const GalleryPage: React.FC = () => {
   const { t, lang } = useLanguage();
   const [category, setCategory] = useState<(typeof GALLERY_CATEGORIES)[number]>('All');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [activeFilmId, setActiveFilmId] = useState(HERITAGE_FILMS[0].id);
+  const activeFilm = HERITAGE_FILMS.find((f) => f.id === activeFilmId) ?? HERITAGE_FILMS[0];
 
   const filtered =
     category === 'All'
@@ -73,6 +91,49 @@ export const GalleryPage: React.FC = () => {
                 </div>
               </button>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Video Heritage Showcase */}
+      <section className="py-16 bg-[#351018] text-[#F4EBDD]">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <SectionHeading
+            eyebrow={{ en: 'HERITAGE FILM REEL', te: 'ఆలయ దృశ్య చిత్రం' }}
+            title={{ en: 'Ratnagiri Temple Architectural Film', te: 'రత్నగిరి క్షేత్ర దృశ్యమాలిక' }}
+            subtitle={{
+              en: 'A cinematic visual journey across the chariot-shaped temple complex, East Raja Gopuram, and golden hour atop Ratnagiri Hill.',
+              te: 'రథాకృతి ఆలయం, తూర్పు రాజగోపురం మరియు రత్నగిరి కొండపై సాయంకాల శోభను చూపే ప్రత్యేక వీడియో.',
+            }}
+            dark
+          />
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {HERITAGE_FILMS.map((film) => (
+              <button
+                key={film.id}
+                type="button"
+                onClick={() => setActiveFilmId(film.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  activeFilmId === film.id
+                    ? 'bg-[#C49A52] text-[#17100F]'
+                    : 'bg-[#521B25] text-[#F4EBDD] hover:bg-[#74502F]'
+                } ${lang === 'te' ? 'font-telugu' : ''}`}
+              >
+                <Film className="w-3.5 h-3.5" />
+                <span>{t(film.title)}</span>
+              </button>
+            ))}
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-[#C49A52]/40 bg-[#17100F] shadow-2xl">
+            <video
+              key={activeFilm.src}
+              controls
+              playsInline
+              poster={activeFilm.poster}
+              className="w-full max-h-[480px] object-cover"
+            >
+              <source src={activeFilm.src} type="video/mp4" />
+            </video>
           </div>
         </div>
       </section>

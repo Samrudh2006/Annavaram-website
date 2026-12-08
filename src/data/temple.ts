@@ -42,8 +42,41 @@ export const TEMPLE_INTRO = {
       en: 'Inside the sanctum sanctorum, Lord Satyanarayana Swamy manifests in the rare Trimurtyatmaka form—embodying Brahma, Vishnu, and Shiva—flanked by Goddess Anantha Lakshmi Satyavati Ammavaru and Lord Shiva. Each day, thousands of families gather atop Ratnagiri to perform the sacred Satyanarayana Swamy Vratham, seeking harmony, righteousness, and grace.',
       te: 'గర్భాలయంలో శ్రీ సత్యనారాయణ స్వామి వారు బ్రహ్మ, విష్ణు, మహేశ్వరుల త్రిమూర్త్యాత్మక స్వరూపంగా అనంతలక్ష్మీ సత్యవతి అమ్మవారు మరియు పరమశివునితో కొలువై ఉన్నారు. ప్రతిరోజూ వేలాది మంది భక్తులు సత్యనారాయణ స్వామి వ్రతాన్ని ఆచరించి స్వామి వారి కృపకు పాత్రులవుతారు.',
     },
+    {
+      en: 'Architecturally, the temple is celebrated for its monumental two-tier chariot (Ratha) design supported by four carved stone wheels representing the seven Lokas. Beneath the upper Garbhalaya lies the Yantralayam enshrining the Srimathripathvibhutiti Vykunta Maha Narayana Yantra, while the courtyard preserves a calibrated 1943 astronomical sundial and kitchens preparing the beloved Godhuma Ravva Prasadam.',
+      te: 'నాలుగు రాతి చక్రాలతో ఏడు లోకాలను సూచించే రెండు అంతస్తుల రథాకృతి నిర్మాణం ఈ ఆలయ ప్రత్యేకత. క్రింది అంతస్తులో శ్రీమత్త్రిపాద్విభూతి వైకుంఠ మహా నారాయణ యంత్రం, ప్రాంగణంలో 1943 నాటి నీడ గడియారం మరియు భక్తులకు ఎంతో ప్రీతికరమైన గోధుమ రవ్వ ప్రసాదం ఈ క్షేత్ర వైభవాన్ని చాటుతాయి.',
+    },
   ],
 };
+
+export interface VerifiedStat {
+  value: number;
+  suffix: string;
+  label: BilingualText;
+}
+
+export const VERIFIED_TEMPLE_STATS: VerifiedStat[] = [
+  {
+    value: 1891,
+    suffix: '',
+    label: { en: 'Year of Consecration', te: 'ఆలయ ప్రతిష్ఠా సంవత్సరం' },
+  },
+  {
+    value: 300,
+    suffix: ' ft',
+    label: { en: 'Ratnagiri Hill Elevation', te: 'రత్నగిరి కొండ ఎత్తు' },
+  },
+  {
+    value: 18,
+    suffix: ' hrs',
+    label: { en: 'Daily Temple Hours (3:30 AM–9:30 PM)', te: 'రోజువారీ ఆలయ వేళలు' },
+  },
+  {
+    value: 1943,
+    suffix: '',
+    label: { en: 'Sundial Calibration Year', te: 'నీడ గడియారం అమరిక' },
+  },
+];
 
 export const RATNAGIRI_STORY = {
   heading: {

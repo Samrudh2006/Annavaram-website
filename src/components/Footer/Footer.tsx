@@ -8,16 +8,8 @@ export const Footer: React.FC = () => {
   const { t, lang } = useLanguage();
 
   return (
-    <footer className="relative bg-[#351018] text-[#F4EBDD] overflow-hidden mt-16">
-      {/* Decorative Toranam Top Border */}
-      <div className="w-full bg-[#24090F] border-t border-b border-[#C49A52]/35 py-2 flex justify-center overflow-hidden">
-        <img
-          src="/images/brand/toranam-border.webp"
-          alt=""
-          aria-hidden="true"
-          className="h-9 sm:h-11 w-auto object-contain opacity-90"
-        />
-      </div>
+    <footer className="relative bg-[#351018] text-[#F4EBDD] overflow-hidden mt-16 border-t-2 border-[#C49A52]/50">
+      <div className="gold-hairline w-full" aria-hidden="true" />
 
       {/* Subtle Hanging Bell Ornamentation */}
       <img
@@ -170,7 +162,7 @@ export const Footer: React.FC = () => {
             </p>
           </div>
           <p className="shrink-0">
-            © {new Date().getFullYear()} Ratnagiri Heritage Showcase
+            © 2026 Ratnagiri Heritage Showcase
           </p>
         </div>
       </div>

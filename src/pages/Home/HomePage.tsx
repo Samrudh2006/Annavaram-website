@@ -30,13 +30,15 @@ import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { AnnouncementBand } from '../../components/Announcement/AnnouncementBand';
 import { LightboxModal } from '../../components/Gallery/LightboxModal';
 
-import { RATNAGIRI_STORY, TEMPLE_INTRO } from '../../data/temple';
+import { RATNAGIRI_STORY, TEMPLE_INTRO, VERIFIED_TEMPLE_STATS } from '../../data/temple';
+import { StatCounter } from '../../components/Cards/StatCounter';
 import { DARSHAN_OPTIONS } from '../../data/darshan';
 import { SEVAS_LIST } from '../../data/sevas';
 import { FESTIVALS_LIST } from '../../data/festivals';
 import { DRESS_CODE_AND_ETIQUETTE, GUEST_HOUSES, TRAVEL_CONNECTIVITY } from '../../data/stayGuide';
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from '../../data/gallery';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
+import { HERITAGE_EASE, REVEAL_VIEWPORT } from '../../styles/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -143,6 +145,15 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* VERIFIED HERITAGE STATS STRIP */}
+      <section aria-label="Verified Temple Milestones" className="bg-[#24090F] border-y border-[#C49A52]/30 py-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-[#C49A52]/20">
+          {VERIFIED_TEMPLE_STATS.map((st) => (
+            <StatCounter key={st.label.en} value={st.value} suffix={st.suffix} label={st.label} />
+          ))}
+        </div>
+      </section>
+
       {/* SECTION C: RATNAGIRI STORY & HISTORICAL TIMELINE */}
       <section ref={storyRef} className="py-20 sm:py-28 bg-[#351018] text-[#F4EBDD] relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
@@ -217,7 +228,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION D: DARSHAN COMPARISON */}
+      {/* SECTION D: DARSHAN COMPARISON (ASYMMETRIC EDITORIAL LAYOUT) */}
       <section className="py-20 sm:py-28 bg-[#F4EBDD]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -229,8 +240,68 @@ export const HomePage: React.FC = () => {
             }}
           />
 
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-7">
-            {DARSHAN_OPTIONS.map((opt) => (
+          {/* Featured Primary Darshan (Horizontal Editorial Split) */}
+          {DARSHAN_OPTIONS[0] && (
+            <motion.article
+              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={{ duration: 0.65, ease: HERITAGE_EASE }}
+              className="mt-12 heritage-card overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+            >
+              <div className="lg:col-span-5 relative min-h-[260px]">
+                <img
+                  src={DARSHAN_OPTIONS[0].image}
+                  alt={t(DARSHAN_OPTIONS[0].name)}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+                <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full text-xs font-semibold bg-[#351018]/90 text-[#C49A52] border border-[#C49A52]/40">
+                  {t(DARSHAN_OPTIONS[0].badge)}
+                </span>
+              </div>
+              <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-5">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className={`font-display text-3xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                      {t(DARSHAN_OPTIONS[0].name)}
+                    </h3>
+                    <span className="px-3.5 py-1 rounded-full bg-[#351018] text-[#C49A52] text-xs font-semibold">
+                      {t(DARSHAN_OPTIONS[0].rate)}
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-2 text-xs sm:text-sm text-[#521B25] font-medium">
+                    <Clock className="w-4 h-4 text-[#D58A36] shrink-0 mt-0.5" />
+                    <span className={lang === 'te' ? 'font-telugu' : ''}>{t(DARSHAN_OPTIONS[0].timings)}</span>
+                  </div>
+                  <p className={`text-sm sm:text-base text-[#76685A] leading-relaxed editorial-prose ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    {t(DARSHAN_OPTIONS[0].description)}
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-[#74502F]/20 flex flex-wrap items-center justify-between gap-3">
+                  <Link
+                    to="/darshan-sevas"
+                    className="text-xs font-semibold text-[#351018] hover:text-[#D58A36] transition-colors"
+                  >
+                    {t({ en: 'View Complete Daily Schedule →', te: 'పూర్తి రోజువారీ వేళలు చూడండి →' })}
+                  </Link>
+                  <a
+                    href={DARSHAN_OPTIONS[0].bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#351018] hover:bg-[#521B25] text-[#F4EBDD] text-xs font-semibold transition-colors"
+                  >
+                    <span>{t({ en: 'Official Portal', te: 'అధికారిక పోర్టల్' })}</span>
+                    <ExternalLink className="w-3 h-3 text-[#C49A52]" />
+                  </a>
+                </div>
+              </div>
+            </motion.article>
+          )}
+
+          {/* Secondary Darshan Pair */}
+          <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-7">
+            {DARSHAN_OPTIONS.slice(1).map((opt) => (
               <article key={opt.id} className="heritage-card overflow-hidden flex flex-col justify-between">
                 <div>
                   <div className="relative h-52 overflow-hidden">
@@ -411,16 +482,22 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
 
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {/* Editorial Lunar Calendar List (No Repetitive Boxes) */}
+          <div className="mt-10 rounded-2xl border border-[#74502F]/30 bg-[#EAE0D0]/55 divide-y divide-[#74502F]/20">
             {otherFestivals.map((fest) => (
-              <div key={fest.id} className="heritage-card p-5 space-y-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D58A36]">
-                  {t(fest.lunarTiming)}
-                </span>
-                <h4 className={`font-display text-lg font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <div
+                key={fest.id}
+                className="p-5 sm:px-7 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-[#EAE0D0]/90 transition-colors"
+              >
+                <div className="md:w-1/4 shrink-0">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#351018]/10 text-[11px] font-semibold uppercase tracking-wider text-[#521B25]">
+                    {t(fest.lunarTiming)}
+                  </span>
+                </div>
+                <h4 className={`md:w-1/3 font-display text-xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu text-lg' : ''}`}>
                   {t(fest.name)}
                 </h4>
-                <p className={`text-xs text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                <p className={`md:w-5/12 text-xs sm:text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(fest.description)}
                 </p>
               </div>
@@ -534,26 +611,32 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 auto-rows-[230px]">
             {filteredPhotos.map((photo, idx) => (
               <button
                 key={photo.id}
                 type="button"
                 onClick={() => setLightboxIdx(idx)}
-                className="group relative rounded-2xl overflow-hidden border border-[#74502F]/25 bg-[#17100F] text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D58A36]"
+                className={`group relative rounded-2xl overflow-hidden border border-[#74502F]/25 bg-[#17100F] text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D58A36] ${
+                  idx === 0 ? 'sm:col-span-2 sm:row-span-2' : ''
+                }`}
               >
                 <img
                   src={photo.src}
                   alt={t(photo.title)}
                   loading="lazy"
-                  className="w-full h-60 object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#17100F]/90 via-transparent to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 text-[#F4EBDD]">
+                <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 text-[#F4EBDD]">
                   <span className="text-[10px] uppercase tracking-widest text-[#C49A52]">
                     {photo.category}
                   </span>
-                  <p className={`font-display text-base font-semibold leading-snug ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  <p
+                    className={`font-display font-semibold leading-snug ${
+                      idx === 0 ? 'text-xl sm:text-2xl' : 'text-base'
+                    } ${lang === 'te' ? 'font-telugu' : ''}`}
+                  >
                     {t(photo.title)}
                   </p>
                 </div>

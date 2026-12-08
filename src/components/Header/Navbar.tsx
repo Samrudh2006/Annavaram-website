@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, ExternalLink, Globe, Menu, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
@@ -42,7 +42,6 @@ export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const location = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -51,45 +50,40 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    setMobileOpen(false);
-    setOpenDropdown(null);
-  }, [location.pathname, location.hash]);
-
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-5 pt-2.5 sm:pt-3.5 pointer-events-none">
       <nav
         aria-label="Main Navigation"
-        className={`pointer-events-auto mx-auto max-w-7xl rounded-full transition-all duration-500 border ${
+        className={`pointer-events-auto mx-auto max-w-6xl rounded-full transition-all duration-500 border ${
           scrolled
-            ? 'bg-[#351018]/95 backdrop-blur-md border-[#C49A52]/40 shadow-[0_14px_38px_rgba(23,16,15,0.45)] py-2 px-4 sm:px-6'
-            : 'bg-[#17100F]/65 backdrop-blur-md border-[#C49A52]/25 py-2.5 px-4 sm:px-6'
+            ? 'bg-[#351018]/95 backdrop-blur-md border-[#C49A52]/40 shadow-[0_14px_38px_rgba(23,16,15,0.45)] py-1.5 px-3 sm:px-4'
+            : 'bg-[#17100F]/75 backdrop-blur-md border-[#C49A52]/30 py-1.5 px-3 sm:px-4'
         }`}
       >
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-2">
           {/* Emblem & Brand */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 group shrink-0 focus-visible:outline-none"
+            className="flex items-center gap-2 group shrink-0 focus-visible:outline-none"
             aria-label="Annavaram Devasthanam Home"
           >
             <img
               src="/images/brand/temple-emblem.webp"
               alt="Annavaram Ratnagiri Temple Emblem"
-              className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-full bg-[#F4EBDD]/95 p-0.5 border border-[#C49A52]/60 transition-transform duration-300 group-hover:scale-105"
+              className="w-8 h-8 sm:w-9 sm:h-9 object-contain rounded-full bg-[#F4EBDD]/95 p-0.5 border border-[#C49A52]/60 transition-transform duration-300 group-hover:scale-105"
             />
             <div className="hidden sm:block leading-tight">
-              <span className="block font-display text-sm lg:text-base font-semibold tracking-wide text-[#F4EBDD]">
+              <span className="block font-display text-sm font-semibold tracking-wide text-[#F4EBDD]">
                 {t({ en: 'Annavaram', te: 'అన్నవరం' })}
               </span>
-              <span className="block text-[10px] uppercase tracking-[0.2em] text-[#C49A52]">
+              <span className="block text-[9px] uppercase tracking-[0.18em] text-[#C49A52]">
                 {t({ en: 'Ratnagiri Heritage', te: 'రత్నగిరి క్షేత్రం' })}
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <ul className="hidden lg:flex items-center gap-1">
+          <ul className="hidden lg:flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => (
               <li
                 key={item.to}
@@ -100,7 +94,7 @@ export const Navbar: React.FC = () => {
                 <NavLink
                   to={item.to}
                   className={({ isActive }) =>
-                    `relative px-3 py-1.5 rounded-full text-xs xl:text-[13px] font-medium transition-colors flex items-center gap-1 whitespace-nowrap ${
+                    `relative px-2.5 py-1.5 rounded-full text-xs font-medium transition-colors flex items-center gap-1 whitespace-nowrap ${
                       isActive
                         ? 'text-[#F4EBDD] bg-[#521B25]'
                         : 'text-[#F4EBDD]/85 hover:text-[#C49A52]'
@@ -169,7 +163,7 @@ export const Navbar: React.FC = () => {
               href={OFFICIAL_PORTALS.apTemplesBooking}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C49A52] hover:bg-[#D58A36] text-[#17100F] transition-colors shadow-sm"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C49A52] hover:bg-[#D58A36] text-[#17100F] transition-colors"
             >
               <span>{t({ en: 'Official Booking', te: 'అధికారిక బుకింగ్' })}</span>
               <ExternalLink className="w-3 h-3" />
@@ -203,6 +197,7 @@ export const Navbar: React.FC = () => {
                 <li key={item.to}>
                   <NavLink
                     to={item.to}
+                    onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
                       `block px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                         isActive

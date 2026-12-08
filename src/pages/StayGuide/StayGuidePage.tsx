@@ -5,6 +5,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import {
+  DISTANCE_MATRIX,
   DRESS_CODE_AND_ETIQUETTE,
   GUEST_HOUSES,
   TRAVEL_CONNECTIVITY,
@@ -167,6 +168,30 @@ export const StayGuidePage: React.FC = () => {
                 </p>
               </div>
             ))}
+          </div>
+
+          {/* Distance & Travel Time Matrix */}
+          <div className="mt-10 overflow-x-auto rounded-2xl border border-[#74502F]/30 bg-[#EAE0D0]/55">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead className="bg-[#351018] text-[#C49A52]">
+                <tr>
+                  <th className="p-4">{t({ en: 'Origin Hub', te: 'ప్రారంభ నగరం' })}</th>
+                  <th className="p-4">{t({ en: 'Road Distance', te: 'రోడ్డు దూరం' })}</th>
+                  <th className="p-4">{t({ en: 'By Rail (to ANV)', te: 'రైలు ప్రయాణం' })}</th>
+                  <th className="p-4">{t({ en: 'By Road / Bus', te: 'రోడ్డు / బస్సు' })}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#74502F]/15">
+                {DISTANCE_MATRIX.map((row) => (
+                  <tr key={row.city.en}>
+                    <td className={`p-4 font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.city)}</td>
+                    <td className="p-4 font-semibold text-[#521B25]">{row.roadDistance}</td>
+                    <td className={`p-4 text-[#76685A] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.railTime)}</td>
+                    <td className={`p-4 text-[#76685A] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(row.roadTime)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
           {/* Interactive OpenStreetMap */}

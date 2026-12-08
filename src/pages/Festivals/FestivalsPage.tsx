@@ -107,7 +107,7 @@ export const FestivalsPage: React.FC = () => {
               poster="/images/temple/complex-view.webp"
               className="w-full max-h-[480px] object-cover"
             >
-              <source src="/media/ratnagiri-hero.mp4" type="video/mp4" />
+              <source src="/media/ratnagiri-heritage-film.mp4" type="video/mp4" />
             </video>
           </div>
           <a

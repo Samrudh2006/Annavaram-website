@@ -126,3 +126,31 @@ export const VERIFIED_MAP_MARKERS: MapMarker[] = [
     },
   },
 ];
+
+export interface TravelMatrixRow {
+  city: BilingualText;
+  roadDistance: string;
+  railTime: BilingualText;
+  roadTime: BilingualText;
+}
+
+export const DISTANCE_MATRIX: TravelMatrixRow[] = [
+  {
+    city: { en: 'Kakinada (CCT / COA)', te: 'కాకినాడ (CCT / COA)' },
+    roadDistance: '~45 km',
+    railTime: { en: '1 – 1.5 hrs (via Samalkot / Direct)', te: '1 – 1.5 గంటలు' },
+    roadTime: { en: '45 – 60 mins', te: '45 – 60 నిమిషాలు' },
+  },
+  {
+    city: { en: 'Rajahmundry & Airport (RJY / RJA)', te: 'రాజమండ్రి & విమానాశ్రయం' },
+    roadDistance: '~72–82 km',
+    railTime: { en: '1 – 1.25 hrs (Direct Express)', te: '1 – 1.25 గంటలు' },
+    roadTime: { en: '1.5 – 2 hrs (via NH-16)', te: '1.5 – 2 గంటలు' },
+  },
+  {
+    city: { en: 'Visakhapatnam & Airport (VSKP / VTZ)', te: 'విశాఖపట్నం & విమానాశ్రయం' },
+    roadDistance: '~102–115 km',
+    railTime: { en: '1.5 – 2.5 hrs (15+ daily trains)', te: '1.5 – 2.5 గంటలు' },
+    roadTime: { en: '2 – 2.5 hrs (via NH-16)', te: '2 – 2.5 గంటలు' },
+  },
+];

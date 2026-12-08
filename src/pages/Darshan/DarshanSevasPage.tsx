@@ -70,6 +70,28 @@ export const DarshanSevasPage: React.FC = () => {
               </article>
             ))}
           </div>
+
+          {/* Quick Comparison Table */}
+          <div className="mt-12 overflow-x-auto rounded-2xl border border-[#74502F]/30 bg-[#EAE0D0]/50">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead className="bg-[#351018] text-[#C49A52]">
+                <tr>
+                  <th className="p-4">{t({ en: 'Darshan Type', te: 'దర్శన రకం' })}</th>
+                  <th className="p-4">{t({ en: 'Timings', te: 'సమయాలు' })}</th>
+                  <th className="p-4">{t({ en: 'Verified Rate', te: 'రుసుము' })}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#74502F]/15">
+                {DARSHAN_OPTIONS.map((opt) => (
+                  <tr key={opt.id}>
+                    <td className={`p-4 font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(opt.name)}</td>
+                    <td className={`p-4 text-[#76685A] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(opt.timings)}</td>
+                    <td className="p-4 font-semibold text-[#521B25]">{t(opt.rate)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -216,6 +238,50 @@ export const DarshanSevasPage: React.FC = () => {
               />
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Pilgrim Facilities Directory */}
+      <section className="py-16 bg-[#EAE0D0]/65 border-t border-[#74502F]/20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={{ en: 'ON-HILL PILGRIM SERVICES', te: 'భక్తుల సౌకర్యాలు' }}
+            title={{ en: 'Temple Complex Facilities', te: 'ఆలయ ప్రాంగణ వసతులు & సేవా కేంద్రాలు' }}
+          />
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                title: { en: 'Prasadam & Vratham Counters', te: 'ప్రసాదం & వ్రత కౌంటర్లు' },
+                detail: {
+                  en: 'Dedicated hilltop counters issue Satyanarayana Swamy Vratham tickets and authentic Godhuma Ravva Prasadam.',
+                  te: 'కొండపై ఉన్న ప్రత్యేక కౌంటర్లలో సత్యనారాయణ వ్రత టికెట్లు మరియు గోధుమ రవ్వ ప్రసాదం లభిస్తాయి.',
+                },
+              },
+              {
+                title: { en: 'Central Reservation Office (CRO)', te: 'సెంట్రల్ రిజర్వేషన్ ఆఫీస్ (CRO)' },
+                detail: {
+                  en: 'Coordinates hilltop cottages and guest house check-ins (Phone: 08868-239173).',
+                  te: 'కొండపై ఉన్న అతిథి గృహాలు మరియు కాటేజీల కేటాయింపు కేంద్రం (ఫోన్: 08868-239173).',
+                },
+              },
+              {
+                title: { en: 'Ghat Road & Stone Steps Ascent', te: 'ఘాట్ రోడ్ & మెట్ల మార్గం' },
+                detail: {
+                  en: 'Pilgrims may ascend Ratnagiri Hill either via the scenic Ghat Road by vehicle or the traditional stone steps.',
+                  te: 'భక్తులు వాహనాల ద్వారా ఘాట్ రోడ్ మార్గంలో లేదా సంప్రదాయ మెట్ల మార్గంలో కొండపైకి చేరుకోవచ్చు.',
+                },
+              },
+            ].map((fac) => (
+              <div key={fac.title.en} className="heritage-card bg-[#F4EBDD] p-6 space-y-2">
+                <h3 className={`font-display text-xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  {t(fac.title)}
+                </h3>
+                <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  {t(fac.detail)}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </main>

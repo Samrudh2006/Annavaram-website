@@ -1,13 +1,58 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Compass } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { ARCHITECTURE_FEATURES, RATNAGIRI_STORY, TEMPLE_INTRO } from '../../data/temple';
 
+const COMPLEX_ZONES = [
+  {
+    id: 'garbhalaya',
+    label: { en: 'Upper Garbhalaya', te: 'పై అంతస్తు గర్భాలయం' },
+    level: { en: 'Upper Level · Center of Chariot', te: 'పై అంతస్తు · రథ మధ్యభాగం' },
+    detail: {
+      en: 'Houses the Trimurtyatmaka idol of Sri Veera Venkata Satyanarayana Swamy alongside Goddess Anantha Lakshmi Satyavati Ammavaru and Lord Shiva.',
+      te: 'శ్రీ వీర వేంకట సత్యనారాయణ స్వామి, అనంతలక్ష్మీ సత్యవతి అమ్మవారు మరియు పరమశివుని త్రిమూర్త్యాత్మక గర్భాలయం.',
+    },
+    image: '/images/temple/sanctum-deities.webp',
+  },
+  {
+    id: 'yantralayam',
+    label: { en: 'Lower Yantralayam', te: 'క్రింది యంత్రాలయం' },
+    level: { en: 'Ground Level · Beneath Sanctum', te: 'క్రింది అంతస్తు · గర్భాలయ దిగువ భాగం' },
+    detail: {
+      en: 'Enshrines the Srimathripathvibhutiti Vykunta Maha Narayana Yantra flanked by the Panchayatana deities: Ganapathi, Surya, Bala Tripurasundari, Satyanarayana Swamy, and Maheshwara.',
+      te: 'శ్రీమత్త్రిపాద్విభూతి వైకుంఠ మహా నారాయణ యంత్రం మరియు పంచాయతన దేవతలు కొలువైన పవిత్ర యంత్రాలయం.',
+    },
+    image: '/images/temple/vana-durga-temple.webp',
+  },
+  {
+    id: 'sundial-zone',
+    label: { en: '1943 Sundial Courtyard', te: '1943 నీడ గడియారం ప్రాంగణం' },
+    level: { en: 'Open Courtyard · Solar Alignment', te: 'బహిరంగ ప్రాంగణం · సూర్య అమరిక' },
+    detail: {
+      en: 'Calibrated marble Sundial (Needa Gadiyaram) refined around 1943, measuring solar time from sunrise to sunset across carved hour markings.',
+      te: 'సూర్యుని నీడ ఆధారంగా సమయాన్ని సూచించే చారిత్రక పాలరాతి నీడ గడియారం (1943లో శుద్ధీకరించబడినది).',
+    },
+    image: '/images/temple/annavaram-sundial.webp',
+  },
+  {
+    id: 'pampa-foothills',
+    label: { en: 'Pampa River Foothills', te: 'పంపా నది తీరం' },
+    level: { en: 'Foothills of Ratnagiri (~300 ft below)', te: 'రత్నగిరి కొండ పాదాల వద్ద' },
+    detail: {
+      en: 'The sacred Pampa River and reservoir embrace the base of Ratnagiri Hill, hosting ritual snanam and the illuminated Kartika Hamsa Vahanam Teppotsavam.',
+      te: 'రత్నగిరి కొండ పాదాల చెంత ప్రవహించే పంపా నది; కార్తీక మాసంలో హంసవాహన తెప్పోత్సవ వేదిక.',
+    },
+    image: '/images/temple/pampa-dam-view.webp',
+  },
+];
+
 export const AboutPage: React.FC = () => {
   const { t, lang } = useLanguage();
+  const [activeZoneId, setActiveZoneId] = useState(COMPLEX_ZONES[0].id);
+  const activeZone = COMPLEX_ZONES.find((z) => z.id === activeZoneId) ?? COMPLEX_ZONES[0];
 
   return (
     <main>
@@ -60,8 +105,61 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Interactive Ratnagiri Complex Explorer */}
+      <section className="py-16 sm:py-20 bg-[#EAE0D0]/80 border-t border-[#74502F]/20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={{ en: 'INTERACTIVE TEMPLE COMPLEX', te: 'ఆలయ ప్రాంగణ దర్శిని' }}
+            title={{ en: 'Explore the Sacred Zones of Ratnagiri', te: 'రత్నగిరి ఆలయ విభాగాలు' }}
+            subtitle={{
+              en: 'Select a verified shrine or landmark below to understand the two-tier chariot architecture and surroundings.',
+              te: 'రెండు అంతస్తుల రథాకృతి ఆలయం మరియు పరిసరాలను తెలుసుకోవడానికి క్రింది విభాగాన్ని ఎంచుకోండి.',
+            }}
+          />
+
+          <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+            {COMPLEX_ZONES.map((z) => (
+              <button
+                key={z.id}
+                type="button"
+                onClick={() => setActiveZoneId(z.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  activeZoneId === z.id
+                    ? 'bg-[#351018] text-[#C49A52] shadow-md'
+                    : 'bg-[#F4EBDD] text-[#29201B] border border-[#74502F]/30 hover:border-[#C49A52]'
+                } ${lang === 'te' ? 'font-telugu' : ''}`}
+              >
+                <Compass className="w-3.5 h-3.5" />
+                <span>{t(z.label)}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-8 heritage-card bg-[#F4EBDD] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-6 h-64 sm:h-80 lg:h-auto">
+              <img
+                src={activeZone.image}
+                alt={t(activeZone.label)}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center space-y-3">
+              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#D58A36]">
+                {t(activeZone.level)}
+              </span>
+              <h3 className={`font-display text-3xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                {t(activeZone.label)}
+              </h3>
+              <p className={`text-sm sm:text-base text-[#76685A] leading-relaxed editorial-prose ${lang === 'te' ? 'font-telugu' : ''}`}>
+                {t(activeZone.detail)}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Architecture & Heritage Features */}
-      <section id="architecture" className="py-16 sm:py-24 bg-[#EAE0D0]/70 border-y border-[#74502F]/20">
+      <section id="architecture" className="py-16 sm:py-24 bg-[#EAE0D0]/50 border-y border-[#74502F]/20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'SACRED ARCHITECTURE', te: 'ఆలయ శిల్పకళ' }}
