@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import { AccessibilityProvider } from './context/AccessibilityContext';
@@ -9,29 +9,74 @@ import { ErrorBoundary } from './components/Navigation/ErrorBoundary';
 import { Footer } from './components/Footer/Footer';
 import { SevaMitraWidget } from './components/SevaMitra/SevaMitraWidget';
 import { AccessibilityPanel } from './components/Accessibility/AccessibilityPanel';
-
 import { HomePage } from './pages/Home/HomePage';
-import { AboutPage } from './pages/About/AboutPage';
-import { DarshanSevasPage } from './pages/Darshan/DarshanSevasPage';
-import { FestivalsPage } from './pages/Festivals/FestivalsPage';
-import { StayGuidePage } from './pages/StayGuide/StayGuidePage';
-import { GalleryPage } from './pages/Gallery/GalleryPage';
-import { FAQContactPage } from './pages/FAQContact/FAQContactPage';
+
+const AboutPage = lazy(() => import('./pages/About/AboutPage').then((m) => ({ default: m.AboutPage })));
+const DarshanSevasPage = lazy(() => import('./pages/Darshan/DarshanSevasPage').then((m) => ({ default: m.DarshanSevasPage })));
+const FestivalsPage = lazy(() => import('./pages/Festivals/FestivalsPage').then((m) => ({ default: m.FestivalsPage })));
+const StayGuidePage = lazy(() => import('./pages/StayGuide/StayGuidePage').then((m) => ({ default: m.StayGuidePage })));
+const GalleryPage = lazy(() => import('./pages/Gallery/GalleryPage').then((m) => ({ default: m.GalleryPage })));
+const FAQContactPage = lazy(() => import('./pages/FAQContact/FAQContactPage').then((m) => ({ default: m.FAQContactPage })));
+const NotFoundPage = lazy(() => import('./pages/NotFound/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+
+const ROUTE_META: Record<string, { title: string; description: string }> = {
+  '/': {
+    title: 'Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam | Annavaram',
+    description:
+      'Ratnagiri Royal Heritage portal for Annavaram Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam: verified darshan timings, Vrathams, festivals, and pilgrim guide.',
+  },
+  '/about': {
+    title: 'About Ratnagiri & Temple History | Annavaram Devasthanam',
+    description:
+      'Explore the 1891 origin, Sthala Purana, chariot-shaped architecture, Yantralayam, and 1943 Sundial of Annavaram Devasthanam.',
+  },
+  '/darshan-sevas': {
+    title: 'Darshan, Vrathams & Sevas | Annavaram Devasthanam',
+    description:
+      'Verified daily darshan timings (3:30 AM–9:30 PM), Sarva & Seegra Darshan, Satyanarayana Swamy Vratham rates, Godhuma Ravva Prasadam, and official booking links.',
+  },
+  '/festivals': {
+    title: 'Festivals & Lunar Calendar | Annavaram Devasthanam',
+    description:
+      'Vaishakha Kalyana Mahotsavam, Kartika Masam Pampa Teppotsavam, Sri Jayanthi, and recurring Telugu lunar festival calendar at Annavaram.',
+  },
+  '/stay-guide': {
+    title: 'Stay, Visit Planner & Travel Map | Annavaram Devasthanam',
+    description:
+      'Interactive Visit Planner, hilltop guest houses (CRO 08868-239173), dress code, Ghat Road vs Steps guide, and OpenStreetMap directions to Ratnagiri.',
+  },
+  '/gallery': {
+    title: 'Digital Heritage Gallery & Films | Annavaram Devasthanam',
+    description:
+      'Authentic Wikimedia Commons & devotional photography, HD heritage films, lightbox archive, and provenance manifest for Annavaram Temple.',
+  },
+  '/faq-contact': {
+    title: 'FAQ, Helplines & Source Register | Annavaram Devasthanam',
+    description:
+      'Searchable pilgrim FAQ, verified Devasthanam telephone helplines, official portals, and source verification register.',
+  },
+};
 
 const ScrollManager: React.FC = () => {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const titles: Record<string, string> = {
-      '/': 'Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam | Annavaram',
-      '/about': 'About Ratnagiri & Temple History | Annavaram Devasthanam',
-      '/darshan-sevas': 'Darshan, Vrathams & Sevas | Annavaram Devasthanam',
-      '/festivals': 'Festivals & Sacred Calendar | Annavaram Devasthanam',
-      '/stay-guide': 'Stay, Dress Code & Travel Map | Annavaram Devasthanam',
-      '/gallery': 'Digital Heritage Gallery | Annavaram Devasthanam',
-      '/faq-contact': 'FAQ & Official Contacts | Annavaram Devasthanam',
+    const meta = ROUTE_META[pathname] ?? {
+      title: 'Page Not Found | Annavaram Devasthanam',
+      description: ROUTE_META['/'].description,
     };
-    document.title = titles[pathname] || titles['/'];
+    document.title = meta.title;
+
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+
+    let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.rel = 'canonical';
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.href = `${window.location.origin}${pathname}`;
 
     if (hash) {
       const target = document.getElementById(hash.slice(1));
@@ -45,6 +90,12 @@ const ScrollManager: React.FC = () => {
 
   return null;
 };
+
+const RouteFallback: React.FC = () => (
+  <div className="min-h-[60vh] flex items-center justify-center bg-[#F4EBDD] text-[#351018] text-sm">
+    Loading sacred heritage view...
+  </div>
+);
 
 export function App() {
   return (
@@ -62,16 +113,18 @@ export function App() {
           <Navbar />
           <div id="main-content">
             <ErrorBoundary>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/darshan-sevas" element={<DarshanSevasPage />} />
-                <Route path="/festivals" element={<FestivalsPage />} />
-                <Route path="/stay-guide" element={<StayGuidePage />} />
-                <Route path="/gallery" element={<GalleryPage />} />
-                <Route path="/faq-contact" element={<FAQContactPage />} />
-                <Route path="*" element={<HomePage />} />
-              </Routes>
+              <Suspense fallback={<RouteFallback />}>
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/about" element={<AboutPage />} />
+                  <Route path="/darshan-sevas" element={<DarshanSevasPage />} />
+                  <Route path="/festivals" element={<FestivalsPage />} />
+                  <Route path="/stay-guide" element={<StayGuidePage />} />
+                  <Route path="/gallery" element={<GalleryPage />} />
+                  <Route path="/faq-contact" element={<FAQContactPage />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+              </Suspense>
             </ErrorBoundary>
           </div>
           <Footer />

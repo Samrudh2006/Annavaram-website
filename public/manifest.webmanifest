@@ -1,0 +1,17 @@
+{
+  "name": "Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam — Annavaram",
+  "short_name": "Annavaram Temple",
+  "description": "Ratnagiri Royal Heritage digital companion for Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam, Annavaram.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4EBDD",
+  "theme_color": "#351018",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
