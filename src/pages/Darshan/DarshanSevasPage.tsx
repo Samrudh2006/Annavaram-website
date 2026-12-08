@@ -328,6 +328,13 @@ export const DarshanSevasPage: React.FC = () => {
                   te: 'నిత్యాన్నదానం మరియు అధికారిక దేవస్థానం సేవలు కేవలం annavaramdevasthanam.nic.in మరియు aptemples.ap.gov.in ద్వారానే నిర్వహించబడతాయి.',
                 },
               },
+              {
+                title: { en: 'Kesakandana Shala & Lockers', te: 'కేశఖండన శాల & లాకర్లు' },
+                detail: {
+                  en: 'Dedicated hilltop Kesakandana Shala (tonsure hall · Supdt: 6301465351), luggage lockers for casual visitors, pilgrim canteen, and Satya Deva Free Dispensary.',
+                  te: 'కొండపై కేశఖండన శాల (6301465351), సామాన్ల లాకర్లు, భక్తుల క్యాంటీన్ మరియు ఉచిత వైద్యశాల అందుబాటులో ఉన్నాయి.',
+                },
+              },
             ].map((fac) => (
               <div key={fac.title.en} className="heritage-card bg-[#FBF7F0] p-6 space-y-2">
                 <h3 className={`font-display text-xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
