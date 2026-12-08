@@ -307,4 +307,88 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     category: 'Temple Events',
     attribution: 'Official Portal · annavaramdevasthanam.nic.in',
   },
+  {
+    id: 'gal-festival-illumination',
+    src: '/images/official/festival-lighting-5.webp',
+    title: {
+      en: 'Ratnagiri Temple Night Illumination',
+      te: 'రత్నగిరి ఆలయ దీపోత్సవ శోభ',
+    },
+    caption: {
+      en: 'The main Ratnagiri temple complex adorned with festive golden lights during Kartika Masam and annual utsavams.',
+      te: 'కార్తీక మాసం మరియు వార్షిక ఉత్సవాల సందర్భంగా విద్యుత్ దీపాలతో శోభిల్లుతున్న రత్నగిరి ప్రధాన ఆలయం.',
+    },
+    category: 'Festivals',
+    attribution: 'Official Portal · annavaramdevasthanam.nic.in',
+  },
+  {
+    id: 'gal-shivaratri-lighting',
+    src: '/images/official/festival-lighting-4.webp',
+    title: {
+      en: 'Shiva-Parvati Festive Illumination',
+      te: 'మహాశివరాత్రి ఉత్సవ దీపాలంకరణ',
+    },
+    caption: {
+      en: 'Illuminated Lord Shiva and Goddess Parvati display beside the temple mandapam during Maha Shivaratri festivities.',
+      te: 'మహాశివరాత్రి మరియు దీపోత్సవ సందర్భంగా ఆలయ మండపం వద్ద వెలుగొందుతున్న శివపార్వతుల దీపాలంకరణ.',
+    },
+    category: 'Festivals',
+    attribution: 'Official Portal · annavaramdevasthanam.nic.in',
+  },
+  {
+    id: 'gal-kalyanam-mandapam-utsav',
+    src: '/images/official/kalyanam-utsav-1.webp',
+    title: {
+      en: 'Floral Kalyana Mandapam',
+      te: 'పుష్పాలంకృత కల్యాణ మండపం',
+    },
+    caption: {
+      en: 'Grand floral decorations and Vedic priests performing Sri Swamy Vari Divya Kalyana Mahotsavam.',
+      te: 'పుష్పాలతో శోభాయమానంగా అలంకరించిన కల్యాణ మండపంలో స్వామివారి కల్యాణ మహోత్సవం.',
+    },
+    category: 'Festivals',
+    attribution: 'Official Portal · annavaramdevasthanam.nic.in',
+  },
+  {
+    id: 'gal-kalaradhana',
+    src: '/images/official/kalaradhana-1.webp',
+    title: {
+      en: 'Kalaradhana Classical Dance',
+      te: 'కళారాధన సాంస్కృతిక నృత్య ప్రదర్శన',
+    },
+    caption: {
+      en: 'Traditional classical dance offering during the annual Kalyana Mahotsavam cultural celebrations at Annavaram.',
+      te: 'దివ్య కల్యాణ మహోత్సవాల సందర్భంగా నిర్వహించబడిన కళారాధన శాస్త్రీయ నృత్య ప్రదర్శన.',
+    },
+    category: 'Temple Events',
+    attribution: 'Official Portal · annavaramdevasthanam.nic.in',
+  },
+  {
+    id: 'gal-kanaka-durga',
+    src: '/images/official/kanaka-durga-temple.webp',
+    title: {
+      en: 'Sri Kanaka Durgamma Alayam',
+      te: 'శ్రీ కనకదుర్గమ్మ ఆలయం',
+    },
+    caption: {
+      en: 'Official view of Sri Kanaka Durgamma Temple nestled on Ratnagiri Hill.',
+      te: 'రత్నగిరి కొండపై వెలసిన శ్రీ కనకదుర్గమ్మ వారి ఆలయ సుందర దృశ్యం.',
+    },
+    category: 'Ratnagiri',
+    attribution: 'Official Portal · annavaramdevasthanam.nic.in',
+  },
+  {
+    id: 'gal-pampa-ghat',
+    src: '/images/official/pampa-ghat.webp',
+    title: {
+      en: 'Pampa Reservoir & Bathing Ghat',
+      te: 'పంపా రిజర్వాయర్ & స్నాన ఘట్టం',
+    },
+    caption: {
+      en: 'Sacred Pampa River reservoir and ghat steps at the foothills of Ratnagiri, venue of the annual Teppotsavam.',
+      te: 'రత్నగిరి పాదాల వద్ద ఉన్న పంపా జలాశయం మరియు తెప్పోత్సవ ఘట్టం.',
+    },
+    category: 'Surroundings',
+    attribution: 'Official Portal · annavaramdevasthanam.nic.in',
+  },
 ];
