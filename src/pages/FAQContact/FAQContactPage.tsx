@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, ExternalLink, MapPin, Phone, Search } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
@@ -107,13 +108,23 @@ export const FAQContactPage: React.FC = () => {
                         }`}
                       />
                     </button>
-                    {isOpen && (
-                      <div className="px-5 sm:px-6 pb-5 pt-1 border-t border-[#74502F]/15">
-                        <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
-                          {t(faq.answer)}
-                        </p>
-                      </div>
-                    )}
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.22 }}
+                          className="overflow-hidden border-t border-[#74502F]/15"
+                        >
+                          <div className="px-5 sm:px-6 pb-5 pt-3">
+                            <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                              {t(faq.answer)}
+                            </p>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </article>
                 );
               })

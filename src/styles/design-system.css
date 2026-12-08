@@ -167,6 +167,14 @@ body {
   animation-play-state: paused;
 }
 
+html[data-reduced-motion="true"] .animate-marquee {
+  animation: none;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
 /* Leaflet map heritage container */
 .leaflet-container {
   font-family: var(--font-body);

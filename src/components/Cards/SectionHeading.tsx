@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage, type BilingualText } from '../../context/LanguageContext';
+import { TempleArchDivider } from './HeritageMotifs';
 
 interface SectionHeadingProps {
   eyebrow: BilingualText;
@@ -32,13 +33,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         {t(title)}
       </h2>
       {isCenter && (
-        <div className="pt-1 flex justify-center">
-          <img
-            src="/images/brand/lotus-divider.webp"
-            alt=""
-            aria-hidden="true"
-            className="h-5 w-auto opacity-80"
-          />
+        <div className="pt-1">
+          <TempleArchDivider />
         </div>
       )}
       {subtitle && (

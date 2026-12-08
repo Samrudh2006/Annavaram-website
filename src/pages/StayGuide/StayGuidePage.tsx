@@ -195,7 +195,7 @@ export const StayGuidePage: React.FC = () => {
           </div>
 
           {/* Interactive OpenStreetMap */}
-          <div className="mt-12 rounded-2xl overflow-hidden border-2 border-[#C49A52]/50 shadow-xl">
+          <div id="travel-map" className="mt-12 rounded-2xl overflow-hidden border-2 border-[#C49A52]/50 shadow-xl">
             <div className="bg-[#351018] text-[#F4EBDD] px-5 py-3 flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center gap-2 text-sm font-semibold">
                 <MapPin className="w-4 h-4 text-[#C49A52]" />

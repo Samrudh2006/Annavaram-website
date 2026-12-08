@@ -32,6 +32,7 @@ import { LightboxModal } from '../../components/Gallery/LightboxModal';
 
 import { RATNAGIRI_STORY, TEMPLE_INTRO, VERIFIED_TEMPLE_STATS } from '../../data/temple';
 import { StatCounter } from '../../components/Cards/StatCounter';
+import { PilgrimQuickAccess } from '../../components/Navigation/PilgrimQuickAccess';
 import { DARSHAN_OPTIONS } from '../../data/darshan';
 import { SEVAS_LIST } from '../../data/sevas';
 import { FESTIVALS_LIST } from '../../data/festivals';
@@ -80,6 +81,9 @@ export const HomePage: React.FC = () => {
     <main>
       {/* SECTION A: CINEMATIC HERO */}
       <CinematicHero />
+
+      {/* SIGNATURE PILGRIM QUICK-ACCESS BAR */}
+      <PilgrimQuickAccess />
 
       {/* SECTION B: INTRODUCTION (SPLIT EDITORIAL LAYOUT) */}
       <section id="introduction" className="py-20 sm:py-28 bg-[#F4EBDD]">
