@@ -107,7 +107,7 @@ export function App() {
   return (
     <AccessibilityProvider>
       <LanguageProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
           <ScrollManager />
           <ScrollProgress />
           <a
