@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { Film } from 'lucide-react';
+import { ExternalLink, Film, Music } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { LightboxModal } from '../../components/Gallery/LightboxModal';
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from '../../data/gallery';
 import { MISSING_ASSET_REQUIREMENTS } from '../../data/sourceRegister';
+import { BHAKTI_AUDIO_ALBUMS } from '../../data/devasthanamServices';
+import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 import assetManifest from '../../data/assetManifest.json';
 
 const HERITAGE_FILMS = [
@@ -135,6 +137,46 @@ export const GalleryPage: React.FC = () => {
             >
               <source src={activeFilm.src} type="video/mp4" />
             </video>
+          </div>
+        </div>
+      </section>
+
+      {/* Official Devotional Audio Gallery Reference */}
+      <section className="py-16 bg-[#FBF7F0] border-t border-[#2E0B14]/15">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <SectionHeading
+            eyebrow={{ en: 'BHAKTI AUDIO ARCHIVE', te: 'భక్తి గీతాల మాలిక' }}
+            title={{ en: 'Official Devotional Audio Gallery', te: 'అధికారిక ఆడియో గ్యాలరీ' }}
+            subtitle={{
+              en: 'Traditional Annavaram keerthanas and Pancha Keerthanas published on annavaramdevasthanam.nic.in.',
+              te: 'annavaramdevasthanam.nic.in లో ప్రచురించబడిన అన్నవరం కీర్తనలు మరియు పంచకీర్తనలు.',
+            }}
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {BHAKTI_AUDIO_ALBUMS.map((album) => (
+              <div key={album.title} className="heritage-card p-6 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 font-display text-2xl font-semibold text-[#2E0B14]">
+                    <Music className="w-5 h-5 text-[#F5A623]" />
+                    {album.title}
+                  </span>
+                  <a
+                    href={`${OFFICIAL_PORTALS.devasthanamHome}Home/AudioGallery`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E0B14] hover:text-[#F5A623] underline"
+                  >
+                    <span>Listen Official</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#2E0B14]/75 list-disc pl-4">
+                  {album.tracks.map((tr) => (
+                    <li key={tr}>{tr}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -92,7 +92,87 @@ export const TRUST_BOARD_NOTE = {
   te: 'ఆంధ్రప్రదేశ్ ప్రభుత్వ దేవాదాయ శాఖ ఆధ్వర్యంలో నిర్వహించబడుతోంది. అధికారిక ట్రస్ట్ బోర్డు మరియు RTI వివరాలు annavaramdevasthanam.nic.in లో అందుబాటులో ఉన్నాయి.',
 };
 
-export const BHAKTI_AUDIO_ALBUMS: Array<{ title: string; sampleTrack: string }> = [
-  { title: 'Annavaram Songs', sampleTrack: 'Idi Annavaram · Annavaramlo Vedukayo · Satyadeva Satyadeva' },
-  { title: 'Pancha Keerthanas', sampleTrack: 'Endaro Mahanubhavulu · Jagananda Karaka · Sadhinchene Manasa' },
+export const BHAKTI_AUDIO_ALBUMS: Array<{ title: string; tracks: string[] }> = [
+  {
+    title: 'Annavaram Songs',
+    tracks: [
+      'Idi Annavaram',
+      'Annavaramlo Vedukayo',
+      'Ratanala Maa Devudu Neeve',
+      'Entha Chakkanidamma',
+      'Gogullo Gogullo',
+      'Andalolike Sundara Vadana',
+      'Satyadeva Satyadeva',
+      'Annavaramlo Velasina',
+    ],
+  },
+  {
+    title: 'Pancha Keerthanas',
+    tracks: [
+      'Duduku Gala Nanne',
+      'Endaro Mahanubhavulu',
+      'Jagananda Karaka',
+      'Kana Kana Ruchira',
+      'Sadhinchene Manasa',
+    ],
+  },
+];
+
+export const OFFICIAL_BANK_ACCOUNTS = [
+  {
+    scheme: 'Satya Deva Donations Scheme',
+    bank: 'State Bank of India, Annavaram',
+    ifsc: 'SBIN0002690',
+    accountNo: '11313336151',
+    upiOrUrl: 'eosvvsd@sbi',
+  },
+  {
+    scheme: 'Nitya Annadanam Scheme (Min. ₹500+)',
+    bank: 'Union Bank of India, Annavaram',
+    ifsc: 'UBIN0800295',
+    accountNo: '002910011006480',
+    upiOrUrl: OFFICIAL_PORTALS.apTemplesBooking,
+  },
+  {
+    scheme: 'Nitya Annadanam Scheme (SBI)',
+    bank: 'State Bank of India, Annavaram',
+    ifsc: 'SBIN0002690',
+    accountNo: '11313336729',
+    upiOrUrl: OFFICIAL_PORTALS.apTemplesBooking,
+  },
+];
+
+export const PAROKSHA_CONTACT = {
+  enquiryPhone: '+91-8519813124',
+  whatsappGotramPhone: '+91-9491249990',
+};
+
+export const DEPARTMENT_DIRECTORY: Array<{
+  sl: number;
+  section: string;
+  designation: string;
+  phone: string;
+}> = [
+  { sl: 1, section: 'PROTOCOL OFFICE', designation: 'Reception', phone: '9491249991' },
+  { sl: 2, section: 'TEMPLE', designation: 'Assistant Executive Officer', phone: '9491249990' },
+  { sl: 3, section: 'TEMPLE', designation: 'Superintendent', phone: '9392908619' },
+  { sl: 4, section: 'VRATAMS', designation: 'Assistant Executive Officer', phone: '9491249990' },
+  { sl: 5, section: 'VRATAMS', designation: 'Superintendent', phone: '9491249990' },
+  { sl: 6, section: 'ACCOMMODATION', designation: 'Superintendent', phone: '9392908620' },
+  { sl: 7, section: 'ACCOMMODATION', designation: 'CRO Office', phone: '9392908620' },
+  { sl: 8, section: 'ANNADANAM', designation: 'Superintendent', phone: '9290023323' },
+  { sl: 9, section: 'KESHAKANDANA', designation: 'Superintendent', phone: '6301465351' },
+  { sl: 10, section: 'RECEPTION', designation: 'Reception', phone: '8179208908' },
+  { sl: 11, section: 'PROTOCOL OFFICE', designation: 'Senior Assistant', phone: '9491249990' },
+  { sl: 12, section: 'PAROKSHA SEVA', designation: 'Superintendent', phone: '9550250333' },
+  { sl: 13, section: 'VRATAM TICKETS', designation: 'Superintendent', phone: '8074251662' },
+  { sl: 14, section: 'SANITARY', designation: 'Sanitary Inspector', phone: '8096177999' },
+  { sl: 15, section: 'ANNADANAM INFO', designation: 'Enquiry', phone: '9392908606' },
+  { sl: 16, section: 'DONATION ENQUIRY', designation: 'Superintendent', phone: '9491249990' },
+  { sl: 17, section: 'EOS PESHI', designation: 'Superintendent', phone: '9491249990' },
+  { sl: 18, section: 'SECURITY', designation: 'Security Officer', phone: '8984261861' },
+  { sl: 19, section: 'NITHYAPOOJA', designation: 'Superintendent', phone: '6309604081' },
+  { sl: 20, section: 'TRANSPORT / GOSALA', designation: 'Superintendent', phone: '7013858713' },
+  { sl: 21, section: 'SANITARY', designation: 'Superintendent', phone: '8096177999' },
+  { sl: 22, section: 'HOSPITAL', designation: 'Doctor', phone: '9392908616' },
 ];

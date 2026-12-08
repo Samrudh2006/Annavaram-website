@@ -12,6 +12,8 @@ import { OFFICIAL_PORTALS, VERIFICATION_DATE } from '../../data/officialLinks';
 import {
   ANNADANAM_INFO,
   CHARITABLE_ACTIVITIES,
+  OFFICIAL_BANK_ACCOUNTS,
+  PAROKSHA_CONTACT,
   PERMANENT_SCHEMES,
   SRI_GOKULAM_INFO,
 } from '../../data/devasthanamServices';
@@ -418,6 +420,50 @@ export const DarshanSevasPage: React.FC = () => {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+
+          {/* Official Donation Bank Accounts & Paroksha Guidance */}
+          <div className="heritage-card p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
+                {t({ en: 'Official Donation Bank Accounts & Paroksha Helpline', te: 'అధికారిక బ్యాంకు ఖాతాలు & పరోక్ష సేవ సహాయం' })}
+              </h3>
+              <span className="text-xs text-[#2E0B14]/75">
+                Paroksha Queries: <a href={`tel:${PAROKSHA_CONTACT.enquiryPhone}`} className="font-semibold underline">{PAROKSHA_CONTACT.enquiryPhone}</a> · WhatsApp Gotram: <a href={`tel:${PAROKSHA_CONTACT.whatsappGotramPhone}`} className="font-semibold underline">{PAROKSHA_CONTACT.whatsappGotramPhone}</a>
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-[#2E0B14] text-[#F5A623]">
+                  <tr>
+                    <th className="p-3">Scheme</th>
+                    <th className="p-3">Bank</th>
+                    <th className="p-3">IFSC</th>
+                    <th className="p-3">Account No.</th>
+                    <th className="p-3">UPI / Portal</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#2E0B14]/15">
+                  {OFFICIAL_BANK_ACCOUNTS.map((b) => (
+                    <tr key={b.accountNo}>
+                      <td className="p-3 font-semibold text-[#2E0B14]">{b.scheme}</td>
+                      <td className="p-3 text-[#2E0B14]/75">{b.bank}</td>
+                      <td className="p-3 font-mono text-xs">{b.ifsc}</td>
+                      <td className="p-3 font-mono text-xs">{b.accountNo}</td>
+                      <td className="p-3 text-xs">
+                        {b.upiOrUrl.startsWith('http') ? (
+                          <a href={b.upiOrUrl} target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#2E0B14]">
+                            aptemples.ap.gov.in
+                          </a>
+                        ) : (
+                          <span className="font-mono font-semibold text-[#2E0B14]">{b.upiOrUrl}</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

@@ -7,6 +7,7 @@ import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { AnnouncementBand } from '../../components/Announcement/AnnouncementBand';
 import { FAQ_LIST } from '../../data/faq';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
+import { DEPARTMENT_DIRECTORY } from '../../data/devasthanamServices';
 import { SOURCE_REGISTER } from '../../data/sourceRegister';
 
 export const FAQContactPage: React.FC = () => {
@@ -225,6 +226,46 @@ export const FAQContactPage: React.FC = () => {
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Complete 22-Department Official Contact Directory */}
+      <section className="py-16 bg-[#FBF7F0] border-t border-[#2E0B14]/15">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={{ en: 'COMPLETE OFFICIAL DIRECTORY', te: 'అధికారిక విభాగాల ఫోన్ నంబర్లు' }}
+            title={{ en: '22-Department Devasthanam Helpline Directory', te: 'దేవస్థానం విభాగాల వారీ సంప్రదింపులు' }}
+            subtitle={{
+              en: 'Sourced directly from annavaramdevasthanam.nic.in/ContactInformation/Contact. Tap any number to call.',
+              te: 'annavaramdevasthanam.nic.in నుండి సేకరించబడిన అధికారిక ఫోన్ నంబర్లు.',
+            }}
+          />
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#2E0B14]/20 bg-[#FBF7F0]">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead className="bg-[#2E0B14] text-[#F5A623]">
+                <tr>
+                  <th className="p-3">#</th>
+                  <th className="p-3">Section</th>
+                  <th className="p-3">Designation</th>
+                  <th className="p-3">Contact Number</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#2E0B14]/15">
+                {DEPARTMENT_DIRECTORY.map((d) => (
+                  <tr key={`${d.sl}-${d.section}`}>
+                    <td className="p-3 text-[#2E0B14]/65">{d.sl}</td>
+                    <td className="p-3 font-semibold text-[#2E0B14]">{d.section}</td>
+                    <td className="p-3 text-[#2E0B14]/75">{d.designation}</td>
+                    <td className="p-3">
+                      <a href={`tel:+91${d.phone}`} className="font-mono font-semibold text-[#2E0B14] hover:text-[#F5A623] underline">
+                        +91-{d.phone}
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
