@@ -253,8 +253,8 @@ export const CinematicHero: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* Scene Selector & Scroll Indicator */}
-      <div className="absolute bottom-6 left-0 right-0 z-20 px-6 flex items-center justify-between max-w-7xl mx-auto">
+      {/* Scene Selector & Centered Scroll Indicator */}
+      <div className="absolute bottom-6 left-0 right-0 z-20 px-6 flex items-center justify-center sm:justify-between max-w-6xl mx-auto">
         <div className="hidden sm:flex items-center gap-2" aria-label="Hero vista selector">
           {HERO_SCENES.map((s, idx) => (
             <button
@@ -275,7 +275,7 @@ export const CinematicHero: React.FC = () => {
         <a
           href="#introduction"
           aria-label="Scroll to temple introduction"
-          className="mx-auto sm:mx-0 flex items-center gap-2 text-[#C49A52]/90 hover:text-[#F4EBDD] transition-colors"
+          className="sm:absolute sm:left-1/2 sm:-translate-x-1/2 flex items-center gap-2 text-[#C49A52]/90 hover:text-[#F4EBDD] transition-colors"
         >
           <span className="text-[10px] uppercase tracking-[0.25em]">
             {t({ en: 'Scroll', te: 'క్రిందికి' })}
