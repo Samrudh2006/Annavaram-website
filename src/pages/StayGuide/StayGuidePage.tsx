@@ -1,0 +1,187 @@
+import React, { useEffect, useRef } from 'react';
+import L from 'leaflet';
+import { ExternalLink, Hotel, MapPin, Phone, Plane, ShieldCheck, Train, Bus } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+import { PageHero } from '../../components/Hero/PageHero';
+import { SectionHeading } from '../../components/Cards/SectionHeading';
+import {
+  DRESS_CODE_AND_ETIQUETTE,
+  GUEST_HOUSES,
+  TRAVEL_CONNECTIVITY,
+  VERIFIED_MAP_MARKERS,
+} from '../../data/stayGuide';
+import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
+
+export const StayGuidePage: React.FC = () => {
+  const { t, lang } = useLanguage();
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+  const mapInstanceRef = useRef<L.Map | null>(null);
+
+  useEffect(() => {
+    if (!mapContainerRef.current || mapInstanceRef.current) return;
+
+    const map = L.map(mapContainerRef.current, {
+      center: [17.2825, 82.408],
+      zoom: 14,
+      scrollWheelZoom: false,
+    });
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+    }).addTo(map);
+
+    VERIFIED_MAP_MARKERS.forEach((m) => {
+      const marker = L.circleMarker([m.lat, m.lng], {
+        radius: 9,
+        fillColor: m.category === 'Sanctum' ? '#D58A36' : '#351018',
+        color: '#C49A52',
+        weight: 2.5,
+        opacity: 1,
+        fillOpacity: 0.9,
+      }).addTo(map);
+
+      marker.bindPopup(
+        `<div style="font-family:Inter,sans-serif;max-width:220px;">
+          <strong style="color:#351018;">${t(m.name)}</strong>
+          <p style="margin:4px 0 0;font-size:12px;color:#555;">${t(m.description)}</p>
+        </div>`
+      );
+    });
+
+    mapInstanceRef.current = map;
+    return () => {
+      map.remove();
+      mapInstanceRef.current = null;
+    };
+  }, [t]);
+
+  return (
+    <main>
+      <PageHero
+        eyebrow={{ en: 'PILGRIM STAY & CONNECTIVITY', te: 'వసతి & ప్రయాణ మార్గదర్శి' }}
+        title={{ en: 'Stay, Dress Code & How to Reach', te: 'వసతి గృహాలు, నియమాలు & ప్రయాణ వివరాలు' }}
+        subtitle={{
+          en: 'Verified hilltop guest houses, Central Reservation Office details, dress code, and interactive Ratnagiri map.',
+          te: 'రత్నగిరి కొండపై దేవస్థానం వసతి గృహాలు, CRO వివరాలు, వస్త్రధారణ మరియు ఇంటరాక్టివ్ మ్యాప్.',
+        }}
+        breadcrumb={{ en: 'Stay & Guide', te: 'వసతి & మార్గదర్శి' }}
+        image="/images/temple/temple-steps.webp"
+      />
+
+      {/* Accommodation */}
+      <section className="py-16 sm:py-24 bg-[#F4EBDD]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={{ en: 'DEVASTHANAM ACCOMMODATION', te: 'దేవస్థానం వసతి గృహాలు' }}
+            title={{ en: 'Guest Houses & Choultries on Ratnagiri', te: 'రత్నగిరి కొండపై అతిథి గృహాలు' }}
+            subtitle={{
+              en: `Reserve rooms through the Central Reservation Office (CRO: ${OFFICIAL_CONTACTS.croAccommodationPhone}) or the official AP Temples portal.`,
+              te: `సెంట్రల్ రిజర్వేషన్ ఆఫీస్ (CRO: ${OFFICIAL_CONTACTS.croAccommodationPhone}) లేదా ఏపీ టెంపుల్స్ పోర్టల్ ద్వారా గదులు బుక్ చేసుకోవచ్చు.`,
+            }}
+          />
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {GUEST_HOUSES.map((gh) => (
+              <div key={gh.name.en} className="heritage-card p-6 space-y-3">
+                <Hotel className="w-6 h-6 text-[#D58A36]" />
+                <h3 className={`font-display text-2xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  {t(gh.name)}
+                </h3>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#C49A52]">
+                  {t(gh.location)}
+                </p>
+                <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  {t(gh.bookingNote)}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <a
+              href={OFFICIAL_PORTALS.apTemplesBooking}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#351018] text-[#F4EBDD] text-sm font-semibold"
+            >
+              <span>{t({ en: 'Official Booking Portal', te: 'అధికారిక బుకింగ్ పోర్టల్' })}</span>
+              <ExternalLink className="w-4 h-4 text-[#C49A52]" />
+            </a>
+            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#EAE0D0] text-[#351018] text-sm font-semibold border border-[#74502F]/30">
+              <Phone className="w-4 h-4 text-[#D58A36]" />
+              <span>CRO: {OFFICIAL_CONTACTS.croAccommodationPhone}</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Dress Code & Etiquette */}
+      <section className="py-16 bg-[#EAE0D0]/70 border-y border-[#74502F]/20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
+          <SectionHeading
+            eyebrow={{ en: 'SACRED ETIQUETTE', te: 'ఆలయ నియమావళి' }}
+            title={{ en: 'Dress Code & Pilgrim Guidelines', te: 'వస్త్రధారణ & భక్తులకు సూచనలు' }}
+          />
+          <div className="heritage-card bg-[#F4EBDD] p-6 sm:p-8 space-y-4">
+            <div className="flex items-start gap-3">
+              <ShieldCheck className="w-6 h-6 text-[#D58A36] shrink-0 mt-0.5" />
+              <p className={`text-base text-[#29201B] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                {t(DRESS_CODE_AND_ETIQUETTE.dressCode)}
+              </p>
+            </div>
+            <ul className="space-y-2.5 pl-9 list-disc text-sm text-[#76685A]">
+              {DRESS_CODE_AND_ETIQUETTE.etiquette.map((item, idx) => (
+                <li key={idx} className={lang === 'te' ? 'font-telugu' : ''}>
+                  {t(item)}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* How to Reach & Interactive Leaflet Map */}
+      <section className="py-16 sm:py-24 bg-[#F4EBDD]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={{ en: 'TRAVEL & LOCATION', te: 'రవాణా & మ్యాప్' }}
+            title={{ en: 'How to Reach Annavaram', te: 'అన్నవరం చేరుకునే మార్గాలు' }}
+          />
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {TRAVEL_CONNECTIVITY.map((tr) => (
+              <div key={tr.mode} className="heritage-card p-6 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  {tr.mode === 'Rail' && <Train className="w-6 h-6 text-[#D58A36]" />}
+                  {tr.mode === 'Air' && <Plane className="w-6 h-6 text-[#D58A36]" />}
+                  {tr.mode === 'Road' && <Bus className="w-6 h-6 text-[#D58A36]" />}
+                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#351018] text-[#C49A52]">
+                    {tr.distance}
+                  </span>
+                </div>
+                <h3 className={`font-display text-xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  {t(tr.title)}
+                </h3>
+                <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  {t(tr.details)}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Interactive OpenStreetMap */}
+          <div className="mt-12 rounded-2xl overflow-hidden border-2 border-[#C49A52]/50 shadow-xl">
+            <div className="bg-[#351018] text-[#F4EBDD] px-5 py-3 flex items-center justify-between flex-wrap gap-2">
+              <div className="flex items-center gap-2 text-sm font-semibold">
+                <MapPin className="w-4 h-4 text-[#C49A52]" />
+                <span>{t({ en: 'Verified Ratnagiri & Annavaram Complex Map', te: 'రత్నగిరి & అన్నవరం క్షేత్ర మ్యాప్' })}</span>
+              </div>
+              <span className="text-xs text-[#C49A52]">OpenStreetMap · Click markers for details</span>
+            </div>
+            <div ref={mapContainerRef} className="w-full h-[380px] sm:h-[440px] bg-[#EAE0D0]" />
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};

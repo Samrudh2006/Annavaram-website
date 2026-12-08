@@ -1,0 +1,167 @@
+import React, { useState } from 'react';
+import { ExternalLink, MapPin, Phone, Search } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+import { PageHero } from '../../components/Hero/PageHero';
+import { SectionHeading } from '../../components/Cards/SectionHeading';
+import { AnnouncementBand } from '../../components/Announcement/AnnouncementBand';
+import { FAQ_LIST } from '../../data/faq';
+import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
+
+export const FAQContactPage: React.FC = () => {
+  const { t, lang } = useLanguage();
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<'All' | 'Darshan' | 'Sevas' | 'Accommodation' | 'Travel'>('All');
+
+  const filteredFaqs = FAQ_LIST.filter((item) => {
+    const matchesCat = category === 'All' || item.category === category;
+    const q = query.trim().toLowerCase();
+    if (!q) return matchesCat;
+    return (
+      matchesCat &&
+      (item.question.en.toLowerCase().includes(q) ||
+        item.question.te.includes(q) ||
+        item.answer.en.toLowerCase().includes(q) ||
+        item.keywords.some((k) => k.includes(q)))
+    );
+  });
+
+  return (
+    <main>
+      <PageHero
+        eyebrow={{ en: 'PILGRIM SUPPORT & HELPLINES', te: 'భక్తుల సహాయం & సంప్రదింపు' }}
+        title={{ en: 'Frequently Asked Questions & Contact', te: 'తరచుగా అడిగే ప్రశ్నలు & సంప్రదింపు వివరాలు' }}
+        subtitle={{
+          en: 'Search verified answers on Darshan, Vrathams, accommodation, and travel, or reach official Devasthanam helplines.',
+          te: 'దర్శనం, వ్రతాలు, వసతి మరియు ప్రయాణంపై ధృవీకరించబడిన సమాధానాలు మరియు అధికారిక ఫోన్ నంబర్లు.',
+        }}
+        breadcrumb={{ en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు' }}
+        image="/images/temple/temple-garden.webp"
+      />
+
+      {/* Searchable FAQ */}
+      <section className="py-16 sm:py-24 bg-[#F4EBDD]">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={{ en: 'CURATED KNOWLEDGE BASE', te: 'సందేహ నివృత్తి' }}
+            title={{ en: 'Pilgrim FAQ', te: 'భక్తుల సందేహాలు' }}
+          />
+
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-between">
+            <div className="relative w-full sm:max-w-sm">
+              <Search className="w-4 h-4 text-[#76685A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t({ en: 'Search darshan, vratham, rooms...', te: 'దర్శనం, వ్రతం, గదులు వెతకండి...' })}
+                className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#EAE0D0] border border-[#74502F]/35 text-sm text-[#29201B] focus:outline-none focus:border-[#C49A52]"
+              />
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {(['All', 'Darshan', 'Sevas', 'Accommodation', 'Travel'] as const).map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setCategory(cat)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                    category === cat
+                      ? 'bg-[#351018] text-[#C49A52]'
+                      : 'bg-[#EAE0D0] text-[#29201B] hover:bg-[#351018]/10'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 space-y-4">
+            {filteredFaqs.length === 0 ? (
+              <p className="text-center text-sm text-[#76685A] py-8">
+                {t({ en: 'No matching FAQ found. Try Seva Mitra assistant or call PRO 08868-239119.', te: 'సరిపోయే సమాధానం దొరకలేదు. సేవా మిత్ర లేదా 08868-239119 ను సంప్రదించండి.' })}
+              </p>
+            ) : (
+              filteredFaqs.map((faq) => (
+                <article key={faq.id} className="heritage-card p-6 space-y-2">
+                  <span className="text-[10px] uppercase tracking-widest font-semibold text-[#D58A36]">
+                    {faq.category}
+                  </span>
+                  <h3 className={`font-display text-xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    {t(faq.question)}
+                  </h3>
+                  <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    {t(faq.answer)}
+                  </p>
+                </article>
+              ))
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Official Contact Directory */}
+      <section className="py-16 bg-[#351018] text-[#F4EBDD]">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="rounded-2xl bg-[#521B25]/60 border border-[#C49A52]/35 p-6 sm:p-8 space-y-4">
+            <h3 className="font-display text-2xl font-semibold text-[#C49A52]">
+              {t({ en: 'Devasthanam Helplines', te: 'దేవస్థానం ఫోన్ నంబర్లు' })}
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              <li className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-[#C49A52]" />
+                <span>General Enquiry: {OFFICIAL_CONTACTS.primaryPhones.join(', ')}</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-[#C49A52]" />
+                <span>CRO (Accommodation): {OFFICIAL_CONTACTS.croAccommodationPhone}</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-[#C49A52]" />
+                <span>PRO / Info Centre: {OFFICIAL_CONTACTS.informationProPhone}</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-[#C49A52]" />
+                <span>Vrathams Section: {OFFICIAL_CONTACTS.vrathamsSectionPhone}</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="rounded-2xl bg-[#521B25]/60 border border-[#C49A52]/35 p-6 sm:p-8 space-y-4">
+            <h3 className="font-display text-2xl font-semibold text-[#C49A52]">
+              {t({ en: 'Postal Address & Portals', te: 'చిరునామా & అధికారిక పోర్టల్స్' })}
+            </h3>
+            <div className="flex items-start gap-2.5 text-sm text-[#F4EBDD]/90">
+              <MapPin className="w-4 h-4 text-[#C49A52] shrink-0 mt-1" />
+              <p className={lang === 'te' ? 'font-telugu' : ''}>
+                {t(OFFICIAL_CONTACTS.executiveOfficerTitle)} — {t(OFFICIAL_CONTACTS.address)}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href={OFFICIAL_PORTALS.devasthanamHome}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C49A52] text-[#17100F] text-xs font-semibold"
+              >
+                <span>annavaramdevasthanam.nic.in</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={OFFICIAL_PORTALS.apTemplesBooking}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#351018] text-[#F4EBDD] border border-[#C49A52]/45 text-xs font-semibold"
+              >
+                <span>aptemples.ap.gov.in</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <AnnouncementBand />
+    </main>
+  );
+};

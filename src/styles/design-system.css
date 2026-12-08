@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root {
+  /* Ratnagiri Royal Heritage Palette */
+  --color-maroon: #351018;
+  --color-wine: #521B25;
+  --color-deep-dark: #17100F;
+  --color-gold: #C49A52;
+  --color-saffron: #D58A36;
+  --color-ivory: #F4EBDD;
+  --color-card: #EAE0D0;
+  --color-text: #29201B;
+  --color-text-muted: #76685A;
+  --color-bronze: #74502F;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-telugu: 'Noto Sans Telugu', 'Inter', sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 9999px;
+
+  --shadow-heritage: 0 18px 45px -15px rgba(23, 16, 15, 0.22);
+  --shadow-gold-glow: 0 0 32px rgba(196, 154, 82, 0.18);
+
+  /* Font scaling */
+  --font-scale: 1;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+  background-color: var(--color-ivory);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+html[data-font-scale="lg"] {
+  --font-scale: 1.125;
+}
+
+html[data-font-scale="xl"] {
+  --font-scale: 1.25;
+}
+
+html[data-contrast="high"] {
+  --color-ivory: #FFFDF8;
+  --color-card: #F3EAD8;
+  --color-text: #110B09;
+  --color-text-muted: #4A3D33;
+  --color-bronze: #5A3B1F;
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ivory);
+  color: var(--color-text);
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-telugu {
+  font-family: var(--font-telugu);
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+.editorial-prose {
+  max-width: 65ch;
+  line-height: 1.75;
+}
+
+/* Subtle gold hairline divider */
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+/* Heritage card surface */
+.heritage-card {
+  background-color: var(--color-card);
+  border: 1px solid rgba(116, 80, 47, 0.3);
+  border-radius: var(--radius-md);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.heritage-card:hover {
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-heritage);
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-saffron);
+  outline-offset: 3px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bronze);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-maroon);
+}
+
+/* Marquee animation for announcement ticker */
+@keyframes heritage-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: heritage-marquee 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Leaflet map heritage container */
+.leaflet-container {
+  font-family: var(--font-body);
+  z-index: 1;
+}

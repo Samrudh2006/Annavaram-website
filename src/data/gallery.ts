@@ -1,0 +1,212 @@
+import type { GalleryPhoto } from '../components/Gallery/LightboxModal';
+
+export const GALLERY_CATEGORIES: Array<
+  'All' | GalleryPhoto['category']
+> = [
+  'All',
+  'Temple Architecture',
+  'Divine Moments',
+  'Festivals',
+  'Ratnagiri',
+  'Temple Events',
+  'Surroundings',
+];
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'gal-sanctum',
+    src: '/images/temple/sanctum-deities.webp',
+    title: {
+      en: 'Sri Veera Venkata Satyanarayana Swamy & Consorts',
+      te: 'శ్రీ వీర వేంకట సత్యనారాయణ స్వామి వారు',
+    },
+    caption: {
+      en: 'Sacred sanctum presentation of Lord Satyanarayana Swamy, Goddess Anantha Lakshmi Satyavati Ammavaru, and Lord Shiva.',
+      te: 'శ్రీ సత్యనారాయణ స్వామి, అనంతలక్ష్మీ సత్యవతి అమ్మవారు మరియు పరమశివుని దివ్య మూర్తులు.',
+    },
+    category: 'Divine Moments',
+    attribution: 'User-supplied Devotional Photograph',
+  },
+  {
+    id: 'gal-complex',
+    src: '/images/temple/complex-view.webp',
+    title: {
+      en: 'Chariot-Shaped Main Temple Complex',
+      te: 'రథాకృతి ప్రధాన ఆలయ ప్రాంగణం',
+    },
+    caption: {
+      en: 'Iconic view of the main temple structure atop Ratnagiri Hill.',
+      te: 'రత్నగిరి కొండపై వెలసిన ప్రధాన ఆలయ సుందర దృశ్యం.',
+    },
+    category: 'Temple Architecture',
+    attribution: 'Wikimedia Commons · CC BY-SA',
+  },
+  {
+    id: 'gal-gopuram-1',
+    src: '/images/temple/east-gopuram-01.webp',
+    title: {
+      en: 'East Raja Gopuram',
+      te: 'తూర్పు రాజగోపురం',
+    },
+    caption: {
+      en: 'Ornately sculpted eastern gateway towering over the Ratnagiri courtyard.',
+      te: 'రత్నగిరి ఆలయ ప్రాంగణానికి తూర్పు దిశగా ఉన్న భవ్యమైన రాజగోపురం.',
+    },
+    category: 'Temple Architecture',
+    attribution: 'Wikimedia Commons · CC BY-SA',
+  },
+  {
+    id: 'gal-gopuram-2',
+    src: '/images/temple/east-gopuram-02.webp',
+    title: {
+      en: 'Gopuram Sculptural Detail',
+      te: 'గోపుర శిల్ప కళా వైభవం',
+    },
+    caption: {
+      en: 'Close perspective of traditional Dravidian-style stuccowork on the East Gopuram.',
+      te: 'తూర్పు గోపురంపై చెక్కబడిన సంప్రదాయ శిల్ప కళాకృతులు.',
+    },
+    category: 'Temple Architecture',
+    attribution: 'Wikimedia Commons · CC BY-SA',
+  },
+  {
+    id: 'gal-sundial',
+    src: '/images/temple/annavaram-sundial.webp',
+    title: {
+      en: 'Historic Astronomical Sundial',
+      te: 'చారిత్రక నీడ గడియారం',
+    },
+    caption: {
+      en: 'Calibrated marble sundial (Needa Gadiyaram) refined in 1943 to measure solar time.',
+      te: 'సూర్యగమనం ఆధారంగా సమయాన్ని సూచించే పాలరాతి నీడ గడియారం.',
+    },
+    category: 'Temple Architecture',
+    attribution: 'Wikimedia Commons · CC BY-SA',
+  },
+  {
+    id: 'gal-simhasana',
+    src: '/images/temple/simhasana-mandapam.webp',
+    title: {
+      en: 'Simhasana Mandapam',
+      te: 'సింహాసన మండపం',
+    },
+    caption: {
+      en: 'Ceremonial mandapam hosting major utsavam gatherings and special rituals.',
+      te: 'ఉత్సవాలు మరియు ప్రత్యేక పూజలకు వేదికగా నిలిచే సింహాసన మండపం.',
+    },
+    category: 'Temple Events',
+    attribution: 'Wikimedia Commons · CC BY-SA',
+  },
+  {
+    id: 'gal-vanadurga',
+    src: '/images/temple/vana-durga-temple.webp',
+    title: {
+      en: 'Sri Vana Durga Ammavari Shrine',
+      te: 'శ్రీ వనదుర్గా అమ్మవారి ఆలయం',
+    },
+    caption: {
+      en: 'Sacred shrine of Goddess Vana Durga within the Ratnagiri complex.',
+      te: 'రత్నగిరి ఆలయ ప్రాంగణంలోని శ్రీ వనదుర్గా అమ్మవారి సన్నిధి.',
+    },
+    category: 'Divine Moments',
+    attribution: 'Wikimedia Commons · CC BY-SA',
+  },
+  {
+    id: 'gal-panorama',
+    src: '/images/temple/temple-panorama.webp',
+    title: {
+      en: 'Ratnagiri Hilltop Panorama',
+      te: 'రత్నగిరి కొండపై విహంగ వీక్షణం',
+    },
+    caption: {
+      en: 'Expansive architectural panorama of the Devasthanam complex at ~300 ft elevation.',
+      te: 'సముద్ర మట్టానికి సుమారు 300 అడుగుల ఎత్తులోని దేవస్థానం విస్తృత దృశ్యం.',
+    },
+    category: 'Ratnagiri',
+    attribution: 'Wikimedia Commons · CC BY-SA',
+  },
+  {
+    id: 'gal-sunset',
+    src: '/images/temple/sunset-ratnagiri.webp',
+    title: {
+      en: 'Golden Hour on Ratnagiri',
+      te: 'రత్నగిరి సాయంకాల శోభ',
+    },
+    caption: {
+      en: 'Evening sky illuminating the temple towers atop Ratnagiri Hill.',
+      te: 'సూర్యాస్తమయ కాంతులలో మెరిసిపోతున్న అన్నవరం ఆలయ శిఖరాలు.',
+    },
+    category: 'Festivals',
+    attribution: 'Wikimedia Commons · CC BY-SA',
+  },
+  {
+    id: 'gal-steps',
+    src: '/images/temple/temple-steps.webp',
+    title: {
+      en: 'Sacred Stone Steps Ascent',
+      te: 'రత్నగిరి మెట్లు మార్గం',
+    },
+    caption: {
+      en: 'Traditional pilgrim footpath climbing the forested slope of Ratnagiri Hill.',
+      te: 'పచ్చని కొండ వాలు గుండా ఆలయానికి చేరుకునే సంప్రదాయ మెట్ల మార్గం.',
+    },
+    category: 'Ratnagiri',
+    attribution: 'Wikimedia Commons · CC BY-SA',
+  },
+  {
+    id: 'gal-pampa',
+    src: '/images/temple/pampa-dam-view.webp',
+    title: {
+      en: 'Pampa River Reservoir',
+      te: 'పంపా నది & జలాశయం',
+    },
+    caption: {
+      en: 'Serene Pampa River basin viewed from Ratnagiri Hill—host to Kartika Teppotsavam.',
+      te: 'రత్నగిరి కొండపై నుండి కనిపించే పంపా నది జలాశయం.',
+    },
+    category: 'Surroundings',
+    attribution: 'Wikimedia Commons · CC BY-SA',
+  },
+  {
+    id: 'gal-hills-river',
+    src: '/images/temple/hills-pampa-river.webp',
+    title: {
+      en: 'Eastern Ghats & Pampa Valley',
+      te: 'తూర్పు కనుమలు & పంపా లోయ',
+    },
+    caption: {
+      en: 'Lush hills and river valley viewed from the rear viewpoint of the temple.',
+      te: 'ఆలయ వెనుక భాగపు వ్యూ పాయింట్ నుండి కనిపించే కొండలు మరియు నదీ తీరం.',
+    },
+    category: 'Surroundings',
+    attribution: 'Wikimedia Commons · CC BY-SA',
+  },
+  {
+    id: 'gal-arch',
+    src: '/images/temple/entrance-arch.webp',
+    title: {
+      en: 'Annavaram Welcome Arch',
+      te: 'అన్నవరం ప్రవేశ తోరణం',
+    },
+    caption: {
+      en: 'Grand entrance arch greeting pilgrims arriving at Ratnagiri.',
+      te: 'భక్తులకు స్వాగతం పలికే ఆలయ ప్రధాన ప్రవేశ తోరణం.',
+    },
+    category: 'Temple Events',
+    attribution: 'Wikimedia Commons · CC BY-SA',
+  },
+  {
+    id: 'gal-garden',
+    src: '/images/temple/temple-garden.webp',
+    title: {
+      en: 'Devasthanam Gardens',
+      te: 'దేవస్థానం ఉద్యానవనం',
+    },
+    caption: {
+      en: 'Tranquil landscaped gardens surrounding the hilltop pilgrim pathways.',
+      te: 'కొండపై భక్తుల విశ్రాంతి కోసం ఏర్పాటు చేసిన ప్రశాంత ఉద్యానవనం.',
+    },
+    category: 'Surroundings',
+    attribution: 'Wikimedia Commons · CC BY-SA',
+  },
+];

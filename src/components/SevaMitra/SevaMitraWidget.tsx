@@ -1,0 +1,302 @@
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ExternalLink, Minus, Send, ShieldAlert, X } from 'lucide-react';
+import { FAQ_LIST } from '../../data/faq';
+import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
+
+type MitraLang = 'en' | 'te' | 'tenglish';
+
+interface ChatMessage {
+  id: string;
+  sender: 'user' | 'mitra';
+  text: string;
+  route?: string;
+  routeLabel?: string;
+}
+
+const SUGGESTED_CHIPS: Record<MitraLang, string[]> = {
+  en: ['Darshan timings?', 'Satyanarayana Vratham rate?', 'How to book rooms?', 'How to reach?'],
+  te: ['దర్శన సమయాలు?', 'వ్రతం ధరలు?', 'వసతి గదులు?', 'అన్నవరం ఎలా చేరుకోవాలి?'],
+  tenglish: ['Darshan timings enti?', 'Vratham ticket rate?', 'Rooms ela book cheyali?', 'Station nundi distance?'],
+};
+
+const GREETINGS: Record<MitraLang, string> = {
+  en: 'Namaskaram! I am Seva Mitra. Ask me about verified Darshan timings, Satyanarayana Vratham rates, accommodation, or travel to Ratnagiri. I never collect OTPs or payments.',
+  te: 'నమస్కారం! నేను సేవా మిత్ర. ధృవీకరించబడిన దర్శన వేళలు, సత్యనారాయణ వ్రతం ధరలు, వసతి మరియు ప్రయాణ వివరాల గురించి అడగండి.',
+  tenglish: 'Namaskaram! Nenu Seva Mitra. Verified Darshan timings, Vratham rates, rooms, leda travel gurinchi adagandi. Nenu payments leda OTPs collect cheyanu.',
+};
+
+export const SevaMitraWidget: React.FC = () => {
+  const [open, setOpen] = useState(false);
+  const [minimized, setMinimized] = useState(false);
+  const [mitraLang, setMitraLang] = useState<MitraLang>('en');
+  const [input, setInput] = useState('');
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    { id: 'greet', sender: 'mitra', text: GREETINGS.en },
+  ]);
+  const navigate = useNavigate();
+
+  const handleLangChange = (next: MitraLang) => {
+    setMitraLang(next);
+    setMessages((prev) => [
+      ...prev,
+      { id: `lang-${Date.now()}`, sender: 'mitra', text: GREETINGS[next] },
+    ]);
+  };
+
+  const resolveReply = (query: string): ChatMessage => {
+    const q = query.toLowerCase();
+
+    // Safety guard: never accept payments, OTPs, or banking details
+    if (/(otp|pin|card|cvv|upi|pay|bank|password)/.test(q)) {
+      return {
+        id: `m-${Date.now()}`,
+        sender: 'mitra',
+        text:
+          mitraLang === 'te'
+            ? 'భద్రతా సూచన: సేవా మిత్ర ఎప్పుడూ OTPలు, కార్డ్ వివరాలు లేదా చెల్లింపులను స్వీకరించదు. దయచేసి అధికారిక aptemples.ap.gov.in పోర్టల్‌ను మాత్రమే ఉపయోగించండి.'
+            : mitraLang === 'tenglish'
+            ? 'Safety Alert: Seva Mitra eppudu OTPs, card details leda payments teesukodu. Official aptemples.ap.gov.in portal matrame vadandi.'
+            : 'Safety Notice: Seva Mitra never accepts payments, OTPs, or banking details. Please complete all bookings directly on the official aptemples.ap.gov.in portal.',
+      };
+    }
+
+    const match = FAQ_LIST.find(
+      (f) =>
+        f.keywords.some((k) => q.includes(k)) ||
+        f.question.en.toLowerCase().includes(q) ||
+        f.question.te.includes(query)
+    );
+
+    if (match) {
+      const text =
+        mitraLang === 'te'
+          ? match.answer.te
+          : mitraLang === 'tenglish'
+          ? match.tenglishAnswer
+          : match.answer.en;
+
+      const routeMap: Record<string, { route: string; label: string }> = {
+        Darshan: { route: '/darshan-sevas', label: 'Open Darshan & Sevas' },
+        Sevas: { route: '/darshan-sevas#sevas', label: 'View Sevas & Vratham' },
+        Accommodation: { route: '/stay-guide', label: 'Open Stay & Guide' },
+        Travel: { route: '/stay-guide', label: 'View Travel & Map' },
+      };
+      const nav = routeMap[match.category];
+
+      return {
+        id: `m-${Date.now()}`,
+        sender: 'mitra',
+        text,
+        route: nav?.route,
+        routeLabel: nav?.label,
+      };
+    }
+
+    return {
+      id: `m-${Date.now()}`,
+      sender: 'mitra',
+      text:
+        mitraLang === 'te'
+          ? `దీనికి సంబంధించిన ఖచ్చితమైన సమాచారం కోసం దయచేసి అధికారిక PRO (${OFFICIAL_CONTACTS.informationProPhone}) లేదా annavaramdevasthanam.nic.in ను సంప్రదించండి.`
+          : mitraLang === 'tenglish'
+          ? `Ee vishayam lo exact official info kosam dayachesi PRO (${OFFICIAL_CONTACTS.informationProPhone}) ki call cheyandi leda annavaramdevasthanam.nic.in chudandi.`
+          : `I only share verified Devasthanam information. For this specific query, please contact the official PRO Desk at ${OFFICIAL_CONTACTS.informationProPhone} or visit annavaramdevasthanam.nic.in.`,
+      route: '/faq-contact',
+      routeLabel: 'Open FAQ & Helplines',
+    };
+  };
+
+  const handleSend = (textToSend?: string) => {
+    const clean = (textToSend ?? input).trim();
+    if (!clean) return;
+    const userMsg: ChatMessage = { id: `u-${Date.now()}`, sender: 'user', text: clean };
+    const botMsg = resolveReply(clean);
+    setMessages((prev) => [...prev, userMsg, botMsg]);
+    if (!textToSend) setInput('');
+  };
+
+  return (
+    <div className="fixed bottom-5 right-5 z-[60]">
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            className="mb-3 w-[calc(100vw-2.5rem)] sm:w-96 rounded-2xl bg-[#F4EBDD] border-2 border-[#C49A52] shadow-2xl overflow-hidden flex flex-col"
+          >
+            {/* Header */}
+            <div className="bg-[#351018] text-[#F4EBDD] px-4 py-3 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <img
+                  src="/images/brand/seva-mitra-garuda.webp"
+                  alt="Seva Mitra Garuda"
+                  className="w-9 h-9 rounded-full bg-[#F4EBDD] p-0.5 object-contain border border-[#C49A52]"
+                />
+                <div>
+                  <h2 className="font-display text-lg font-semibold leading-none text-[#F4EBDD]">
+                    Seva Mitra
+                  </h2>
+                  <span className="text-[10px] text-[#C49A52] tracking-wider uppercase">
+                    Verified Pilgrim Guide
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setMinimized((m) => !m)}
+                  aria-label="Minimize Seva Mitra"
+                  className="p-1.5 rounded-full hover:bg-[#521B25] text-[#F4EBDD] cursor-pointer"
+                >
+                  <Minus className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close Seva Mitra"
+                  className="p-1.5 rounded-full hover:bg-[#521B25] text-[#F4EBDD] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {!minimized && (
+              <>
+                {/* Language Switcher */}
+                <div className="px-3 py-2 bg-[#EAE0D0] border-b border-[#74502F]/20 flex items-center justify-between gap-2">
+                  <div className="flex gap-1">
+                    {(['en', 'te', 'tenglish'] as const).map((l) => (
+                      <button
+                        key={l}
+                        type="button"
+                        onClick={() => handleLangChange(l)}
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+                          mitraLang === l
+                            ? 'bg-[#351018] text-[#C49A52]'
+                            : 'bg-[#F4EBDD] text-[#29201B] hover:bg-[#351018]/10'
+                        }`}
+                      >
+                        {l === 'en' ? 'English' : l === 'te' ? 'తెలుగు' : 'Tenglish'}
+                      </button>
+                    ))}
+                  </div>
+                  <a
+                    href={OFFICIAL_PORTALS.apTemplesBooking}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#521B25] hover:underline"
+                  >
+                    <span>Portal</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+
+                {/* Messages */}
+                <div className="p-3.5 space-y-3 max-h-72 overflow-y-auto bg-[#F4EBDD]">
+                  {messages.map((m) => (
+                    <div
+                      key={m.id}
+                      className={`flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}`}
+                    >
+                      <div
+                        className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed ${
+                          m.sender === 'user'
+                            ? 'bg-[#351018] text-[#F4EBDD] rounded-br-sm'
+                            : 'bg-[#EAE0D0] text-[#29201B] border border-[#74502F]/25 rounded-bl-sm'
+                        } ${mitraLang === 'te' ? 'font-telugu' : ''}`}
+                      >
+                        {m.text}
+                      </div>
+                      {m.route && m.routeLabel && (
+                        <button
+                          type="button"
+                          onClick={() => navigate(m.route!)}
+                          className="mt-1.5 text-[11px] font-semibold text-[#521B25] hover:text-[#D58A36] underline cursor-pointer"
+                        >
+                          {m.routeLabel} →
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Suggested Chips */}
+                <div className="px-3 py-2 flex flex-wrap gap-1.5 bg-[#EAE0D0]/60 border-t border-[#74502F]/15">
+                  {SUGGESTED_CHIPS[mitraLang].map((chip) => (
+                    <button
+                      key={chip}
+                      type="button"
+                      onClick={() => handleSend(chip)}
+                      className={`px-2.5 py-1 rounded-full bg-[#F4EBDD] border border-[#74502F]/30 text-[11px] text-[#351018] hover:border-[#C49A52] transition-colors cursor-pointer ${
+                        mitraLang === 'te' ? 'font-telugu' : ''
+                      }`}
+                    >
+                      {chip}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Input */}
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleSend();
+                  }}
+                  className="p-2.5 bg-[#EAE0D0] border-t border-[#74502F]/25 flex items-center gap-2"
+                >
+                  <input
+                    type="text"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder={
+                      mitraLang === 'te'
+                        ? 'మీ ప్రశ్నను టైప్ చేయండి...'
+                        : 'Ask about darshan, sevas, stay...'
+                    }
+                    className="flex-1 px-3 py-2 rounded-full bg-[#F4EBDD] border border-[#74502F]/30 text-xs text-[#29201B] focus:outline-none focus:border-[#C49A52]"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Send message"
+                    className="p-2 rounded-full bg-[#351018] hover:bg-[#521B25] text-[#C49A52] cursor-pointer"
+                  >
+                    <Send className="w-4 h-4" />
+                  </button>
+                </form>
+
+                <div className="px-3 py-1.5 bg-[#351018] text-[10px] text-[#F4EBDD]/75 flex items-center gap-1.5">
+                  <ShieldAlert className="w-3 h-3 text-[#C49A52] shrink-0" />
+                  <span>Curated verified info · Never share OTPs or bank details</span>
+                </div>
+              </>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Floating Circular Button */}
+      <button
+        type="button"
+        onClick={() => {
+          setOpen((o) => !o);
+          setMinimized(false);
+        }}
+        aria-label="Open Seva Mitra Assistant"
+        className="group flex items-center gap-2.5 p-1.5 pr-4 rounded-full bg-[#351018] hover:bg-[#521B25] text-[#F4EBDD] border-2 border-[#C49A52] shadow-[0_12px_30px_rgba(23,16,15,0.45)] transition-transform hover:scale-105 cursor-pointer"
+      >
+        <img
+          src="/images/brand/seva-mitra-garuda.webp"
+          alt="Seva Mitra"
+          className="w-11 h-11 rounded-full bg-[#F4EBDD] p-0.5 object-contain"
+        />
+        <span className="text-xs font-semibold tracking-wide text-[#F4EBDD] hidden sm:inline">
+          Seva Mitra
+        </span>
+      </button>
+    </div>
+  );
+};

@@ -1,0 +1,126 @@
+import React, { useState } from 'react';
+import { Calendar, ExternalLink, PlayCircle } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+import { PageHero } from '../../components/Hero/PageHero';
+import { SectionHeading } from '../../components/Cards/SectionHeading';
+import { FESTIVALS_LIST } from '../../data/festivals';
+import { OFFICIAL_PORTALS } from '../../data/officialLinks';
+
+export const FestivalsPage: React.FC = () => {
+  const { t, lang } = useLanguage();
+  const [season, setSeason] = useState<'All' | 'Spring-Summer' | 'Monsoon' | 'Autumn-Winter'>('All');
+
+  const filtered =
+    season === 'All' ? FESTIVALS_LIST : FESTIVALS_LIST.filter((f) => f.season === season);
+
+  return (
+    <main>
+      <PageHero
+        eyebrow={{ en: 'SACRED UTSAVAMS & PANCHANGAM', te: 'ఉత్సవాలు & పంచాంగం' }}
+        title={{ en: 'Festivals of Ratnagiri', te: 'అన్నవరం క్షేత్ర వార్షికోత్సవాలు' }}
+        subtitle={{
+          en: 'Celebrate Vaishakha Kalyana Mahotsavam, Kartika Masam Pampa Teppotsavam, Sri Jayanthi, and Devi Navaratrulu.',
+          te: 'వైశాఖ కల్యాణ మహోత్సవం, కార్తీక మాస పంపా నది తెప్పోత్సవం, శ్రీ జయంతి మరియు దేవీ నవరాత్రుల విశేషాలు.',
+        }}
+        breadcrumb={{ en: 'Festivals', te: 'ఉత్సవాలు' }}
+        image="/images/temple/sunset-ratnagiri.webp"
+      />
+
+      {/* Filter & Festival Cards */}
+      <section className="py-16 sm:py-24 bg-[#F4EBDD]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={{ en: 'SEASONAL FESTIVAL CALENDAR', te: 'ఉత్సవ క్యాలెండర్' }}
+            title={{ en: 'Annual Temple Celebrations', te: 'వార్షిక పర్వదినాలు' }}
+          />
+
+          <div className="mt-8 flex flex-wrap justify-center gap-2">
+            {(['All', 'Spring-Summer', 'Monsoon', 'Autumn-Winter'] as const).map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => setSeason(s)}
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  season === s
+                    ? 'bg-[#351018] text-[#C49A52]'
+                    : 'bg-[#EAE0D0] text-[#29201B] hover:bg-[#351018]/10'
+                }`}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {filtered.map((fest) => (
+              <article key={fest.id} className="heritage-card overflow-hidden flex flex-col justify-between">
+                <div>
+                  <img
+                    src={fest.image}
+                    alt={t(fest.name)}
+                    loading="lazy"
+                    className="w-full h-52 object-cover"
+                  />
+                  <div className="p-6 space-y-2.5">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D58A36]">
+                      <Calendar className="w-3.5 h-3.5" />
+                      {t(fest.lunarTiming)}
+                    </span>
+                    <h3 className={`font-display text-2xl font-semibold text-[#351018] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                      {t(fest.name)}
+                    </h3>
+                    <p className={`text-sm text-[#76685A] leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                      {t(fest.description)}
+                    </p>
+                  </div>
+                </div>
+                <div className="px-6 pb-5 pt-2 border-t border-[#74502F]/15 flex items-center justify-between text-xs">
+                  <span className="text-[#76685A]">{fest.season}</span>
+                  <a
+                    href={fest.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#521B25] hover:text-[#D58A36]"
+                  >
+                    <span>{t({ en: 'Official Dates', te: 'తేదీల వివరాలు' })}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Video Highlights */}
+      <section className="py-16 bg-[#351018] text-[#F4EBDD]">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <SectionHeading
+            eyebrow={{ en: 'UTSAVAM VISUALS', te: 'ఉత్సవ దృశ్యాలు' }}
+            title={{ en: 'Ratnagiri Temple Film & Official Channel', te: 'రత్నగిరి ఆలయ దృశ్యమాలిక' }}
+            dark
+          />
+          <div className="rounded-2xl overflow-hidden border border-[#C49A52]/40 bg-[#17100F] shadow-2xl">
+            <video
+              controls
+              playsInline
+              poster="/images/temple/complex-view.webp"
+              className="w-full max-h-[480px] object-cover"
+            >
+              <source src="/media/ratnagiri-hero.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <a
+            href={OFFICIAL_PORTALS.youtubeLive}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C49A52] text-[#17100F] text-sm font-semibold"
+          >
+            <PlayCircle className="w-4 h-4" />
+            <span>{t({ en: 'Watch Festival Archives on @AnnavaramDevasthanamLive', te: 'అధికారిక యూట్యూబ్‌లో ఉత్సవాలు చూడండి' })}</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  );
+};
