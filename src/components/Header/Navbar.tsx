@@ -69,8 +69,8 @@ export const Navbar: React.FC = () => {
         aria-label="Main Navigation"
         className={`pointer-events-auto mx-auto max-w-6xl rounded-full transition-all duration-500 border ${
           scrolled
-            ? 'bg-[#2E0B14]/95 backdrop-blur-md border-[#F5A623]/40 shadow-[0_14px_38px_rgba(23,16,15,0.45)] py-1.5 px-3 sm:px-4'
-            : 'bg-[#2E0B14]/75 backdrop-blur-md border-[#F5A623]/30 py-1.5 px-3 sm:px-4'
+            ? 'bg-[#FBF7F0]/98 backdrop-blur-md border-[#F5A623]/60 shadow-[0_14px_38px_rgba(46,11,20,0.22)] py-1.5 px-3 sm:px-4'
+            : 'bg-[#FBF7F0]/95 backdrop-blur-md border-[#F5A623]/50 shadow-[0_12px_32px_rgba(46,11,20,0.28)] py-1.5 px-3 sm:px-4'
         }`}
       >
         <div className="flex items-center justify-between gap-2">
@@ -86,10 +86,10 @@ export const Navbar: React.FC = () => {
               className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-full transition-transform duration-300 group-hover:scale-105"
             />
             <div className="hidden sm:block leading-tight">
-              <span className="block font-display text-sm font-semibold tracking-wide text-[#FBF7F0]">
+              <span className="block font-display text-sm font-semibold tracking-wide text-[#2E0B14]">
                 {t({ en: 'Annavaram', te: 'అన్నవరం' })}
               </span>
-              <span className="block text-[9px] uppercase tracking-[0.18em] text-[#F5A623]">
+              <span className="block text-[9px] uppercase tracking-[0.18em] text-[#2E0B14]/75 font-semibold">
                 {t({ en: 'Ratnagiri Heritage', te: 'రత్నగిరి క్షేత్రం' })}
               </span>
             </div>
@@ -107,10 +107,10 @@ export const Navbar: React.FC = () => {
                 <NavLink
                   to={item.to}
                   className={({ isActive }) =>
-                    `relative px-2.5 py-1.5 rounded-full text-xs font-medium transition-colors flex items-center gap-1 whitespace-nowrap ${
+                    `relative px-3 py-1.5 rounded-full text-xs font-semibold transition-colors flex items-center gap-1 whitespace-nowrap ${
                       isActive
                         ? 'text-[#FBF7F0] bg-[#2E0B14]'
-                        : 'text-[#FBF7F0]/85 hover:text-[#F5A623]'
+                        : 'text-[#2E0B14]/85 hover:text-[#2E0B14] hover:bg-[#2E0B14]/10'
                     } ${lang === 'te' ? 'font-telugu' : ''}`
                   }
                 >
@@ -165,7 +165,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setSearchOpen(true)}
               aria-label="Search website (Ctrl+K)"
               title="Search (Ctrl+K)"
-              className="p-1.5 rounded-full text-[#FBF7F0]/85 hover:text-[#F5A623] hover:bg-[#2E0B14]/80 border border-[#F5A623]/30 transition-colors cursor-pointer"
+              className="p-1.5 rounded-full text-[#2E0B14] hover:bg-[#2E0B14]/10 border border-[#2E0B14]/25 transition-colors cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
             </button>
@@ -174,7 +174,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={toggleLang}
               aria-label={lang === 'en' ? 'Switch to Telugu' : 'Switch to English'}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#2E0B14]/80 hover:bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/40 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#2E0B14] hover:bg-[#2E0B14]/90 text-[#FBF7F0] transition-colors cursor-pointer"
             >
               <Globe className="w-3.5 h-3.5 text-[#F5A623]" />
               <span className={lang === 'en' ? 'font-telugu' : ''}>
@@ -186,7 +186,7 @@ export const Navbar: React.FC = () => {
               href={OFFICIAL_PORTALS.apTemplesBooking}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F5A623] hover:bg-[#F5A623] text-[#2E0B14] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] transition-colors"
             >
               <span>{t({ en: 'Official Booking', te: 'అధికారిక బుకింగ్' })}</span>
               <ExternalLink className="w-3 h-3" />
@@ -197,7 +197,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="lg:hidden p-2 rounded-full text-[#FBF7F0] hover:bg-[#2E0B14] transition-colors cursor-pointer"
+              className="lg:hidden p-2 rounded-full text-[#2E0B14] hover:bg-[#2E0B14]/10 transition-colors cursor-pointer"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>

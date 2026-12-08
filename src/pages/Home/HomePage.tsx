@@ -708,9 +708,9 @@ export const HomePage: React.FC = () => {
           src="/images/temple/sunset-ratnagiri.webp"
           alt="Sunset over Ratnagiri Temple"
           loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-70 brightness-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#2E0B14] via-[#2E0B14]/75 to-[#2E0B14]/90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#2E0B14]/90 via-[#2E0B14]/45 to-[#2E0B14]/75" />
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center space-y-6">
           <img
             src="/images/brand/sacred-mandala.webp"
