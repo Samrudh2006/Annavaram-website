@@ -25,6 +25,16 @@ const COMPLEX_ZONES = [
       en: 'Enshrines the Srimathripathvibhutiti Vykunta Maha Narayana Yantra flanked by the Panchayatana deities: Ganapathi, Surya, Bala Tripurasundari, Satyanarayana Swamy, and Maheshwara.',
       te: 'శ్రీమత్త్రిపాద్విభూతి వైకుంఠ మహా నారాయణ యంత్రం మరియు పంచాయతన దేవతలు కొలువైన పవిత్ర యంత్రాలయం.',
     },
+    image: '/images/temple/east-gopuram-02.webp',
+  },
+  {
+    id: 'vana-durga',
+    label: { en: 'Sri Vana Durga Ammavari Shrine', te: 'శ్రీ వనదుర్గా అమ్మవారి ఆలయం' },
+    level: { en: 'Ratnagiri Precinct · Associated Shrine', te: 'రత్నగిరి ప్రాంగణం · అనుబంధ ఆలయం' },
+    detail: {
+      en: 'Dedicated to Goddess Vana Durga Ammavaru within the Ratnagiri temple complex, revered by pilgrims alongside the main Trimurtyatmaka sanctum and especially celebrated during Sarannavarathrulu.',
+      te: 'రత్నగిరి క్షేత్ర ప్రాంగణంలో కొలువైన శ్రీ వనదుర్గా అమ్మవారి సన్నిధి; శరన్నవరాత్రులలో విశేష పూజలు నిర్వహించబడతాయి.',
+    },
     image: '/images/temple/vana-durga-temple.webp',
   },
   {

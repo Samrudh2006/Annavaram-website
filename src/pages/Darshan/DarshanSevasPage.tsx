@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Clock, ExternalLink, Info, Sun } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
@@ -10,8 +10,15 @@ import { OFFICIAL_PORTALS, VERIFICATION_DATE } from '../../data/officialLinks';
 
 export const DarshanSevasPage: React.FC = () => {
   const { t, lang } = useLanguage();
+  const [sevaFilter, setSevaFilter] = useState<'All' | 'In-Person' | 'Remote'>('All');
   const sundial = ARCHITECTURE_FEATURES.find((f) => f.id === 'sundial');
   const prasadam = ARCHITECTURE_FEATURES.find((f) => f.id === 'prasadam');
+
+  const filteredSevas = SEVAS_LIST.filter((s) => {
+    if (sevaFilter === 'All') return true;
+    if (sevaFilter === 'Remote') return s.id === 'paroksha-vratham';
+    return s.id !== 'paroksha-vratham';
+  });
 
   return (
     <main>
@@ -139,8 +146,30 @@ export const DarshanSevasPage: React.FC = () => {
             eyebrow={{ en: 'VRATHAMS & HOMAMS', te: 'సేవలు & వ్రతాలు' }}
             title={{ en: 'Sevas, Ticket Tiers & Paroksha Seva', te: 'సేవల వివరాలు & రుసుములు' }}
           />
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SEVAS_LIST.map((seva) => (
+          <div className="mt-7 flex flex-wrap justify-center gap-2">
+            {(
+              [
+                { id: 'All', label: { en: 'All Sevas', te: 'అన్ని సేవలు' } },
+                { id: 'In-Person', label: { en: 'In-Person (Pratyaksha)', te: 'ప్రత్యక్ష సేవలు' } },
+                { id: 'Remote', label: { en: 'Remote e-Seva (Paroksha)', te: 'పరోక్ష సేవ (₹1,116)' } },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setSevaFilter(tab.id)}
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  sevaFilter === tab.id
+                    ? 'bg-[#351018] text-[#C49A52]'
+                    : 'bg-[#F4EBDD] text-[#29201B] border border-[#74502F]/30 hover:border-[#C49A52]'
+                } ${lang === 'te' ? 'font-telugu' : ''}`}
+              >
+                {t(tab.label)}
+              </button>
+            ))}
+          </div>
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredSevas.map((seva) => (
               <article key={seva.id} className="heritage-card bg-[#F4EBDD] overflow-hidden flex flex-col justify-between">
                 <div>
                   <img
@@ -248,7 +277,7 @@ export const DarshanSevasPage: React.FC = () => {
             eyebrow={{ en: 'ON-HILL PILGRIM SERVICES', te: 'భక్తుల సౌకర్యాలు' }}
             title={{ en: 'Temple Complex Facilities', te: 'ఆలయ ప్రాంగణ వసతులు & సేవా కేంద్రాలు' }}
           />
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
                 title: { en: 'Prasadam & Vratham Counters', te: 'ప్రసాదం & వ్రత కౌంటర్లు' },
@@ -269,6 +298,13 @@ export const DarshanSevasPage: React.FC = () => {
                 detail: {
                   en: 'Pilgrims may ascend Ratnagiri Hill either via the scenic Ghat Road by vehicle or the traditional stone steps.',
                   te: 'భక్తులు వాహనాల ద్వారా ఘాట్ రోడ్ మార్గంలో లేదా సంప్రదాయ మెట్ల మార్గంలో కొండపైకి చేరుకోవచ్చు.',
+                },
+              },
+              {
+                title: { en: 'Annadanam & Official Offerings', te: 'అన్నదానం & అధికారిక కానుకలు' },
+                detail: {
+                  en: 'Sacred pilgrim meals (Annadanam) and official Devasthanam offerings are coordinated exclusively via annavaramdevasthanam.nic.in and aptemples.ap.gov.in.',
+                  te: 'నిత్యాన్నదానం మరియు అధికారిక దేవస్థానం సేవలు కేవలం annavaramdevasthanam.nic.in మరియు aptemples.ap.gov.in ద్వారానే నిర్వహించబడతాయి.',
                 },
               },
             ].map((fac) => (
