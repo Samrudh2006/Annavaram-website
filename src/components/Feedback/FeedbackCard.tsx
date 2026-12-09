@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ThumbsDown, ThumbsUp, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 // Small, dismissible feedback card. Shown at the top (under the header) so it never covers
 // the bottom-corner floating buttons (accessibility, back-to-top, Seva Mitra).
-// Feedback goes by the visitor's own email app (mailto). Nothing is collected or stored by this site.
-const FEEDBACK_EMAIL = 'samrudhdwivedula12@gmail.com';
+// Feedback goes to a free Google Form owned by the site owner. This site itself collects nothing.
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf0_nZfdctyRu8T78_UiE1TLfMfK7BjEhun06GamSaDM5Iujg/viewform';
 const KEY = 'av-feedback-hidden-until';
 const THIRTY_DAYS = 30 * 24 * 3600 * 1000;
 
@@ -14,8 +14,6 @@ export const FeedbackCard: React.FC = () => {
   const { t } = useLanguage();
   const loc = useLocation();
   const [visible, setVisible] = useState(false);
-  const [rating, setRating] = useState<'up' | 'down' | null>(null);
-  const [comment, setComment] = useState('');
 
   const hiddenUntil = (() => {
     try {
@@ -64,10 +62,6 @@ export const FeedbackCard: React.FC = () => {
 
   if (!visible || !eligible) return null;
 
-  const subject = `Annavaram website feedback (${rating === 'up' ? 'helpful' : rating === 'down' ? 'not helpful' : 'no rating'})`;
-  const body = `Rating: ${rating === 'up' ? 'Helpful' : rating === 'down' ? 'Not helpful' : 'not given'}\n\nComment:\n${comment}`;
-  const mailto = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
   return (
     <aside
       role="complementary"
@@ -83,44 +77,15 @@ export const FeedbackCard: React.FC = () => {
           <X className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
-      <div className="flex gap-2" role="group" aria-label={t({ en: 'Rating', te: 'రేటింగ్' })}>
-        <button
-          type="button"
-          onClick={() => setRating('up')}
-          aria-pressed={rating === 'up'}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold ${rating === 'up' ? 'bg-[#2E0B14] text-[#FBF7F0] border-[#2E0B14]' : 'border-[#2E0B14]/40'}`}
-        >
-          <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" /> {t({ en: 'Yes', te: 'అవును' })}
-        </button>
-        <button
-          type="button"
-          onClick={() => setRating('down')}
-          aria-pressed={rating === 'down'}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold ${rating === 'down' ? 'bg-[#2E0B14] text-[#FBF7F0] border-[#2E0B14]' : 'border-[#2E0B14]/40'}`}
-        >
-          <ThumbsDown className="w-3.5 h-3.5" aria-hidden="true" /> {t({ en: 'Not yet', te: 'ఇంకా లేదు' })}
-        </button>
-      </div>
-      <label className="block text-xs">
-        <span className="sr-only">{t({ en: 'Optional comment', te: 'ఐచ్ఛిక వ్యాఖ్య' })}</span>
-        <textarea
-          value={comment}
-          onChange={(e) => setComment(e.target.value)}
-          rows={2}
-          maxLength={500}
-          placeholder={t({ en: 'Optional comment', te: 'ఐచ్ఛిక వ్యాఖ్య' })}
-          className="w-full rounded-lg border border-[#2E0B14]/30 bg-white p-2 text-sm"
-        />
-      </label>
       <p className="text-[11px] leading-snug text-[#2E0B14]/75">
         {t({
-          en: 'Please do not share personal or ID details. This is an unofficial site, not the Devasthanam. Sending opens your own email app; nothing is collected here.',
-          te: 'వ్యక్తిగత లేదా గుర్తింపు వివరాలు పంపవద్దు. ఇది అనధికారిక సైట్, దేవస్థానం కాదు. పంపడం మీ స్వంత ఈమెయిల్ యాప్‌ను తెరుస్తుంది; ఇక్కడ ఏమీ సేకరించబడదు.',
+          en: 'Please do not share personal or ID details. This is an unofficial site, not the Devasthanam. The form opens in a new tab on Google Forms.',
+          te: 'వ్యక్తిగత లేదా గుర్తింపు వివరాలు పంపవద్దు. ఇది అనధికారిక సైట్, దేవస్థానం కాదు. ఫారం Google Forms లో కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది.',
         })}
       </p>
       <div className="flex items-center justify-between gap-2">
-        <a href={mailto} onClick={hide} className="inline-flex px-4 py-2 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold">
-          {t({ en: 'Send by email', te: 'ఈమెయిల్ ద్వారా పంపండి' })}
+        <a href={FORM_URL} target="_blank" rel="noopener noreferrer" onClick={hide} className="inline-flex px-4 py-2 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold">
+          {t({ en: 'Give feedback', te: 'అభిప్రాయం తెలపండి' })}
         </a>
         <button type="button" onClick={hide} className="text-xs underline">
           {t({ en: 'Not now', te: 'ఇప్పుడు కాదు' })}
