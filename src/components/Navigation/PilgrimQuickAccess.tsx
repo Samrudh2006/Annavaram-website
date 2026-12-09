@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Compass, HelpCircle, Hotel, BookOpen, Utensils } from 'lucide-react';
+import { Clock, Compass, HelpCircle, Hotel, BookOpen, Utensils, ListChecks } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 
@@ -32,6 +32,11 @@ export const PilgrimQuickAccess: React.FC = () => {
       to: '/stay-guide#travel-map',
       icon: Compass,
       label: { en: 'How to Reach & Map', te: 'రవాణా & మ్యాప్' },
+    },
+    {
+      to: '/checklist',
+      icon: ListChecks,
+      label: { en: 'Pilgrim Checklist', te: 'యాత్రికుల జాబితా' },
     },
     {
       to: '/faq-contact',

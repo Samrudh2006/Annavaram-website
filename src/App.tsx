@@ -18,6 +18,7 @@ const AboutPage = lazy(() => import('./pages/About/AboutPage').then((m) => ({ de
 const DarshanSevasPage = lazy(() => import('./pages/Darshan/DarshanSevasPage').then((m) => ({ default: m.DarshanSevasPage })));
 const FestivalsPage = lazy(() => import('./pages/Festivals/FestivalsPage').then((m) => ({ default: m.FestivalsPage })));
 const StayGuidePage = lazy(() => import('./pages/StayGuide/StayGuidePage').then((m) => ({ default: m.StayGuidePage })));
+const ChecklistPage = lazy(() => import('./pages/Checklist/ChecklistPage').then((m) => ({ default: m.ChecklistPage })));
 const GalleryPage = lazy(() => import('./pages/Gallery/GalleryPage').then((m) => ({ default: m.GalleryPage })));
 const FAQContactPage = lazy(() => import('./pages/FAQContact/FAQContactPage').then((m) => ({ default: m.FAQContactPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFound/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
@@ -52,6 +53,11 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
     title: 'Digital Heritage Gallery & Films | Annavaram Devasthanam',
     description:
       'Authentic Wikimedia Commons & devotional photography, HD heritage films, lightbox archive, and provenance manifest for Annavaram Temple.',
+  },
+  '/checklist': {
+    title: 'Pilgrim Checklist: What to Bring, Dress Code & Rules | Annavaram Devasthanam',
+    description:
+      'Printable pilgrim checklist for the Ratnagiri yatra: what to carry, traditional dress code, temple code of conduct, helplines, and free Annadanam, compiled from official Devasthanam information.',
   },
   '/faq-contact': {
     title: 'FAQ, Helplines & Source Register | Annavaram Devasthanam',
@@ -129,6 +135,7 @@ export function App() {
                   <Route path="/darshan-sevas" element={<DarshanSevasPage />} />
                   <Route path="/festivals" element={<FestivalsPage />} />
                   <Route path="/stay-guide" element={<StayGuidePage />} />
+                  <Route path="/checklist" element={<ChecklistPage />} />
                   <Route path="/gallery" element={<GalleryPage />} />
                   <Route path="/faq-contact" element={<FAQContactPage />} />
                   <Route path="*" element={<NotFoundPage />} />

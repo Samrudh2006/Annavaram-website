@@ -112,3 +112,20 @@ code {
 
 h1, h2, h3 { text-wrap: balance; }
 button, a, summary { touch-action: manipulation; }
+
+/* Pilgrim checklist: clean printout (hide nav, banner and floating widgets) */
+@media print {
+  .fixed,
+  .no-print,
+  footer {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .heritage-card {
+    box-shadow: none !important;
+    border: 1px solid #c9c2b6 !important;
+    break-inside: avoid;
+  }
+}
