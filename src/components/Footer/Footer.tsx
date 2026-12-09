@@ -39,7 +39,7 @@ export const Footer: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <img loading="lazy" decoding="async"
-                src="/images/brand/seal-clean-192.webp"
+                src="/images/brand/seal-clean-gold-192.webp"
                 alt="Annavaram Temple Emblem"
                 className="w-14 h-14 rounded-full"
               />
