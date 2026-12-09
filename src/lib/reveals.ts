@@ -8,7 +8,7 @@
 //   [data-parallax="N"]      cover image: gentle yPercent scrub of +/-N/2 percent
 //   [data-reveal-words]      heading with .reveal-word spans: staggered word rise
 
-import { loadGsap } from './motionCore';
+import { loadGsap, scheduleScrollTriggerRefresh } from './motionCore';
 
 export const initCinematicReveals = async (root: HTMLElement): Promise<() => void> => {
   const g = await loadGsap(); // registering ScrollTrigger happens inside loadGsap
@@ -96,5 +96,6 @@ export const initCinematicReveals = async (root: HTMLElement): Promise<() => voi
     });
   }, root);
 
+  void scheduleScrollTriggerRefresh();
   return () => ctx.revert();
 };
