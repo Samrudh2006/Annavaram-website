@@ -169,7 +169,7 @@ export const SevaMitraWidget: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[60]">
+    <div className="seva-dock fixed right-3 z-[60] sm:right-5">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -355,14 +355,14 @@ export const SevaMitraWidget: React.FC = () => {
         aria-label="Open Seva Mitra Assistant"
         className="group relative flex flex-col items-end sm:flex-row gap-0.5 sm:gap-1.5 bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-none"
       >
-        <span className="mb-0 sm:mb-10 inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-md bg-[#F5A623] group-hover:bg-[#F5A623] text-[#2E0B14] text-xs font-semibold tracking-wide shadow-[0_10px_24px_rgba(23,16,15,0.45)] border border-[#FBF7F0]/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 group-hover:-translate-y-0.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#2E0B14] animate-pulse" />
+        <span className="mb-0 sm:mb-12 inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-md bg-[#F5A623] group-hover:bg-[#F5A623] text-[#2E0B14] text-[13px] sm:text-sm font-semibold tracking-wide shadow-[0_10px_24px_rgba(23,16,15,0.45)] border border-[#FBF7F0]/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 group-hover:-translate-y-0.5">
+          <span className="w-2 h-2 rounded-full bg-[#2E0B14] animate-pulse" />
           <span>{mitraLang === 'te' ? 'సేవా మిత్ర' : 'Seva Mitra'}</span>
         </span>
         <img loading="lazy" decoding="async"
           src="/images/brand/seva-mitra-garuda-full.webp"
           alt="Seva Mitra Garuda"
-          className="h-16 sm:h-24 w-auto object-contain drop-shadow-[0_16px_28px_rgba(23,16,15,0.55)] transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1 select-none"
+          className="h-24 sm:h-32 w-auto object-contain drop-shadow-[0_16px_28px_rgba(23,16,15,0.55)] transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1 select-none"
         />
       </button>
     </div>

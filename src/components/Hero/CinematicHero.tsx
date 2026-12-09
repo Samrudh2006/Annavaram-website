@@ -310,7 +310,7 @@ export const CinematicHero: React.FC = () => {
                 type="button"
                 onClick={handleBellClick}
                 aria-label={t({ en: 'Ring sacred temple bell', te: 'ఆలయ గంట మోగించండి', hi: 'मंदिर की घंटी बजाएं' })}
-                className={`p-2 rounded-md border border-[#F5A623]/55 bg-[#2E0B14]/80 hover:bg-[#2E0B14] text-[#F5A623] transition-[color,background-color,border-color,transform] cursor-pointer ${
+                className={`inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#F5A623]/55 bg-[#2E0B14]/80 hover:bg-[#2E0B14] text-[#F5A623] transition-[color,background-color,border-color,transform] cursor-pointer ${
                   bellRung ? 'scale-105 ring-2 ring-[#F5A623]' : ''
                 }`}
               >
@@ -320,7 +320,7 @@ export const CinematicHero: React.FC = () => {
                 type="button"
                 onClick={toggleAmbient}
                 aria-label={ambientOn ? 'Mute ambient sacred sound' : 'Play ambient sacred sound'}
-                className="p-2 rounded-md border border-[#F5A623]/55 bg-[#2E0B14]/80 hover:bg-[#2E0B14] text-[#F5A623] transition-colors cursor-pointer"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#F5A623]/55 bg-[#2E0B14]/80 hover:bg-[#2E0B14] text-[#F5A623] transition-colors cursor-pointer"
               >
                 {ambientOn ? <Volume2 className="h-4 w-4" aria-hidden="true" /> : <VolumeX className="h-4 w-4" aria-hidden="true" />}
               </button>
@@ -331,14 +331,14 @@ export const CinematicHero: React.FC = () => {
                 href={OFFICIAL_PORTALS.apTemplesBooking}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] text-xs font-semibold transition-colors"
+                className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap px-3.5 rounded-md bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] text-xs font-semibold transition-colors"
               >
                 <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{t({ en: 'Seva Booking', te: 'సేవా బుకింగ్', hi: 'सेवा बुकिंग' })}</span>
               </a>
               <Link
                 to="/darshan-sevas"
-                className="hidden sm:inline-flex px-3.5 py-2 rounded-md border border-[#F5A623]/50 text-[#FBF7F0] hover:text-[#F5A623] text-xs font-semibold transition-colors"
+                className="hidden h-9 items-center justify-center whitespace-nowrap px-3.5 rounded-md border border-[#F5A623]/50 text-[#FBF7F0] hover:text-[#F5A623] text-xs font-semibold transition-colors sm:inline-flex"
               >
                 {t({ en: 'Schedule', te: 'వేళలు', hi: 'समय' })}
               </Link>
