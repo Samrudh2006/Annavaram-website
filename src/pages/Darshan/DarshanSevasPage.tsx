@@ -19,6 +19,9 @@ import {
   OFFICIAL_BANK_ACCOUNTS,
   OFFICIAL_UPI_QRS,
   PAROKSHA_CONTACT,
+  PAROKSHA_ONLINE_SERVICES,
+  OFFICIAL_ONLINE_SERVICES_SOURCE,
+  OFFICIAL_DONATIONS_SOURCE,
   PERMANENT_SCHEMES,
   SRI_GOKULAM_INFO,
   TRUST_BOARD_DETAILS,
@@ -314,10 +317,10 @@ export const DarshanSevasPage: React.FC = () => {
                 },
               },
               {
-                title: { en: 'Central Reservation Office (CRO)', te: 'సెంట్రల్ రిజర్వేషన్ ఆఫీస్ (CRO)' },
+                title: { en: 'Central Information Center (Call Center)', te: 'సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్ (కాల్ సెంటర్)' },
                 detail: {
-                  en: 'Coordinates hilltop cottages and guest house check-ins (Phone: 08868-239173).',
-                  te: 'కొండపై ఉన్న అతిథి గృహాలు మరియు కాటేజీల కేటాయింపు కేంద్రం (ఫోన్: 08868-239173).',
+                  en: 'Coordinates hilltop cottages and guest house check-ins (Phone: +91-8868-239999).',
+                  te: 'కొండపై ఉన్న అతిథి గృహాలు మరియు కాటేజీల కేటాయింపు కేంద్రం (ఫోన్: +91-8868-239999).',
                 },
               },
               {
@@ -605,7 +608,7 @@ export const DarshanSevasPage: React.FC = () => {
                 </thead>
                 <tbody className="divide-y divide-[#2E0B14]/15">
                   {OFFICIAL_BANK_ACCOUNTS.map((b) => (
-                    <tr key={b.accountNo}>
+                    <tr key={`${b.scheme}-${b.accountNo}`}>
                       <td className="p-3 font-semibold text-[#2E0B14]">{b.scheme}</td>
                       <td className="p-3 text-[#2E0B14]/75">{b.bank}</td>
                       <td className="p-3 font-mono text-xs">{b.ifsc}</td>
@@ -624,6 +627,52 @@ export const DarshanSevasPage: React.FC = () => {
                 </tbody>
               </table>
             </div>
+            <p className="text-xs text-[#2E0B14]/70">
+              Source: <a href={OFFICIAL_DONATIONS_SOURCE} target="_blank" rel="noopener noreferrer" className="underline font-semibold">annavaramdevasthanam.nic.in/Home/Donations</a> and <a href={OFFICIAL_ONLINE_SERVICES_SOURCE} target="_blank" rel="noopener noreferrer" className="underline font-semibold">/Home/OnlineServices</a>. This site never collects payments. Last verified: {VERIFICATION_DATE}. Check every account number on the official page before you transfer.
+            </p>
+          </div>
+
+          {/* Official Online Services (Paroksha Seva) */}
+          <div className="heritage-card p-6 space-y-4 mt-8" id="online-services">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
+                {t({ en: 'Online Services (Paroksha Seva), as listed officially', te: 'ఆన్‌లైన్ సేవలు (పరోక్ష సేవ), అధికారిక జాబితా' })}
+              </h3>
+              <a href={OFFICIAL_PORTALS.apTemplesBooking} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold">
+                {t({ en: 'Book on the official AP Temples portal', te: 'అధికారిక AP Temples పోర్టల్‌లో బుక్ చేయండి' })}
+              </a>
+            </div>
+            <p className="text-xs sm:text-sm text-[#2E0B14]/80">
+              {t({
+                en: 'Register on the official portal and choose Paroksha Seva. Queries: +91-8519813124. To have the Vratham performed in your absence, the official page asks you to send your name, gotram, bank transaction details and address by WhatsApp to +91-9491249990.',
+                te: 'అధికారిక పోర్టల్‌లో నమోదు చేసుకుని పరోక్ష సేవను ఎంచుకోండి. సందేహాలకు: +91-8519813124. భక్తులు లేకుండా వ్రతం జరిపించడానికి, పేరు, గోత్రం, బ్యాంకు లావాదేవీ వివరాలు, చిరునామాను వాట్సాప్ ద్వారా +91-9491249990 కు పంపాలని అధికారిక పేజీ సూచిస్తోంది.',
+              })}
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-[#2E0B14] text-[#F5A623]">
+                  <tr>
+                    <th className="p-3">#</th>
+                    <th className="p-3">{t({ en: 'Seva', te: 'సేవ' })}</th>
+                    <th className="p-3">{t({ en: 'Ticket (₹)', te: 'రుసుము (₹)' })}</th>
+                    <th className="p-3">{t({ en: 'When', te: 'సమయం' })}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#2E0B14]/15">
+                  {PAROKSHA_ONLINE_SERVICES.map((s) => (
+                    <tr key={s.sl}>
+                      <td className="p-3 text-[#2E0B14]/65">{s.sl}</td>
+                      <td className="p-3 font-semibold text-[#2E0B14]">{s.name}</td>
+                      <td className="p-3 font-semibold text-[#2E0B14]">₹{s.rateRs.toLocaleString('en-IN')}</td>
+                      <td className="p-3 text-[#2E0B14]/75">{s.timing}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-[#2E0B14]/70">
+              Source: <a href={OFFICIAL_ONLINE_SERVICES_SOURCE} target="_blank" rel="noopener noreferrer" className="underline font-semibold">annavaramdevasthanam.nic.in/Home/OnlineServices</a> (spelling "Nitya Kalanam" as on the official page). Bookings and payments happen only on the official portal, never on this site. Last verified: {VERIFICATION_DATE}.
+            </p>
           </div>
         </div>
       </section>

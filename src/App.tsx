@@ -9,6 +9,7 @@ import { ErrorBoundary } from './components/Navigation/ErrorBoundary';
 import { Footer } from './components/Footer/Footer';
 import { SevaMitraWidget } from './components/SevaMitra/SevaMitraWidget';
 import { AccessibilityPanel } from './components/Accessibility/AccessibilityPanel';
+import { FeedbackCard } from './components/Feedback/FeedbackCard';
 import { HomePage } from './pages/Home/HomePage';
 
 const AboutPage = lazy(() => import('./pages/About/AboutPage').then((m) => ({ default: m.AboutPage })));
@@ -34,7 +35,7 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   '/darshan-sevas': {
     title: 'Darshan, Vrathams & Sevas | Annavaram Devasthanam',
     description:
-      'Verified daily darshan timings (3:30 AM–9:30 PM), Sarva & Seegra Darshan, Satyanarayana Swamy Vratham rates, Godhuma Ravva Prasadam, and official booking links.',
+      'Verified daily darshan timings (3:30 AM–9:00 PM), Sarva & Seegra Darshan, Satyanarayana Swamy Vratham rates, Godhuma Ravva Prasadam, and official booking links.',
   },
   '/festivals': {
     title: 'Festivals & Lunar Calendar | Annavaram Devasthanam',
@@ -44,7 +45,7 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   '/stay-guide': {
     title: 'Stay, Visit Planner & Travel Map | Annavaram Devasthanam',
     description:
-      'Interactive Visit Planner, hilltop guest houses (CRO 08868-239173), dress code, Ghat Road vs Steps guide, and OpenStreetMap directions to Ratnagiri.',
+      'Interactive Visit Planner, hilltop guest houses (Central Information Center +91-8868-239999), dress code, Ghat Road vs Steps guide, and OpenStreetMap directions to Ratnagiri.',
   },
   '/gallery': {
     title: 'Digital Heritage Gallery & Films | Annavaram Devasthanam',
@@ -138,6 +139,7 @@ export function App() {
           <BackToTopButton />
           <AccessibilityPanel />
           <SevaMitraWidget />
+          <FeedbackCard />
         </BrowserRouter>
       </LanguageProvider>
     </AccessibilityProvider>

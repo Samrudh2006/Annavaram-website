@@ -75,8 +75,8 @@ export const SEVAS_LIST: SevaItem[] = [
       te: 'శ్రీ స్వామివారి నిత్య కల్యాణోత్సవం (దంపతులు/ఒక్కరు). 1 కిలో ప్రసాదం, 300గ్రా. బంగీ ప్రసాదం, కండువా & బ్లౌజ్ అందజేయబడతాయి.',
     },
     rate: {
-      en: '₹1,116 (In-Person & Paroksha · OnlineServices also lists ₹1,500)',
-      te: '₹1,116 (ప్రత్యక్ష & పరోక్ష · ఆన్‌లైన్‌లో ₹1,500 కూడా సూచించబడింది)',
+      en: '₹1,116 (In-Person) · ₹1,500 (Paroksha, listed as "Nitya Kalanam" on Online Services)',
+      te: '₹1,116 (ప్రత్యక్షం) · ₹1,500 (పరోక్షం, ఆన్‌లైన్ సేవల్లో "నిత్య కళానం")',
     },
     timing: {
       en: '9:30 AM Daily (9:00 AM Paroksha)',
@@ -123,8 +123,8 @@ export const SEVAS_LIST: SevaItem[] = [
       te: 'ఆయురారోగ్యాలు, నవగ్రహ శాంతి మరియు కుటుంబ శ్రేయస్సు కోసం ఆలయ వేద పండితులచే నిర్వహించబడే హోమం.',
     },
     rate: {
-      en: '₹1,000 (In-Person) · ₹1,116 / ₹2,116 (Paroksha — verify portal)',
-      te: '₹1,000 (ప్రత్యక్షం) · ₹1,116 / ₹2,116 (పరోక్షం)',
+      en: '₹1,000 (In-Person) · ₹1,116 (Paroksha, in absence of devotees)',
+      te: '₹1,000 (ప్రత్యక్షం) · ₹1,116 (పరోక్షం)',
     },
     timing: {
       en: 'Every Day · 9:00 AM',
@@ -151,8 +151,8 @@ export const SEVAS_LIST: SevaItem[] = [
       te: '₹1,116',
     },
     timing: {
-      en: 'Every Friday · 9:00 AM',
-      te: 'ప్రతి శుక్రవారం ఉదయం 9:00 గంటలకు',
+      en: 'Every Friday',
+      te: 'ప్రతి శుక్రవారం',
     },
     bookingUrl: OFFICIAL_PORTALS.apTemplesBooking,
     image: '/images/official/ChandiHomam.webp',
@@ -175,8 +175,8 @@ export const SEVAS_LIST: SevaItem[] = [
       te: '₹1,116 (దంపతులు / ఒక్కరు)',
     },
     timing: {
-      en: 'Every Mula Nakshatram Day · 9:00 AM',
-      te: 'ప్రతి మూల నక్షత్రం నాడు ఉదయం 9:00',
+      en: 'Every Mula Nakshatram Day',
+      te: 'ప్రతి మూల నక్షత్రం నాడు',
     },
     bookingUrl: OFFICIAL_PORTALS.apTemplesBooking,
     image: '/images/official/ChandiHomamMola.webp',
@@ -219,12 +219,12 @@ export const SEVAS_LIST: SevaItem[] = [
       te: 'ఆయురారోగ్య ఐశ్వర్యాల కోసం ఆలయ వేద పండితులచే నిర్వహించబడే పవిత్ర వేదాశీర్వచనం.',
     },
     rate: {
-      en: '₹500 (In-Person) · ₹1,116 (Paroksha)',
-      te: '₹500 (ప్రత్యక్షం) · ₹1,116 (పరోక్షం)',
+      en: '₹500 (Couple or Single)',
+      te: '₹500 (దంపతులు లేదా ఒక్కరు)',
     },
     timing: {
-      en: 'As per devotee schedule (9:00 AM Paroksha)',
-      te: 'భక్తుల కోరిక మేరకు (పరోక్షం 9:00 AM)',
+      en: 'As per devotee interest',
+      te: 'భక్తుల ఆసక్తి మేరకు',
     },
     bookingUrl: OFFICIAL_PORTALS.devasthanamHome,
     image: '/images/official/vedaAseerachanam.webp',
@@ -247,8 +247,8 @@ export const SEVAS_LIST: SevaItem[] = [
       te: '₹1,116',
     },
     timing: {
-      en: 'Every Sunday · 9:00 AM',
-      te: 'ప్రతి ఆదివారం ఉదయం 9:00',
+      en: 'Every Sunday',
+      te: 'ప్రతి ఆదివారం',
     },
     bookingUrl: OFFICIAL_PORTALS.apTemplesBooking,
     image: '/images/official/m_suryanamaskaram.webp',

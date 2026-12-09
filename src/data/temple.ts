@@ -69,7 +69,7 @@ export const VERIFIED_TEMPLE_STATS: VerifiedStat[] = [
   {
     value: 18,
     suffix: ' hrs',
-    label: { en: 'Daily Temple Hours (3:30 AM–9:30 PM)', te: 'రోజువారీ ఆలయ వేళలు' },
+    label: { en: 'Daily Temple Hours (3:30 AM–9:00 PM)', te: 'రోజువారీ ఆలయ వేళలు' },
   },
   {
     value: 1943,

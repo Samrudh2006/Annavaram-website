@@ -18,11 +18,11 @@ export const FAQ_LIST: FAQEntry[] = [
       te: 'అన్నవరం ఆలయ రోజువారీ దర్శన సమయాలు ఏమిటి?',
     },
     answer: {
-      en: 'The temple opens at 3:30 AM with Suprabhata Seva and closes at 9:30 PM. Sarva Darshanam (Free) runs from 6:00 AM to 12:00 PM and 12:30 PM to 9:00 PM, with a brief midday break for Rajabhoga Mahanivedana.',
-      te: 'ఆలయం ఉదయం 3:30 గంటలకు సుప్రభాత సేవతో తెరుచుకుని రాత్రి 9:30 గంటలకు మూసివేయబడుతుంది. సర్వదర్శనం ఉదయం 6:00–12:00 మరియు మధ్యాహ్నం 12:30–రాత్రి 9:00 వరకు ఉంటుంది.',
+      en: 'The temple opens at 3:30 AM with Suprabhata Seva and the doors close at 9:00 PM, as the official Sevas page lists. Sarva Darshanam (free) midday timing differs between two official pages: the Darshan page says 6:00 AM to 12:30 PM and 1:00 PM to 9:00 PM, the Sevas page says 6:00 AM to 12:00 PM and 12:30 PM to 9:00 PM. Confirm at the temple.',
+      te: 'ఆలయం ఉదయం 3:30 గంటలకు సుప్రభాత సేవతో తెరుచుకుని రాత్రి 9:00 గంటలకు మూసివేయబడుతుంది. సర్వదర్శనం ఉదయం 6:00–12:00 మరియు మధ్యాహ్నం 12:30–రాత్రి 9:00 వరకు ఉంటుంది.',
     },
     tenglishAnswer:
-      'Temple roju udayam 3:30 AM ki open avuthundi mariyu night 9:30 PM ki close avuthundi. Sarva Darshanam (Free) 6:00 AM–12:00 PM mariyu 12:30 PM–9:00 PM varaku untundi (madhyahnam Rajabhoga Nivedana break tharvatha).',
+      'Temple roju udayam 3:30 AM ki open avuthundi, night 9:00 PM ki doors close (official Sevas page). Sarva Darshanam (Free) madhyahnam timing rendu official pages lo bhinnam ga undi: Darshan page 6:00 AM–12:30 PM & 1:00 PM–9:00 PM, Sevas page 6:00 AM–12:00 PM & 12:30 PM–9:00 PM. Temple daggara confirm cheskondi.',
     keywords: ['timing', 'time', 'open', 'close', 'hours', 'samayam', 'epudu', 'rajabhoga'],
   },
   {
@@ -33,11 +33,11 @@ export const FAQ_LIST: FAQEntry[] = [
       te: 'సర్వదర్శనం ఉచితమా మరియు ఎలా ప్రవేశించాలి?',
     },
     answer: {
-      en: 'Yes, Sarva Darshanam is completely free (₹0) for all devotees from 6:00 AM–12:00 PM and 12:30 PM–9:00 PM via the main queue complex atop Ratnagiri Hill.',
+      en: 'Yes, Sarva Darshanam is free for all devotees (₹0) via the main queue complex atop Ratnagiri Hill. For exact midday timing see the answer above and the official Darshan page.',
       te: 'అవును, సర్వదర్శనం పూర్తిగా ఉచితం (₹0). ఉదయం 6:00–12:00 మరియు మధ్యాహ్నం 12:30–రాత్రి 9:00 వరకు రత్నగిరి ప్రధాన క్యూ ద్వారా ప్రవేశించవచ్చు.',
     },
     tenglishAnswer:
-      'Avunu, Sarva Darshanam completely free (₹0). Ratnagiri hill paina main queue complex nundi 6:00 AM–12:00 PM & 12:30 PM–9:00 PM vellochu.',
+      'Avunu, Sarva Darshanam completely free (₹0). Ratnagiri hill paina main queue complex nundi vellochu. Exact madhyahnam timing kosam paina answer, official Darshan page chudandi.',
     keywords: ['sarva', 'free', 'uchitam', 'queue', 'darshan'],
   },
   {
@@ -48,11 +48,11 @@ export const FAQ_LIST: FAQEntry[] = [
       te: 'శీఘ్ర / ప్రదక్షిణ దర్శనం వివరాలు ఏమిటి?',
     },
     answer: {
-      en: 'Seegra and Pradakshina Darshanam queues operate from 6:00 AM to 12:30 PM and 1:00 PM to 9:00 PM. Ticket rates range between ₹25 and ₹300 depending on the specific queue tier; please confirm the exact active tier at the temple counter or aptemples.ap.gov.in.',
-      te: 'శీఘ్ర మరియు ప్రదక్షిణ దర్శనాలు ఉదయం 6:00–12:30 మరియు మధ్యాహ్నం 1:00–రాత్రి 9:00 వరకు ఉంటాయి. టికెట్ ధర ₹25 నుండి ₹300 వరకు శ్రేణిని బట్టి ఉంటుంది.',
+      en: 'The official Darshan page lists Seegra Darshanam at ₹200 (with 150g Bhangi Prasadam), Pradakshina Darshanam at ₹300 and Yantralayam at ₹50, all from 6:00 AM to 12:30 PM and 1:00 PM to 9:00 PM. Confirm at the temple counter or on the official page.',
+      te: 'శీఘ్ర మరియు ప్రదక్షిణ దర్శనాలు ఉదయం 6:00–12:30 మరియు మధ్యాహ్నం 1:00–రాత్రి 9:00 వరకు ఉంటాయి. అధికారిక దర్శన పేజీ ప్రకారం శీఘ్ర దర్శనం ₹200 (150 గ్రా. ప్రసాదంతో), ప్రదక్షిణ దర్శనం ₹300, యంత్రాలయం ₹50. కౌంటర్ వద్ద లేదా అధికారిక పేజీలో నిర్ధారించుకోండి.',
     },
     tenglishAnswer:
-      'Seegra / Pradakshina Darshanam 6:00 AM–12:30 PM & 1:00 PM–9:00 PM untundi. Queue tier batti ₹25 nundi ₹300 varaku untayi. Exact ticket official counter lo leda aptemples.ap.gov.in lo check cheyandi.',
+      'Official Darshan page prakaram: Seegra Darshanam ₹200 (150g Bhangi Prasadam), Pradakshina Darshanam ₹300, Yantralayam ₹50; timings 6:00 AM–12:30 PM & 1:00 PM–9:00 PM. Counter lo leda official page lo confirm cheyandi.',
     keywords: ['seegra', 'quick', 'pradakshina', 'vip', 'special', 'antaralayam', '25', '300'],
   },
   {
@@ -78,11 +78,11 @@ export const FAQ_LIST: FAQEntry[] = [
       te: 'శ్రీ సత్యనారాయణ స్వామి వ్రతం సమయాలు మరియు టికెట్ ధరలు ఏమిటి?',
     },
     answer: {
-      en: 'In-person Vratham batches run daily from 6:00 AM to 6:00 PM (~45–60 mins per batch). Standard Samoohika Vratham is ₹300, with special/AC hall tiers at ₹1,000, ₹1,500, and ₹2,000. Paroksha (Remote) Vratham is ₹1,116 via aptemples.ap.gov.in.',
-      te: 'రోజూ ఉదయం 6:00 నుండి సాయంత్రం 6:00 వరకు బ్యాచ్‌లుగా వ్రతాలు జరుగుతాయి. సామూహిక వ్రతం ₹300, ప్రత్యేక శ్రేణులు ₹1,000 / ₹1,500 / ₹2,000. పరోక్ష వ్రతం ₹1,116 (aptemples.ap.gov.in ద్వారా).',
+      en: 'In-person Vratham batches run daily from 6:00 AM to 6:00 PM (around 1 hour per batch). The official Sevas page lists Vratham at ₹300, Special Vratham at ₹1,000 and Visista Vratham at ₹1,500. Paroksha (Remote) Vratham is ₹1,116 via aptemples.ap.gov.in.',
+      te: 'రోజూ ఉదయం 6:00 నుండి సాయంత్రం 6:00 వరకు బ్యాచ్‌లుగా వ్రతాలు జరుగుతాయి. అధికారిక సేవల పేజీ ప్రకారం వ్రతం ₹300, స్పెషల్ వ్రతం ₹1,000, విశిష్ట వ్రతం ₹1,500. పరోక్ష వ్రతం ₹1,116 (aptemples.ap.gov.in ద్వారా).',
     },
     tenglishAnswer:
-      'Satyanarayana Vratham roju 6:00 AM nundi 6:00 PM varaku batches lo jaruguthundi. Standard ticket ₹300, special/AC halls ₹1,000 / ₹1,500 / ₹2,000. Meeru ralekapothe Paroksha Vratham ₹1,116 ki aptemples.ap.gov.in lo book cheyochu.',
+      'Satyanarayana Vratham roju 6:00 AM nundi 6:00 PM varaku batches lo jaruguthundi. Official Sevas page prakaram: Vratham ₹300, Special ₹1,000, Visista ₹1,500. Meeru ralekapothe Paroksha Vratham ₹1,116 ki aptemples.ap.gov.in lo book cheyochu.',
     keywords: ['vratham', 'vratam', 'price', 'rate', 'ticket', 'paroksha', '300', '1116', 'seva'],
   },
   {
@@ -138,11 +138,11 @@ export const FAQ_LIST: FAQEntry[] = [
       te: 'రత్నగిరి కొండపై గదులు లేదా కాటేజీలు ఎలా బుక్ చేసుకోవాలి?',
     },
     answer: {
-      en: 'Devasthanam manages guest houses including Sri Satyadeva Guest House, Prakash Sadan, Satya Niketan, Harihara Sadan, and Vishnu Sadan. Book via the Central Reservation Office (CRO: 08868-239173) or the official AP Endowments portal.',
-      te: 'శ్రీ సత్యదేవ అతిథి గృహం, ప్రకాశ్ సదన్, సత్య నికేతన్, హరిహర సదన్, విష్ణు సదన్ వంటి వసతి గృహాలను CRO (08868-239173) లేదా ఏపీ ఎండోమెంట్స్ పోర్టల్ ద్వారా బుక్ చేసుకోవచ్చు.',
+      en: 'Devasthanam manages guest houses and cottages on the hill, including Sri Seetha Rama Choultry, Centenary Cottages, Prakash Sadan, Hari Hara Sadan, Siva Sadan and Satya Niketan. Call the Central Information Center (+91-8868-239999) or book on the official AP Temples portal.',
+      te: 'శ్రీ సీతారామ సత్రం, సెంటినరీ కాటేజీలు, ప్రకాశ్ సదన్, హరిహర సదన్, శివ సదన్, సత్య నికేతన్ వంటి వసతి గృహాలను సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్ (+91-8868-239999) ద్వారా లేదా అధికారిక AP Temples పోర్టల్ ద్వారా బుక్ చేసుకోవచ్చు.',
     },
     tenglishAnswer:
-      'Ratnagiri hill paina Sri Satyadeva Guest House, Prakash Sadan, Satya Niketan, Harihara Sadan lanti rooms unnayi. Booking kosam CRO phone 08868-239173 ki call cheyandi leda aptemples.ap.gov.in lo chudandi.',
+      'Ratnagiri hill paina Seetha Rama Choultry, Centenary Cottages, Prakash Sadan, Hari Hara Sadan, Siva Sadan, Satya Niketan lanti rooms unnayi. Booking kosam Central Information Center +91-8868-239999 ki call cheyandi leda aptemples.ap.gov.in lo chudandi.',
     keywords: ['room', 'stay', 'hotel', 'cottage', 'accommodation', 'guest house', 'cro', 'vasathi'],
   },
   {
@@ -198,11 +198,11 @@ export const FAQ_LIST: FAQEntry[] = [
       te: 'అన్నవరం దేవస్థానం అధికారిక ఫోన్ నంబర్లు ఏవి?',
     },
     answer: {
-      en: 'General Enquiry: 08868-238121 / 238125 / 238163 | CRO Accommodation: 08868-239173 | PRO / Info Centre: 08868-239119 | Vrathams Section: 08868-239111.',
-      te: 'సాధారణ విచారణ: 08868-238121 / 238125 / 238163 | CRO వసతి: 08868-239173 | PRO: 08868-239119 | వ్రతాల విభాగం: 08868-239111.',
+      en: 'General Enquiry: 08868-238121 / 238125 / 238163 | Central Information Center: 08868-239999 | PRO / Info Centre: 08868-239119 | Vrathams Section: 08868-239111.',
+      te: 'సాధారణ విచారణ: 08868-238121 / 238125 / 238163 | సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్: 08868-239999 | PRO: 08868-239119 | వ్రతాల విభాగం: 08868-239111.',
     },
     tenglishAnswer:
-      'General Enquiry: 08868-238121 / 238125 | CRO Rooms: 08868-239173 | PRO Info: 08868-239119 | Vrathams: 08868-239111.',
+      'General Enquiry: 08868-238121 / 238125 | Central Information Center: 08868-239999 | PRO Info: 08868-239119 | Vrathams: 08868-239111.',
     keywords: ['phone', 'contact', 'number', 'helpline', 'call', 'pro', 'office', 'address'],
   },
 ];

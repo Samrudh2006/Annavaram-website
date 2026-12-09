@@ -160,7 +160,7 @@ export const FAQContactPage: React.FC = () => {
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#F5A623] shrink-0" />
                 <span>
-                  CRO (Accommodation):{' '}
+                  Central Information Center:{' '}
                   <a href={`tel:+91${OFFICIAL_CONTACTS.croAccommodationPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline">
                     {OFFICIAL_CONTACTS.croAccommodationPhone}
                   </a>
@@ -261,6 +261,14 @@ export const FAQContactPage: React.FC = () => {
                       <a href={`tel:+91${d.phone}`} className="font-mono font-semibold text-[#2E0B14] hover:text-[#F5A623] underline">
                         +91-{d.phone}
                       </a>
+                      {d.alt?.map((a) => (
+                        <span key={a}>
+                          {' / '}
+                          <a href={`tel:${a.startsWith('0') ? '+91' + a.slice(1) : '+91' + a}`} className="font-mono font-semibold text-[#2E0B14] hover:text-[#F5A623] underline">
+                            {a.startsWith('0') ? '0' + a.slice(1, 5) + '-' + a.slice(5) : '+91-' + a}
+                          </a>
+                        </span>
+                      ))}
                     </td>
                   </tr>
                 ))}

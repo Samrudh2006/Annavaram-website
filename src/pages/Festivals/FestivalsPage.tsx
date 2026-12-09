@@ -3,6 +3,9 @@ import { Calendar, ExternalLink, PlayCircle } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
+import { VERIFICATION_DATE } from '../../data/officialLinks';
+import { TodayChip } from '../../components/Calendar/TodayChip';
+import { Festivals2027 } from '../../components/Calendar/Festivals2027';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { FESTIVALS_LIST } from '../../data/festivals';
 import { OFFICIAL_FESTIVAL_CALENDAR_13 } from '../../data/devasthanamServices';
@@ -125,6 +128,9 @@ export const FestivalsPage: React.FC = () => {
               </tbody>
             </table>
           </div>
+          <p className="mt-3 text-xs text-[#2E0B14]/75">
+            {t({ en: `Last verified: ${VERIFICATION_DATE}, against the official Fairs & Festivals page (all 13 items match).`, te: `చివరిగా ధృవీకరించిన తేదీ: ${VERIFICATION_DATE}, అధికారిక ఉత్సవాల పేజీతో (13 అంశాలు సరిపోయాయి).` })}
+          </p>
           <div className="mt-4 text-right">
             <a
               href="https://www.annavaramdevasthanam.nic.in/SideMenu/FairsFestivals?Length=18"
@@ -136,6 +142,18 @@ export const FestivalsPage: React.FC = () => {
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* 2027 approximate dates and today's tithi */}
+      <section className="py-16 bg-[#FBF7F0] border-t border-[#2E0B14]/20" id="dates-2027">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={{ en: 'CALENDAR', te: 'క్యాలెండర్' }}
+            title={{ en: 'Festival Dates for 2027 (Approximate)', te: '2027 ఉత్సవాల తేదీలు (సుమారు)' }}
+          />
+          <TodayChip className="mt-6 !px-0 sm:!px-0 lg:!px-0" />
+          <Festivals2027 />
         </div>
       </section>
 

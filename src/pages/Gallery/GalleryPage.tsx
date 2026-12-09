@@ -6,7 +6,7 @@ import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { LightboxModal } from '../../components/Gallery/LightboxModal';
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from '../../data/gallery';
 import { MISSING_ASSET_REQUIREMENTS } from '../../data/sourceRegister';
-import { BHAKTI_AUDIO_ALBUMS } from '../../data/devasthanamServices';
+import { OFFICIAL_VIDEO_GALLERY_SOURCE, BHAKTI_AUDIO_ALBUMS } from '../../data/devasthanamServices';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 import assetManifest from '../../data/assetManifest.json';
 
@@ -177,6 +177,29 @@ export const GalleryPage: React.FC = () => {
                 </ul>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Official Video Gallery, link-out only */}
+      <section className="py-12 bg-[#FBF7F0] border-t border-[#2E0B14]/15">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="heritage-card p-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">Official Video Gallery</h3>
+              <p className="text-sm text-[#2E0B14]/80">
+                The Devasthanam lists a Devasthanam documentary and Paroksha Seva videos. We do not host or embed them; watch them on the official page.
+              </p>
+            </div>
+            <a
+              href={OFFICIAL_VIDEO_GALLERY_SOURCE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold"
+            >
+              <span>Watch on the official page</span>
+              <ExternalLink className="w-4 h-4 text-[#F5A623]" />
+            </a>
           </div>
         </div>
       </section>

@@ -188,7 +188,7 @@ export const Footer: React.FC = () => {
                     ))}
                   </p>
                   <p>
-                    CRO (Rooms):{' '}
+                    Central Info Center:{' '}
                     <a href={`tel:+91${OFFICIAL_CONTACTS.croAccommodationPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
                       {OFFICIAL_CONTACTS.croAccommodationPhone}
                     </a>

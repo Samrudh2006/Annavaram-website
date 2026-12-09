@@ -24,17 +24,12 @@ export interface MapMarker {
 
 export const GUEST_HOUSES: GuestHouse[] = [
   {
-    name: { en: 'Sri Satyadeva Guest House', te: 'శ్రీ సత్యదేవ అతిథి గృహం' },
-    location: { en: 'Ratnagiri Hilltop', te: 'రత్నగిరి కొండపై' },
-    bookingNote: { en: 'Book via CRO Counter (08868-239173) or official AP Temples portal.', te: 'CRO కౌంటర్ (08868-239173) లేదా అధికారిక పోర్టల్ ద్వారా.' },
-  },
-  {
     name: { en: 'Prakash Sadan & Satya Niketan', te: 'ప్రకాశ్ సదన్ & సత్య నికేతన్' },
     location: { en: 'Ratnagiri Hilltop', te: 'రత్నగిరి కొండపై' },
-    bookingNote: { en: 'Family rooms & pilgrim suites; verify current tariff at CRO.', te: 'కుటుంబ గదులు; ప్రస్తుత అద్దె వివరాలను CRO వద్ద తనిఖీ చేయండి.' },
+    bookingNote: { en: 'Family rooms & pilgrim suites; see the official tariff below.', te: 'కుటుంబ గదులు; ప్రస్తుత అద్దె వివరాలను దిగువ అధికారిక జాబితాలో తనిఖీ చేయండి.' },
   },
   {
-    name: { en: 'Harihara Sadan & Vishnu Sadan', te: 'హరిహర సదన్ & విష్ణు సదన్' },
+    name: { en: 'Hari Hara Sadan & Siva Sadan', te: 'హరిహర సదన్ & శివ సదన్' },
     location: { en: 'Ratnagiri Temple Precinct', te: 'ఆలయ ప్రాంగణ సమీపంలో' },
     bookingNote: { en: 'Choultries & cottages managed by Devasthanam.', te: 'దేవస్థానం నిర్వహణలోని సత్రాలు మరియు కాటేజీలు.' },
   },

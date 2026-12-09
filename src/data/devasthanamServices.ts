@@ -153,6 +153,65 @@ export const OFFICIAL_BANK_ACCOUNTS = [
     accountNo: '11313336729',
     upiOrUrl: OFFICIAL_PORTALS.apTemplesBooking,
   },
+  {
+    scheme: 'Cottage Donations Scheme',
+    bank: 'State Bank of India',
+    ifsc: 'SBIN0021804',
+    accountNo: '37460007010',
+    upiOrUrl: OFFICIAL_PORTALS.apTemplesBooking,
+  },
+  {
+    scheme: 'Gosamrakshana Scheme',
+    bank: 'State Bank of India',
+    ifsc: 'SBIN0002690',
+    accountNo: '35271817412',
+    upiOrUrl: OFFICIAL_PORTALS.apTemplesBooking,
+  },
+  {
+    scheme: 'Diamond Crown Scheme',
+    bank: 'State Bank of India',
+    ifsc: 'SBIN0002690',
+    accountNo: '35271817412',
+    upiOrUrl: OFFICIAL_PORTALS.apTemplesBooking,
+  },
+  {
+    scheme: 'E-Hundi',
+    bank: 'State Bank of India, Annavaram',
+    ifsc: 'SBIN0002690',
+    accountNo: '11313336151',
+    upiOrUrl: 'eosvvsd@sbi',
+  },
+  {
+    scheme: 'E-Hundi (second account listed under it)',
+    bank: 'Union Bank of India',
+    ifsc: 'UBIN0800295',
+    accountNo: '002912010000037',
+    upiOrUrl: OFFICIAL_PORTALS.apTemplesBooking,
+  },
+  {
+    scheme: 'Sri Swami Vari Abhishekam (on Makha Nakshatram day)',
+    bank: 'HDFC Bank',
+    ifsc: 'HDFC0004010',
+    accountNo: '50100143509400',
+    upiOrUrl: OFFICIAL_PORTALS.apTemplesBooking,
+  },
+];
+
+export const OFFICIAL_DONATIONS_SOURCE = 'https://annavaramdevasthanam.nic.in/Home/Donations';
+export const OFFICIAL_ONLINE_SERVICES_SOURCE = 'https://annavaramdevasthanam.nic.in/Home/OnlineServices';
+export const OFFICIAL_ACCOMMODATION_SOURCE = 'https://annavaramdevasthanam.nic.in/SideMenu/Accommodation?Length=18';
+export const OFFICIAL_ABOUT_SOURCE = 'https://annavaramdevasthanam.nic.in/Home/About';
+export const OFFICIAL_VIDEO_GALLERY_SOURCE = 'https://annavaramdevasthanam.nic.in/Home/VideoGallery';
+
+// Paroksha (online) sevas, as listed on the official Online Services page. Booking is done only on the official AP Temples portal.
+export const PAROKSHA_ONLINE_SERVICES: Array<{ sl: number; name: string; rateRs: number; timing: string }> = [
+  { sl: 1, name: 'Sri Swamy Vari Vratham (in absence of devotees)', rateRs: 1116, timing: 'Every day, 9:00 AM' },
+  { sl: 2, name: 'Sri Swamy Vari Nitya Kalanam (in absence of devotees)', rateRs: 1500, timing: 'Every day, 9:00 AM' },
+  { sl: 3, name: 'Sri Lakshmi Prayuktha Ayushya Homam (in absence of devotees)', rateRs: 1116, timing: 'Every day, 9:00 AM' },
+  { sl: 4, name: 'Sri Vanadurga Ammavari Pratyangira Homam (in absence of devotees)', rateRs: 1116, timing: 'Every full moon (Pournami) day' },
+  { sl: 5, name: 'Sri Vanadurga Ammavari Chandi Homam (in absence of devotees)', rateRs: 1116, timing: 'Every Friday' },
+  { sl: 6, name: 'Sri Kanakadurga Ammavari Chandi Homam on Mula Nakshatram (in absence of devotees)', rateRs: 1116, timing: 'Every Mula Nakshatram day' },
+  { sl: 7, name: 'Surya Namaskaralu', rateRs: 1116, timing: 'Every Sunday' },
 ];
 
 export const PAROKSHA_CONTACT = {
@@ -165,26 +224,27 @@ export const DEPARTMENT_DIRECTORY: Array<{
   section: string;
   designation: string;
   phone: string;
+  alt?: string[];
 }> = [
-  { sl: 1, section: 'PROTOCOL OFFICE', designation: 'Reception', phone: '9491249991' },
+  { sl: 1, section: 'PROTOCOL OFFICE', designation: 'Reception', phone: '9491249991', alt: ['08868238163'] },
   { sl: 2, section: 'TEMPLE', designation: 'Assistant Executive Officer', phone: '9491249990' },
-  { sl: 3, section: 'TEMPLE', designation: 'Superintendent', phone: '9392908619' },
+  { sl: 3, section: 'TEMPLE', designation: 'Superintendent', phone: '9392908619', alt: ['9491249990'] },
   { sl: 4, section: 'VRATAMS', designation: 'Assistant Executive Officer', phone: '9491249990' },
-  { sl: 5, section: 'VRATAMS', designation: 'Superintendent', phone: '9491249990' },
-  { sl: 6, section: 'ACCOMMODATION', designation: 'Superintendent', phone: '9392908620' },
+  { sl: 5, section: 'VRATAMS', designation: 'Superintendent', phone: '9491249990', alt: ['08868238163'] },
+  { sl: 6, section: 'ACCOMMODATION', designation: 'Superintendent', phone: '9392908620', alt: ['08868238163'] },
   { sl: 7, section: 'ACCOMMODATION', designation: 'CRO Office', phone: '9392908620' },
   { sl: 8, section: 'ANNADANAM', designation: 'Superintendent', phone: '9290023323' },
   { sl: 9, section: 'KESHAKANDANA', designation: 'Superintendent', phone: '6301465351' },
   { sl: 10, section: 'RECEPTION', designation: 'Reception', phone: '8179208908' },
   { sl: 11, section: 'PROTOCOL OFFICE', designation: 'Senior Assistant', phone: '9491249990' },
-  { sl: 12, section: 'PAROKSHA SEVA', designation: 'Superintendent', phone: '9550250333' },
-  { sl: 13, section: 'VRATAM TICKETS', designation: 'Superintendent', phone: '8074251662' },
+  { sl: 12, section: 'PAROKSHA SEVA', designation: 'Superintendent', phone: '9550250333', alt: ['9491249990'] },
+  { sl: 13, section: 'VRATAM TICKETS', designation: 'Superintendent', phone: '8074251662', alt: ['9392908619'] },
   { sl: 14, section: 'SANITARY', designation: 'Sanitary Inspector', phone: '8096177999' },
   { sl: 15, section: 'ANNADANAM INFO', designation: 'Enquiry', phone: '9392908606' },
   { sl: 16, section: 'DONATION ENQUIRY', designation: 'Superintendent', phone: '9491249990' },
   { sl: 17, section: 'EOS PESHI', designation: 'Superintendent', phone: '9491249990' },
   { sl: 18, section: 'SECURITY', designation: 'Security Officer', phone: '8984261861' },
-  { sl: 19, section: 'NITHYAPOOJA', designation: 'Superintendent', phone: '6309604081' },
+  { sl: 19, section: 'NITHYAPOOJA', designation: 'Superintendent', phone: '6309604081', alt: ['7013902221'] },
   { sl: 20, section: 'TRANSPORT / GOSALA', designation: 'Superintendent', phone: '7013858713' },
   { sl: 21, section: 'SANITARY', designation: 'Superintendent', phone: '8096177999' },
   { sl: 22, section: 'HOSPITAL', designation: 'Doctor', phone: '9392908616' },

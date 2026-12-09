@@ -4,6 +4,8 @@ import { ArrowRight, Compass } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
+import { OFFICIAL_HISTORY_SECTIONS } from '../../data/officialHistory';
+import { OFFICIAL_ABOUT_SOURCE } from '../../data/devasthanamServices';
 import { ARCHITECTURE_FEATURES, RATNAGIRI_STORY, TEMPLE_INTRO } from '../../data/temple';
 
 const COMPLEX_ZONES = [
@@ -134,6 +136,39 @@ export const AboutPage: React.FC = () => {
               className="rounded-xl h-44 w-full object-cover border border-[#2E0B14]/30"
             />
           </div>
+        </div>
+      </section>
+
+      {/* Legends and history, restated from the official temple history page */}
+      <section id="legends" className="py-16 sm:py-20 bg-[#FBF7F0] border-t border-[#2E0B14]/20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <SectionHeading
+            eyebrow={{ en: 'LEGENDS & HISTORY', te: 'స్థల పురాణం & చరిత్ర' }}
+            title={{ en: 'Stories Behind the Temple', te: 'ఆలయం వెనుక కథలు' }}
+            subtitle={{
+              en: 'Summarised in our own words from the official temple history page. Many of these are traditions and beliefs, not dated records.',
+              te: 'అధికారిక ఆలయ చరిత్ర పేజీ ఆధారంగా మా మాటల్లో సంక్షిప్తం. వీటిలో చాలావరకు సంప్రదాయ కథలు, నమ్మకాలు; తేదీలతో కూడిన రికార్డులు కాదు.',
+            }}
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {OFFICIAL_HISTORY_SECTIONS.map((s) => (
+              <article key={s.id} className={`heritage-card p-6 space-y-3 ${s.id === 'vratha-katha' || s.id === 'temple-form' ? 'md:col-span-2' : ''}`}>
+                <h3 className="font-display text-xl font-semibold text-[#2E0B14]">{t(s.title)}</h3>
+                <div className={`space-y-3 text-sm text-[#2E0B14]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  {s.body.map((p, i) => (
+                    <p key={i}>{t(p)}</p>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="text-xs text-[#2E0B14]/70">
+            Source:{' '}
+            <a href={OFFICIAL_ABOUT_SOURCE} target="_blank" rel="noopener noreferrer" className="underline font-semibold">
+              annavaramdevasthanam.nic.in/Home/About
+            </a>
+            . This is an unofficial summary; read the official page for the full text.
+          </p>
         </div>
       </section>
 

@@ -15,8 +15,8 @@ export const OFFICIAL_ANNOUNCEMENTS: AnnouncementItem[] = [
     id: 'ann-1',
     category: { en: 'Darshan Schedule', te: 'దర్శన సమయాలు' },
     title: {
-      en: 'Daily Temple Hours: 3:30 AM to 9:30 PM',
-      te: 'ప్రతిరోజూ ఆలయ దర్శన వేళలు: ఉదయం 3:30 నుండి రాత్రి 9:30 వరకు',
+      en: 'Daily Temple Hours: 3:30 AM to 9:00 PM',
+      te: 'ప్రతిరోజూ ఆలయ దర్శన వేళలు: ఉదయం 3:30 నుండి రాత్రి 9:00 వరకు',
     },
     summary: {
       en: 'Sarva Darshanam operates 6:00 AM–12:00 PM & 12:30 PM–9:00 PM with a brief midday break for Rajabhoga Mahanivedana.',
@@ -47,8 +47,8 @@ export const OFFICIAL_ANNOUNCEMENTS: AnnouncementItem[] = [
       te: 'అధికారిక దేవస్థానం & ఏపీ ఎండోమెంట్స్ పోర్టల్ ద్వారా మాత్రమే బుకింగ్ చేయండి',
     },
     summary: {
-      en: 'For authentic seva tickets and Ratnagiri accommodation, use annavaramdevasthanam.nic.in, aptemples.ap.gov.in, or the CRO helpline (08868-239173).',
-      te: 'అధికారిక సేవా టికెట్లు మరియు వసతి కోసం annavaramdevasthanam.nic.in, aptemples.ap.gov.in లేదా CRO (08868-239173) ను మాత్రమే సంప్రదించండి.',
+      en: 'For authentic seva tickets and Ratnagiri accommodation, use annavaramdevasthanam.nic.in, aptemples.ap.gov.in, or the Central Information Center (+91-8868-239999).',
+      te: 'అధికారిక సేవా టికెట్లు మరియు వసతి కోసం annavaramdevasthanam.nic.in, aptemples.ap.gov.in లేదా సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్ (+91-8868-239999) ను మాత్రమే సంప్రదించండి.',
     },
     verifiedDate: VERIFICATION_DATE,
     link: OFFICIAL_PORTALS.apTemplesTms,

@@ -34,8 +34,8 @@ export const DARSHAN_OPTIONS: DarshanOption[] = [
       te: 'ఉచితం',
     },
     timings: {
-      en: '6:00 AM – 12:00 PM & 12:30 PM – 9:00 PM (Midday break for Rajabhoga Nivedana)',
-      te: 'ఉదయం 6:00 – మధ్యాహ్నం 12:00 & మధ్యాహ్నం 12:30 – రాత్రి 9:00 (రాజభోగ నివేదన విరామం)',
+      en: 'Official Darshan page: 6:00 AM–12:30 PM and 1:00 PM–9:00 PM. Official Sevas page: 6:00 AM–12:00 PM and 12:30 PM–9:00 PM. The two official pages differ at midday; confirm at the temple.',
+      te: 'అధికారిక దర్శన పేజీ: ఉ. 6:00–మ. 12:30 మరియు మ. 1:00–రా. 9:00. అధికారిక సేవల పేజీ: ఉ. 6:00–మ. 12:00 మరియు మ. 12:30–రా. 9:00. మధ్యాహ్న సమయంలో రెండు పేజీలు భిన్నంగా ఉన్నాయి; ఆలయంలో నిర్ధారించుకోండి.',
     },
     rate: {
       en: 'Free (₹0)',
@@ -73,8 +73,8 @@ export const DARSHAN_OPTIONS: DarshanOption[] = [
       te: '₹200 ఒక్కొక్కరికి (150 గ్రా. భోగం ప్రసాదంతో)',
     },
     rateNote: {
-      en: 'Source note: NIC portal lists Seegra Darshanam at ₹200 (with 150g Bhangi Prasadam); Darbaru Mandapam ₹40 and Yantralayam Abhishekam ₹100 are also listed.',
-      te: 'గమనిక: అధికారిక పోర్టల్ ప్రకారం శీఘ్ర దర్శనం ₹200 (150 గ్రా. ప్రసాదం); దర్బారు మండపం ₹40, యంత్రాలయం అభిషేకం ₹100.',
+      en: 'Source note (official Darshan page): Seegra Darshanam ₹200 (with 150g Bhangi Prasadam), Pradakshina Darshanam ₹300, Yantralayam ₹50. The official Sevas page also lists Darbaru Mandapam ₹40 and Yantralayam Abhishekam ₹100.',
+      te: 'గమనిక (అధికారిక దర్శన పేజీ): శీఘ్ర దర్శనం ₹200 (150 గ్రా. ప్రసాదంతో), ప్రదక్షిణ దర్శనం ₹300, యంత్రాలయం ₹50. అధికారిక సేవల పేజీలో దర్బారు మండపం ₹40, యంత్రాలయం అభిషేకం ₹100 కూడా ఉన్నాయి.',
     },
     description: {
       en: 'Expedited darshan queue designed for pilgrims with limited waiting time, including one packet (150 gms) of sacred Bhogam (Bhangi Prasadam).',
@@ -141,7 +141,7 @@ export const DAILY_TEMPLE_SCHEDULE: DailyScheduleItem[] = [
   {
     time: '06:00 AM – 06:00 PM',
     ritual: { en: 'Sri Satyanarayana Swamy Vratham (Batches)', te: 'శ్రీ సత్యనారాయణ స్వామి వ్రతాలు' },
-    notes: { en: 'Continuous batches (~45–60 mins each)', te: 'నిరంతరాయంగా వ్రత బ్యాచ్‌లు' },
+    notes: { en: 'Continuous batches (around 1 hour each)', te: 'నిరంతరాయంగా వ్రత బ్యాచ్‌లు' },
   },
   {
     time: '09:30 AM',
@@ -149,9 +149,9 @@ export const DAILY_TEMPLE_SCHEDULE: DailyScheduleItem[] = [
     notes: { en: 'Daily celestial wedding ritual', te: 'ప్రతిరోజూ నిర్వహించే కల్యాణోత్సవం' },
   },
   {
-    time: '12:00 PM – 12:30 PM',
+    time: '12:30 PM – 1:00 PM',
     ritual: { en: 'Rajabhoga Mahanivedana', te: 'రాజభోగ మహానివేదన' },
-    notes: { en: 'Brief midday darshan pause', te: 'మధ్యాహ్న నివేదన విరామం' },
+    notes: { en: 'Time as on the official Sevas page. The official Darshan and Sevas pages differ on the midday darshan pause; confirm at the temple.', te: 'అధికారిక సేవల పేజీ ప్రకారం సమయం. మధ్యాహ్న దర్శన విరామంపై అధికారిక దర్శన, సేవల పేజీలు భిన్నంగా ఉన్నాయి; ఆలయంలో నిర్ధారించుకోండి.' },
   },
   {
     time: '08:30 PM – 09:00 PM',
@@ -159,8 +159,8 @@ export const DAILY_TEMPLE_SCHEDULE: DailyScheduleItem[] = [
     notes: { en: 'Evening lullaby & closing ritual', te: 'రాత్రి ఏకాంత సేవ' },
   },
   {
-    time: '09:30 PM',
-    ritual: { en: 'Temple Closes (Kavaata Bandhanam)', te: 'ఆలయ ద్వార బంధనం' },
+    time: '09:00 PM',
+    ritual: { en: 'Temple Doors Close (Kavaata Bandhanam)', te: 'ఆలయ ద్వార బంధనం' },
     notes: { en: 'Concludes daily darshan', te: 'రోజువారీ దర్శన సమాప్తి' },
   },
 ];

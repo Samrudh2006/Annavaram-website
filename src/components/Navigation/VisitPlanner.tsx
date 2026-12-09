@@ -18,12 +18,12 @@ export const VisitPlanner: React.FC = () => {
       timing: { en: '6:00 AM–12:00 PM & 12:30 PM–9:00 PM', te: 'ఉదయం 6:00–12:00 & మధ్యాహ్నం 12:30–9:00' },
     },
     seegra: {
-      label: { en: 'Seegra / Pradakshina Darshanam (₹25–₹300)', te: 'శీఘ్ర / ప్రదక్షిణ దర్శనం (₹25–₹300)' },
+      label: { en: 'Seegra (₹200) / Pradakshina (₹300) Darshanam', te: 'శీఘ్ర (₹200) / ప్రదక్షిణ (₹300) దర్శనం' },
       timing: { en: '6:00 AM–12:30 PM & 1:00 PM–9:00 PM', te: 'ఉదయం 6:00–12:30 & మధ్యాహ్నం 1:00–9:00' },
     },
     yantralayam: {
       label: { en: 'Yantralayam & Panchayatana Darshan', te: 'యంత్రాలయం & పంచాయతన దర్శనం' },
-      timing: { en: '3:30 AM–9:30 PM (excl. ritual breaks)', te: 'ఉదయం 3:30–రాత్రి 9:30 (విరామాలు మినహా)' },
+      timing: { en: '3:30 AM–9:00 PM (excl. ritual breaks)', te: 'ఉదయం 3:30–రాత్రి 9:00 (విరామాలు మినహా)' },
     },
   };
 
@@ -31,7 +31,7 @@ export const VisitPlanner: React.FC = () => {
     none: { label: { en: 'Darshan Only', te: 'దర్శనం మాత్రమే' }, note: { en: 'No additional seva scheduled', te: 'ప్రత్యేక సేవ లేదు' } },
     vratham: {
       label: { en: 'Sri Satyanarayana Swamy Vratham (₹300 / ₹1,000+)', te: 'శ్రీ సత్యనారాయణ వ్రతం (₹300 / ₹1,000+)' },
-      note: { en: 'Batches 6:00 AM–6:00 PM (~45–60 mins)', te: 'ఉదయం 6:00–సాయంత్రం 6:00 బ్యాచ్‌లు' },
+      note: { en: 'Batches 6:00 AM–6:00 PM (around 1 hour)', te: 'ఉదయం 6:00–సాయంత్రం 6:00 బ్యాచ్‌లు' },
     },
     kalyanam: {
       label: { en: 'Sri Vari Nitya Kalyanam', te: 'శ్రీ వారి నిత్య కల్యాణం' },
@@ -182,8 +182,8 @@ export const VisitPlanner: React.FC = () => {
               <span>
                 {stayNeeded === 'stay'
                   ? t({
-                      en: `Confirm room availability via CRO (${OFFICIAL_CONTACTS.croAccommodationPhone}) or aptemples.ap.gov.in.`,
-                      te: `CRO (${OFFICIAL_CONTACTS.croAccommodationPhone}) లేదా aptemples.ap.gov.in ద్వారా గదుల లభ్యత నిర్ధారించుకోండి.`,
+                      en: `Confirm room availability via the Central Information Center (${OFFICIAL_CONTACTS.croAccommodationPhone}) or aptemples.ap.gov.in.`,
+                      te: `సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్ (${OFFICIAL_CONTACTS.croAccommodationPhone}) లేదా aptemples.ap.gov.in ద్వారా గదుల లభ్యత నిర్ధారించుకోండి.`,
                     })
                   : t({
                       en: 'Note the brief midday Rajabhoga Mahanivedana pause (12:00 PM–12:30 PM) when planning your queue time.',
@@ -212,7 +212,7 @@ export const VisitPlanner: React.FC = () => {
                   `• Darshan: ${darshanMap[darshan].label.en} (${darshanMap[darshan].timing.en})`,
                   `• Seva: ${sevaMap[seva].label.en} — ${sevaMap[seva].note.en}`,
                   `• Travel: ${originMap[origin].en}`,
-                  `• Stay: ${stayNeeded === 'stay' ? `Overnight (CRO: ${OFFICIAL_CONTACTS.croAccommodationPhone})` : 'Day Pilgrimage (Note 12:00–12:30 PM midday break)'}`,
+                  `• Stay: ${stayNeeded === 'stay' ? `Overnight (Info Center: ${OFFICIAL_CONTACTS.croAccommodationPhone})` : 'Day Pilgrimage (Note 12:00–12:30 PM midday break)'}`,
                   `• Official Booking: ${OFFICIAL_PORTALS.apTemplesBooking}`,
                 ].join('\n');
                 navigator.clipboard?.writeText(summary);

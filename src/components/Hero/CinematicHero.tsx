@@ -206,7 +206,7 @@ export const CinematicHero: React.FC = () => {
               <Clock className="w-4 h-4" />
               <span>{t({ en: 'Darshan Timings', te: 'దర్శన వేళలు' })}</span>
             </span>
-            <span className="text-[11px] font-semibold text-[#FBF7F0]/80">3:30 AM – 9:30 PM</span>
+            <span className="text-[11px] font-semibold text-[#FBF7F0]/80">3:30 AM – 9:00 PM</span>
           </div>
 
           <div className={`space-y-2 text-xs text-[#FBF7F0]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>

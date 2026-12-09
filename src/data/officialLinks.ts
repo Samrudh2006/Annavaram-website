@@ -1,4 +1,4 @@
-export const VERIFICATION_DATE = '2026-12-08';
+export const VERIFICATION_DATE = '2026-12-09';
 
 export const OFFICIAL_PORTALS = {
   devasthanamHome: 'https://www.annavaramdevasthanam.nic.in/',
@@ -18,7 +18,7 @@ export const OFFICIAL_CONTACTS = {
     te: 'రత్నగిరి కొండ, అన్నవరం, కాకినాడ జిల్లా (పూర్వ తూర్పు గోదావరి), ఆంధ్రప్రదేశ్ – 533406, భారతదేశం',
   },
   primaryPhones: ['08868-238121', '08868-238125', '08868-238163'],
-  croAccommodationPhone: '08868-239173',
+  croAccommodationPhone: '08868-239999',
   informationProPhone: '08868-239119',
   vrathamsSectionPhone: '08868-239111',
   officialEmail: 'endow-eoanna@gov.in',

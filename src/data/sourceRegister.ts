@@ -14,8 +14,8 @@ export const SOURCE_REGISTER: SourceRecord[] = [
   {
     id: 'src-hours',
     fact: {
-      en: 'Daily temple hours: 3:30 AM – 9:30 PM; Sarva Darshanam (Free) 6:00 AM–12:00 PM & 12:30 PM–9:00 PM.',
-      te: 'రోజువారీ ఆలయ వేళలు: ఉదయం 3:30 – రాత్రి 9:30; సర్వదర్శనం (ఉచితం) 6:00–12:00 & 12:30–9:00.',
+      en: 'Daily temple hours: 3:30 AM – 9:00 PM; Sarva Darshanam (Free) 6:00 AM–9:00 PM with a midday break (the official Darshan and Sevas pages give different break times).',
+      te: 'రోజువారీ ఆలయ వేళలు: ఉదయం 3:30 – రాత్రి 9:00; సర్వదర్శనం (ఉచితం) ఉ. 6:00–రా. 9:00 (మధ్యాహ్న విరామ సమయాలు అధికారిక దర్శన, సేవల పేజీల్లో భిన్నంగా ఉన్నాయి).',
     },
     category: 'Darshan',
     status: 'Confirmed',
@@ -25,8 +25,8 @@ export const SOURCE_REGISTER: SourceRecord[] = [
   {
     id: 'src-seegra',
     fact: {
-      en: 'Seegra / Pradakshina Darshanam ticket range: ₹25 – ₹300 depending on queue/Antaralayam tier.',
-      te: 'శీఘ్ర / ప్రదక్షిణ దర్శనం టికెట్లు ₹25 – ₹300 మధ్య శ్రేణిని బట్టి ఉంటాయి.',
+      en: 'Official Darshan page: Seegra Darshanam ₹200, Pradakshina Darshanam ₹300, Yantralayam ₹50.',
+      te: 'అధికారిక దర్శన పేజీ: శీఘ్ర దర్శనం ₹200, ప్రదక్షిణ దర్శనం ₹300, యంత్రాలయం ₹50.',
     },
     category: 'Darshan',
     status: 'Range Flagged — Verify Tier',
@@ -36,8 +36,8 @@ export const SOURCE_REGISTER: SourceRecord[] = [
   {
     id: 'src-vratham',
     fact: {
-      en: 'Satyanarayana Swamy Vratham: ₹300 (Samoohika), ₹1,000 / ₹1,500 / ₹2,000 (Special/AC halls); Paroksha Vratham: ₹1,116.',
-      te: 'సత్యనారాయణ వ్రతం: ₹300 (సామూహికం), ₹1,000 / ₹1,500 / ₹2,000 (ప్రత్యేక శ్రేణులు); పరోక్ష వ్రతం: ₹1,116.',
+      en: 'Satyanarayana Swamy Vratham: ₹300 (Vratham), ₹1,000 (Special), ₹1,500 (Visista); Paroksha Vratham: ₹1,116.',
+      te: 'సత్యనారాయణ వ్రతం: ₹300 (వ్రతం), ₹1,000 (స్పెషల్), ₹1,500 (విశిష్ట); పరోక్ష వ్రతం: ₹1,116.',
     },
     category: 'Sevas',
     status: 'Confirmed',
@@ -69,8 +69,8 @@ export const SOURCE_REGISTER: SourceRecord[] = [
   {
     id: 'src-cro',
     fact: {
-      en: 'Hilltop guest houses (Sri Satyadeva Guest House, Prakash Sadan, Satya Niketan, Harihara Sadan, Vishnu Sadan); CRO: 08868-239173.',
-      te: 'కొండపై అతిథి గృహాలు (శ్రీ సత్యదేవ, ప్రకాశ్ సదన్, సత్య నికేతన్, హరిహర సదన్, విష్ణు సదన్); CRO: 08868-239173.',
+      en: 'Hilltop guest houses and cottages (Sri Seetha Rama Choultry, Centenary Cottages, Prakash Sadan, Hari Hara Sadan, Siva Sadan, Satya Niketan); Central Information Center: +91-8868-239999.',
+      te: 'కొండపై అతిథి గృహాలు, కాటేజీలు (శ్రీ సీతారామ సత్రం, సెంటినరీ కాటేజీలు, ప్రకాశ్ సదన్, హరిహర సదన్, శివ సదన్, సత్య నికేతన్); సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్: +91-8868-239999.',
     },
     category: 'Accommodation',
     status: 'Confirmed',

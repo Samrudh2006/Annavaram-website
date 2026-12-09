@@ -293,12 +293,12 @@ export const AdminPortalPage: React.FC = () => {
                     Darshan, Vratham & Cottage Management Preview
                   </h3>
                   <p className="text-xs sm:text-sm text-[#2E0B14]/75">
-                    In production, this module connects to the AP Endowments TMS database to adjust batch quotas, festival overrides, and CRO room availability (`08868-239173`) in real time.
+                    In production, this module connects to the AP Endowments TMS database to adjust batch quotas, festival overrides, and CRO room availability (`08868-239999`) in real time.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                     <div className="p-4 rounded-xl bg-[#FBF7F0] border border-[#2E0B14]/20">
                       <strong className="block text-sm text-[#2E0B14]">Satyanarayana Vratham</strong>
-                      <span className="text-[#2E0B14]/75">Tiers: ₹300 · ₹1,000 · ₹1,500 · ₹2,000</span>
+                      <span className="text-[#2E0B14]/75">Tiers: ₹300 · ₹1,000 · ₹1,500</span>
                     </div>
                     <div className="p-4 rounded-xl bg-[#FBF7F0] border border-[#2E0B14]/20">
                       <strong className="block text-sm text-[#2E0B14]">Paroksha Vratham</strong>
@@ -306,7 +306,7 @@ export const AdminPortalPage: React.FC = () => {
                     </div>
                     <div className="p-4 rounded-xl bg-[#FBF7F0] border border-[#2E0B14]/20">
                       <strong className="block text-sm text-[#2E0B14]">Seegra / Pradakshina</strong>
-                      <span className="text-[#2E0B14]/75">Queue Tiers: ₹25 – ₹300 (6 AM – 9 PM)</span>
+                      <span className="text-[#2E0B14]/75">Queue: Seegra ₹200 · Pradakshina ₹300 (6 AM – 9 PM)</span>
                     </div>
                   </div>
                 </div>
@@ -337,7 +337,7 @@ export const AdminPortalPage: React.FC = () => {
                       },
                       {
                         title: 'CRO Hilltop Cottage Reservations',
-                        desc: 'Deposit & tariff settlement for Sri Satyadeva Guest House, Prakash Sadan, Satya Niketan, Harihara Sadan, and Vishnu Sadan.',
+                        desc: 'Deposit & tariff settlement for Sri Seetha Rama Choultry, Prakash Sadan, Satya Niketan, Hari Hara Sadan and Siva Sadan.',
                       },
                     ].map((mod) => (
                       <div key={mod.title} className="p-4 rounded-xl bg-[#FBF7F0] border border-[#2E0B14]/20 space-y-1">

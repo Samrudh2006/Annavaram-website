@@ -1,3 +1,4 @@
+import { TodayChip } from '../../components/Calendar/TodayChip';
 import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -85,6 +86,8 @@ export const HomePage: React.FC = () => {
 
       {/* SIGNATURE PILGRIM QUICK-ACCESS BAR */}
       <PilgrimQuickAccess />
+
+      <div className="bg-[#FBF7F0] pt-6"><TodayChip /></div>
 
       {/* SECTION B: INTRODUCTION (SPLIT EDITORIAL LAYOUT) */}
       <section id="introduction" className="py-20 sm:py-28 bg-[#FBF7F0]">
@@ -240,8 +243,8 @@ export const HomePage: React.FC = () => {
             eyebrow={{ en: 'VERIFIED DARSHAN PATHWAYS', te: 'దర్శన విధానాలు' }}
             title={{ en: 'Sacred Darshan & Timings', te: 'స్వామివారి దర్శన వేళలు & వివరములు' }}
             subtitle={{
-              en: 'Temple hours: 3:30 AM to 9:30 PM daily. Choose your darshan queue and confirm live slots on the official portal.',
-              te: 'ప్రతిరోజూ ఉదయం 3:30 నుండి రాత్రి 9:30 వరకు ఆలయం తెరిచి ఉంటుంది. అధికారిక పోర్టల్ ద్వారా వివరాలు నిర్ధారించుకోండి.',
+              en: 'Temple hours: 3:30 AM to 9:00 PM daily. Choose your darshan queue and confirm live slots on the official portal.',
+              te: 'ప్రతిరోజూ ఉదయం 3:30 నుండి రాత్రి 9:00 వరకు ఆలయం తెరిచి ఉంటుంది. అధికారిక పోర్టల్ ద్వారా వివరాలు నిర్ధారించుకోండి.',
             }}
           />
 
