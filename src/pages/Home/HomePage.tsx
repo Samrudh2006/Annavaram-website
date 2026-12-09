@@ -404,10 +404,25 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* Lotus divider between the sevas and festivals sections */}
+      <div className="flex justify-center bg-[#FBF7F0] py-2" aria-hidden="true">
+        <img loading="lazy" decoding="async"
+          src="/images/brand/divider-lotus.webp"
+          alt=""
+          className="w-56 sm:w-80 h-auto opacity-90 pointer-events-none select-none"
+        />
+      </div>
+
       {/* SECTION F: FESTIVALS SHOWCASE */}
       {/* Extra bottom room on mobile keeps the archive button clear of the fixed Seva Mitra dock. */}
-      <section className="pt-20 pb-[11.5rem] sm:py-28 bg-[#FBF7F0]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden pt-20 pb-[11.5rem] sm:py-28 bg-[#FBF7F0]">
+        <img loading="lazy" decoding="async"
+          src="/images/brand/mandala-gold.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute left-1/2 top-4 -translate-x-1/2 w-[340px] sm:w-[520px] h-auto opacity-[0.12]"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'UTSAVAMS & SACRED CALENDAR', te: 'వార్షిక ఉత్సవాలు' }}
             title={{ en: 'Grand Festivals of Annavaram', te: 'అన్నవరం క్షేత్ర మహోత్సవాలు' }}

@@ -116,6 +116,17 @@ export const AboutPage: React.FC = () => {
               ))}
               <p>{t(RATNAGIRI_STORY.pampaNote)}</p>
             </div>
+            <figure className="flex items-center gap-3 pt-2">
+              <img loading="lazy" decoding="async"
+                src="/images/brand/garuda-namaste.webp"
+                alt=""
+                aria-hidden="true"
+                className="w-14 sm:w-16 h-auto shrink-0"
+              />
+              <figcaption className="text-xs text-[#2E0B14]/70">
+                {t({ en: 'Garuda in namaste, the vahana of Lord Vishnu', te: 'నమస్కార భంగిమలో గరుత్మంతుడు' })}
+              </figcaption>
+            </figure>
           </div>
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             <img loading="lazy" decoding="async"

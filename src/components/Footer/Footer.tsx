@@ -15,6 +15,15 @@ export const Footer: React.FC = () => {
     <footer className="relative bg-[#2E0B14] text-[#FBF7F0] overflow-hidden mt-16 border-t-2 border-[#F5A623]/50 pb-28 sm:pb-32">
       <div className="gold-hairline w-full" aria-hidden="true" />
 
+      {/* Bell fringe hanging from the top edge */}
+      <div className="max-w-3xl mx-auto overflow-hidden" aria-hidden="true">
+        <img loading="lazy" decoding="async"
+          src="/images/brand/bell-fringe-gold.webp"
+          alt=""
+          className="w-full h-auto opacity-70 pointer-events-none select-none"
+        />
+      </div>
+
       {/* Subtle Hanging Bell Ornamentation */}
       <img loading="lazy" decoding="async"
         src="/images/brand/temple-bell.webp"
@@ -29,7 +38,7 @@ export const Footer: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <img loading="lazy" decoding="async"
-                src="/favicon.svg"
+                src="/images/brand/seal-annavaram-gold.webp"
                 alt="Annavaram Temple Emblem"
                 className="w-14 h-14 rounded-full"
               />
@@ -206,6 +215,16 @@ export const Footer: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Winged temple banner mark */}
+        <div className="mt-12 flex justify-center">
+          <img loading="lazy" decoding="async"
+            src="/images/brand/banner-winged-gold.webp"
+            alt=""
+            aria-hidden="true"
+            className="w-40 sm:w-52 h-auto opacity-80 pointer-events-none select-none"
+          />
         </div>
 
         {/* Bottom Legal & Disclaimer */}
