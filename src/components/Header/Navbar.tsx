@@ -2,40 +2,40 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Search, X } from 'lucide-react';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage, type BilingualText } from '../../context/LanguageContext';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { SiteSearchModal } from '../Navigation/SiteSearchModal';
 
 interface NavItem {
   to: string;
-  label: { en: string; te: string };
-  children?: { to: string; label: { en: string; te: string } }[];
+  label: BilingualText;
+  children?: { to: string; label: BilingualText }[];
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { to: '/', label: { en: 'Home', te: 'ముఖపేజీ' } },
+  { to: '/', label: { en: 'Home', te: 'ముఖపేజీ', hi: 'मुखपृष्ठ' } },
   {
     to: '/about',
-    label: { en: 'About', te: 'ఆలయ విశేషాలు' },
+    label: { en: 'About', te: 'ఆలయ విశేషాలు', hi: 'मंदिर परिचय' },
     children: [
-      { to: '/about#history', label: { en: 'Ratnagiri History', te: 'రత్నగిరి చరిత్ర' } },
-      { to: '/about#architecture', label: { en: 'Chariot Architecture', te: 'రథాకృతి నిర్మాణం' } },
-      { to: '/about#timeline', label: { en: 'Heritage Timeline', te: 'చారిత్రక క్రమం' } },
+      { to: '/about#history', label: { en: 'Ratnagiri History', te: 'రత్నగిరి చరిత్ర', hi: 'रत्नगिरि इतिहास' } },
+      { to: '/about#architecture', label: { en: 'Chariot Architecture', te: 'రథాకృతి నిర్మాణం', hi: 'रथाकार वास्तुकला' } },
+      { to: '/about#timeline', label: { en: 'Heritage Timeline', te: 'చారిత్రక క్రమం', hi: 'धरोहर समयरेखा' } },
     ],
   },
   {
     to: '/darshan-sevas',
-    label: { en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు' },
+    label: { en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు', hi: 'दर्शन और सेवाएं' },
     children: [
-      { to: '/darshan-sevas#darshan', label: { en: 'Darshan Methods', te: 'దర్శన విధానాలు' } },
-      { to: '/darshan-sevas#sevas', label: { en: 'Sacred Sevas & Vratham', te: 'సేవలు & వ్రతం' } },
-      { to: '/darshan-sevas#sundial', label: { en: 'Sundial & Prasadam', te: 'నీడ గడియారం & ప్రసాదం' } },
+      { to: '/darshan-sevas#darshan', label: { en: 'Darshan Methods', te: 'దర్శన విధానాలు', hi: 'दर्शन के तरीके' } },
+      { to: '/darshan-sevas#sevas', label: { en: 'Sacred Sevas & Vratham', te: 'సేవలు & వ్రతం', hi: 'सेवाएं और व्रत' } },
+      { to: '/darshan-sevas#sundial', label: { en: 'Sundial & Prasadam', te: 'నీడ గడియారం & ప్రసాదం', hi: 'धूपघड़ी और प्रसाद' } },
     ],
   },
-  { to: '/festivals', label: { en: 'Festivals', te: 'ఉత్సవాలు' } },
-  { to: '/stay-guide', label: { en: 'Stay & Guide', te: 'వసతి & మార్గదర్శి' } },
-  { to: '/gallery', label: { en: 'Gallery', te: 'చిత్రమాలిక' } },
-  { to: '/faq-contact', label: { en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు' } },
+  { to: '/festivals', label: { en: 'Festivals', te: 'ఉత్సవాలు', hi: 'उत्सव' } },
+  { to: '/stay-guide', label: { en: 'Stay & Guide', te: 'వసతి & మార్గదర్శి', hi: 'आवास और मार्गदर्शिका' } },
+  { to: '/gallery', label: { en: 'Gallery', te: 'చిత్రమాలిక', hi: 'चित्रावली' } },
+  { to: '/faq-contact', label: { en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు', hi: 'प्रश्न और संपर्क' } },
 ];
 
 export const Navbar: React.FC = () => {
@@ -176,11 +176,17 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={toggleLang}
-              aria-label={lang === 'en' ? 'Switch to Telugu' : 'Switch to English'}
+              aria-label={
+                lang === 'en'
+                  ? 'Switch to Telugu'
+                  : lang === 'te'
+                    ? 'Switch to Hindi'
+                    : 'Switch to English'
+              }
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#2E0B14] hover:bg-[#2E0B14]/90 text-[#FBF7F0] transition-colors cursor-pointer"
             >
               <span className={lang === 'en' ? 'font-telugu' : ''}>
-                {lang === 'en' ? 'తెలుగు' : 'English'}
+                {lang === 'en' ? 'తెలుగు' : lang === 'te' ? 'हिन्दी' : 'English'}
               </span>
             </button>
 
@@ -190,7 +196,7 @@ export const Navbar: React.FC = () => {
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] transition-colors"
             >
-              <span>{t({ en: 'Official Booking', te: 'అధికారిక బుకింగ్' })}</span>
+              <span>{t({ en: 'Official Booking', te: 'అధికారిక బుకింగ్', hi: 'आधिकारिक बुकिंग' })}</span>
             </a>
 
             <button

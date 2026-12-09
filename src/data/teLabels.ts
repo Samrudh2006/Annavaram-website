@@ -1,5 +1,5 @@
-// Telugu for short English labels and official job titles that are stored as plain English.
-// Lookup is case-insensitive. Anything not listed stays as written. Needs a Telugu reader to check.
+// Telugu and Hindi for short English labels and official job titles that are stored as plain English.
+// Lookup is case-insensitive. Anything not listed stays as written. Needs a native reader to check.
 const RAW: Record<string, string> = {
   'Skip to main content': 'ప్రధాన భాగానికి వెళ్లండి',
   'All': 'అన్నీ',
@@ -49,4 +49,60 @@ const RAW: Record<string, string> = {
   'Contact Number': 'ఫోన్ నంబర్',
 };
 const MAP = new Map(Object.entries(RAW).map(([k, v]) => [k.toLowerCase(), v]));
-export const teLabel = (en: string, lang: 'en' | 'te'): string => (lang === 'te' ? MAP.get(en.trim().toLowerCase()) ?? en : en);
+
+const RAW_HI: Record<string, string> = {
+  'Skip to main content': 'मुख्य भाग पर जाएं',
+  'All': 'सभी',
+  'Temple Architecture': 'मंदिर वास्तुकला',
+  'Divine Moments': 'दिव्य क्षण',
+  'Temple Events': 'मंदिर उत्सव',
+  'Surroundings': 'आसपास का क्षेत्र',
+  'Spring-Summer': 'वसंत, ग्रीष्म ऋतु',
+  'Monsoon': 'वर्षा ऋतु',
+  'Autumn-Winter': 'शरद, हेमंत ऋतु',
+  'Darshan': 'दर्शन',
+  'Sevas': 'सेवाएं',
+  'Accommodation': 'आवास',
+  'Travel': 'यात्रा',
+  'Wikimedia Commons · CC BY-SA': 'विकिमीडिया कॉमन्स · CC BY-SA',
+  'Official Portal · annavaramdevasthanam.nic.in': 'आधिकारिक पोर्टल · annavaramdevasthanam.nic.in',
+  'User-supplied Devotional Photograph': 'उपयोगकर्ता द्वारा दिया गया भक्ति चित्र',
+  'Illustrative (AI)': 'उदाहरण चित्र (AI)',
+  'Listen Official': 'आधिकारिक पेज पर सुनें',
+  'AP Temples Booking Portal': 'एपी टेंपल्स बुकिंग पोर्टल',
+  'Utsav Gov.in Reference': 'उत्सव (Gov.in) संदर्भ',
+  'Central Info Center:': 'केंद्रीय सूचना केंद्र:',
+  'General Enquiry:': 'सामान्य पूछताछ:',
+  'Official EO Email:': 'आधिकारिक ईओ ईमेल:',
+  'Devasthanam festival list': 'देवस्थानम उत्सव सूची',
+  'Superintendent': 'अधीक्षक',
+  'Assistant Executive Officer': 'सहायक कार्यकारी अधिकारी',
+  'Senior Assistant': 'वरिष्ठ सहायक',
+  'Sanitary Inspector': 'स्वच्छता निरीक्षक',
+  'Security Officer': 'सुरक्षा अधिकारी',
+  'Doctor': 'चिकित्सक',
+  'Reception': 'स्वागत कक्ष',
+  'Protocol Office': 'प्रोटोकॉल कार्यालय',
+  'Temple': 'मंदिर',
+  'Vratams': 'व्रत',
+  'Annadanam': 'अन्नदानम',
+  'Keshakandana': 'केशकांडना',
+  'Paroksha Seva': 'परोक्ष सेवा',
+  'Vratam Tickets': 'व्रत टिकट',
+  'Sanitary': 'स्वच्छता',
+  'Annadanam Info': 'अन्नदानम जानकारी',
+  'Donation Enquiry': 'दान पूछताछ',
+  'Security': 'सुरक्षा',
+  'Nithyapooja': 'नित्यपूजा',
+  'Transport / Gosala': 'परिवहन / गोशाला',
+  'Hospital': 'अस्पताल',
+  'Contact Number': 'संपर्क नंबर',
+};
+const MAP_HI = new Map(Object.entries(RAW_HI).map(([k, v]) => [k.toLowerCase(), v]));
+
+// Kept the original name: now serves Telugu and Hindi for short labels.
+export const teLabel = (en: string, lang: 'en' | 'te' | 'hi'): string => {
+  if (lang === 'te') return MAP.get(en.trim().toLowerCase()) ?? en;
+  if (lang === 'hi') return MAP_HI.get(en.trim().toLowerCase()) ?? en;
+  return en;
+};

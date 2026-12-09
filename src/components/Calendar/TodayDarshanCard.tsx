@@ -52,18 +52,18 @@ export const TodayDarshanCard: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <section
-        aria-label={t({ en: 'Today at Ratnagiri', te: 'ఈ రోజు రత్నగిరిలో' })}
+        aria-label={t({ en: 'Today at Ratnagiri', te: 'ఈ రోజు రత్నగిరిలో', hi: 'आज रत्नगिरि में' })}
         className="rounded-lg border border-[#8A5A00]/40 bg-[#FBF7F0] p-4 sm:p-5 text-[#2E0B14]"
       >
         <h2 className="text-lg sm:text-xl font-semibold flex items-center gap-2">
-          {t({ en: 'Today at Ratnagiri', te: 'ఈ రోజు రత్నగిరిలో' })}
+          {t({ en: 'Today at Ratnagiri', te: 'ఈ రోజు రత్నగిరిలో', hi: 'आज रत्नगिरि में' })}
         </h2>
         <p className="mt-1 text-sm font-medium">{dateText}</p>
 
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div className="rounded-lg bg-white/70 border border-[#2E0B14]/15 p-3 text-sm space-y-1.5">
             <p className="font-semibold flex items-center gap-2">
-              {t({ en: 'Darshan timings', te: 'దర్శన వేళలు' })}
+              {t({ en: 'Darshan timings', te: 'దర్శన వేళలు', hi: 'दर्शन समय' })}
             </p>
             {rows.map((r) => (
               <p key={r.label.en}>
@@ -76,14 +76,14 @@ export const TodayDarshanCard: React.FC = () => {
                 te: 'మధ్యాహ్న సమయంలో అధికారిక దర్శన, సేవల పేజీలు కొద్దిగా భిన్నంగా ఉన్నాయి. ఆలయంలో నిర్ధారించుకోండి.',
               })}{' '}
               <Link to="/darshan-sevas" className="underline">
-                {t({ en: 'Full timings', te: 'పూర్తి వేళలు' })}
+                {t({ en: 'Full timings', te: 'పూర్తి వేళలు', hi: 'पूरा समय' })}
               </Link>
             </p>
           </div>
 
           <div className="rounded-lg bg-white/70 border border-[#2E0B14]/15 p-3 text-sm space-y-1.5">
             <p className="font-semibold flex items-center gap-2">
-              {t({ en: 'Tithi and festival', te: 'తిథి మరియు పండుగ' })}
+              {t({ en: 'Tithi and festival', te: 'తిథి మరియు పండుగ', hi: 'तिथि और उत्सव' })}
             </p>
             <p>
               {p && p.nearChange
@@ -98,7 +98,7 @@ export const TodayDarshanCard: React.FC = () => {
             <p className="flex items-start gap-2">
               <span>
                 {todayFestival
-                  ? `${t(todayFestival.name)} (${t({ en: 'approximate date', te: 'సుమారు తేదీ' })})`
+                  ? `${t(todayFestival.name)} (${t({ en: 'approximate date', te: 'సుమారు తేదీ', hi: 'अनुमानित तिथि' })})`
                   : t({
                       en: 'No festival from our approximate calendar today. Check the Devasthanam for temple notices.',
                       te: 'మా సుమారు క్యాలెండర్ ప్రకారం ఈ రోజు పండుగ లేదు. ఆలయ ప్రకటనల కోసం దేవస్థానాన్ని చూడండి.',
@@ -115,11 +115,11 @@ export const TodayDarshanCard: React.FC = () => {
         </div>
 
         <p className="mt-3 text-xs text-[#2E0B14]/75">
-          {t({ en: 'Unofficial site. Timings from', te: 'అనధికారిక సైట్. వేళల మూలం' })}{' '}
+          {t({ en: 'Unofficial site. Timings from', te: 'అనధికారిక సైట్. వేళల మూలం', hi: 'अनौपचारिक साइट। समय का स्रोत' })}{' '}
           <a href={DARSHAN_URL} target="_blank" rel="noopener noreferrer" className="underline">
             annavaramdevasthanam.nic.in
           </a>
-          . {t({ en: 'Last verified', te: 'చివరిగా ధృవీకరించిన తేదీ' })}: {VERIFICATION_DATE}.
+          . {t({ en: 'Last verified', te: 'చివరిగా ధృవీకరించిన తేదీ', hi: 'अंतिम सत्यापन' })}: {VERIFICATION_DATE}.
         </p>
       </section>
     </div>

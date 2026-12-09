@@ -137,13 +137,13 @@ export const CinematicHero: React.FC = () => {
         <button
           type="button"
           onClick={handleBellClick}
-          aria-label={t({ en: 'Ring sacred temple bell', te: 'ఆలయ గంట మోగించండి' })}
+          aria-label={t({ en: 'Ring sacred temple bell', te: 'ఆలయ గంట మోగించండి', hi: 'मंदिर की घंटी बजाएं' })}
           className={`flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#2E0B14]/90 hover:bg-[#2E0B14] border border-[#F5A623]/55 text-xs text-[#FBF7F0] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
             bellRung ? 'scale-105 ring-2 ring-[#F5A623]' : ''
           }`}
         >
           <Bell className={`w-4 h-4 text-[#F5A623] ${bellRung ? 'animate-pulse' : ''}`} />
-          <span className="hidden sm:inline">{t({ en: 'Temple Bell', te: 'ఆలయ గంట' })}</span>
+          <span className="hidden sm:inline">{t({ en: 'Temple Bell', te: 'ఆలయ గంట', hi: 'मंदिर की घंटी' })}</span>
         </button>
 
         <button
@@ -190,13 +190,13 @@ export const CinematicHero: React.FC = () => {
               to="/about"
               className="px-7 py-3.5 rounded-md bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] font-semibold text-sm tracking-wide transition-transform active:scale-[0.98]"
             >
-              {t({ en: 'Explore the Temple', te: 'ఆలయ విశేషాలు చూడండి' })}
+              {t({ en: 'Explore the Temple', te: 'ఆలయ విశేషాలు చూడండి', hi: 'मंदिर देखें' })}
             </Link>
             <Link
               to="/darshan-sevas"
               className="px-7 py-3.5 rounded-md bg-[#2E0B14]/90 hover:bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/60 font-semibold text-sm tracking-wide transition-transform active:scale-[0.98]"
             >
-              {t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు' })}
+              {t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు', hi: 'दर्शन और सेवाएं' })}
             </Link>
           </div>
         </motion.div>
@@ -212,22 +212,22 @@ export const CinematicHero: React.FC = () => {
           <div className="flex items-center justify-between border-b border-[#F5A623]/25 pb-3">
             <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#F5A623]">
               <Clock className="w-4 h-4" />
-              <span>{t({ en: 'Darshan Timings', te: 'దర్శన వేళలు' })}</span>
+              <span>{t({ en: 'Darshan Timings', te: 'దర్శన వేళలు', hi: 'दर्शन समय' })}</span>
             </span>
             <span className="text-[11px] font-semibold text-[#FBF7F0]/80">3:30 AM – 9:00 PM</span>
           </div>
 
           <div className={`space-y-2 text-xs text-[#FBF7F0]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>
             <div className="flex justify-between gap-3">
-              <span className="text-[#FBF7F0]/70">{t({ en: 'Sarva Darshan (Free)', te: 'సర్వదర్శనం (ఉచితం)' })}</span>
+              <span className="text-[#FBF7F0]/70">{t({ en: 'Sarva Darshan (Free)', te: 'సర్వదర్శనం (ఉచితం)', hi: 'सर्व दर्शन (निःशुल्क)' })}</span>
               <span className="font-semibold text-[#FBF7F0]">6:00 AM – 9:00 PM*</span>
             </div>
             <div className="flex justify-between gap-3">
-              <span className="text-[#FBF7F0]/70">{t({ en: 'Vratham Batches', te: 'సత్యనారాయణ వ్రతం' })}</span>
+              <span className="text-[#FBF7F0]/70">{t({ en: 'Vratham Batches', te: 'సత్యనారాయణ వ్రతం', hi: 'सत्यनारायण व्रत' })}</span>
               <span className="font-semibold text-[#F5A623]">6:00 AM – 6:00 PM</span>
             </div>
             <p className="text-[10px] text-[#FBF7F0]/60 pt-0.5">
-              {t({ en: '*Midday break 12:00–12:30 PM for Rajabhoga Nivedana', te: '*మధ్యాహ్నం 12:00–12:30 రాజభోగ నివేదన విరామం' })}
+              {t({ en: '*Midday break 12:00–12:30 PM for Rajabhoga Nivedana', te: '*మధ్యాహ్నం 12:00–12:30 రాజభోగ నివేదన విరామం', hi: '*राजभोग निवेदना के लिए दोपहर 12:00–12:30 का विराम' })}
             </p>
             <ListenButton />
           </div>
@@ -240,13 +240,13 @@ export const CinematicHero: React.FC = () => {
               className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] text-xs font-semibold transition-colors"
             >
               <CalendarCheck className="w-3.5 h-3.5" />
-              <span>{t({ en: 'Seva Booking', te: 'సేవా బుకింగ్' })}</span>
+              <span>{t({ en: 'Seva Booking', te: 'సేవా బుకింగ్', hi: 'सेवा बुकिंग' })}</span>
             </a>
             <Link
               to="/darshan-sevas"
               className="px-4 py-2.5 rounded-md border border-[#F5A623]/50 text-[#FBF7F0] hover:text-[#F5A623] text-xs font-semibold transition-colors"
             >
-              {t({ en: 'Schedule', te: 'వేళలు' })}
+              {t({ en: 'Schedule', te: 'వేళలు', hi: 'समय' })}
             </Link>
           </div>
         </motion.aside>

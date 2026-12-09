@@ -1,10 +1,11 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-export type Language = 'en' | 'te';
+export type Language = 'en' | 'te' | 'hi';
 
 export interface BilingualText {
   en: string;
   te: string;
+  hi?: string;
 }
 
 interface LanguageContextValue {
@@ -16,10 +17,15 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
+const LANG_CYCLE: Language[] = ['en', 'te', 'hi'];
+
+const normalize = (v: string | null): Language =>
+  v === 'te' ? 'te' : v === 'hi' ? 'hi' : 'en';
+
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLangState] = useState<Language>(() => {
     const saved = localStorage.getItem('annavaram-lang');
-    return saved === 'te' ? 'te' : 'en';
+    return normalize(saved);
   });
 
   const setLang = (next: Language) => {
@@ -27,7 +33,10 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     localStorage.setItem('annavaram-lang', next);
   };
 
-  const toggleLang = () => setLang(lang === 'en' ? 'te' : 'en');
+  const toggleLang = () => {
+    const idx = LANG_CYCLE.indexOf(lang);
+    setLang(LANG_CYCLE[(idx + 1) % LANG_CYCLE.length]);
+  };
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -35,9 +44,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const t = (text: BilingualText | string, teFallback?: string): string => {
     if (typeof text === 'string') {
-      return lang === 'te' && teFallback ? teFallback : text;
+      if (lang === 'te' && teFallback) return teFallback;
+      return text;
     }
-    return lang === 'te' ? text.te : text.en;
+    if (lang === 'te') return text.te;
+    if (lang === 'hi') return text.hi ?? text.en;
+    return text.en;
   };
 
   return (
