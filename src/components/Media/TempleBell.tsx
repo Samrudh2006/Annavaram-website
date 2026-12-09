@@ -64,7 +64,7 @@ export function TempleBell({ className = '' }: { className?: string }) {
         scene.environmentIntensity = 0.85;
         hdr.dispose();
 
-        const gltf = await new GLTFLoader().loadAsync(`${base}models/brass-bell-v2.glb`);
+        const gltf = await new GLTFLoader().loadAsync(`${base}models/brass-bell-v3.glb`);
         if (disposed) return;
         const bell = gltf.scene;
         // Recentre so the bell turns around its own middle.
