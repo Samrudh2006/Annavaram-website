@@ -15,6 +15,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { CinematicHero } from '../../components/Hero/CinematicHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
+import { TempleBell } from '../../components/Media/TempleBell';
 import { AnnouncementBand } from '../../components/Announcement/AnnouncementBand';
 import { LightboxModal } from '../../components/Gallery/LightboxModal';
 
@@ -182,6 +183,9 @@ export const HomePage: React.FC = () => {
             subtitle={RATNAGIRI_STORY.lead}
             dark
           />
+
+          {/* Stage D: subtle interactive 3D brass bell ornament (Ghanta) */}
+          <TempleBell className="mx-auto mt-4 h-64 w-64 sm:h-72 sm:w-72" />
 
           {/* Hill & Pampa Photography Pair */}
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
