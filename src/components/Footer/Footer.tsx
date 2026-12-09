@@ -217,11 +217,11 @@ export const Footer: React.FC = () => {
                 te: `అనధికారిక, స్వతంత్ర వెబ్‌సైట్. దేవస్థానం నిర్వహణలో లేదు, దానితో సంబంధం లేదు. అధికారిక మూలం: annavaramdevasthanam.nic.in (NIC, కాకినాడ · దేవాదాయ శాఖ, ఏపీ ప్రభుత్వం). (${VERIFICATION_DATE} నాటికి ధృవీకరించబడింది).`,
               })}
             </p>
-          </div>
-          <div className="shrink-0 space-y-1 sm:text-right">
-            <p>© 2026 Ratnagiri Heritage Showcase</p>
             <VisitorCount />
           </div>
+          <p className="shrink-0">
+            © 2026 Ratnagiri Heritage Showcase
+          </p>
         </div>
       </div>
     </footer>
