@@ -106,7 +106,7 @@ export const AboutPage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <img loading="lazy" decoding="async"
-              src="/images/brand/seal-annavaram-lettered.webp"
+              src="/images/brand/seal-clean-512.webp"
               alt="Seal of Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam"
               className="w-[110px] h-auto"
             />
