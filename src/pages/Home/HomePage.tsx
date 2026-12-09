@@ -27,12 +27,32 @@ import { DRESS_CODE_AND_ETIQUETTE, GUEST_HOUSES, TRAVEL_CONNECTIVITY } from '../
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from '../../data/gallery';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { HERITAGE_EASE, REVEAL_VIEWPORT } from '../../styles/motion';
+import { initCinematicReveals } from '../../lib/reveals';
 
 
 export const HomePage: React.FC = () => {
   const { t, lang } = useLanguage();
   const { reducedMotion } = useAccessibility();
   const storyRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+
+  // Stage C: cinematic reveals (skipped under reduced motion)
+  useEffect(() => {
+    if (reducedMotion || !mainRef.current) return;
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+    void initCinematicReveals(mainRef.current).then((c) => {
+      if (cancelled) {
+        c();
+        return;
+      }
+      cleanup = c;
+    });
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
+  }, [reducedMotion]);
   const [galleryCategory, setGalleryCategory] = useState<(typeof GALLERY_CATEGORIES)[number]>('All');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
@@ -71,7 +91,7 @@ export const HomePage: React.FC = () => {
   const otherFestivals = FESTIVALS_LIST.filter((f) => !f.highlight);
 
   return (
-    <main>
+    <main ref={mainRef}>
       {/* SECTION A: CINEMATIC HERO */}
       <CinematicHero />
 
@@ -91,7 +111,7 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 0.7 }}
               className="lg:col-span-6 relative"
             >
-              <div className="relative rounded-lg overflow-hidden border-2 border-[#F5A623]/50 shadow-[0_24px_60px_-15px_rgba(53,16,24,0.28)] bg-[#2E0B14]">
+              <div data-reveal="fade" className="relative rounded-lg overflow-hidden border-2 border-[#F5A623]/50 shadow-[0_24px_60px_-15px_rgba(53,16,24,0.28)] bg-[#2E0B14]">
                 <img loading="lazy" decoding="async"
                   src="/images/temple/sanctum-deities.webp"
                   alt="Sri Veera Venkata Satyanarayana Swamy, Anantha Lakshmi Satyavati Ammavaru, and Lord Shiva"
@@ -248,7 +268,7 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 0.65, ease: HERITAGE_EASE }}
               className="mt-12 heritage-card overflow-hidden grid grid-cols-1 lg:grid-cols-12"
             >
-              <div className="lg:col-span-5 relative min-h-[260px]">
+              <div data-reveal="clip" className="lg:col-span-5 relative min-h-[260px] overflow-hidden">
                 <img
                   src={DARSHAN_OPTIONS[0].image}
                   alt={t(DARSHAN_OPTIONS[0].name)}
@@ -301,7 +321,7 @@ export const HomePage: React.FC = () => {
             {DARSHAN_OPTIONS.slice(1).map((opt) => (
               <article key={opt.id} className="heritage-card overflow-hidden flex flex-col justify-between">
                 <div>
-                  <div className="relative h-52 overflow-hidden">
+                  <div data-reveal="clip" className="relative h-52 overflow-hidden">
                     <img
                       src={opt.image}
                       alt={t(opt.name)}
@@ -400,7 +420,8 @@ export const HomePage: React.FC = () => {
                   src={fest.image}
                   alt={t(fest.name)}
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover opacity-55 transition-transform duration-700 group-hover:scale-105"
+                  data-parallax="10"
+                  className="absolute inset-0 w-full h-full object-cover opacity-55"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2E0B14] via-[#2E0B14]/65 to-transparent" />
                 <div className="relative z-10 p-6 sm:p-8 space-y-2">
@@ -498,12 +519,14 @@ export const HomePage: React.FC = () => {
 
             <div className="lg:col-span-6 grid grid-cols-2 gap-4">
               <img
+                data-reveal="clip"
                 src="/images/temple/temple-steps.webp"
                 alt="Traditional stone steps climbing Ratnagiri Hill"
                 loading="lazy"
                 className="rounded-lg h-72 sm:h-88 w-full object-cover border border-[#2E0B14]/30 shadow-lg"
               />
               <img
+                data-reveal="clip"
                 src="/images/temple/entrance-arch.webp"
                 alt="Annavaram Temple Entrance Arch"
                 loading="lazy"
@@ -642,6 +665,7 @@ export const HomePage: React.FC = () => {
           src="/images/temple/sunset-ratnagiri.webp"
           alt="Sunset over Ratnagiri Temple"
           loading="lazy"
+          data-parallax="8"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-70 brightness-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#2E0B14]/90 via-[#2E0B14]/45 to-[#2E0B14]/75" />

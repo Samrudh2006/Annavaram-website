@@ -30,11 +30,22 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         </p>
       )}
       <h2
+        data-reveal-words
         className={`font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.14] ${
           dark ? 'text-[#FBF7F0]' : 'text-[#2E0B14]'
         } ${lang === 'te' ? 'font-telugu !leading-snug' : ''}`}
       >
-        {t(title)}
+        {t(title)
+          .split(/(\s+)/)
+          .map((part, i) =>
+            /^\s+$/.test(part) ? (
+              part
+            ) : (
+              <span key={i} className="reveal-word inline-block">
+                {part}
+              </span>
+            )
+          )}
       </h2>
       {isCenter && (
         <div className="pt-1">
