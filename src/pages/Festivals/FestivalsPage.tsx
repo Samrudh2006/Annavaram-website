@@ -8,6 +8,8 @@ import { VERIFICATION_DATE } from '../../data/officialLinks';
 import { TodayChip } from '../../components/Calendar/TodayChip';
 import { Festivals2027 } from '../../components/Calendar/Festivals2027';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
+import { CROWD_GUIDE, CROWD_GUIDE_DISCLAIMER } from '../../data/bestTime';
+import { Users, TrendingUp, Leaf } from 'lucide-react';
 import { FESTIVALS_LIST } from '../../data/festivals';
 import { OFFICIAL_FESTIVAL_CALENDAR_13 } from '../../data/devasthanamServices';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
@@ -94,6 +96,70 @@ export const FestivalsPage: React.FC = () => {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Crowd / best-time-to-visit guide (approximate, from festival calendar) */}
+      <section className="py-16 bg-[#FBF7F0]/70 border-t border-[#2E0B14]/20" id="best-time">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={{ en: 'PLAN AROUND THE CROWDS', te: 'రద్దీని బట్టి ప్రణాళిక' }}
+            title={{ en: 'Best Time to Visit (Approximate)', te: 'సందర్శనకు అనుకూల సమయాలు (సుమారు)' }}
+            subtitle={{
+              en: 'Derived from the temple festival calendar so you can pick a grand utsavam or a quieter day.',
+              te: 'ఉత్సవ క్యాలెండర్ ఆధారంగా, మీకు అనుకూలమైన రోజును ఎంచుకోండి.',
+            }}
+          />
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {CROWD_GUIDE.map((tier) => {
+              const Icon = tier.id === 'peak' ? TrendingUp : tier.id === 'busy' ? Users : Leaf;
+              return (
+                <article key={tier.id} className="heritage-card p-6 flex flex-col">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`inline-flex items-center justify-center w-9 h-9 rounded-md ${
+                        tier.id === 'peak'
+                          ? 'bg-[#2E0B14] text-[#F5A623]'
+                          : tier.id === 'busy'
+                            ? 'bg-[#F5A623]/25 text-[#2E0B14]'
+                            : 'bg-[#2E0B14]/10 text-[#2E0B14]'
+                      }`}
+                    >
+                      <Icon className="w-4.5 h-4.5" />
+                    </span>
+                    <h3 className={`font-display text-lg font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                      {t(tier.level)}
+                    </h3>
+                  </div>
+                  {tier.summary && (
+                    <p className={`mt-3 text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                      {t(tier.summary)}
+                    </p>
+                  )}
+                  {tier.periods.length > 0 && (
+                    <ul className="mt-4 space-y-3.5">
+                      {tier.periods.map((p) => (
+                        <li key={p.name.en} className="border-t border-[#2E0B14]/12 pt-3">
+                          <p className={`text-sm font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
+                            {t(p.name)}
+                          </p>
+                          <p className={`text-xs font-semibold text-[#F5A623] mt-0.5 ${lang === 'te' ? 'font-telugu' : ''}`}>
+                            {t(p.when)}
+                          </p>
+                          <p className={`text-xs text-[#2E0B14]/70 mt-1 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                            {t(p.why)}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+          <p className={`mt-6 text-xs text-[#2E0B14]/75 leading-relaxed rounded-md border border-[#F5A623]/50 bg-[#F5A623]/10 px-4 py-3 ${lang === 'te' ? 'font-telugu' : ''}`}>
+            {t(CROWD_GUIDE_DISCLAIMER)}
+          </p>
         </div>
       </section>
 
