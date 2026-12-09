@@ -48,17 +48,17 @@ export const PilgrimQuickAccess: React.FC = () => {
   return (
     <section
       aria-label="Pilgrim Quick Access"
-      className="bg-[#FBF7F0]/90 border-b border-[#2E0B14]/25 py-5"
+      className="bg-[#FBF7F0]/90 border-b border-[#2E0B14]/25 py-3 sm:py-5"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <div className="-mx-4 flex snap-x snap-proximity flex-nowrap items-center gap-2 overflow-x-auto pl-4 pr-36 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0">
           {items.map((item) => {
             const Icon = item.icon;
             return (
               <Link
                 key={item.to}
                 to={item.to}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#FBF7F0] hover:bg-[#2E0B14] text-[#2E0B14] hover:text-[#FBF7F0] border border-[#2E0B14]/30 hover:border-[#F5A623] text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 active:scale-[0.98] ${
+                className={`inline-flex h-10 shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-md px-3.5 sm:h-auto sm:px-4 sm:py-2 bg-[#FBF7F0] hover:bg-[#2E0B14] text-[#2E0B14] hover:text-[#FBF7F0] border border-[#2E0B14]/30 hover:border-[#F5A623] text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 active:scale-[0.98] ${
                   lang === 'te' ? 'font-telugu' : ''
                 }`}
               >
@@ -71,7 +71,7 @@ export const PilgrimQuickAccess: React.FC = () => {
             href={OFFICIAL_PORTALS.apTemplesBooking}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 active:scale-[0.98] ${
+            className={`inline-flex h-10 shrink-0 snap-start items-center gap-1.5 whitespace-nowrap rounded-md px-3.5 sm:h-auto sm:px-4 sm:py-2 bg-[#2E0B14] hover:bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 active:scale-[0.98] ${
               lang === 'te' ? 'font-telugu' : ''
             }`}
           >

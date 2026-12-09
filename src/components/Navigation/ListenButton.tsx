@@ -45,7 +45,7 @@ export const ListenButton: React.FC = () => {
         type="button"
         onClick={toggle}
         aria-pressed={speaking}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#F5A623]/55 text-xs text-[#FBF7F0] cursor-pointer hover:border-[#F5A623]"
+        className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-[#F5A623]/55 px-3 text-xs text-[#FBF7F0] cursor-pointer hover:border-[#F5A623]"
       >
         <Volume2 className="w-4 h-4 text-[#F5A623]" aria-hidden="true" />
         <span>

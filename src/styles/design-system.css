@@ -253,3 +253,14 @@ html[data-reduced-motion="true"] .animate-marquee {
     pointer-events: none;
   }
 }
+
+/* Seva Mitra mascot dock: keep the artwork off the bottom edge on phones
+   (iOS home indicator / browser bar) and give the larger artwork room. */
+.seva-dock {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+@media (min-width: 640px) {
+  .seva-dock {
+    bottom: 1.25rem;
+  }
+}
