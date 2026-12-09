@@ -33,17 +33,18 @@ const H = (n: string) => `/images/hero/hero-${n}.webp`;
 export const resolveVeil = (season: SeasonKey, phase: DayPhase): VeilLevel => {
   const img = resolveHeroImage(season, phase);
   if (!img) return 'strong';
-  if (season === 'kartikam' || phase === 'night') return 'light';
   return 'medium';
 };
 
+// Four approved modes only: sunrise gold, monsoon, winter mist, golden sunset.
+// Night hours and the Kartikam season both fall back to the evening image, so
+// every slot resolves to a real file and nothing flashes in wrong.
 export const resolveHeroImage = (season: SeasonKey, phase: DayPhase): string | null => {
   if (season === 'monsoon') return H('monsoon');
   if (season === 'winter') return H('winter');
-  if (season === 'kartikam') return H('kartikam');
+  if (season === 'kartikam') return H('evening');
   if (phase === 'morning') return H('morning');
-  if (phase === 'evening') return H('evening');
-  if (phase === 'night') return H('night');
+  if (phase === 'evening' || phase === 'night') return H('evening');
   return null; // summer afternoon: default hero
 };
 
