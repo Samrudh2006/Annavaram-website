@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc><priority>1.0</priority></url>
-  <url><loc>/about</loc><priority>0.9</priority></url>
-  <url><loc>/darshan-sevas</loc><priority>0.9</priority></url>
-  <url><loc>/festivals</loc><priority>0.8</priority></url>
-  <url><loc>/stay-guide</loc><priority>0.8</priority></url>
-  <url><loc>/gallery</loc><priority>0.8</priority></url>
-  <url><loc>/faq-contact</loc><priority>0.7</priority></url>
+  <url><loc>https://samrudh2006.github.io/Annavaram-website/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>
+  <url><loc>https://samrudh2006.github.io/Annavaram-website/about</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://samrudh2006.github.io/Annavaram-website/darshan-sevas</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://samrudh2006.github.io/Annavaram-website/festivals</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://samrudh2006.github.io/Annavaram-website/stay-guide</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://samrudh2006.github.io/Annavaram-website/gallery</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://samrudh2006.github.io/Annavaram-website/faq-contact</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
 </urlset>
