@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BadgeCheck } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
@@ -17,19 +17,23 @@ const FestivalStory: React.FC = () => {
   const [shown, setShown] = useState(0);
   const incomingRef = useRef<HTMLDivElement | null>(null);
   const foldRef = useRef<HTMLDivElement | null>(null);
-  const busyRef = useRef(false);
+  const tlRef = useRef<{ kill: () => void } | null>(null);
+  const railRef = useRef<HTMLOListElement | null>(null);
   const [incomingSrc, setIncomingSrc] = useState<string | null>(null);
 
   const go = useCallback(
     async (next: number) => {
       const n = (next + FESTIVALS_LIST.length) % FESTIVALS_LIST.length;
-      if (n === index || busyRef.current) return;
+      if (n === index) return;
       setIndex(n);
+      // A new pick interrupts a turn already in flight instead of being dropped,
+      // so fast taps on the rail and the arrows can never leave the stage stale.
+      tlRef.current?.kill();
       if (reducedMotion) {
+        setIncomingSrc(null);
         setShown(n);
         return;
       }
-      busyRef.current = true;
       setIncomingSrc(FESTIVALS_LIST[n].image);
       const g = await loadGsap();
       const gsap = g.default;
@@ -37,25 +41,38 @@ const FestivalStory: React.FC = () => {
       const fold = foldRef.current;
       if (!inc || !fold) {
         setShown(n);
-        busyRef.current = false;
+        setIncomingSrc(null);
         return;
       }
       gsap.set(inc, { clipPath: 'inset(0% 0% 0% 100%)', autoAlpha: 1 });
-      gsap.set(fold, { xPercent: 0, autoAlpha: 1 });
+      gsap.set(fold, { left: '100%', autoAlpha: 1 });
       const tl = gsap.timeline({
         onComplete: () => {
           setShown(n);
           setIncomingSrc(null);
           gsap.set(inc, { autoAlpha: 0 });
           gsap.set(fold, { autoAlpha: 0 });
-          busyRef.current = false;
         },
       });
+      tlRef.current = tl;
       tl.to(inc, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.95, ease: 'power3.inOut' }, 0);
       tl.fromTo(fold, { left: '100%' }, { left: '-6%', duration: 0.95, ease: 'power3.inOut' }, 0);
     },
     [index, reducedMotion],
   );
+
+  // Keep the chosen card centred in the horizontal rail on small screens.
+  // Scrolls the rail itself only, never the page.
+  useEffect(() => {
+    const ol = railRef.current;
+    if (!ol || ol.scrollWidth <= ol.clientWidth + 1) return;
+    const btn = ol.querySelectorAll('button')[index] as HTMLElement | undefined;
+    if (!btn) return;
+    const target = btn.offsetLeft - (ol.clientWidth - btn.clientWidth) / 2;
+    ol.scrollTo({ left: Math.max(0, target), behavior: reducedMotion ? 'auto' : 'smooth' });
+  }, [index, reducedMotion]);
+
+  useEffect(() => () => tlRef.current?.kill(), []);
 
   const fest = FESTIVALS_LIST[index];
   const base = FESTIVALS_LIST[shown];
@@ -76,7 +93,9 @@ const FestivalStory: React.FC = () => {
         aria-label={t({ en: 'Festivals', te: 'ఉత్సవాలు' })}
         className="order-2 lg:order-1 lg:col-span-4"
       >
-        <ol className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-0 lg:overflow-visible lg:divide-y lg:divide-[#2E0B14]/15 lg:rounded-lg lg:border lg:border-[#2E0B14]/20 lg:bg-[#FBF7F0]/60">
+        <ol
+          ref={railRef}
+          className="flex snap-x snap-proximity gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-0 lg:overflow-visible lg:divide-y lg:divide-[#2E0B14]/15 lg:rounded-lg lg:border lg:border-[#2E0B14]/20 lg:bg-[#FBF7F0]/60">
           {FESTIVALS_LIST.map((f, i) => (
             <li key={f.id} className="shrink-0">
               <button
