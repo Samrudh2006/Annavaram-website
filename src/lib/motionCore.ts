@@ -69,6 +69,18 @@ export const startSmoothScroll = async (): Promise<() => void> => {
   return lenisStop;
 };
 
+// ScrollTriggers created from dynamic imports miss the window 'load' event,
+// so their measured positions go stale as heroes, fonts and images settle.
+// Refresh on a short ladder plus when fonts are ready.
+export const scheduleScrollTriggerRefresh = async (): Promise<void> => {
+  const st = await loadScrollTrigger();
+  const { ScrollTrigger } = st;
+  [400, 1200, 3000].forEach((ms) => window.setTimeout(() => ScrollTrigger.refresh(), ms));
+  if (document.fonts?.ready) {
+    void document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }
+};
+
 // Programmatic scrolling that works whether or not Lenis is active.
 export const scrollToTarget = (target: number | string | HTMLElement, immediate = false) => {
   const lenis = getLenis();

@@ -163,6 +163,8 @@ export const RatnagiriStory: React.FC = () => {
         tl.to({}, { duration: 0.5 });
       }, section);
 
+      const { scheduleScrollTriggerRefresh } = await import('../../lib/motionCore');
+      void scheduleScrollTriggerRefresh();
       const refreshOnLoad = () => ScrollTrigger.refresh();
       section.querySelectorAll('img').forEach((img) => {
         if (!img.complete) img.addEventListener('load', refreshOnLoad, { once: true });
