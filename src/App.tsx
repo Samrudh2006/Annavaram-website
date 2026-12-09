@@ -91,12 +91,17 @@ const ScrollManager: React.FC = () => {
 
     if (hash) {
       // The target may not exist yet (lazy route chunk still loading): retry briefly.
+      // Jump immediately once found, then re-correct after layout settles.
       const targetId = hash.slice(1);
       let attempts = 0;
       const tryScroll = () => {
         const target = document.getElementById(targetId);
         if (target) {
-          scrollToTarget(target);
+          scrollToTarget(target, true);
+          window.setTimeout(() => {
+            const settled = document.getElementById(targetId);
+            if (settled) scrollToTarget(settled, true);
+          }, 900);
           return;
         }
         if (attempts++ < 30) window.setTimeout(tryScroll, 100);
