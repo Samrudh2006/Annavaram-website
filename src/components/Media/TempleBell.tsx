@@ -16,15 +16,21 @@ import { useAccessibility } from '../../context/AccessibilityContext';
  * - Reduced motion: a single static frame is rendered (no animation loop).
  * - WebGL unavailable or asset load failure: static image fallback.
  */
+const isMobileDevice = () =>
+  typeof window !== 'undefined' &&
+  (window.matchMedia('(max-width: 768px)').matches || window.matchMedia('(pointer: coarse)').matches);
+
 export function TempleBell({ className = '' }: { className?: string }) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const [failed, setFailed] = useState(false);
   const { reducedMotion } = useAccessibility();
   const base = import.meta.env.BASE_URL || '/';
+  // Plan rule: mobile disables heavy 3D - serve the Blender-rendered still.
+  const staticOnly = failed || isMobileDevice();
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host) return;
+    if (!host || staticOnly) return;
 
     let disposed = false;
     let cleanup: (() => void) | undefined;
@@ -101,6 +107,7 @@ export function TempleBell({ className = '' }: { className?: string }) {
 
         let raf = 0;
         let last = performance.now();
+        let onScreen = true;
         const render = (now: number) => {
           const dt = Math.min((now - last) / 1000, 0.05);
           last = now;
@@ -108,21 +115,31 @@ export function TempleBell({ className = '' }: { className?: string }) {
           rotY += (targetRotY - rotY) * 0.12;
           bell.rotation.y = rotY;
           renderer.render(scene, camera);
-          if (!reducedMotion || dragging) raf = requestAnimationFrame(render);
+          raf = 0;
+          if (onScreen && (!reducedMotion || dragging)) raf = requestAnimationFrame(render);
         };
-        raf = requestAnimationFrame(render);
-        // Reduced motion: keep drag responsive with on-demand frames.
-        const kick = () => {
-          if (reducedMotion) {
-            cancelAnimationFrame(raf);
+        const kickOff = () => {
+          if (!raf && onScreen) {
             last = performance.now();
             raf = requestAnimationFrame(render);
           }
         };
+        // Plan rule: pause when offscreen.
+        const pauseIO = new IntersectionObserver((entries) => {
+          onScreen = entries.some((e) => e.isIntersecting);
+          if (onScreen) kickOff();
+        });
+        pauseIO.observe(host);
+        kickOff();
+        // Reduced motion: keep drag responsive with on-demand frames.
+        const kick = () => {
+          if (reducedMotion) kickOff();
+        };
         renderer.domElement.addEventListener('pointerdown', kick);
 
         cleanup = () => {
-          cancelAnimationFrame(raf);
+          pauseIO.disconnect();
+          if (raf) cancelAnimationFrame(raf);
           renderer.domElement.removeEventListener('pointerdown', onDown);
           renderer.domElement.removeEventListener('pointerdown', kick);
           window.removeEventListener('pointermove', onMove);
@@ -152,13 +169,13 @@ export function TempleBell({ className = '' }: { className?: string }) {
       io.disconnect();
       cleanup?.();
     };
-  }, [base, reducedMotion]);
+  }, [base, reducedMotion, staticOnly]);
 
-  if (failed) {
+  if (staticOnly) {
     return (
       <div className={className} aria-hidden="true">
         <img
-          src={`${base}models/brass-bell-fallback.png`}
+          src={`${base}models/brass-bell-fallback.webp`}
           alt=""
           loading="lazy"
           className="mx-auto h-64 w-auto opacity-90"
