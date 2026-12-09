@@ -79,8 +79,12 @@ export function TempleBell({ className = '' }: { className?: string }) {
         bell.position.sub(centre).add(new THREE.Vector3(0, 0.38, 0));
         scene.add(bell);
 
-        let rotY = 0;
-        let targetRotY = 0;
+        // A bell on its axis is rotationally symmetric, so spinning it shows
+        // nothing. It gently sways like a rung temple bell instead, and a
+        // horizontal drag pushes the swing.
+        let swing = 0;
+        let swingVel = 0;
+        let idlePhase = 0;
         let dragging = false;
         let lastX = 0;
 
@@ -92,7 +96,7 @@ export function TempleBell({ className = '' }: { className?: string }) {
         };
         const onMove = (e: PointerEvent) => {
           if (!dragging) return;
-          targetRotY += (e.clientX - lastX) * 0.012;
+          swingVel += (e.clientX - lastX) * 0.0022;
           lastX = e.clientX;
         };
         const onUp = () => {
@@ -111,9 +115,14 @@ export function TempleBell({ className = '' }: { className?: string }) {
         const render = (now: number) => {
           const dt = Math.min((now - last) / 1000, 0.05);
           last = now;
-          if (!dragging && !reducedMotion) targetRotY += dt * 0.28;
-          rotY += (targetRotY - rotY) * 0.12;
-          bell.rotation.y = rotY;
+          if (!reducedMotion) {
+            idlePhase += dt;
+            // pendulum pull back to centre + light damping
+            swingVel += (-swing * 3.2 - swingVel * 0.6) * dt;
+            swing += swingVel * dt;
+          }
+          const idle = reducedMotion ? 0 : 0.035 * Math.sin(idlePhase * 1.1);
+          bell.rotation.z = swing + idle;
           renderer.render(scene, camera);
           raf = 0;
           if (onScreen && (!reducedMotion || dragging)) raf = requestAnimationFrame(render);
