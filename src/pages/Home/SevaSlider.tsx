@@ -113,14 +113,14 @@ const SevaSlider: React.FC = () => {
 
               <div className="flex flex-1 flex-col justify-between">
                 <div className="space-y-2.5 p-5">
-                  <h3 className="flex items-start gap-1.5 font-display text-xl font-semibold leading-snug text-[#2E0B14]">
+                  <h3 className="flex items-start gap-2 font-display text-xl font-semibold leading-snug text-[#2E0B14]">
                     <img
                       loading="lazy"
                       decoding="async"
                       src="/images/brand/icons/lotus-maroon.webp"
                       alt=""
                       aria-hidden="true"
-                      className="mt-1.5 h-4 w-auto shrink-0"
+                      className="mt-1 h-6 w-6 shrink-0 opacity-90"
                     />
                     <span>{lang === 'te' ? seva.title.te : seva.title.en}</span>
                   </h3>
