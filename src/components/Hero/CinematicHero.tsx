@@ -284,7 +284,7 @@ export const CinematicHero: React.FC = () => {
       </div>
       {/* Slim darshan strip: timings, audio and seva booking in one row, gopuram stays open */}
       <div className="absolute inset-x-0 bottom-0 z-30 border-t border-[#F5A623]/30 bg-[#2E0B14]/90 backdrop-blur-sm">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-8 py-2 sm:py-2.5 pr-20 sm:pr-28">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-8 py-2 sm:py-2.5 pl-16 sm:pl-20 pr-20 sm:pr-28">
           <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
             <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] sm:text-xs text-[#FBF7F0]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>
               <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.16em] text-[#F5A623]">
