@@ -109,3 +109,6 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+h1, h2, h3 { text-wrap: balance; }
+button, a, summary { touch-action: manipulation; }

@@ -88,7 +88,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             className="max-w-4xl w-full bg-[#2E0B14] border border-[#F5A623]/40 rounded-lg overflow-hidden shadow-2xl"
           >
             <div className="bg-[#2E0B14] flex items-center justify-center max-h-[68vh]">
-              <img
+              <img loading="lazy" decoding="async"
                 src={activePhoto.src}
                 alt={t(activePhoto.title)}
                 className="max-h-[68vh] w-auto object-contain"

@@ -181,7 +181,7 @@ export const SevaMitraWidget: React.FC = () => {
             {/* Header */}
             <div className="bg-[#2E0B14] text-[#FBF7F0] px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/images/brand/seva-mitra-garuda.webp"
                   alt="Seva Mitra Garuda"
                   className="w-9 h-9 rounded-full bg-[#FBF7F0] p-0.5 object-contain border border-[#F5A623]"
@@ -355,11 +355,11 @@ export const SevaMitraWidget: React.FC = () => {
         aria-label="Open Seva Mitra Assistant"
         className="group relative flex flex-col items-end sm:flex-row gap-0.5 sm:gap-1.5 bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-none"
       >
-        <span className="mb-0 sm:mb-10 inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-md bg-[#F5A623] group-hover:bg-[#F5A623] text-[#2E0B14] text-xs font-semibold tracking-wide shadow-[0_10px_24px_rgba(23,16,15,0.45)] border border-[#FBF7F0]/60 transition-all duration-300 group-hover:-translate-y-0.5">
+        <span className="mb-0 sm:mb-10 inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-md bg-[#F5A623] group-hover:bg-[#F5A623] text-[#2E0B14] text-xs font-semibold tracking-wide shadow-[0_10px_24px_rgba(23,16,15,0.45)] border border-[#FBF7F0]/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 group-hover:-translate-y-0.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[#2E0B14] animate-pulse" />
           <span>{mitraLang === 'te' ? 'సేవా మిత్ర' : 'Seva Mitra'}</span>
         </span>
-        <img
+        <img loading="lazy" decoding="async"
           src="/images/brand/seva-mitra-garuda-full.webp"
           alt="Seva Mitra Garuda"
           className="h-20 sm:h-36 w-auto object-contain drop-shadow-[0_16px_28px_rgba(23,16,15,0.55)] transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1 select-none"

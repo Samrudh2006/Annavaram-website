@@ -53,7 +53,7 @@ export const PilgrimQuickAccess: React.FC = () => {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#FBF7F0] hover:bg-[#2E0B14] text-[#2E0B14] hover:text-[#FBF7F0] border border-[#2E0B14]/30 hover:border-[#F5A623] text-xs font-semibold transition-all duration-200 active:scale-[0.98] ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#FBF7F0] hover:bg-[#2E0B14] text-[#2E0B14] hover:text-[#FBF7F0] border border-[#2E0B14]/30 hover:border-[#F5A623] text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 active:scale-[0.98] ${
                   lang === 'te' ? 'font-telugu' : ''
                 }`}
               >
@@ -66,7 +66,7 @@ export const PilgrimQuickAccess: React.FC = () => {
             href={OFFICIAL_PORTALS.apTemplesBooking}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 text-xs font-semibold transition-all duration-200 active:scale-[0.98] ${
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 active:scale-[0.98] ${
               lang === 'te' ? 'font-telugu' : ''
             }`}
           >

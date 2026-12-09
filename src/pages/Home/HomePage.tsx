@@ -92,13 +92,13 @@ export const HomePage: React.FC = () => {
               className="lg:col-span-6 relative"
             >
               <div className="relative rounded-lg overflow-hidden border-2 border-[#F5A623]/50 shadow-[0_24px_60px_-15px_rgba(53,16,24,0.28)] bg-[#2E0B14]">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/images/temple/sanctum-deities.webp"
                   alt="Sri Veera Venkata Satyanarayana Swamy, Anantha Lakshmi Satyavati Ammavaru, and Lord Shiva"
                   className="w-full h-auto object-cover"
                 />
               </div>
-              <img
+              <img loading="lazy" decoding="async"
                 src="/images/brand/surya-emblem.webp"
                 alt=""
                 aria-hidden="true"
@@ -703,7 +703,7 @@ export const HomePage: React.FC = () => {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#2E0B14]/90 via-[#2E0B14]/45 to-[#2E0B14]/75" />
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center space-y-6">
-          <img
+          <img loading="lazy" decoding="async"
             src="/images/brand/sacred-mandala.webp"
             alt=""
             aria-hidden="true"

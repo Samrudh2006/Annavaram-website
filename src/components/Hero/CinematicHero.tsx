@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Bell, CalendarCheck, Clock, Volume2, VolumeX } from 'lucide-react';
@@ -38,6 +38,13 @@ export const CinematicHero: React.FC = () => {
   const { t, lang } = useLanguage();
   const { reducedMotion } = useAccessibility();
   const [bellRung, setBellRung] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  useEffect(() => {
+    const go = () => window.setTimeout(() => setVideoReady(true), 800);
+    if (document.readyState === 'complete') go();
+    else window.addEventListener('load', go, { once: true });
+    return () => window.removeEventListener('load', go);
+  }, []);
   const [ambientOn, setAmbientOn] = useState(false);
   const droneRef = useRef<{ ctx: AudioContext; stop: () => void } | null>(null);
 
@@ -98,7 +105,7 @@ export const CinematicHero: React.FC = () => {
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover object-center opacity-70"
       />
-      {!reducedMotion && (
+      {!reducedMotion && videoReady && (
         <video
           aria-hidden="true"
           tabIndex={-1}
@@ -106,7 +113,7 @@ export const CinematicHero: React.FC = () => {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           poster="/images/temple/hero-gopuram.webp"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-70 pointer-events-none"
         >
@@ -130,7 +137,7 @@ export const CinematicHero: React.FC = () => {
           type="button"
           onClick={handleBellClick}
           aria-label={t({ en: 'Ring sacred temple bell', te: 'ఆలయ గంట మోగించండి' })}
-          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#2E0B14]/90 hover:bg-[#2E0B14] border border-[#F5A623]/55 text-xs text-[#FBF7F0] transition-all cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#2E0B14]/90 hover:bg-[#2E0B14] border border-[#F5A623]/55 text-xs text-[#FBF7F0] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
             bellRung ? 'scale-105 ring-2 ring-[#F5A623]' : ''
           }`}
         >

@@ -689,7 +689,7 @@ export const DarshanSevasPage: React.FC = () => {
               className="w-full max-w-xl rounded-lg bg-[#FBF7F0] border-2 border-[#F5A623] shadow-2xl overflow-hidden"
             >
               <div className="relative h-52">
-                <img
+                <img loading="lazy" decoding="async"
                   src={activeSeva.image}
                   alt={t(activeSeva.title)}
                   className="w-full h-full object-cover"

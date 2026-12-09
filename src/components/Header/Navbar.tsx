@@ -67,7 +67,7 @@ export const Navbar: React.FC = () => {
     <header className="fixed top-7 left-0 right-0 z-50 px-3 sm:px-5 pt-2.5 sm:pt-3.5 pointer-events-none">
       <nav
         aria-label="Main Navigation"
-        className={`pointer-events-auto mx-auto max-w-6xl rounded-md transition-all duration-500 border ${
+        className={`pointer-events-auto mx-auto max-w-6xl rounded-md transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 border ${
           scrolled
             ? 'bg-[#FBF7F0]/98 backdrop-blur-md border-[#F5A623]/60 shadow-[0_14px_38px_rgba(46,11,20,0.22)] py-1.5 px-3 sm:px-4'
             : 'bg-[#FBF7F0]/95 backdrop-blur-md border-[#F5A623]/50 shadow-[0_12px_32px_rgba(46,11,20,0.28)] py-1.5 px-3 sm:px-4'
@@ -80,7 +80,7 @@ export const Navbar: React.FC = () => {
             className="flex items-center gap-2 group shrink-0 focus-visible:outline-none"
             aria-label="Annavaram Devasthanam Home"
           >
-            <img
+            <img loading="lazy" decoding="async"
               src="/favicon.svg"
               alt="Annavaram Ratnagiri Temple Emblem"
               className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-full transition-transform duration-300 group-hover:scale-105"

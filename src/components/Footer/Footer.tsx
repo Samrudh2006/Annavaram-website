@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
       <div className="gold-hairline w-full" aria-hidden="true" />
 
       {/* Subtle Hanging Bell Ornamentation */}
-      <img
+      <img loading="lazy" decoding="async"
         src="/images/brand/temple-bell.webp"
         alt=""
         aria-hidden="true"
@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
           {/* Column 1: Temple Emblem & Heritage Note */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/favicon.svg"
                 alt="Annavaram Temple Emblem"
                 className="w-14 h-14 rounded-full"

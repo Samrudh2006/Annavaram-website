@@ -22,7 +22,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
 
   return (
     <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 bg-[#2E0B14] text-[#FBF7F0] overflow-hidden">
-      <img
+      <img loading="lazy" decoding="async"
         src={image}
         alt={t(title)}
         className="absolute inset-0 w-full h-full object-cover object-center opacity-70 brightness-105 scale-105"

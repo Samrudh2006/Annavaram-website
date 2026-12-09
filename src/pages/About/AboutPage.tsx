@@ -118,7 +118,7 @@ export const AboutPage: React.FC = () => {
             </div>
           </div>
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-            <img
+            <img loading="lazy" decoding="async"
               src="/images/temple/sanctum-deities.webp"
               alt="Sanctum Deities of Annavaram"
               className="rounded-lg col-span-2 h-72 w-full object-cover border border-[#F5A623]/40 shadow-lg"
@@ -204,7 +204,7 @@ export const AboutPage: React.FC = () => {
 
           <div className="mt-8 heritage-card bg-[#FBF7F0] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-6 h-64 sm:h-80 lg:h-auto">
-              <img
+              <img loading="lazy" decoding="async"
                 src={activeZone.image}
                 alt={t(activeZone.label)}
                 className="w-full h-full object-cover"
