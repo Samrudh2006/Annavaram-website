@@ -6,6 +6,9 @@ export const OFFICIAL_PORTALS = {
   apTemplesTms: 'https://tms.ap.gov.in/',
   utsavTourism: 'https://utsav.gov.in/public/view-darshan/annavaram',
   youtubeLive: 'https://www.youtube.com/@AnnavaramDevasthanamLive',
+  // Channel ID for the same verified handle, read from the channel page on 2026-12-09.
+  // Needed for the /embed/live_stream form, which takes an ID, not a handle.
+  youtubeChannelId: 'UC2m4o6e6TtbEQDj360pqBUw',
 };
 
 export const OFFICIAL_CONTACTS = {
