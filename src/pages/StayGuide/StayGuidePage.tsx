@@ -358,6 +358,7 @@ export const StayGuidePage: React.FC = () => {
       <section className="py-16 sm:py-24 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            icon="pin"
             eyebrow={{ en: 'TRAVEL & LOCATION', te: 'రవాణా & మ్యాప్' }}
             title={{ en: 'How to Reach Annavaram', te: 'అన్నవరం చేరుకునే మార్గాలు' }}
           />

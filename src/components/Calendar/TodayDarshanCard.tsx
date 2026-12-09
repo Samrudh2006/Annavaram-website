@@ -4,6 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { computeTodayPanchang, istYmd, type TodayPanchang } from '../../lib/panchang';
 import { FESTIVALS_2027 } from '../../data/festivals2027';
 import { VERIFICATION_DATE } from '../../data/officialLinks';
+import { BrandIcon } from '../Brand/BrandIcon';
 
 const DARSHAN_URL = 'https://annavaramdevasthanam.nic.in/SideMenu/Darshan?Length=18';
 
@@ -63,7 +64,8 @@ export const TodayDarshanCard: React.FC = () => {
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div className="rounded-lg bg-white/70 border border-[#2E0B14]/15 p-3 text-sm space-y-1.5">
             <p className="font-semibold flex items-center gap-2">
-              {t({ en: 'Darshan timings', te: 'దర్శన వేళలు', hi: 'दर्शन समय' })}
+              <BrandIcon name="clock" className="h-6 w-auto" />
+              <span>{t({ en: 'Darshan timings', te: 'దర్శన వేళలు', hi: 'दर्शन समय' })}</span>
             </p>
             {rows.map((r) => (
               <p key={r.label.en}>
@@ -83,7 +85,8 @@ export const TodayDarshanCard: React.FC = () => {
 
           <div className="rounded-lg bg-white/70 border border-[#2E0B14]/15 p-3 text-sm space-y-1.5">
             <p className="font-semibold flex items-center gap-2">
-              {t({ en: 'Tithi and festival', te: 'తిథి మరియు పండుగ', hi: 'तिथि और उत्सव' })}
+              <BrandIcon name="bell" className="h-6 w-auto" />
+              <span>{t({ en: 'Tithi and festival', te: 'తిథి మరియు పండుగ', hi: 'तिथि और उत्सव' })}</span>
             </p>
             <p>
               {p && p.nearChange

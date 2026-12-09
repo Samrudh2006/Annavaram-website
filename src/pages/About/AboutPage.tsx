@@ -159,6 +159,7 @@ export const AboutPage: React.FC = () => {
       <section id="legends" className="py-16 sm:py-20 bg-[#FBF7F0] border-t border-[#2E0B14]/20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8">
           <SectionHeading
+            icon="conch"
             eyebrow={{ en: 'LEGENDS & HISTORY', te: 'స్థల పురాణం & చరిత్ర' }}
             title={{ en: 'Stories Behind the Temple', te: 'ఆలయం వెనుక కథలు' }}
             subtitle={{
