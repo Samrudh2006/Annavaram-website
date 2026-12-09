@@ -56,8 +56,8 @@ export function TempleBell({ className = '' }: { className?: string }) {
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 20);
-        camera.position.set(0, 0.45, 2.1);
-        camera.lookAt(0, 0.38, 0);
+        camera.position.set(0, 0.22, 2.0);
+        camera.lookAt(0, 0.14, 0);
 
         const key = new THREE.DirectionalLight(0xfff2d9, 1.1);
         key.position.set(1.4, 2.2, 1.6);
@@ -70,13 +70,16 @@ export function TempleBell({ className = '' }: { className?: string }) {
         scene.environmentIntensity = 0.85;
         hdr.dispose();
 
-        const gltf = await new GLTFLoader().loadAsync(`${base}models/brass-bell-v4.glb`);
+        const gltf = await new GLTFLoader().loadAsync(`${base}models/bell-v6.glb`);
         if (disposed) return;
         const bell = gltf.scene;
-        // Recentre so the bell turns around its own middle.
+        // Hang it: rotation origin at the very top of the hook/chain, bell
+        // body below, so the sway pivots like a real hanging bell.
         const box = new THREE.Box3().setFromObject(bell);
-        const centre = box.getCenter(new THREE.Vector3());
-        bell.position.sub(centre).add(new THREE.Vector3(0, 0.38, 0));
+        bell.position.x -= (box.min.x + box.max.x) / 2;
+        bell.position.z -= (box.min.z + box.max.z) / 2;
+        bell.position.y -= box.max.y;
+        bell.position.y += 0.52; // raise pivot into frame
         scene.add(bell);
 
         // A bell on its axis is rotationally symmetric, so spinning it shows
