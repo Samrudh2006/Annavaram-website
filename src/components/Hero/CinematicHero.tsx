@@ -9,6 +9,8 @@ import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { ListenButton } from '../Navigation/ListenButton';
 import { InstallButton } from '../Navigation/InstallButton';
 import { HERITAGE_EASE } from '../../styles/motion';
+import { loadGsap } from '../../lib/motionCore';
+import { CursorRipple } from './CursorRipple';
 
 function playTempleBellChime() {
   try {
@@ -48,6 +50,51 @@ export const CinematicHero: React.FC = () => {
   }, []);
   const [ambientOn, setAmbientOn] = useState(false);
   const droneRef = useRef<{ ctx: AudioContext; stop: () => void } | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const titleRef = useRef<HTMLDivElement | null>(null);
+
+  // Reel effect 2 (user-approved): subtle cursor-follow tilt on the hero title.
+  // GSAP quickTo lerps a few degrees of rotation toward the pointer; desktop
+  // pointers only, off under reduced motion, resets when the pointer leaves.
+  useEffect(() => {
+    if (reducedMotion) return;
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    if (window.innerWidth < 1024) return;
+    const section = sectionRef.current;
+    const target = titleRef.current;
+    if (!section || !target) return;
+    let cleanup: (() => void) | undefined;
+    let alive = true;
+    void loadGsap().then((g) => {
+      if (!alive) return;
+      const gsap = g.default;
+      gsap.set(target, { transformPerspective: 900 });
+      const rotY = gsap.quickTo(target, 'rotationY', { duration: 0.9, ease: 'power3.out' });
+      const rotX = gsap.quickTo(target, 'rotationX', { duration: 0.9, ease: 'power3.out' });
+      const onMove = (e: PointerEvent) => {
+        const r = section.getBoundingClientRect();
+        const relX = ((e.clientX - r.left) / r.width) * 2 - 1;
+        const relY = ((e.clientY - r.top) / r.height) * 2 - 1;
+        rotY(relX * 3.2);
+        rotX(-relY * 2.2);
+      };
+      const onLeave = () => {
+        rotY(0);
+        rotX(0);
+      };
+      section.addEventListener('pointermove', onMove, { passive: true });
+      section.addEventListener('pointerleave', onLeave);
+      cleanup = () => {
+        section.removeEventListener('pointermove', onMove);
+        section.removeEventListener('pointerleave', onLeave);
+        gsap.set(target, { rotationX: 0, rotationY: 0 });
+      };
+    });
+    return () => {
+      alive = false;
+      cleanup?.();
+    };
+  }, [reducedMotion]);
 
   const handleBellClick = () => {
     setBellRung(true);
@@ -95,7 +142,10 @@ export const CinematicHero: React.FC = () => {
   };
 
   return (
-    <section className="relative min-h-screen w-full flex items-center overflow-hidden bg-[#2E0B14] text-[#FBF7F0]">
+    <section
+      ref={sectionRef}
+      className="relative min-h-screen w-full flex items-center overflow-hidden bg-[#2E0B14] text-[#FBF7F0]"
+    >
       {/* Full-bleed atmospheric photo of Annavaram Temple */}
       <img
         src="/images/temple/hero-gopuram.webp"
@@ -132,6 +182,9 @@ export const CinematicHero: React.FC = () => {
         className="absolute inset-0 bg-gradient-to-t from-[#2E0B14]/80 via-transparent to-[#2E0B14]/45"
       />
 
+      {/* Cursor water ripple over the hero imagery (reel effect 1) */}
+      <CursorRipple />
+
       {/* Interactive Bell & Ambient Sound Controls (Top-Right) */}
       <div className="absolute top-[7.25rem] sm:top-28 right-4 sm:right-8 z-30 flex items-center gap-2">
         <button
@@ -162,10 +215,11 @@ export const CinematicHero: React.FC = () => {
       <div className="relative z-20 mx-auto max-w-7xl w-full px-5 sm:px-8 pt-44 sm:pt-36 pb-32 sm:pb-24 lg:pb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
         {/* Left-Aligned Cormorant Garamond Headline */}
         <motion.div
+          ref={titleRef}
           initial={reducedMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: HERITAGE_EASE }}
-          className="max-w-2xl space-y-5 text-left"
+          className="max-w-2xl space-y-5 text-left will-change-transform"
         >
 
           <p className="font-telugu text-lg sm:text-2xl font-semibold text-[#F5A623] leading-snug">
