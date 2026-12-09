@@ -383,7 +383,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* SECTION E: SACRED SEVAS CAROUSEL */}
-      <section className="py-20 sm:py-28 bg-[#FBF7F0]/70 border-y border-[#2E0B14]/20">
+      <section id="sevas" className="py-20 sm:py-28 bg-[#FBF7F0]/70 border-y border-[#2E0B14]/20 scroll-mt-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <SectionHeading
