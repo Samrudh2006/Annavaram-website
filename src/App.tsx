@@ -5,6 +5,8 @@ import { teLabel } from './data/teLabels';
 import { AccessibilityProvider } from './context/AccessibilityContext';
 import { Navbar } from './components/Header/Navbar';
 import { ScrollProgress } from './components/Navigation/ScrollProgress';
+import { SmoothScroll } from './components/Navigation/SmoothScroll';
+import { scrollToTarget } from './lib/motionCore';
 import { BackToTopButton } from './components/Navigation/BackToTopButton';
 import { ErrorBoundary } from './components/Navigation/ErrorBoundary';
 import { UnofficialBanner } from './components/Header/UnofficialBanner';
@@ -90,11 +92,11 @@ const ScrollManager: React.FC = () => {
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+        scrollToTarget(target);
         return;
       }
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    scrollToTarget(0, true);
   }, [pathname, hash]);
 
   return null;
@@ -116,6 +118,7 @@ export function App() {
     <AccessibilityProvider>
       <LanguageProvider>
         <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+          <SmoothScroll />
           <ScrollManager />
           <ScrollProgress />
           <a
