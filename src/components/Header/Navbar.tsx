@@ -64,12 +64,18 @@ export const Navbar: React.FC = () => {
   }, []);
 
   return (
-    <header className="fixed top-7 left-0 right-0 z-50 px-3 sm:px-5 pt-2.5 sm:pt-3.5 pointer-events-none">
+    <header
+      className={`fixed top-7 left-0 right-0 z-50 px-3 sm:px-5 pt-2.5 sm:pt-3.5 border-b transition-[background-color,border-color,box-shadow] duration-500 pointer-events-none ${
+        scrolled
+          ? 'bg-[#FBF7F0]/97 backdrop-blur-md border-[#F5A623]/40 shadow-[0_10px_26px_rgba(46,11,20,0.16)]'
+          : 'bg-transparent border-transparent'
+      }`}
+    >
       <nav
         aria-label="Main Navigation"
         className={`pointer-events-auto mx-auto max-w-6xl rounded-md transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 border ${
           scrolled
-            ? 'bg-[#FBF7F0]/98 backdrop-blur-md border-[#F5A623]/60 shadow-[0_14px_38px_rgba(46,11,20,0.22)] py-1.5 px-3 sm:px-4'
+            ? 'bg-transparent border-[#F5A623]/55 shadow-none py-1.5 px-3 sm:px-4'
             : 'bg-[#FBF7F0]/95 backdrop-blur-md border-[#F5A623]/50 shadow-[0_12px_32px_rgba(46,11,20,0.28)] py-1.5 px-3 sm:px-4'
         }`}
       >

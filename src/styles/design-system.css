@@ -236,9 +236,20 @@ html[data-reduced-motion="true"] .animate-marquee {
   }
 }
 
-/* Anchor targets must never land beneath the sticky banner + navbar stack */
+/* Anchor targets must never land beneath the sticky banner + navbar stack.
+   Measured header footprint: banner 28px + navbar bar 61px (mobile) / 69px (desktop). */
+:root {
+  --site-header-bottom: 96px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --site-header-bottom: 104px;
+  }
+}
+
 [id] {
-  scroll-margin-top: 112px;
+  scroll-margin-top: var(--site-header-bottom);
 }
 
 /* Stage G: floating utility controls tuck away while scrolling down on phones,
