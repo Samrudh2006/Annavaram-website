@@ -51,7 +51,7 @@ export function TempleBell({ className = '' }: { className?: string }) {
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.setSize(width, height);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 0.95;
+        renderer.toneMappingExposure = 1.15;
         host.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
@@ -67,7 +67,7 @@ export function TempleBell({ className = '' }: { className?: string }) {
         const pmrem = new THREE.PMREMGenerator(renderer);
         const hdr = await new RGBELoader().loadAsync(`${base}env/brown_photostudio_03_1k.hdr`);
         scene.environment = pmrem.fromEquirectangular(hdr).texture;
-        scene.environmentIntensity = 0.85;
+        scene.environmentIntensity = 1.0;
         hdr.dispose();
 
         const gltf = await new GLTFLoader().loadAsync(`${base}models/bell-v6.glb`);
