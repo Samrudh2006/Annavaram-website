@@ -4,6 +4,7 @@ import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 
 const SevaSlider = lazy(() => import('./SevaSlider'));
+const FestivalStory = lazy(() => import('./FestivalStory'));
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -24,7 +25,6 @@ import { RATNAGIRI_STORY, TEMPLE_INTRO, VERIFIED_TEMPLE_STATS } from '../../data
 import { StatCounter } from '../../components/Cards/StatCounter';
 import { PilgrimQuickAccess } from '../../components/Navigation/PilgrimQuickAccess';
 import { DARSHAN_OPTIONS } from '../../data/darshan';
-import { FESTIVALS_LIST } from '../../data/festivals';
 import { DRESS_CODE_AND_ETIQUETTE, GUEST_HOUSES, TRAVEL_CONNECTIVITY } from '../../data/stayGuide';
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from '../../data/gallery';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
@@ -89,8 +89,6 @@ export const HomePage: React.FC = () => {
       ? GALLERY_PHOTOS.slice(0, 8)
       : GALLERY_PHOTOS.filter((p) => p.category === galleryCategory);
 
-  const majorFestivals = FESTIVALS_LIST.filter((f) => f.highlight);
-  const otherFestivals = FESTIVALS_LIST.filter((f) => !f.highlight);
 
   return (
     <main ref={mainRef}>
@@ -418,56 +416,9 @@ export const HomePage: React.FC = () => {
             }}
           />
 
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-7">
-            {majorFestivals.map((fest) => (
-              <article
-                key={fest.id}
-                className="relative rounded-lg overflow-hidden bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/40 group min-h-[340px] flex items-end"
-              >
-                <img
-                  src={fest.image}
-                  alt={t(fest.name)}
-                  loading="lazy"
-                  data-parallax="10"
-                  className="absolute inset-0 w-full h-full object-cover opacity-55"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2E0B14] via-[#2E0B14]/65 to-transparent" />
-                <div className="relative z-10 p-6 sm:p-8 space-y-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5A623]">
-                    {t(fest.lunarTiming)}
-                  </span>
-                  <h3 className={`font-display text-2xl sm:text-3xl font-semibold ${lang === 'te' ? 'font-telugu' : ''}`}>
-                    {t(fest.name)}
-                  </h3>
-                  <p className={`text-sm text-[#FBF7F0]/85 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
-                    {t(fest.description)}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {/* Editorial Lunar Calendar List (No Repetitive Boxes) */}
-          <div className="mt-10 rounded-lg border border-[#2E0B14]/30 bg-[#FBF7F0]/55 divide-y divide-[#2E0B14]/20">
-            {otherFestivals.map((fest) => (
-              <div
-                key={fest.id}
-                className="p-5 sm:px-7 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-[#FBF7F0]/90 transition-colors"
-              >
-                <div className="md:w-1/4 shrink-0">
-                  <span className="text-sm font-semibold text-[#8A5A00]">
-                    {t(fest.lunarTiming)}
-                  </span>
-                </div>
-                <h4 className={`md:w-1/3 font-display text-xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu text-lg' : ''}`}>
-                  {t(fest.name)}
-                </h4>
-                <p className={`md:w-5/12 text-xs sm:text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
-                  {t(fest.description)}
-                </p>
-              </div>
-            ))}
-          </div>
+          <Suspense fallback={<div className="mt-12 h-[520px]" aria-hidden="true" />}>
+            <FestivalStory />
+          </Suspense>
 
           <div className="mt-10 text-center">
             <Link
