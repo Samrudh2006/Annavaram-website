@@ -23,6 +23,7 @@ import {
   OFFICIAL_BUS_SCHEDULES,
   OFFICIAL_ACCOMMODATION_SOURCE,
 } from '../../data/devasthanamServices';
+import { RoutePlanner } from '../../components/Navigation/RoutePlanner';
 import { VisitPlanner } from '../../components/Navigation/VisitPlanner';
 
 export const StayGuidePage: React.FC = () => {
@@ -367,6 +368,8 @@ export const StayGuidePage: React.FC = () => {
               caption="AI-made illustration of a hill path with steps. Not an official photo."
             />
           </div>
+
+          <RoutePlanner />
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
             {TRAVEL_CONNECTIVITY.map((tr) => (
