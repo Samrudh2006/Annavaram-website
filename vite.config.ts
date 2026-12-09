@@ -61,6 +61,9 @@ function routeShells(): Plugin {
           .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${esc(desc)}$2`)
           .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`);
         out = out.replace(/(<meta property="og:url" content="[^"]*?)\/?(")/, `$1${route}/$2`);
+        // Same URL as og:url, so every route shell declares one canonical address.
+        const canonical = /<meta property="og:url" content="([^"]*)"/.exec(out)?.[1];
+        if (canonical) out = out.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${canonical}$2`);
         const dir = path.join(dist, route.slice(1));
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(path.join(dir, 'index.html'), out);

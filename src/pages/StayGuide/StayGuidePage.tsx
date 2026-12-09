@@ -182,7 +182,15 @@ export const StayGuidePage: React.FC = () => {
               <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
                 {t({ en: 'Halls & Marriage Mandapams', te: 'హాల్స్ & కల్యాణ మండపాలు' })}
               </h3>
-              <div className="overflow-x-auto max-h-[420px] overflow-y-auto">
+              <div
+                className="overflow-x-auto max-h-[420px] overflow-y-auto"
+                role="region"
+                tabIndex={0}
+                aria-label={t({
+                  en: 'Halls and marriage mandapams tariff table, scrollable',
+                  te: 'హాల్స్ & కల్యాణ మండపాల ధరల పట్టిక, స్క్రోల్ చేయదగినది',
+                })}
+              >
                 <table className="w-full text-left text-xs">
                   <thead className="bg-[#2E0B14] text-[#F5A623] sticky top-0">
                     <tr>

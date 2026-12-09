@@ -214,7 +214,15 @@ export const GalleryPage: React.FC = () => {
               te: 'ప్రతి ఛాయాచిత్రం దాని అసలైన మూలం మరియు లైసెన్స్ వివరాలతో నమోదు చేయబడింది.',
             }}
           />
-          <div className="mt-8 overflow-x-auto rounded-lg border border-[#2E0B14]/30 bg-[#FBF7F0]">
+          <div
+            className="mt-8 overflow-x-auto rounded-lg border border-[#2E0B14]/30 bg-[#FBF7F0]"
+            role="region"
+            tabIndex={0}
+            aria-label={t({
+              en: 'Digital heritage asset archive table, scrollable',
+              te: 'డిజిటల్ చిత్ర మూల పట్టిక, స్క్రోల్ చేయదగినది',
+            })}
+          >
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#2E0B14] text-[#F5A623]">
                 <tr>

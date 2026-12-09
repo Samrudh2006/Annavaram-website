@@ -83,8 +83,7 @@ export const Navbar: React.FC = () => {
           {/* Emblem & Brand */}
           <Link
             to="/"
-            className="flex items-center gap-2 group shrink-0 focus-visible:outline-none"
-            aria-label="Annavaram Devasthanam Home"
+            className="flex items-center gap-2 group shrink-0"
           >
             <img loading="lazy" decoding="async"
               src="/favicon.svg"
