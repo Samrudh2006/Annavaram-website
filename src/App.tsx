@@ -64,7 +64,7 @@ const ScrollManager: React.FC = () => {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const meta = ROUTE_META[pathname] ?? {
+    const meta = ROUTE_META[pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname] ?? {
       title: 'Page Not Found | Annavaram Devasthanam',
       description: ROUTE_META['/'].description,
     };
