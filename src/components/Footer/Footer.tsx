@@ -2,6 +2,7 @@ import { teLabel } from '../../data/teLabels';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { WhatsAppShare } from '../Navigation/WhatsAppShare';
 import { useLanguage } from '../../context/LanguageContext';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS, VERIFICATION_DATE } from '../../data/officialLinks';
 
@@ -117,6 +118,8 @@ export const Footer: React.FC = () => {
                 </svg>
                 <span>YouTube</span>
               </a>
+
+              <WhatsAppShare />
 
               {/* Facebook, Instagram & X: icons shown cleanly without invented URLs */}
               <span
