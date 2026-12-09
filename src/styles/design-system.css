@@ -219,3 +219,8 @@ html[data-reduced-motion="true"] .animate-marquee {
     break-inside: avoid;
   }
 }
+
+/* Anchor targets must never land beneath the sticky banner + navbar stack */
+[id] {
+  scroll-margin-top: 112px;
+}

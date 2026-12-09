@@ -362,7 +362,7 @@ export const SevaMitraWidget: React.FC = () => {
         <img loading="lazy" decoding="async"
           src="/images/brand/seva-mitra-garuda-full.webp"
           alt="Seva Mitra Garuda"
-          className="h-20 sm:h-36 w-auto object-contain drop-shadow-[0_16px_28px_rgba(23,16,15,0.55)] transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1 select-none"
+          className="h-16 sm:h-24 w-auto object-contain drop-shadow-[0_16px_28px_rgba(23,16,15,0.55)] transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1 select-none"
         />
       </button>
     </div>
