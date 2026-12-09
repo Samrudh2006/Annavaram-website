@@ -1,6 +1,6 @@
 import { teLabel } from '../../data/teLabels';
 import React, { useState } from 'react';
-import { Calendar, ExternalLink, PlayCircle } from 'lucide-react';
+import { Calendar, PlayCircle } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
@@ -46,7 +46,7 @@ export const FestivalsPage: React.FC = () => {
                 key={s}
                 type="button"
                 onClick={() => setSeason(s)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                   season === s
                     ? 'bg-[#2E0B14] text-[#F5A623]'
                     : 'bg-[#FBF7F0] text-[#2E0B14] hover:bg-[#2E0B14]/10'
@@ -89,7 +89,6 @@ export const FestivalsPage: React.FC = () => {
                     className="inline-flex items-center gap-1 font-semibold text-[#2E0B14] hover:text-[#F5A623]"
                   >
                     <span>{t({ en: 'Official Dates', te: 'తేదీల వివరాలు' })}</span>
-                    <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </article>
@@ -109,7 +108,7 @@ export const FestivalsPage: React.FC = () => {
               te: 'తెలుగు పంచాంగ తిథుల ప్రకారం నిర్వహించబడతాయి; ప్రతి సంవత్సరం ఖచ్చితమైన తేదీలు అధికారిక వెబ్‌సైట్‌లో ప్రకటించబడతాయి.',
             }}
           />
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#2E0B14]/30 bg-[#FBF7F0]">
+          <div className="mt-8 overflow-x-auto rounded-lg border border-[#2E0B14]/30 bg-[#FBF7F0]">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#2E0B14] text-[#F5A623]">
                 <tr>
@@ -140,7 +139,6 @@ export const FestivalsPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E0B14] underline hover:text-[#F5A623]"
             >
               <span>{t({ en: 'Official Fairs & Festivals Page (NIC)', te: 'అధికారిక ఉత్సవాల పేజీ (NIC)' })}</span>
-              <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
@@ -182,7 +180,7 @@ export const FestivalsPage: React.FC = () => {
             title={{ en: 'Ratnagiri Temple Film & Official Channel', te: 'రత్నగిరి ఆలయ దృశ్యమాలిక' }}
             dark
           />
-          <div className="rounded-2xl overflow-hidden border border-[#F5A623]/40 bg-[#2E0B14] shadow-2xl">
+          <div className="rounded-lg overflow-hidden border border-[#F5A623]/40 bg-[#2E0B14] shadow-2xl">
             <video
               controls
               playsInline
@@ -196,7 +194,7 @@ export const FestivalsPage: React.FC = () => {
             href={OFFICIAL_PORTALS.youtubeLive}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F5A623] text-[#2E0B14] text-sm font-semibold"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#F5A623] text-[#2E0B14] text-sm font-semibold"
           >
             <PlayCircle className="w-4 h-4" />
             <span>{t({ en: 'Watch Festival Archives on @AnnavaramDevasthanamLive', te: 'అధికారిక యూట్యూబ్‌లో ఉత్సవాలు చూడండి' })}</span>

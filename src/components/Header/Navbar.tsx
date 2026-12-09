@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, ExternalLink, Globe, Menu, Search, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { SiteSearchModal } from '../Navigation/SiteSearchModal';
@@ -67,7 +67,7 @@ export const Navbar: React.FC = () => {
     <header className="fixed top-7 left-0 right-0 z-50 px-3 sm:px-5 pt-2.5 sm:pt-3.5 pointer-events-none">
       <nav
         aria-label="Main Navigation"
-        className={`pointer-events-auto mx-auto max-w-6xl rounded-full transition-all duration-500 border ${
+        className={`pointer-events-auto mx-auto max-w-6xl rounded-md transition-all duration-500 border ${
           scrolled
             ? 'bg-[#FBF7F0]/98 backdrop-blur-md border-[#F5A623]/60 shadow-[0_14px_38px_rgba(46,11,20,0.22)] py-1.5 px-3 sm:px-4'
             : 'bg-[#FBF7F0]/95 backdrop-blur-md border-[#F5A623]/50 shadow-[0_12px_32px_rgba(46,11,20,0.28)] py-1.5 px-3 sm:px-4'
@@ -121,7 +121,6 @@ export const Navbar: React.FC = () => {
                   {({ isActive }) => (
                     <>
                       <span>{t(item.label)}</span>
-                      {item.children && <ChevronDown className="w-3.5 h-3.5 opacity-75" />}
                       {isActive && (
                         <motion.span
                           layoutId="nav-gold-dot"
@@ -142,7 +141,7 @@ export const Navbar: React.FC = () => {
                       transition={{ duration: 0.18 }}
                       className="absolute left-0 top-full pt-2 w-56"
                     >
-                      <div className="rounded-xl bg-[#2E0B14]/98 border border-[#F5A623]/35 shadow-2xl p-1.5 backdrop-blur-md">
+                      <div className="rounded-lg bg-[#2E0B14]/98 border border-[#F5A623]/35 shadow-2xl p-1.5">
                         {item.children.map((sub) => (
                           <Link
                             key={sub.to}
@@ -178,9 +177,8 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={toggleLang}
               aria-label={lang === 'en' ? 'Switch to Telugu' : 'Switch to English'}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#2E0B14] hover:bg-[#2E0B14]/90 text-[#FBF7F0] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#2E0B14] hover:bg-[#2E0B14]/90 text-[#FBF7F0] transition-colors cursor-pointer"
             >
-              <Globe className="w-3.5 h-3.5 text-[#F5A623]" />
               <span className={lang === 'en' ? 'font-telugu' : ''}>
                 {lang === 'en' ? 'తెలుగు' : 'English'}
               </span>
@@ -190,10 +188,9 @@ export const Navbar: React.FC = () => {
               href={OFFICIAL_PORTALS.apTemplesBooking}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] transition-colors"
             >
               <span>{t({ en: 'Official Booking', te: 'అధికారిక బుకింగ్' })}</span>
-              <ExternalLink className="w-3 h-3" />
             </a>
 
             <button
@@ -201,7 +198,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="lg:hidden p-2 rounded-full text-[#2E0B14] hover:bg-[#2E0B14]/10 transition-colors cursor-pointer"
+              className="lg:hidden p-2 rounded-md text-[#2E0B14] hover:bg-[#2E0B14]/10 transition-colors cursor-pointer"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -217,7 +214,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22 }}
-            className="pointer-events-auto lg:hidden mt-2 mx-auto max-w-md rounded-2xl bg-[#2E0B14]/98 border border-[#F5A623]/40 shadow-2xl p-4 backdrop-blur-lg"
+            className="pointer-events-auto lg:hidden mt-2 mx-auto max-w-md rounded-lg bg-[#2E0B14]/98 border border-[#F5A623]/40 shadow-2xl p-4"
           >
             <ul className="space-y-1">
               {NAV_ITEMS.map((item) => (
@@ -226,7 +223,7 @@ export const Navbar: React.FC = () => {
                     to={item.to}
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `block px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                      `block px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                         isActive
                           ? 'bg-[#2E0B14] text-[#F5A623]'
                           : 'text-[#FBF7F0]/90 hover:bg-[#2E0B14]/60'
@@ -243,10 +240,9 @@ export const Navbar: React.FC = () => {
                 href={OFFICIAL_PORTALS.apTemplesBooking}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#F5A623] text-[#2E0B14]"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#F5A623] text-[#2E0B14]"
               >
                 <span>{t({ en: 'Official AP Temples Booking', te: 'అధికారిక బుకింగ్ పోర్టల్' })}</span>
-                <ExternalLink className="w-4 h-4" />
               </a>
             </div>
           </motion.div>

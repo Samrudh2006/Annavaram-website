@@ -1,7 +1,7 @@
 import { teLabel } from '../../data/teLabels';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS, VERIFICATION_DATE } from '../../data/officialLinks';
 
@@ -76,7 +76,6 @@ export const Footer: React.FC = () => {
                   className="inline-flex items-center gap-1.5 hover:text-[#F5A623] transition-colors"
                 >
                   <span>annavaramdevasthanam.nic.in</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </li>
               <li>
@@ -87,7 +86,6 @@ export const Footer: React.FC = () => {
                   className="inline-flex items-center gap-1.5 hover:text-[#F5A623] transition-colors"
                 >
                   <span>{teLabel('AP Temples Booking Portal', lang)}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </li>
               <li>
@@ -98,7 +96,6 @@ export const Footer: React.FC = () => {
                   className="inline-flex items-center gap-1.5 hover:text-[#F5A623] transition-colors"
                 >
                   <span>{teLabel('Utsav Gov.in Reference', lang)}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </li>
             </ul>

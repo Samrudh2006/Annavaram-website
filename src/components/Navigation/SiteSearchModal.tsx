@@ -151,7 +151,7 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[80] bg-[#2E0B14]/80 backdrop-blur-sm flex items-start justify-center pt-20 sm:pt-28 px-4"
+          className="fixed inset-0 z-[80] bg-[#2E0B14]/80 flex items-start justify-center pt-20 sm:pt-28 px-4"
           onClick={onClose}
         >
           <motion.div
@@ -160,7 +160,7 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-2xl bg-[#FBF7F0] border-2 border-[#F5A623] shadow-2xl overflow-hidden"
+            className="w-full max-w-2xl rounded-lg bg-[#FBF7F0] border-2 border-[#F5A623] shadow-2xl overflow-hidden"
           >
             <div className="flex items-center gap-3 px-4 py-3.5 bg-[#2E0B14] text-[#FBF7F0]">
               <Search className="w-5 h-5 text-[#F5A623] shrink-0" />

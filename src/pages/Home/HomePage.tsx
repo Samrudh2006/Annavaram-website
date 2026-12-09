@@ -16,13 +16,11 @@ import {
   Calendar,
   Clock,
   Compass,
-  ExternalLink,
   Hotel,
   MapPin,
   PlayCircle,
   Radio,
   ShieldCheck,
-  Sparkles,
   Train,
 } from 'lucide-react';
 
@@ -101,7 +99,7 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 0.7 }}
               className="lg:col-span-6 relative"
             >
-              <div className="relative rounded-2xl overflow-hidden border-2 border-[#F5A623]/50 shadow-[0_24px_60px_-15px_rgba(53,16,24,0.28)] bg-[#2E0B14]">
+              <div className="relative rounded-lg overflow-hidden border-2 border-[#F5A623]/50 shadow-[0_24px_60px_-15px_rgba(53,16,24,0.28)] bg-[#2E0B14]">
                 <img
                   src="/images/temple/sanctum-deities.webp"
                   alt="Sri Veera Venkata Satyanarayana Swamy, Anantha Lakshmi Satyavati Ammavaru, and Lord Shiva"
@@ -136,7 +134,7 @@ export const HomePage: React.FC = () => {
               <div className="pt-3 flex flex-wrap items-center gap-4">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold transition-colors"
                 >
                   <span>{t({ en: 'Read Full Sacred History', te: 'పూర్తి చరిత్ర చదవండి' })}</span>
                   <ArrowRight className="w-4 h-4 text-[#F5A623]" />
@@ -175,7 +173,7 @@ export const HomePage: React.FC = () => {
 
           {/* Hill & Pampa Photography Pair */}
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="relative rounded-2xl overflow-hidden border border-[#F5A623]/35 group">
+            <div className="relative rounded-lg overflow-hidden border border-[#F5A623]/35 group">
               <img
                 src="/images/temple/temple-panorama.webp"
                 alt="Ratnagiri Hilltop Temple Panorama"
@@ -195,7 +193,7 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden border border-[#F5A623]/35 group">
+            <div className="relative rounded-lg overflow-hidden border border-[#F5A623]/35 group">
               <img
                 src="/images/temple/pampa-dam-view.webp"
                 alt="Pampa River Reservoir viewed from Ratnagiri Hill"
@@ -218,10 +216,10 @@ export const HomePage: React.FC = () => {
             {RATNAGIRI_STORY.timeline.map((item) => (
               <div
                 key={item.year}
-                className="timeline-card rounded-2xl bg-[#2E0B14]/55 border border-[#F5A623]/30 p-6 flex flex-col justify-between"
+                className="timeline-card rounded-lg bg-[#2E0B14]/55 border border-[#F5A623]/30 p-6 flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#F5A623] text-[#2E0B14] text-xs font-bold tracking-wider mb-3">
+                  <span className="inline-block px-3 py-1 rounded-md bg-[#F5A623] text-[#2E0B14] text-xs font-bold tracking-wider mb-3">
                     {item.year}
                   </span>
                   <h3 className={`font-display text-xl font-semibold text-[#FBF7F0] ${lang === 'te' ? 'font-telugu' : ''}`}>
@@ -265,7 +263,7 @@ export const HomePage: React.FC = () => {
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full text-xs font-semibold bg-[#2E0B14]/90 text-[#F5A623] border border-[#F5A623]/40">
+                <span className="absolute top-4 left-4 px-3.5 py-1 rounded-md text-xs font-semibold bg-[#2E0B14]/90 text-[#F5A623] border border-[#F5A623]/40">
                   {t(DARSHAN_OPTIONS[0].badge)}
                 </span>
               </div>
@@ -275,7 +273,7 @@ export const HomePage: React.FC = () => {
                     <h3 className={`font-display text-3xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                       {t(DARSHAN_OPTIONS[0].name)}
                     </h3>
-                    <span className="px-3.5 py-1 rounded-full bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
+                    <span className="px-3.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
                       {t(DARSHAN_OPTIONS[0].rate)}
                     </span>
                   </div>
@@ -298,10 +296,9 @@ export const HomePage: React.FC = () => {
                     href={DARSHAN_OPTIONS[0].bookingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold transition-colors"
                   >
                     <span>{t({ en: 'Official Portal', te: 'అధికారిక పోర్టల్' })}</span>
-                    <ExternalLink className="w-3 h-3 text-[#F5A623]" />
                   </a>
                 </div>
               </div>
@@ -320,7 +317,7 @@ export const HomePage: React.FC = () => {
                       loading="lazy"
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#2E0B14]/90 text-[#F5A623] border border-[#F5A623]/40">
+                    <span className="absolute top-3 left-3 px-3 py-1 rounded-md text-xs font-semibold bg-[#2E0B14]/90 text-[#F5A623] border border-[#F5A623]/40">
                       {t(opt.badge)}
                     </span>
                   </div>
@@ -356,10 +353,9 @@ export const HomePage: React.FC = () => {
                     href={opt.bookingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold transition-colors"
                   >
                     <span>{t({ en: 'Official Portal', te: 'అధికారిక పోర్టల్' })}</span>
-                    <ExternalLink className="w-3 h-3 text-[#F5A623]" />
                   </a>
                 </div>
               </article>
@@ -410,7 +406,7 @@ export const HomePage: React.FC = () => {
                         loading="lazy"
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#2E0B14]/90 text-[#F5A623]">
+                      <span className="absolute top-3 left-3 px-3 py-1 rounded-md text-[11px] font-semibold bg-[#2E0B14]/90 text-[#F5A623]">
                         {t(seva.category)}
                       </span>
                     </div>
@@ -437,10 +433,9 @@ export const HomePage: React.FC = () => {
                       href={seva.bookingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold transition-colors"
+                      className="mt-2 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold transition-colors"
                     >
                       <span>{t({ en: 'Book via Official Portal', te: 'అధికారిక పోర్టల్‌లో బుక్ చేయండి' })}</span>
-                      <ExternalLink className="w-3 h-3 text-[#F5A623]" />
                     </a>
                   </div>
                 </article>
@@ -466,7 +461,7 @@ export const HomePage: React.FC = () => {
             {majorFestivals.map((fest) => (
               <article
                 key={fest.id}
-                className="relative rounded-2xl overflow-hidden bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/40 group min-h-[340px] flex items-end"
+                className="relative rounded-lg overflow-hidden bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/40 group min-h-[340px] flex items-end"
               >
                 <img
                   src={fest.image}
@@ -492,14 +487,14 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Editorial Lunar Calendar List (No Repetitive Boxes) */}
-          <div className="mt-10 rounded-2xl border border-[#2E0B14]/30 bg-[#FBF7F0]/55 divide-y divide-[#2E0B14]/20">
+          <div className="mt-10 rounded-lg border border-[#2E0B14]/30 bg-[#FBF7F0]/55 divide-y divide-[#2E0B14]/20">
             {otherFestivals.map((fest) => (
               <div
                 key={fest.id}
                 className="p-5 sm:px-7 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-[#FBF7F0]/90 transition-colors"
               >
                 <div className="md:w-1/4 shrink-0">
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#2E0B14]/10 text-[11px] font-semibold uppercase tracking-wider text-[#2E0B14]">
+                  <span className="inline-block px-3 py-1 rounded-md bg-[#2E0B14]/10 text-[11px] font-semibold uppercase tracking-wider text-[#2E0B14]">
                     {t(fest.lunarTiming)}
                   </span>
                 </div>
@@ -516,7 +511,7 @@ export const HomePage: React.FC = () => {
           <div className="mt-10 text-center">
             <Link
               to="/festivals"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold transition-colors"
             >
               <span>{t({ en: 'Open Full Festival Calendar & Archive', te: 'పూర్తి ఉత్సవ క్యాలెండర్ చూడండి' })}</span>
               <ArrowRight className="w-4 h-4 text-[#F5A623]" />
@@ -566,7 +561,7 @@ export const HomePage: React.FC = () => {
               </div>
               <Link
                 to="/stay-guide"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold transition-colors"
               >
                 <Compass className="w-4 h-4 text-[#F5A623]" />
                 <span>{t({ en: 'Interactive Map & Stay Guide', te: 'మ్యాప్ & పూర్తి వసతి వివరాలు' })}</span>
@@ -578,13 +573,13 @@ export const HomePage: React.FC = () => {
                 src="/images/temple/temple-steps.webp"
                 alt="Traditional stone steps climbing Ratnagiri Hill"
                 loading="lazy"
-                className="rounded-2xl h-72 sm:h-88 w-full object-cover border border-[#2E0B14]/30 shadow-lg"
+                className="rounded-lg h-72 sm:h-88 w-full object-cover border border-[#2E0B14]/30 shadow-lg"
               />
               <img
                 src="/images/temple/entrance-arch.webp"
                 alt="Annavaram Temple Entrance Arch"
                 loading="lazy"
-                className="rounded-2xl h-72 sm:h-88 w-full object-cover border border-[#2E0B14]/30 shadow-lg mt-6"
+                className="rounded-lg h-72 sm:h-88 w-full object-cover border border-[#2E0B14]/30 shadow-lg mt-6"
               />
             </div>
           </div>
@@ -609,7 +604,7 @@ export const HomePage: React.FC = () => {
                 key={cat}
                 type="button"
                 onClick={() => setGalleryCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                   galleryCategory === cat
                     ? 'bg-[#2E0B14] text-[#F5A623]'
                     : 'bg-[#FBF7F0] text-[#2E0B14] hover:bg-[#2E0B14]/10'
@@ -626,7 +621,7 @@ export const HomePage: React.FC = () => {
                 key={photo.id}
                 type="button"
                 onClick={() => setLightboxIdx(idx)}
-                className={`group relative rounded-2xl overflow-hidden border border-[#2E0B14]/25 bg-[#2E0B14] text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5A623] ${
+                className={`group relative rounded-lg overflow-hidden border border-[#2E0B14]/25 bg-[#2E0B14] text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5A623] ${
                   idx === 0 ? 'sm:col-span-2 sm:row-span-2' : ''
                 }`}
               >
@@ -668,7 +663,7 @@ export const HomePage: React.FC = () => {
       {/* SECTION I: WATCH LIVE (HONEST STATE) */}
       <section className="py-20 bg-[#2E0B14] text-[#FBF7F0] border-y border-[#F5A623]/25">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#2E0B14] border border-[#F5A623]/40 text-xs text-[#F5A623] font-semibold">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#2E0B14] border border-[#F5A623]/40 text-xs text-[#F5A623] font-semibold">
             <Radio className="w-3.5 h-3.5" />
             <span>{t({ en: 'OFFICIAL DEVASTHANAM BROADCASTS', te: 'అధికారిక ప్రత్యక్ష ప్రసారాలు' })}</span>
           </div>
@@ -686,7 +681,7 @@ export const HomePage: React.FC = () => {
               href={OFFICIAL_PORTALS.youtubeLive}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F5A623] hover:bg-[#F5A623] text-[#2E0B14] text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#F5A623] hover:bg-[#F5A623] text-[#2E0B14] text-sm font-semibold transition-colors"
             >
               <PlayCircle className="w-4 h-4" />
               <span>{t({ en: 'Open @AnnavaramDevasthanamLive', te: 'అధికారిక యూట్యూబ్ ఛానల్' })}</span>
@@ -695,10 +690,9 @@ export const HomePage: React.FC = () => {
               href={OFFICIAL_PORTALS.devasthanamHome}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/45 text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/45 text-sm font-semibold transition-colors"
             >
               <span>{t({ en: 'Official Website', te: 'అధికారిక వెబ్‌సైట్' })}</span>
-              <ExternalLink className="w-4 h-4 text-[#F5A623]" />
             </a>
           </div>
           <div className="mx-auto max-w-3xl pt-8">
@@ -751,14 +745,13 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-wrap justify-center gap-4 pt-2">
             <Link
               to="/darshan-sevas"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#F5A623] hover:bg-[#F5A623] text-[#2E0B14] font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-[#F5A623] hover:bg-[#F5A623] text-[#2E0B14] font-semibold text-sm transition-colors"
             >
-              <Sparkles className="w-4 h-4" />
               <span>{t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు' })}</span>
             </Link>
             <Link
               to="/stay-guide"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#2E0B14]/90 hover:bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/50 font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-[#2E0B14]/90 hover:bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/50 font-semibold text-sm transition-colors"
             >
               <MapPin className="w-4 h-4 text-[#F5A623]" />
               <span>{t({ en: 'Plan Stay & Travel', te: 'వసతి & ప్రయాణం' })}</span>

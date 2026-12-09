@@ -91,7 +91,7 @@ export const AboutPage: React.FC = () => {
             <a
               key={item.href}
               href={item.href}
-              className={`px-3.5 py-1.5 rounded-full bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/25 hover:border-[#F5A623] hover:text-[#2E0B14] transition-colors ${
+              className={`px-3.5 py-1.5 rounded-md bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/25 hover:border-[#F5A623] hover:text-[#2E0B14] transition-colors ${
                 lang === 'te' ? 'font-telugu' : ''
               }`}
             >
@@ -121,19 +121,19 @@ export const AboutPage: React.FC = () => {
             <img
               src="/images/temple/sanctum-deities.webp"
               alt="Sanctum Deities of Annavaram"
-              className="rounded-2xl col-span-2 h-72 w-full object-cover border border-[#F5A623]/40 shadow-lg"
+              className="rounded-lg col-span-2 h-72 w-full object-cover border border-[#F5A623]/40 shadow-lg"
             />
             <img
               src="/images/temple/ratnagiri-hill-view.webp"
               alt="Ratnagiri Hill View"
               loading="lazy"
-              className="rounded-xl h-44 w-full object-cover border border-[#2E0B14]/30"
+              className="rounded-lg h-44 w-full object-cover border border-[#2E0B14]/30"
             />
             <img
               src="/images/temple/hills-pampa-river.webp"
               alt="Pampa River Valley"
               loading="lazy"
-              className="rounded-xl h-44 w-full object-cover border border-[#2E0B14]/30"
+              className="rounded-lg h-44 w-full object-cover border border-[#2E0B14]/30"
             />
           </div>
         </div>
@@ -190,7 +190,7 @@ export const AboutPage: React.FC = () => {
                 key={z.id}
                 type="button"
                 onClick={() => setActiveZoneId(z.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                   activeZoneId === z.id
                     ? 'bg-[#2E0B14] text-[#F5A623] shadow-md'
                     : 'bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/30 hover:border-[#F5A623]'
@@ -211,9 +211,6 @@ export const AboutPage: React.FC = () => {
               />
             </div>
             <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center space-y-3">
-              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#F5A623]">
-                {t(activeZone.level)}
-              </span>
               <h3 className={`font-display text-3xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t(activeZone.label)}
               </h3>
@@ -270,9 +267,9 @@ export const AboutPage: React.FC = () => {
             {RATNAGIRI_STORY.timeline.map((item) => (
               <div
                 key={item.year}
-                className="rounded-2xl bg-[#2E0B14]/60 border border-[#F5A623]/35 p-6 sm:p-7 flex flex-col sm:flex-row gap-4 sm:gap-8 items-start"
+                className="rounded-lg bg-[#2E0B14]/60 border border-[#F5A623]/35 p-6 sm:p-7 flex flex-col sm:flex-row gap-4 sm:gap-8 items-start"
               >
-                <span className="shrink-0 px-4 py-1.5 rounded-full bg-[#F5A623] text-[#2E0B14] font-bold text-xs tracking-wider">
+                <span className="shrink-0 px-4 py-1.5 rounded-md bg-[#F5A623] text-[#2E0B14] font-bold text-xs tracking-wider">
                   {item.year}
                 </span>
                 <div>
@@ -290,14 +287,14 @@ export const AboutPage: React.FC = () => {
           <div className="mt-12 flex flex-wrap justify-center gap-4">
             <Link
               to="/darshan-sevas"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F5A623] text-[#2E0B14] text-sm font-semibold"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#F5A623] text-[#2E0B14] text-sm font-semibold"
             >
               <span>{t({ en: 'Explore Darshan & Sevas', te: 'దర్శనం & సేవలు చూడండి' })}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               to="/stay-guide"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/40 text-sm font-semibold"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/40 text-sm font-semibold"
             >
               <span>{t({ en: 'Plan Your Visit', te: 'యాత్రా మార్గదర్శి' })}</span>
               <ArrowRight className="w-4 h-4" />

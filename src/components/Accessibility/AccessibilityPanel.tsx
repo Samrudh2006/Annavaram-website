@@ -22,7 +22,7 @@ export const AccessibilityPanel: React.FC = () => {
         <div
           role="dialog"
           aria-label="Accessibility Controls"
-          className="mb-3 w-72 rounded-2xl bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/50 shadow-2xl p-4 space-y-4"
+          className="mb-3 w-72 rounded-lg bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/50 shadow-2xl p-4 space-y-4"
         >
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg font-semibold text-[#F5A623]">
@@ -99,7 +99,7 @@ export const AccessibilityPanel: React.FC = () => {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-label="Accessibility options"
-        className="p-2.5 sm:p-3 rounded-full bg-[#2E0B14]/90 hover:bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 shadow-lg backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
+        className="p-2.5 sm:p-3 rounded-md bg-[#2E0B14]/90 hover:bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 shadow-lg transition-transform hover:scale-105 cursor-pointer"
       >
         <Accessibility className="w-5 h-5" />
       </button>

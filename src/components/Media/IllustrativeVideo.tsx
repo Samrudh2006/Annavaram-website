@@ -35,7 +35,7 @@ export const IllustrativeVideo: React.FC<IllustrativeVideoProps> = ({ src, poste
   }, [reducedMotion]);
 
   return (
-    <figure ref={ref} className={`relative overflow-hidden rounded-2xl border border-[#F5A623]/40 bg-[#2E0B14] shadow-2xl ${className}`}>
+    <figure ref={ref} className={`relative overflow-hidden rounded-lg border border-[#F5A623]/40 bg-[#2E0B14] shadow-2xl ${className}`}>
       <img src={poster} alt={alt} width={960} height={540} loading="lazy" className="block w-full h-auto aspect-video object-cover" />
       {near && !reducedMotion && (
         <video
@@ -52,7 +52,7 @@ export const IllustrativeVideo: React.FC<IllustrativeVideoProps> = ({ src, poste
           <source src={src} type="video/mp4" />
         </video>
       )}
-      <span className="absolute top-3 left-3 rounded-full bg-[#2E0B14]/90 border border-[#F5A623]/55 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#F5A623]">
+      <span className="absolute top-3 left-3 rounded-md bg-[#2E0B14]/90 border border-[#F5A623]/55 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#F5A623]">
         {teLabel('Illustrative (AI)', lang)}
       </span>
       {caption && (

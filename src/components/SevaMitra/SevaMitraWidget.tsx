@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Minus, RotateCcw, Send, ShieldAlert, X } from 'lucide-react';
+import { Minus, RotateCcw, Send, ShieldAlert, X } from 'lucide-react';
 import { FAQ_LIST } from '../../data/faq';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
 
@@ -176,7 +176,7 @@ export const SevaMitraWidget: React.FC = () => {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="mb-3 w-[calc(100vw-2.5rem)] sm:w-96 rounded-2xl bg-[#FBF7F0] border-2 border-[#F5A623] shadow-2xl overflow-hidden flex flex-col"
+            className="mb-3 w-[calc(100vw-2.5rem)] sm:w-96 rounded-lg bg-[#FBF7F0] border-2 border-[#F5A623] shadow-2xl overflow-hidden flex flex-col"
           >
             {/* Header */}
             <div className="bg-[#2E0B14] text-[#FBF7F0] px-4 py-3 flex items-center justify-between">
@@ -234,7 +234,7 @@ export const SevaMitraWidget: React.FC = () => {
                         key={l}
                         type="button"
                         onClick={() => handleLangChange(l)}
-                        className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
                           mitraLang === l
                             ? 'bg-[#2E0B14] text-[#F5A623]'
                             : 'bg-[#FBF7F0] text-[#2E0B14] hover:bg-[#2E0B14]/10'
@@ -251,7 +251,6 @@ export const SevaMitraWidget: React.FC = () => {
                     className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2E0B14] hover:underline"
                   >
                     <span>Portal</span>
-                    <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
 
@@ -263,7 +262,7 @@ export const SevaMitraWidget: React.FC = () => {
                       className={`flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}`}
                     >
                       <div
-                        className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-line ${
+                        className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-line ${
                           m.sender === 'user'
                             ? 'bg-[#2E0B14] text-[#FBF7F0] rounded-br-sm'
                             : 'bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/25 rounded-bl-sm'
@@ -284,7 +283,7 @@ export const SevaMitraWidget: React.FC = () => {
                   ))}
                   {isTyping && (
                     <div className="flex items-start">
-                      <div className="rounded-2xl rounded-bl-sm px-3.5 py-2 bg-[#FBF7F0] border border-[#2E0B14]/25 text-xs text-[#2E0B14]/75">
+                      <div className="rounded-lg rounded-bl-sm px-3.5 py-2 bg-[#FBF7F0] border border-[#2E0B14]/25 text-xs text-[#2E0B14]/75">
                         ...
                       </div>
                     </div>
@@ -299,7 +298,7 @@ export const SevaMitraWidget: React.FC = () => {
                       key={chip}
                       type="button"
                       onClick={() => handleSend(chip)}
-                      className={`px-2.5 py-1 rounded-full bg-[#FBF7F0] border border-[#2E0B14]/30 text-[11px] text-[#2E0B14] hover:border-[#F5A623] transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-md bg-[#FBF7F0] border border-[#2E0B14]/30 text-[11px] text-[#2E0B14] hover:border-[#F5A623] transition-colors cursor-pointer ${
                         mitraLang === 'te' ? 'font-telugu' : ''
                       }`}
                     >
@@ -325,12 +324,12 @@ export const SevaMitraWidget: React.FC = () => {
                         ? 'మీ ప్రశ్నను టైప్ చేయండి...'
                         : 'Ask about darshan, sevas, stay...'
                     }
-                    className="flex-1 px-3 py-2 rounded-full bg-[#FBF7F0] border border-[#2E0B14]/30 text-xs text-[#2E0B14] focus:outline-none focus:border-[#F5A623]"
+                    className="flex-1 px-3 py-2 rounded-md bg-[#FBF7F0] border border-[#2E0B14]/30 text-xs text-[#2E0B14] focus:outline-none focus:border-[#F5A623]"
                   />
                   <button
                     type="submit"
                     aria-label="Send message"
-                    className="p-2 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#F5A623] cursor-pointer"
+                    className="p-2 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#F5A623] cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
                   </button>
@@ -356,7 +355,7 @@ export const SevaMitraWidget: React.FC = () => {
         aria-label="Open Seva Mitra Assistant"
         className="group relative flex flex-col items-end sm:flex-row gap-0.5 sm:gap-1.5 bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-none"
       >
-        <span className="mb-0 sm:mb-10 inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#F5A623] group-hover:bg-[#F5A623] text-[#2E0B14] text-xs font-semibold tracking-wide shadow-[0_10px_24px_rgba(23,16,15,0.45)] border border-[#FBF7F0]/60 transition-all duration-300 group-hover:-translate-y-0.5">
+        <span className="mb-0 sm:mb-10 inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-md bg-[#F5A623] group-hover:bg-[#F5A623] text-[#2E0B14] text-xs font-semibold tracking-wide shadow-[0_10px_24px_rgba(23,16,15,0.45)] border border-[#FBF7F0]/60 transition-all duration-300 group-hover:-translate-y-0.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[#2E0B14] animate-pulse" />
           <span>{mitraLang === 'te' ? 'సేవా మిత్ర' : 'Seva Mitra'}</span>
         </span>

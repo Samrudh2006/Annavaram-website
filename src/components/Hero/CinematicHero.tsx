@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Bell, CalendarCheck, Clock, ExternalLink, Volume2, VolumeX } from 'lucide-react';
+import { Bell, CalendarCheck, Clock, Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { TEMPLE_HERO } from '../../data/temple';
@@ -129,7 +129,7 @@ export const CinematicHero: React.FC = () => {
           type="button"
           onClick={handleBellClick}
           aria-label={t({ en: 'Ring sacred temple bell', te: 'ఆలయ గంట మోగించండి' })}
-          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#2E0B14]/90 hover:bg-[#2E0B14] border border-[#F5A623]/55 text-xs text-[#FBF7F0] backdrop-blur-md transition-all cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#2E0B14]/90 hover:bg-[#2E0B14] border border-[#F5A623]/55 text-xs text-[#FBF7F0] transition-all cursor-pointer ${
             bellRung ? 'scale-105 ring-2 ring-[#F5A623]' : ''
           }`}
         >
@@ -141,7 +141,7 @@ export const CinematicHero: React.FC = () => {
           type="button"
           onClick={toggleAmbient}
           aria-label={ambientOn ? 'Mute ambient sacred sound' : 'Play ambient sacred sound'}
-          className="p-2 rounded-full bg-[#2E0B14]/90 hover:bg-[#2E0B14] border border-[#F5A623]/55 text-[#F5A623] backdrop-blur-md transition-colors cursor-pointer"
+          className="p-2 rounded-md bg-[#2E0B14]/90 hover:bg-[#2E0B14] border border-[#F5A623]/55 text-[#F5A623] transition-colors cursor-pointer"
         >
           {ambientOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
         </button>
@@ -156,9 +156,6 @@ export const CinematicHero: React.FC = () => {
           transition={{ duration: 0.8, ease: HERITAGE_EASE }}
           className="max-w-2xl space-y-5 text-left"
         >
-          <span className="inline-block px-3.5 py-1 rounded-full bg-[#2E0B14]/90 border border-[#F5A623]/50 text-[11px] uppercase tracking-[0.22em] text-[#F5A623] font-semibold">
-            {t({ en: 'Ratnagiri · Est. 1891 · Andhra Pradesh', te: 'రత్నగిరి · స్థాపన 1891 · ఆంధ్రప్రదేశ్' })}
-          </span>
 
           <p className="font-telugu text-lg sm:text-2xl font-semibold text-[#F5A623] leading-snug">
             {TEMPLE_HERO.teluguTitle}
@@ -166,7 +163,7 @@ export const CinematicHero: React.FC = () => {
 
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#FBF7F0] leading-[1.06]">
             Sri Veera Venkata{' '}
-            <span className="text-[#F5A623]">Satyanarayana Swamy</span>{' '}
+            Satyanarayana Swamy{' '}
             Vari Devasthanam
           </h1>
 
@@ -180,13 +177,13 @@ export const CinematicHero: React.FC = () => {
           <div className="pt-2 flex flex-wrap items-center gap-4">
             <Link
               to="/about"
-              className="px-7 py-3.5 rounded-full bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] font-semibold text-sm tracking-wide transition-transform active:scale-[0.98]"
+              className="px-7 py-3.5 rounded-md bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] font-semibold text-sm tracking-wide transition-transform active:scale-[0.98]"
             >
               {t({ en: 'Explore the Temple', te: 'ఆలయ విశేషాలు చూడండి' })}
             </Link>
             <Link
               to="/darshan-sevas"
-              className="px-7 py-3.5 rounded-full bg-[#2E0B14]/90 hover:bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/60 font-semibold text-sm tracking-wide transition-transform active:scale-[0.98]"
+              className="px-7 py-3.5 rounded-md bg-[#2E0B14]/90 hover:bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/60 font-semibold text-sm tracking-wide transition-transform active:scale-[0.98]"
             >
               {t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు' })}
             </Link>
@@ -199,7 +196,7 @@ export const CinematicHero: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.15, ease: HERITAGE_EASE }}
           aria-label="Darshan Timings and Seva Booking"
-          className="w-full max-w-sm lg:mb-16 rounded-2xl bg-[#2E0B14]/92 backdrop-blur-md border border-[#F5A623]/55 p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-4"
+          className="w-full max-w-sm lg:mb-16 rounded-lg bg-[#2E0B14]/92 border border-[#F5A623]/55 p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-4"
         >
           <div className="flex items-center justify-between border-b border-[#F5A623]/25 pb-3">
             <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#F5A623]">
@@ -228,15 +225,14 @@ export const CinematicHero: React.FC = () => {
               href={OFFICIAL_PORTALS.apTemplesBooking}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] text-xs font-semibold transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] text-xs font-semibold transition-colors"
             >
               <CalendarCheck className="w-3.5 h-3.5" />
               <span>{t({ en: 'Seva Booking', te: 'సేవా బుకింగ్' })}</span>
-              <ExternalLink className="w-3 h-3" />
             </a>
             <Link
               to="/darshan-sevas"
-              className="px-4 py-2.5 rounded-full border border-[#F5A623]/50 text-[#FBF7F0] hover:text-[#F5A623] text-xs font-semibold transition-colors"
+              className="px-4 py-2.5 rounded-md border border-[#F5A623]/50 text-[#FBF7F0] hover:text-[#F5A623] text-xs font-semibold transition-colors"
             >
               {t({ en: 'Schedule', te: 'వేళలు' })}
             </Link>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Compass, ExternalLink, HelpCircle, Hotel, Sparkles, Utensils } from 'lucide-react';
+import { Clock, Compass, HelpCircle, Hotel, BookOpen, Utensils } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 
@@ -15,7 +15,7 @@ export const PilgrimQuickAccess: React.FC = () => {
     },
     {
       to: '/darshan-sevas#sevas',
-      icon: Sparkles,
+      icon: BookOpen,
       label: { en: 'Satyanarayana Vratham', te: 'సత్యనారాయణ వ్రతం' },
     },
     {
@@ -53,7 +53,7 @@ export const PilgrimQuickAccess: React.FC = () => {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FBF7F0] hover:bg-[#2E0B14] text-[#2E0B14] hover:text-[#FBF7F0] border border-[#2E0B14]/30 hover:border-[#F5A623] text-xs font-semibold transition-all duration-200 active:scale-[0.98] ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#FBF7F0] hover:bg-[#2E0B14] text-[#2E0B14] hover:text-[#FBF7F0] border border-[#2E0B14]/30 hover:border-[#F5A623] text-xs font-semibold transition-all duration-200 active:scale-[0.98] ${
                   lang === 'te' ? 'font-telugu' : ''
                 }`}
               >
@@ -66,12 +66,11 @@ export const PilgrimQuickAccess: React.FC = () => {
             href={OFFICIAL_PORTALS.apTemplesBooking}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 text-xs font-semibold transition-all duration-200 active:scale-[0.98] ${
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 text-xs font-semibold transition-all duration-200 active:scale-[0.98] ${
               lang === 'te' ? 'font-telugu' : ''
             }`}
           >
             <span>{t({ en: 'Official e-Booking', te: 'అధికారిక బుకింగ్' })}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
       </div>

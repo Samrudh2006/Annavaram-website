@@ -1,6 +1,6 @@
 import { teLabel } from '../../data/teLabels';
 import React, { useState } from 'react';
-import { ExternalLink, Film, Music } from 'lucide-react';
+import { Film, Music } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
@@ -60,7 +60,7 @@ export const GalleryPage: React.FC = () => {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                   category === cat
                     ? 'bg-[#2E0B14] text-[#F5A623]'
                     : 'bg-[#FBF7F0] text-[#2E0B14] hover:bg-[#2E0B14]/10'
@@ -77,7 +77,7 @@ export const GalleryPage: React.FC = () => {
                 key={photo.id}
                 type="button"
                 onClick={() => setLightboxIdx(idx)}
-                className="break-inside-avoid w-full group relative rounded-2xl overflow-hidden border border-[#2E0B14]/30 bg-[#2E0B14] text-left cursor-pointer block"
+                className="break-inside-avoid w-full group relative rounded-lg overflow-hidden border border-[#2E0B14]/30 bg-[#2E0B14] text-left cursor-pointer block"
               >
                 <img
                   src={photo.src}
@@ -117,7 +117,7 @@ export const GalleryPage: React.FC = () => {
                 key={film.id}
                 type="button"
                 onClick={() => setActiveFilmId(film.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                   activeFilmId === film.id
                     ? 'bg-[#F5A623] text-[#2E0B14]'
                     : 'bg-[#2E0B14] text-[#FBF7F0] hover:bg-[#2E0B14]'
@@ -128,7 +128,7 @@ export const GalleryPage: React.FC = () => {
               </button>
             ))}
           </div>
-          <div className="rounded-2xl overflow-hidden border border-[#F5A623]/40 bg-[#2E0B14] shadow-2xl">
+          <div className="rounded-lg overflow-hidden border border-[#F5A623]/40 bg-[#2E0B14] shadow-2xl">
             <video
               key={activeFilm.src}
               controls
@@ -168,7 +168,6 @@ export const GalleryPage: React.FC = () => {
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E0B14] hover:text-[#F5A623] underline"
                   >
                     <span>{teLabel('Listen Official', lang)}</span>
-                    <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#2E0B14]/75 list-disc pl-4">
@@ -196,10 +195,9 @@ export const GalleryPage: React.FC = () => {
               href={OFFICIAL_VIDEO_GALLERY_SOURCE}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold"
             >
               <span>Watch on the official page</span>
-              <ExternalLink className="w-4 h-4 text-[#F5A623]" />
             </a>
           </div>
         </div>
@@ -216,7 +214,7 @@ export const GalleryPage: React.FC = () => {
               te: 'ప్రతి ఛాయాచిత్రం దాని అసలైన మూలం మరియు లైసెన్స్ వివరాలతో నమోదు చేయబడింది.',
             }}
           />
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#2E0B14]/30 bg-[#FBF7F0]">
+          <div className="mt-8 overflow-x-auto rounded-lg border border-[#2E0B14]/30 bg-[#FBF7F0]">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#2E0B14] text-[#F5A623]">
                 <tr>
@@ -237,7 +235,7 @@ export const GalleryPage: React.FC = () => {
             </table>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-[#2E0B14]/30 bg-[#FBF7F0] p-5 space-y-2">
+          <div className="mt-8 rounded-lg border border-[#2E0B14]/30 bg-[#FBF7F0] p-5 space-y-2">
             <h3 className="font-display text-lg font-semibold text-[#2E0B14]">
               {t({ en: 'Documented Asset Requirements (No Fabricated Substitutes)', te: 'కావలసిన అసలైన చిత్రాలు' })}
             </h3>

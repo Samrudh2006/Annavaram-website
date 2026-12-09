@@ -56,14 +56,14 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[70] bg-[#2E0B14]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[70] bg-[#2E0B14]/95 flex items-center justify-center p-4 sm:p-8"
           onClick={onClose}
         >
           <button
             type="button"
             onClick={onClose}
             aria-label="Close lightbox"
-            className="absolute top-5 right-5 p-2.5 rounded-full bg-[#2E0B14] text-[#FBF7F0] hover:text-[#F5A623] border border-[#F5A623]/40 cursor-pointer"
+            className="absolute top-5 right-5 p-2.5 rounded-md bg-[#2E0B14] text-[#FBF7F0] hover:text-[#F5A623] border border-[#F5A623]/40 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -75,7 +75,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               onSelect((activeIndex - 1 + photos.length) % photos.length);
             }}
             aria-label="Previous image"
-            className="hidden sm:flex p-3 rounded-full bg-[#2E0B14]/90 text-[#FBF7F0] hover:text-[#F5A623] border border-[#F5A623]/35 mr-4 cursor-pointer"
+            className="hidden sm:flex p-3 rounded-md bg-[#2E0B14]/90 text-[#FBF7F0] hover:text-[#F5A623] border border-[#F5A623]/35 mr-4 cursor-pointer"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
@@ -85,7 +85,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.96, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
-            className="max-w-4xl w-full bg-[#2E0B14] border border-[#F5A623]/40 rounded-2xl overflow-hidden shadow-2xl"
+            className="max-w-4xl w-full bg-[#2E0B14] border border-[#F5A623]/40 rounded-lg overflow-hidden shadow-2xl"
           >
             <div className="bg-[#2E0B14] flex items-center justify-center max-h-[68vh]">
               <img
@@ -117,7 +117,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               onSelect((activeIndex + 1) % photos.length);
             }}
             aria-label="Next image"
-            className="hidden sm:flex p-3 rounded-full bg-[#2E0B14]/90 text-[#FBF7F0] hover:text-[#F5A623] border border-[#F5A623]/35 ml-4 cursor-pointer"
+            className="hidden sm:flex p-3 rounded-md bg-[#2E0B14]/90 text-[#FBF7F0] hover:text-[#F5A623] border border-[#F5A623]/35 ml-4 cursor-pointer"
           >
             <ChevronRight className="w-6 h-6" />
           </button>

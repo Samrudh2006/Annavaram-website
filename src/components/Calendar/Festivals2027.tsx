@@ -23,13 +23,13 @@ export const Festivals2027: React.FC = () => {
   const { t, lang } = useLanguage();
   return (
     <div className="mt-8 space-y-4">
-      <p className="text-sm text-[#2E0B14]/85 rounded-xl border border-[#8A5A00]/40 bg-[#FBF7F0] p-4">
+      <p className="text-sm text-[#2E0B14]/85 rounded-lg border border-[#8A5A00]/40 bg-[#FBF7F0] p-4">
         {t({
           en: 'Approximate. Confirm with the Devasthanam. The Devasthanam does not publish Gregorian dates on its website. These dates come from public Telugu almanac sites listed on each row. Where sources disagree, both dates are shown.',
           te: 'సుమారు తేదీలు. దేవస్థానంతో నిర్ధారించుకోండి. దేవస్థానం తన వెబ్‌సైట్‌లో ఆంగ్ల తేదీలను ప్రకటించదు. ఈ తేదీలు ప్రతి వరుసలో పేర్కొన్న తెలుగు పంచాంగ వెబ్‌సైట్ల నుండి తీసుకున్నవి. మూలాలు విభేదించిన చోట రెండు తేదీలు చూపబడ్డాయి.',
         })}
       </p>
-      <div className="overflow-x-auto rounded-2xl border border-[#2E0B14]/30 bg-[#FBF7F0]">
+      <div className="overflow-x-auto rounded-lg border border-[#2E0B14]/30 bg-[#FBF7F0]">
         <table className="w-full text-left text-xs sm:text-sm">
           <thead className="bg-[#2E0B14] text-[#F5A623]">
             <tr>
@@ -51,7 +51,7 @@ export const Festivals2027: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => download(f.id, buildFestivalIcs(f))}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold"
                         aria-label={`${t({ en: 'Add to calendar', te: 'క్యాలెండర్‌కు జోడించండి' })}: ${f.name.en}`}
                       >
                         <CalendarPlus className="w-3.5 h-3.5 text-[#F5A623]" aria-hidden="true" />

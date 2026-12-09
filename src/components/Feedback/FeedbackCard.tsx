@@ -66,7 +66,7 @@ export const FeedbackCard: React.FC = () => {
     <aside
       role="complementary"
       aria-label={t({ en: 'Website feedback', te: 'వెబ్‌సైట్ అభిప్రాయం' })}
-      className="fixed z-[58] top-32 left-3 right-3 sm:left-auto sm:right-5 sm:w-80 rounded-2xl border border-[#8A5A00]/50 bg-[#FBF7F0] text-[#2E0B14] shadow-xl p-4 space-y-3"
+      className="fixed z-[58] top-32 left-3 right-3 sm:left-auto sm:right-5 sm:w-80 rounded-lg border border-[#8A5A00]/50 bg-[#FBF7F0] text-[#2E0B14] shadow-xl p-4 space-y-3"
       onKeyDown={(e) => {
         if (e.key === 'Escape') hide();
       }}
@@ -84,7 +84,7 @@ export const FeedbackCard: React.FC = () => {
         })}
       </p>
       <div className="flex items-center justify-between gap-2">
-        <a href={FORM_URL} target="_blank" rel="noopener noreferrer" onClick={hide} className="inline-flex px-4 py-2 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold">
+        <a href={FORM_URL} target="_blank" rel="noopener noreferrer" onClick={hide} className="inline-flex px-4 py-2 rounded-md bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold">
           {t({ en: 'Give feedback', te: 'అభిప్రాయం తెలపండి' })}
         </a>
         <button type="button" onClick={hide} className="text-xs underline">

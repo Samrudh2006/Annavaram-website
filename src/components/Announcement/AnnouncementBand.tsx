@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ExternalLink, Megaphone } from 'lucide-react';
+import { Megaphone } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { OFFICIAL_ANNOUNCEMENTS } from '../../data/announcements';
 import { SectionHeading } from '../Cards/SectionHeading';
@@ -43,7 +43,7 @@ export const AnnouncementBand: React.FC = () => {
             <article key={notice.id} className="heritage-card p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#2E0B14] text-[#F5A623]">
+                  <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#2E0B14] text-[#F5A623]">
                     {t(notice.category)}
                   </span>
                   <span className="text-[11px] text-[#2E0B14]/75">
@@ -64,7 +64,6 @@ export const AnnouncementBand: React.FC = () => {
                 className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E0B14] hover:text-[#F5A623] transition-colors"
               >
                 <span>{t({ en: 'Verify on Official Portal', te: 'అధికారిక పోర్టల్‌లో చూడండి' })}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </article>
           ))}

@@ -36,13 +36,13 @@ export const SundialExplainer: React.FC = () => {
   const current = SOLAR_STOPS[idx];
 
   return (
-    <div className="mt-4 p-4 rounded-xl bg-[#FBF7F0]/85 border border-[#2E0B14]/30 space-y-3">
+    <div className="mt-4 p-4 rounded-lg bg-[#FBF7F0]/85 border border-[#2E0B14]/30 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E0B14]">
           <Sun className="w-4 h-4 text-[#F5A623]" />
           <span>{t({ en: 'Interactive 1943 Solar Shadow Guide', te: '1943 సూర్య నీడ సమయ దర్శిని' })}</span>
         </span>
-        <span className="px-2.5 py-0.5 rounded-full bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
+        <span className="px-2.5 py-0.5 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
           {current.hour}
         </span>
       </div>

@@ -23,7 +23,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
           </p>
           <a
             href="/"
-            className="px-6 py-2.5 rounded-full bg-[#2E0B14] text-[#F5A623] text-sm font-semibold"
+            className="px-6 py-2.5 rounded-md bg-[#2E0B14] text-[#F5A623] text-sm font-semibold"
           >
             Return Home
           </a>

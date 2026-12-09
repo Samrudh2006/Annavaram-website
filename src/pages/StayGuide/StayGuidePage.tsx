@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
-import { ExternalLink, Hotel, MapPin, Phone, Plane, ShieldCheck, Train, Bus } from 'lucide-react';
+import { Hotel, MapPin, Phone, Plane, ShieldCheck, Train, Bus } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
@@ -122,12 +122,11 @@ export const StayGuidePage: React.FC = () => {
               href={ACCOMMODATION_BOOKING_PORTAL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold"
             >
               <span>{t({ en: 'Official Accommodation Booking', te: 'అధికారిక వసతి బుకింగ్' })}</span>
-              <ExternalLink className="w-4 h-4 text-[#F5A623]" />
             </a>
-            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FBF7F0] text-[#2E0B14] text-sm font-semibold border border-[#2E0B14]/30">
+            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#FBF7F0] text-[#2E0B14] text-sm font-semibold border border-[#2E0B14]/30">
               <Phone className="w-4 h-4 text-[#F5A623]" />
               <span>Central Information Center: {ACCOMMODATION_INFO_CENTER}</span>
             </span>
@@ -147,7 +146,6 @@ export const StayGuidePage: React.FC = () => {
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E0B14] underline"
                 >
                   <span>NIC</span>
-                  <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
               <div className="overflow-x-auto">
@@ -261,7 +259,6 @@ export const StayGuidePage: React.FC = () => {
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E0B14] underline"
               >
                 <span>Official Facilities (NIC)</span>
-                <ExternalLink className="w-3 h-3" />
               </a>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -329,9 +326,6 @@ export const StayGuidePage: React.FC = () => {
           {/* Ghat Road vs Stone Steps */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="heritage-card bg-[#FBF7F0] p-6 space-y-2">
-              <span className="text-[11px] uppercase tracking-widest font-semibold text-[#F5A623]">
-                {t({ en: 'Recommended for Elders & Families', te: 'వృద్ధులు & కుటుంబాలకు అనుకూలం' })}
-              </span>
               <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t({ en: 'Ghat Road (Motorable Ascent)', te: 'ఘాట్ రోడ్ మార్గం (వాహన ప్రవేశం)' })}
               </h3>
@@ -343,9 +337,6 @@ export const StayGuidePage: React.FC = () => {
               </p>
             </div>
             <div className="heritage-card bg-[#FBF7F0] p-6 space-y-2">
-              <span className="text-[11px] uppercase tracking-widest font-semibold text-[#F5A623]">
-                {t({ en: 'Traditional Pilgrim Path', te: 'సంప్రదాయ కాలినడక మార్గం' })}
-              </span>
               <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t({ en: 'Ratnagiri Stone Steps', te: 'రత్నగిరి మెట్ల మార్గం' })}
               </h3>
@@ -384,7 +375,7 @@ export const StayGuidePage: React.FC = () => {
                   {tr.mode === 'Rail' && <Train className="w-6 h-6 text-[#F5A623]" />}
                   {tr.mode === 'Air' && <Plane className="w-6 h-6 text-[#F5A623]" />}
                   {tr.mode === 'Road' && <Bus className="w-6 h-6 text-[#F5A623]" />}
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#2E0B14] text-[#F5A623]">
+                  <span className="text-xs font-semibold px-3 py-1 rounded-md bg-[#2E0B14] text-[#F5A623]">
                     {tr.distance}
                   </span>
                 </div>
@@ -399,7 +390,7 @@ export const StayGuidePage: React.FC = () => {
           </div>
 
           {/* Distance & Travel Time Matrix */}
-          <div className="mt-10 overflow-x-auto rounded-2xl border border-[#2E0B14]/30 bg-[#FBF7F0]/55">
+          <div className="mt-10 overflow-x-auto rounded-lg border border-[#2E0B14]/30 bg-[#FBF7F0]/55">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#2E0B14] text-[#F5A623]">
                 <tr>
@@ -429,7 +420,7 @@ export const StayGuidePage: React.FC = () => {
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
               {OFFICIAL_BUS_SCHEDULES.map((b) => (
-                <div key={b.route.en} className="p-3.5 rounded-xl bg-[#FBF7F0] border border-[#2E0B14]/15 space-y-1">
+                <div key={b.route.en} className="p-3.5 rounded-lg bg-[#FBF7F0] border border-[#2E0B14]/15 space-y-1">
                   <strong className="text-[#2E0B14] block">{t(b.route)}</strong>
                   <span className="text-[#2E0B14]/75">{t(b.timing)}</span>
                 </div>
@@ -438,7 +429,7 @@ export const StayGuidePage: React.FC = () => {
           </div>
 
           {/* Interactive OpenStreetMap */}
-          <div id="travel-map" className="mt-12 rounded-2xl overflow-hidden border-2 border-[#F5A623]/50 shadow-xl">
+          <div id="travel-map" className="mt-12 rounded-lg overflow-hidden border-2 border-[#F5A623]/50 shadow-xl">
             <div className="bg-[#2E0B14] text-[#FBF7F0] px-5 py-3 flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center gap-2 text-sm font-semibold">
                 <MapPin className="w-4 h-4 text-[#F5A623]" />
@@ -452,16 +443,14 @@ export const StayGuidePage: React.FC = () => {
                   className="inline-flex items-center gap-1 text-[#F5A623] hover:underline"
                 >
                   <span>OpenStreetMap</span>
-                  <ExternalLink className="w-3 h-3" />
                 </a>
                 <a
                   href="https://www.google.com/maps/dir/?api=1&destination=17.2839,82.4048"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#F5A623] text-[#2E0B14] font-semibold hover:bg-[#F5A623] transition-colors"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-[#F5A623] text-[#2E0B14] font-semibold hover:bg-[#F5A623] transition-colors"
                 >
                   <span>{t({ en: 'Get Directions', te: 'దారి చూపండి' })}</span>
-                  <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
             </div>

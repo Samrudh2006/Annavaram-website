@@ -24,14 +24,14 @@ export const NotFoundPage: React.FC = () => {
         <div className="pt-2 flex flex-wrap justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#F5A623]" />
             <span>{t({ en: 'Return Home', te: 'ముఖపేజీకి వెళ్ళండి' })}</span>
           </Link>
           <Link
             to="/darshan-sevas"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/35 text-xs font-semibold"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/35 text-xs font-semibold"
           >
             <Compass className="w-3.5 h-3.5 text-[#F5A623]" />
             <span>{t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు' })}</span>

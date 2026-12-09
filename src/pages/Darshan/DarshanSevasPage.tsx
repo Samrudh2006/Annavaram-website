@@ -1,6 +1,6 @@
 import { teLabel } from '../../data/teLabels';
 import React, { useState } from 'react';
-import { Clock, ExternalLink, Info, ShieldCheck, Sun, X } from 'lucide-react';
+import { Clock, Info, ShieldCheck, Sun, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
@@ -65,7 +65,7 @@ export const DarshanSevasPage: React.FC = () => {
             {DARSHAN_OPTIONS.map((opt) => (
               <article key={opt.id} className="heritage-card p-6 flex flex-col justify-between">
                 <div className="space-y-3">
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
+                  <span className="inline-block px-3 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
                     {t(opt.badge)}
                   </span>
                   <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
@@ -90,17 +90,16 @@ export const DarshanSevasPage: React.FC = () => {
                   href={opt.bookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold transition-colors"
+                  className="mt-5 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold transition-colors"
                 >
                   <span>{t({ en: 'Official Portal', te: 'అధికారిక పోర్టల్' })}</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#F5A623]" />
                 </a>
               </article>
             ))}
           </div>
 
           {/* Quick Comparison Table */}
-          <div className="mt-12 overflow-x-auto rounded-2xl border border-[#2E0B14]/30 bg-[#FBF7F0]/50">
+          <div className="mt-12 overflow-x-auto rounded-lg border border-[#2E0B14]/30 bg-[#FBF7F0]/50">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#2E0B14] text-[#F5A623]">
                 <tr>
@@ -131,7 +130,7 @@ export const DarshanSevasPage: React.FC = () => {
             title={{ en: 'Daily Ritual & Darshan Timings', te: 'రోజువారీ ఆలయ సమయ పట్టిక' }}
             dark
           />
-          <div className="mt-10 rounded-2xl border border-[#F5A623]/35 overflow-hidden bg-[#2E0B14]">
+          <div className="mt-10 rounded-lg border border-[#F5A623]/35 overflow-hidden bg-[#2E0B14]">
             <div className="divide-y divide-[#F5A623]/20">
               {DAILY_TEMPLE_SCHEDULE.map((row) => (
                 <div
@@ -179,7 +178,7 @@ export const DarshanSevasPage: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => setSevaFilter(tab.id)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                   sevaFilter === tab.id
                     ? 'bg-[#2E0B14] text-[#F5A623]'
                     : 'bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/30 hover:border-[#F5A623]'
@@ -200,9 +199,6 @@ export const DarshanSevasPage: React.FC = () => {
                     className="w-full h-44 object-cover"
                   />
                   <div className="p-6 space-y-2">
-                    <span className="text-[11px] uppercase tracking-wider font-semibold text-[#F5A623]">
-                      {t(seva.category)}
-                    </span>
                     <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
                       {seva.title.en}
                     </h3>
@@ -230,7 +226,6 @@ export const DarshanSevasPage: React.FC = () => {
                       className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E0B14] hover:text-[#F5A623]"
                     >
                       <span>{t({ en: 'Official Portal', te: 'అధికారిక పోర్టల్' })}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </div>
@@ -262,7 +257,7 @@ export const DarshanSevasPage: React.FC = () => {
                 src={sundial.image}
                 alt={t(sundial.title)}
                 loading="lazy"
-                className="w-full h-56 object-cover rounded-xl"
+                className="w-full h-56 object-cover rounded-lg"
               />
             </div>
           )}
@@ -287,14 +282,13 @@ export const DarshanSevasPage: React.FC = () => {
                   className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E0B14] hover:text-[#F5A623]"
                 >
                   <span>{t({ en: 'Prasadam & e-Seva Portal', te: 'ప్రసాదం & ఈ-సేవ పోర్టల్' })}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
               <img
                 src={prasadam.image}
                 alt={t(prasadam.title)}
                 loading="lazy"
-                className="w-full h-56 object-cover rounded-xl"
+                className="w-full h-56 object-cover rounded-lg"
               />
             </div>
           )}
@@ -420,7 +414,6 @@ export const DarshanSevasPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E0B14] underline hover:text-[#F5A623]"
                 >
                   <span>{t({ en: 'Official Nitya Annadanam Page', te: 'నిత్యాన్నదానం అధికారిక పేజీ' })}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             </article>
@@ -445,7 +438,7 @@ export const DarshanSevasPage: React.FC = () => {
                   ))}
                 </div>
                 <div className="p-6 space-y-2.5">
-                  <span className="inline-block px-3 py-0.5 rounded-full bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
+                  <span className="inline-block px-3 py-0.5 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
                     Gopooja Ticket: {SRI_GOKULAM_INFO.gopoojaRate}
                   </span>
                   <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
@@ -464,7 +457,6 @@ export const DarshanSevasPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E0B14] underline hover:text-[#F5A623]"
                 >
                   <span>{t({ en: 'Official Sri Gokulam Page', te: 'శ్రీ గోకులం అధికారిక పేజీ' })}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             </article>
@@ -518,7 +510,6 @@ export const DarshanSevasPage: React.FC = () => {
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E0B14] underline"
                 >
                   <span>NIC</span>
-                  <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
               <ul className="divide-y divide-[#2E0B14]/15 text-xs sm:text-sm">
@@ -547,7 +538,6 @@ export const DarshanSevasPage: React.FC = () => {
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E0B14] underline"
                 >
                   <span>NIC</span>
-                  <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
               <p className="text-xs text-[#2E0B14]/75 leading-relaxed">{TRUST_BOARD_DETAILS.heading}</p>
@@ -578,18 +568,18 @@ export const DarshanSevasPage: React.FC = () => {
                 src="/images/official/upi-qr-banner.webp"
                 alt="Official Annavaram Devasthanam SBI UPI QR Codes (Gosamrakshana, e-Hundi, Nitya Annadanam)"
                 loading="lazy"
-                className="w-full rounded-xl border border-[#2E0B14]/20 shadow-sm"
+                className="w-full rounded-lg border border-[#2E0B14]/20 shadow-sm"
               />
               <div className="grid grid-cols-1 gap-3">
                 {OFFICIAL_UPI_QRS.map((q) => (
-                  <div key={q.upiId} className="rounded-xl border border-[#2E0B14]/20 bg-[#2E0B14]/5 p-3.5 flex flex-wrap items-center justify-between gap-2">
+                  <div key={q.upiId} className="rounded-lg border border-[#2E0B14]/20 bg-[#2E0B14]/5 p-3.5 flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <strong className={`text-sm text-[#2E0B14] block ${lang === 'te' ? 'font-telugu' : ''}`}>
                         {t(q.title)}
                       </strong>
                       <span className="text-xs text-[#2E0B14]/75">Send details to WhatsApp: {q.whatsapp}</span>
                     </div>
-                    <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#2E0B14] text-[#F5A623]">
+                    <span className="font-mono text-xs font-bold px-3 py-1 rounded-md bg-[#2E0B14] text-[#F5A623]">
                       {q.upiId}
                     </span>
                   </div>
@@ -639,7 +629,7 @@ export const DarshanSevasPage: React.FC = () => {
               <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
                 {t({ en: 'Online Services (Paroksha Seva), as listed officially', te: 'ఆన్‌లైన్ సేవలు (పరోక్ష సేవ), అధికారిక జాబితా' })}
               </h3>
-              <a href={OFFICIAL_PORTALS.apTemplesBooking} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold">
+              <a href={OFFICIAL_PORTALS.apTemplesBooking} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold">
                 {t({ en: 'Book on the official AP Temples portal', te: 'అధికారిక AP Temples పోర్టల్‌లో బుక్ చేయండి' })}
               </a>
             </div>
@@ -688,7 +678,7 @@ export const DarshanSevasPage: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[75] bg-[#2E0B14]/85 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[75] bg-[#2E0B14]/85 flex items-center justify-center p-4"
             onClick={() => setActiveSeva(null)}
           >
             <motion.div
@@ -696,7 +686,7 @@ export const DarshanSevasPage: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl rounded-2xl bg-[#FBF7F0] border-2 border-[#F5A623] shadow-2xl overflow-hidden"
+              className="w-full max-w-xl rounded-lg bg-[#FBF7F0] border-2 border-[#F5A623] shadow-2xl overflow-hidden"
             >
               <div className="relative h-52">
                 <img
@@ -708,15 +698,12 @@ export const DarshanSevasPage: React.FC = () => {
                   type="button"
                   onClick={() => setActiveSeva(null)}
                   aria-label="Close seva details"
-                  className="absolute top-3 right-3 p-2 rounded-full bg-[#2E0B14]/90 text-[#FBF7F0] hover:text-[#F5A623] cursor-pointer"
+                  className="absolute top-3 right-3 p-2 rounded-md bg-[#2E0B14]/90 text-[#FBF7F0] hover:text-[#F5A623] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
               <div className="p-6 sm:p-7 space-y-3">
-                <span className="text-[11px] uppercase tracking-widest font-semibold text-[#F5A623]">
-                  {t(activeSeva.category)}
-                </span>
                 <h3 className="font-display text-2xl font-semibold text-[#2E0B14]">
                   {activeSeva.title.en}
                 </h3>
@@ -726,7 +713,7 @@ export const DarshanSevasPage: React.FC = () => {
                 <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
                   {t(activeSeva.description)}
                 </p>
-                <div className="p-4 rounded-xl bg-[#FBF7F0] space-y-1.5 text-xs text-[#2E0B14]">
+                <div className="p-4 rounded-lg bg-[#FBF7F0] space-y-1.5 text-xs text-[#2E0B14]">
                   <p><strong>{t({ en: 'Verified Rate:', te: 'రుసుము:' })}</strong> {t(activeSeva.rate)}</p>
                   <p><strong>{t({ en: 'Schedule:', te: 'సమయం:' })}</strong> {t(activeSeva.timing)}</p>
                   <p className="flex items-center gap-1.5 text-[#2E0B14] pt-1">
@@ -738,7 +725,7 @@ export const DarshanSevasPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setActiveSeva(null)}
-                    className="px-4 py-2 rounded-full border border-[#2E0B14]/40 text-xs font-semibold text-[#2E0B14] cursor-pointer"
+                    className="px-4 py-2 rounded-md border border-[#2E0B14]/40 text-xs font-semibold text-[#2E0B14] cursor-pointer"
                   >
                     {t({ en: 'Close', te: 'మూసివేయండి' })}
                   </button>
@@ -746,10 +733,9 @@ export const DarshanSevasPage: React.FC = () => {
                     href={activeSeva.bookingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold"
                   >
                     <span>{t({ en: 'Proceed to Official Portal', te: 'అధికారిక పోర్టల్‌కు వెళ్ళండి' })}</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#F5A623]" />
                   </a>
                 </div>
               </div>

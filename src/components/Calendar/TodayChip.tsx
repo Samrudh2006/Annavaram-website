@@ -29,7 +29,7 @@ export const TodayChip: React.FC<{ className?: string }> = ({ className = '' }) 
   return (
     <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}>
       <div
-        className="rounded-2xl border border-[#8A5A00]/40 bg-[#FBF7F0] px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#2E0B14]"
+        className="rounded-lg border border-[#8A5A00]/40 bg-[#FBF7F0] px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#2E0B14]"
         aria-label={t({ en: 'Today', te: 'ఈ రోజు' })}
       >
         <span className="inline-flex items-center gap-2 font-semibold">
