@@ -10,7 +10,14 @@ import { ListenButton } from '../Navigation/ListenButton';
 import { InstallButton } from '../Navigation/InstallButton';
 import { HERITAGE_EASE } from '../../styles/motion';
 import { loadGsap } from '../../lib/motionCore';
+import { currentMoodTheme } from '../../lib/moodTheme';
 import { CursorRipple } from './CursorRipple';
+
+const DEFAULT_HERO_SRC = '/images/temple/hero-gopuram.webp';
+const hexAlpha = (opacity: number) =>
+  Math.round(Math.min(1, Math.max(0, opacity)) * 255)
+    .toString(16)
+    .padStart(2, '0');
 
 function playTempleBellChime() {
   try {
@@ -52,6 +59,15 @@ export const CinematicHero: React.FC = () => {
   const droneRef = useRef<{ ctx: AudioContext; stop: () => void } | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
   const titleRef = useRef<HTMLDivElement | null>(null);
+  // Adaptive mood theme (time-of-day + season): hero tint + seasonal art swap.
+  const [mood] = useState(() => currentMoodTheme());
+  const [heroSrc, setHeroSrc] = useState(() => mood.heroImage ?? DEFAULT_HERO_SRC);
+  useEffect(() => {
+    document.documentElement.dataset.mood = mood.key;
+    return () => {
+      delete document.documentElement.dataset.mood;
+    };
+  }, [mood.key]);
 
   // Reel effect 2 (user-approved): subtle cursor-follow tilt on the hero title.
   // GSAP quickTo lerps a few degrees of rotation toward the pointer; desktop
@@ -148,7 +164,10 @@ export const CinematicHero: React.FC = () => {
     >
       {/* Full-bleed atmospheric photo of Annavaram Temple */}
       <img
-        src="/images/temple/hero-gopuram.webp"
+        src={heroSrc}
+        onError={() => {
+          if (heroSrc !== DEFAULT_HERO_SRC) setHeroSrc(DEFAULT_HERO_SRC);
+        }}
         alt="Sri Veera Venkata Satyanarayana Swamy Temple atop Ratnagiri Hill, Annavaram"
         width={1280}
         height={720}
@@ -156,7 +175,7 @@ export const CinematicHero: React.FC = () => {
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover object-center opacity-100"
       />
-      {!reducedMotion && videoReady && (
+      {!reducedMotion && videoReady && heroSrc === DEFAULT_HERO_SRC && (
         <video
           aria-hidden="true"
           tabIndex={-1}
@@ -180,6 +199,16 @@ export const CinematicHero: React.FC = () => {
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-t from-[#2E0B14]/80 via-transparent to-[#2E0B14]/45"
+      />
+
+      {/* Adaptive mood tint: day-phase wash over season color, very subtle */}
+      <div
+        aria-hidden="true"
+        data-mood={mood.key}
+        className="pointer-events-none absolute inset-0 z-[4]"
+        style={{
+          background: `linear-gradient(180deg, ${mood.phaseTint}${hexAlpha(mood.phaseOpacity)} 0%, ${mood.seasonTint}${hexAlpha(mood.seasonOpacity)} 100%)`,
+        }}
       />
 
       {/* Cursor water ripple over the hero imagery (reel effect 1) */}
