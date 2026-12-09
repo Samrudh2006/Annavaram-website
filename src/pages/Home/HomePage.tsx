@@ -1,16 +1,11 @@
 import { teLabel } from '../../data/teLabels';
 import { TodayDarshanCard } from '../../components/Calendar/TodayDarshanCard';
 import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
+
+const SevaSlider = lazy(() => import('./SevaSlider'));
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 import {
   ArrowRight,
   PlayCircle,
@@ -27,14 +22,12 @@ import { RATNAGIRI_STORY, TEMPLE_INTRO, VERIFIED_TEMPLE_STATS } from '../../data
 import { StatCounter } from '../../components/Cards/StatCounter';
 import { PilgrimQuickAccess } from '../../components/Navigation/PilgrimQuickAccess';
 import { DARSHAN_OPTIONS } from '../../data/darshan';
-import { SEVAS_LIST } from '../../data/sevas';
 import { FESTIVALS_LIST } from '../../data/festivals';
 import { DRESS_CODE_AND_ETIQUETTE, GUEST_HOUSES, TRAVEL_CONNECTIVITY } from '../../data/stayGuide';
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from '../../data/gallery';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { HERITAGE_EASE, REVEAL_VIEWPORT } from '../../styles/motion';
 
-gsap.registerPlugin(ScrollTrigger);
 
 export const HomePage: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -45,21 +38,28 @@ export const HomePage: React.FC = () => {
 
   useEffect(() => {
     if (reducedMotion || !storyRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.from('.timeline-card', {
-        y: 28,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.14,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: storyRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      });
-    }, storyRef);
-    return () => ctx.revert();
+    let revert: (() => void) | undefined;
+    let cancelled = false;
+    void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([g, st]) => {
+      if (cancelled || !storyRef.current) return;
+      const gsap = g.default;
+      gsap.registerPlugin(st.ScrollTrigger);
+      const ctx = gsap.context(() => {
+        gsap.from('.timeline-card', {
+          y: 28,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.14,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: storyRef.current, start: 'top 78%', once: true },
+        });
+      }, storyRef);
+      revert = () => ctx.revert();
+    });
+    return () => {
+      cancelled = true;
+      revert?.();
+    };
   }, [reducedMotion]);
 
   const filteredPhotos =
@@ -372,66 +372,9 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <Swiper
-            modules={[Navigation, Pagination, Autoplay]}
-            spaceBetween={24}
-            slidesPerView={1}
-            navigation
-            pagination={{ clickable: true }}
-            autoplay={reducedMotion ? false : { delay: 5500, disableOnInteraction: true }}
-            breakpoints={{
-              640: { slidesPerView: 2 },
-              1024: { slidesPerView: 3 },
-            }}
-            className="pb-12"
-          >
-            {SEVAS_LIST.map((seva) => (
-              <SwiperSlide key={seva.id} className="h-auto">
-                <article className="heritage-card bg-[#FBF7F0] h-full flex flex-col justify-between overflow-hidden">
-                  <div>
-                    <div className="relative h-48 overflow-hidden">
-                      <img
-                        src={seva.image}
-                        alt={t(seva.title)}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                      <span className="inline-block px-2.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold absolute top-3 left-3">
-                        {t(seva.category)}
-                      </span>
-                    </div>
-                    <div className="p-5 space-y-2.5">
-                      <h3 className="font-display text-xl font-semibold text-[#2E0B14]">
-                        {seva.title.en}
-                      </h3>
-                      <p className="font-telugu text-sm font-medium text-[#2E0B14]">
-                        {seva.title.te}
-                      </p>
-                      <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
-                        {t(seva.description)}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="p-5 pt-3 border-t border-[#2E0B14]/15 space-y-2 bg-[#FBF7F0]/45">
-                    <p className="text-xs font-semibold text-[#2E0B14]">
-                      {t({ en: 'Rate:', te: 'రుసుము:' })} {t(seva.rate)}
-                    </p>
-                    <p className="text-xs text-[#2E0B14]/75">
-                      {t({ en: 'Timing:', te: 'సమయం:' })} {t(seva.timing)}
-                    </p>
-                    <a
-                      href={seva.bookingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold transition-colors"
-                    >
-                      <span>{t({ en: 'Book via Official Portal', te: 'అధికారిక పోర్టల్‌లో బుక్ చేయండి' })}</span>
-                    </a>
-                  </div>
-                </article>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+          <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
+            <SevaSlider />
+          </Suspense>
         </div>
       </section>
 
