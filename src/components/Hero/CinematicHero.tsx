@@ -7,12 +7,23 @@ import { useAccessibility } from '../../context/AccessibilityContext';
 import { TEMPLE_HERO } from '../../data/temple';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { ListenButton } from '../Navigation/ListenButton';
-import { InstallButton } from '../Navigation/InstallButton';
 import { HERITAGE_EASE } from '../../styles/motion';
 import { loadGsap } from '../../lib/motionCore';
-import { currentMoodTheme } from '../../lib/moodTheme';
+import { currentMoodTheme, type VeilLevel } from '../../lib/moodTheme';
 
 const DEFAULT_HERO_SRC = '/images/temple/hero-gopuram.webp';
+
+// Hero veil strength per mood: lighter where the mode's own lighting must read.
+const VEIL_LEFT: Record<VeilLevel, string> = {
+  strong: 'absolute inset-0 bg-gradient-to-r from-[#2E0B14]/85 via-[#2E0B14]/45 to-transparent',
+  medium: 'absolute inset-0 bg-gradient-to-r from-[#2E0B14]/74 via-[#2E0B14]/30 to-transparent',
+  light: 'absolute inset-0 bg-gradient-to-r from-[#150610]/74 via-[#150610]/26 to-transparent',
+};
+const VEIL_BOTTOM: Record<VeilLevel, string> = {
+  strong: 'absolute inset-0 bg-gradient-to-t from-[#2E0B14]/80 via-transparent to-[#2E0B14]/45',
+  medium: 'absolute inset-0 bg-gradient-to-t from-[#2E0B14]/70 via-transparent to-[#2E0B14]/28',
+  light: 'absolute inset-0 bg-gradient-to-t from-[#150610]/72 via-transparent to-[#150610]/24',
+};
 const hexAlpha = (opacity: number) =>
   Math.round(Math.min(1, Math.max(0, opacity)) * 255)
     .toString(16)
@@ -178,7 +189,8 @@ export const CinematicHero: React.FC = () => {
         height={720}
         fetchPriority="high"
         decoding="async"
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-100"
+        className="absolute inset-0 w-full h-full object-cover opacity-100"
+        style={{ objectPosition: '58% 42%' }}
       />
       {!reducedMotion && videoReady && heroSrc === DEFAULT_HERO_SRC && (
         <video
@@ -190,27 +202,24 @@ export const CinematicHero: React.FC = () => {
           playsInline
           preload="metadata"
           poster="/images/temple/hero-gopuram.webp"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-100 pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover opacity-100 pointer-events-none"
+          style={{ objectPosition: '58% 42%' }}
         >
           <source src="/media/hero-gopuram-pushin.mp4" type="video/mp4" />
         </video>
       )}
 
-      {/* Dark Maroon Vignette */}
+      {/* Dark Maroon Vignette - strength follows the active mood so the imagery reads */}
       <div
         aria-hidden="true"
         className={
-          mood.heroImage
-            ? 'absolute inset-0 bg-gradient-to-r from-[#2E0B14]/78 via-[#2E0B14]/32 to-transparent'
-            : 'absolute inset-0 bg-gradient-to-r from-[#2E0B14]/85 via-[#2E0B14]/45 to-transparent'
+          VEIL_LEFT[mood.veil]
         }
       />
       <div
         aria-hidden="true"
         className={
-          mood.heroImage
-            ? 'absolute inset-0 bg-gradient-to-t from-[#2E0B14]/72 via-transparent to-[#2E0B14]/35'
-            : 'absolute inset-0 bg-gradient-to-t from-[#2E0B14]/80 via-transparent to-[#2E0B14]/45'
+          VEIL_BOTTOM[mood.veil]
         }
       />
 
@@ -227,34 +236,8 @@ export const CinematicHero: React.FC = () => {
       />
 
 
-      {/* Interactive Bell & Ambient Sound Controls (Top-Right) */}
-      <div className="absolute top-[7.25rem] sm:top-28 right-4 sm:right-8 z-30 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={handleBellClick}
-          aria-label={t({ en: 'Ring sacred temple bell', te: 'ఆలయ గంట మోగించండి', hi: 'मंदिर की घंटी बजाएं' })}
-          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#2E0B14]/90 hover:bg-[#2E0B14] border border-[#F5A623]/55 text-xs text-[#FBF7F0] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
-            bellRung ? 'scale-105 ring-2 ring-[#F5A623]' : ''
-          }`}
-        >
-          <Bell className={`w-4 h-4 text-[#F5A623] ${bellRung ? 'animate-pulse' : ''}`} />
-          <span className="hidden sm:inline">{t({ en: 'Temple Bell', te: 'ఆలయ గంట', hi: 'मंदिर की घंटी' })}</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={toggleAmbient}
-          aria-label={ambientOn ? 'Mute ambient sacred sound' : 'Play ambient sacred sound'}
-          className="p-2 rounded-md bg-[#2E0B14]/90 hover:bg-[#2E0B14] border border-[#F5A623]/55 text-[#F5A623] transition-colors cursor-pointer"
-        >
-          {ambientOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-        </button>
-
-        <InstallButton />
-      </div>
-
-      {/* Main Hero Grid: Left-Aligned Headline + Single Bottom-Right Floating Card */}
-      <div className="relative z-20 mx-auto max-w-7xl w-full px-5 sm:px-8 pt-44 sm:pt-36 pb-32 sm:pb-24 lg:pb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+      {/* Main Hero: left-aligned headline; timings live in the slim strip below */}
+      <div className="relative z-20 mx-auto max-w-7xl w-full px-5 sm:px-8 pt-40 sm:pt-32 pb-44 sm:pb-32 lg:pb-28 flex flex-col gap-10">
         {/* Left-Aligned Cormorant Garamond Headline */}
         <motion.div
           ref={titleRef}
@@ -297,55 +280,71 @@ export const CinematicHero: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Single Sleek Floating Card (Bottom-Right Corner for Darshan Timings & Seva Booking) */}
-        <motion.aside
-          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.15, ease: HERITAGE_EASE }}
-          aria-label="Darshan Timings and Seva Booking"
-          className="w-full max-w-sm lg:mb-16 rounded-lg bg-[#2E0B14]/92 border border-[#F5A623]/55 p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-4"
-        >
-          <div className="flex items-center justify-between border-b border-[#F5A623]/25 pb-3">
-            <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#F5A623]">
-              <Clock className="w-4 h-4" />
-              <span>{t({ en: 'Darshan Timings', te: 'దర్శన వేళలు', hi: 'दर्शन समय' })}</span>
-            </span>
-            <span className="text-[11px] font-semibold text-[#FBF7F0]/80">3:30 AM – 9:00 PM</span>
-          </div>
 
-          <div className={`space-y-2 text-xs text-[#FBF7F0]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>
-            <div className="flex justify-between gap-3">
-              <span className="text-[#FBF7F0]/70">{t({ en: 'Sarva Darshan (Free)', te: 'సర్వదర్శనం (ఉచితం)', hi: 'सर्व दर्शन (निःशुल्क)' })}</span>
-              <span className="font-semibold text-[#FBF7F0]">6:00 AM – 9:00 PM*</span>
+      </div>
+      {/* Slim darshan strip: timings, audio and seva booking in one row, gopuram stays open */}
+      <div className="absolute inset-x-0 bottom-0 z-30 border-t border-[#F5A623]/30 bg-[#2E0B14]/90 backdrop-blur-sm">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-8 py-2 sm:py-2.5 pr-20 sm:pr-28">
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] sm:text-xs text-[#FBF7F0]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.16em] text-[#F5A623]">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{t({ en: 'Darshan Timings', te: 'దర్శన వేళలు', hi: 'दर्शन समय' })}</span>
+                <span className="tracking-normal normal-case text-[#FBF7F0]">3:30 AM – 9:00 PM</span>
+              </span>
+              <span className="hidden sm:inline text-[#FBF7F0]/75">
+                {t({ en: 'Sarva Darshan (free)', te: 'సర్వదర్శనం (ఉచితం)', hi: 'सर्व दर्शन (निःशुल्क)' })}{' '}
+                <span className="font-semibold text-[#FBF7F0]">6:00 AM – 9:00 PM*</span>
+              </span>
+              <span className="hidden lg:inline text-[#FBF7F0]/75">
+                {t({ en: 'Vratham batches', te: 'వ్రతం బ్యాచ్‌లు', hi: 'व्रत बैच' })}{' '}
+                <span className="font-semibold text-[#F5A623]">6:00 AM – 6:00 PM</span>
+              </span>
+              <span className="hidden xl:inline text-[10px] text-[#FBF7F0]/55">
+                {t({ en: '*Midday break 12:00–12:30 PM for Rajabhoga Nivedana', te: '*మధ్యాహ్నం 12:00–12:30 రాజభోగ నివేదన విరామం', hi: '*राजभोग निवेदना के लिए दोपहर 12:00–12:30 का विराम' })}
+              </span>
             </div>
-            <div className="flex justify-between gap-3">
-              <span className="text-[#FBF7F0]/70">{t({ en: 'Vratham Batches', te: 'సత్యనారాయణ వ్రతం', hi: 'सत्यनारायण व्रत' })}</span>
-              <span className="font-semibold text-[#F5A623]">6:00 AM – 6:00 PM</span>
-            </div>
-            <p className="text-[10px] text-[#FBF7F0]/60 pt-0.5">
-              {t({ en: '*Midday break 12:00–12:30 PM for Rajabhoga Nivedana', te: '*మధ్యాహ్నం 12:00–12:30 రాజభోగ నివేదన విరామం', hi: '*राजभोग निवेदना के लिए दोपहर 12:00–12:30 का विराम' })}
-            </p>
-            <ListenButton />
-          </div>
 
-          <div className="pt-1 flex items-center gap-2.5">
-            <a
-              href={OFFICIAL_PORTALS.apTemplesBooking}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] text-xs font-semibold transition-colors"
-            >
-              <CalendarCheck className="w-3.5 h-3.5" />
-              <span>{t({ en: 'Seva Booking', te: 'సేవా బుకింగ్', hi: 'सेवा बुकिंग' })}</span>
-            </a>
-            <Link
-              to="/darshan-sevas"
-              className="px-4 py-2.5 rounded-md border border-[#F5A623]/50 text-[#FBF7F0] hover:text-[#F5A623] text-xs font-semibold transition-colors"
-            >
-              {t({ en: 'Schedule', te: 'వేళలు', hi: 'समय' })}
-            </Link>
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={handleBellClick}
+                aria-label={t({ en: 'Ring sacred temple bell', te: 'ఆలయ గంట మోగించండి', hi: 'मंदिर की घंटी बजाएं' })}
+                className={`p-2 rounded-md border border-[#F5A623]/55 bg-[#2E0B14]/80 hover:bg-[#2E0B14] text-[#F5A623] transition-[color,background-color,border-color,transform] cursor-pointer ${
+                  bellRung ? 'scale-105 ring-2 ring-[#F5A623]' : ''
+                }`}
+              >
+                <Bell className={`h-4 w-4 ${bellRung ? 'animate-pulse' : ''}`} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={toggleAmbient}
+                aria-label={ambientOn ? 'Mute ambient sacred sound' : 'Play ambient sacred sound'}
+                className="p-2 rounded-md border border-[#F5A623]/55 bg-[#2E0B14]/80 hover:bg-[#2E0B14] text-[#F5A623] transition-colors cursor-pointer"
+              >
+                {ambientOn ? <Volume2 className="h-4 w-4" aria-hidden="true" /> : <VolumeX className="h-4 w-4" aria-hidden="true" />}
+              </button>
+              <span className="hidden md:inline-flex">
+                <ListenButton />
+              </span>
+              <a
+                href={OFFICIAL_PORTALS.apTemplesBooking}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] text-xs font-semibold transition-colors"
+              >
+                <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{t({ en: 'Seva Booking', te: 'సేవా బుకింగ్', hi: 'सेवा बुकिंग' })}</span>
+              </a>
+              <Link
+                to="/darshan-sevas"
+                className="hidden sm:inline-flex px-3.5 py-2 rounded-md border border-[#F5A623]/50 text-[#FBF7F0] hover:text-[#F5A623] text-xs font-semibold transition-colors"
+              >
+                {t({ en: 'Schedule', te: 'వేళలు', hi: 'समय' })}
+              </Link>
+            </div>
           </div>
-        </motion.aside>
+        </div>
       </div>
     </section>
   );

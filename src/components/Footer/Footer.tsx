@@ -3,6 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { WhatsAppShare } from '../Navigation/WhatsAppShare';
+import { InstallButton } from '../Navigation/InstallButton';
 import { VisitorCount } from './VisitorCount';
 import { useLanguage } from '../../context/LanguageContext';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS, VERIFICATION_DATE } from '../../data/officialLinks';
@@ -221,9 +222,10 @@ export const Footer: React.FC = () => {
             <VisitorCount />
             </div>
           </div>
-          <p className="shrink-0">
-            © 2026 Ratnagiri Heritage Showcase
-          </p>
+          <div className="shrink-0 flex items-center gap-3">
+            <InstallButton />
+            <p>© 2026 Ratnagiri Heritage Showcase</p>
+          </div>
         </div>
       </div>
     </footer>

@@ -9,11 +9,15 @@
 export type SeasonKey = 'summer' | 'monsoon' | 'winter' | 'kartikam';
 export type DayPhase = 'morning' | 'afternoon' | 'evening' | 'night';
 
+export type VeilLevel = 'strong' | 'medium' | 'light';
+
 export interface MoodTheme {
   season: SeasonKey;
   phase: DayPhase;
   key: string;
   heroImage: string | null;
+  // How heavy the hero's maroon veil should be over this mode's imagery.
+  veil: VeilLevel;
   seasonTint: string;
   seasonOpacity: number;
   phaseTint: string;
@@ -24,6 +28,15 @@ export interface MoodTheme {
 // Seasons with their own art win over the day phase; summer afternoons keep
 // the default hero photo. Any slot can later be replaced by a real photo.
 const H = (n: string) => `/images/hero/hero-${n}.webp`;
+// Night and kartikam need a light veil so the lamps read; the brighter modes keep
+// a medium veil for headline legibility over the left half.
+export const resolveVeil = (season: SeasonKey, phase: DayPhase): VeilLevel => {
+  const img = resolveHeroImage(season, phase);
+  if (!img) return 'strong';
+  if (season === 'kartikam' || phase === 'night') return 'light';
+  return 'medium';
+};
+
 export const resolveHeroImage = (season: SeasonKey, phase: DayPhase): string | null => {
   if (season === 'monsoon') return H('monsoon');
   if (season === 'winter') return H('winter');
@@ -72,6 +85,7 @@ export const resolveMoodTheme = (date: Date = new Date()): MoodTheme => {
     phase,
     key: `${season}-${phase}`,
     heroImage: resolveHeroImage(season, phase),
+    veil: resolveVeil(season, phase),
     seasonTint: SEASON_MOOD[season].tint,
     seasonOpacity: SEASON_MOOD[season].opacity,
     phaseTint: PHASE_MOOD[phase].tint,
