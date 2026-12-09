@@ -37,7 +37,69 @@ export const SevaMitraWidget: React.FC = () => {
     { id: 'greet', sender: 'mitra', text: GREETINGS.en },
   ]);
   const messagesEndRef = React.useRef<HTMLDivElement>(null);
+  const dockRef = React.useRef<HTMLDivElement>(null);
+  // True while the dock would sit on top of a link or button at the bottom of
+  // the screen. The dock then tucks away, so it never covers a control; it
+  // returns as soon as the control has scrolled past.
+  const [tucked, setTucked] = useState(false);
   const navigate = useNavigate();
+
+  React.useEffect(() => {
+    if (open) {
+      setTucked(false);
+      return;
+    }
+    let frame = 0;
+    let hidden = false;
+    const check = () => {
+      frame = 0;
+      const dock = dockRef.current;
+      if (!dock) return;
+      const r = dock.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) return;
+      const area = r.width * r.height;
+      let overlap = 0;
+      let targetRatio = 0;
+      const targets = document.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea');
+      targets.forEach((el) => {
+        if (dock.contains(el)) return;
+        const style = window.getComputedStyle(el);
+        if (style.visibility === 'hidden' || style.display === 'none' || style.pointerEvents === 'none') return;
+        const b = el.getBoundingClientRect();
+        if (b.width < 24 || b.height < 16) return;
+        if (b.bottom <= 0 || b.top >= window.innerHeight) return;
+        const ix = Math.min(r.right, b.right) - Math.max(r.left, b.left);
+        const iy = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
+        if (ix > 0 && iy > 0) {
+          const shared = ix * iy;
+          overlap = Math.max(overlap, shared);
+          targetRatio = Math.max(targetRatio, shared / (b.width * b.height));
+        }
+      });
+      // Hysteresis, so the dock does not flicker at the threshold.
+      const ratio = overlap / area;
+      // A control is covered if the dock eats any real part of it, or a small
+      // control is mostly hidden behind it.
+      const next = hidden ? ratio > 0.01 || targetRatio > 0.1 : ratio > 0.03 || targetRatio > 0.25;
+      if (next !== hidden) {
+        hidden = next;
+        setTucked(next);
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(check);
+    };
+    check();
+    const timer = window.setInterval(check, 1500);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.clearInterval(timer);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [open]);
 
   React.useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -169,7 +231,11 @@ export const SevaMitraWidget: React.FC = () => {
   };
 
   return (
-    <div className="seva-dock fixed right-3 z-[60] sm:right-5">
+    <div
+      ref={dockRef}
+      data-tucked={tucked ? 'true' : 'false'}
+      className="seva-dock fixed right-3 z-[60] sm:right-5"
+    >
       <AnimatePresence>
         {open && (
           <motion.div
