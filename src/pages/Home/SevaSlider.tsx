@@ -120,7 +120,7 @@ const SevaSlider: React.FC = () => {
                       src="/images/brand/icons/lotus-maroon.webp"
                       alt=""
                       aria-hidden="true"
-                      className="mt-1 h-6 w-6 shrink-0 opacity-90"
+                      className="mt-0.5 h-[26px] w-[26px] shrink-0"
                     />
                     <span>{lang === 'te' ? seva.title.te : seva.title.en}</span>
                   </h3>

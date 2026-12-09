@@ -29,7 +29,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     <div className={`${isCenter ? 'text-center mx-auto max-w-3xl' : 'text-left max-w-3xl'} space-y-3`}>
       {icon && (
         <div className={isCenter ? 'flex justify-center' : 'flex'}>
-          <BrandIcon name={icon} tone={dark ? 'gold' : 'maroon'} className="h-10 w-auto" />
+          <BrandIcon name={icon} tone={dark ? 'gold' : 'maroon'} className="h-14 w-auto" />
         </div>
       )}
       {showEyebrow && eyebrow && (
