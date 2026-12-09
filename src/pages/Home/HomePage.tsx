@@ -1,4 +1,4 @@
-import { TodayChip } from '../../components/Calendar/TodayChip';
+import { TodayDarshanCard } from '../../components/Calendar/TodayDarshanCard';
 import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -87,7 +87,7 @@ export const HomePage: React.FC = () => {
       {/* SIGNATURE PILGRIM QUICK-ACCESS BAR */}
       <PilgrimQuickAccess />
 
-      <div className="bg-[#FBF7F0] pt-6"><TodayChip /></div>
+      <div className="bg-[#FBF7F0] pt-6"><TodayDarshanCard /></div>
 
       {/* SECTION B: INTRODUCTION (SPLIT EDITORIAL LAYOUT) */}
       <section id="introduction" className="py-20 sm:py-28 bg-[#FBF7F0]">

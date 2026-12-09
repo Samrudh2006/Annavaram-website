@@ -1,0 +1,127 @@
+import React, { useEffect, useState } from 'react';
+import { CalendarDays, Clock, Moon, PartyPopper } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useLanguage } from '../../context/LanguageContext';
+import { computeTodayPanchang, istYmd, type TodayPanchang } from '../../lib/panchang';
+import { FESTIVALS_2027 } from '../../data/festivals2027';
+import { VERIFICATION_DATE } from '../../data/officialLinks';
+
+const DARSHAN_URL = 'https://annavaramdevasthanam.nic.in/SideMenu/Darshan?Length=18';
+
+export const TodayDarshanCard: React.FC = () => {
+  const { t, lang } = useLanguage();
+  const [now] = useState(() => new Date());
+  const [p, setP] = useState<TodayPanchang | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    computeTodayPanchang(now)
+      .then((r) => alive && setP(r))
+      .catch(() => alive && setP(null));
+    return () => {
+      alive = false;
+    };
+  }, [now]);
+
+  const dateText = new Intl.DateTimeFormat(lang === 'te' ? 'te-IN' : 'en-IN', {
+    timeZone: 'Asia/Kolkata',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(now);
+
+  const { y, m, d } = istYmd(now);
+  const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const todayFestival = FESTIVALS_2027.find((f) => f.dates.includes(iso));
+
+  const rows: Array<{ label: { en: string; te: string }; value: { en: string; te: string } }> = [
+    {
+      label: { en: 'Sarva Darshanam (free)', te: 'సర్వ దర్శనం (ఉచితం)' },
+      value: { en: '6:00 AM to 9:00 PM, with a short midday break', te: 'ఉ. 6:00 నుండి రా. 9:00 వరకు, మధ్యాహ్నం కొద్దిసేపు విరామం' },
+    },
+    {
+      label: { en: 'Satyanarayana Swamy Vratham', te: 'శ్రీ సత్యనారాయణ స్వామి వ్రతం' },
+      value: { en: 'Batches 6:00 AM to 6:00 PM', te: 'బ్యాచ్‌లు ఉ. 6:00 నుండి సా. 6:00 వరకు' },
+    },
+    {
+      label: { en: 'Temple doors', te: 'ఆలయ ద్వారాలు' },
+      value: { en: 'Open 3:30 AM, close 9:00 PM', te: 'ఉ. 3:30 కి తెరుస్తారు, రా. 9:00 కి మూసివేస్తారు' },
+    },
+  ];
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section
+        aria-label={t({ en: 'Today at Ratnagiri', te: 'ఈ రోజు రత్నగిరిలో' })}
+        className="rounded-2xl border border-[#8A5A00]/40 bg-[#FBF7F0] p-4 sm:p-5 text-[#2E0B14]"
+      >
+        <h2 className="text-lg sm:text-xl font-semibold flex items-center gap-2">
+          <CalendarDays className="w-5 h-5 text-[#8A5A00]" aria-hidden="true" />
+          {t({ en: 'Today at Ratnagiri', te: 'ఈ రోజు రత్నగిరిలో' })}
+        </h2>
+        <p className="mt-1 text-sm font-medium">{dateText}</p>
+
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl bg-white/70 border border-[#2E0B14]/15 p-3 text-sm space-y-1.5">
+            <p className="font-semibold flex items-center gap-2">
+              <Clock className="w-4 h-4 text-[#8A5A00]" aria-hidden="true" />
+              {t({ en: 'Darshan timings', te: 'దర్శన వేళలు' })}
+            </p>
+            {rows.map((r) => (
+              <p key={r.label.en}>
+                <span className="font-medium">{t(r.label)}:</span> {t(r.value)}
+              </p>
+            ))}
+            <p className="text-xs text-[#2E0B14]/70">
+              {t({
+                en: 'The official Darshan and Sevas pages differ slightly at midday. Confirm at the temple.',
+                te: 'మధ్యాహ్న సమయంలో అధికారిక దర్శన, సేవల పేజీలు కొద్దిగా భిన్నంగా ఉన్నాయి. ఆలయంలో నిర్ధారించుకోండి.',
+              })}{' '}
+              <Link to="/darshan-sevas" className="underline">
+                {t({ en: 'Full timings', te: 'పూర్తి వేళలు' })}
+              </Link>
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-white/70 border border-[#2E0B14]/15 p-3 text-sm space-y-1.5">
+            <p className="font-semibold flex items-center gap-2">
+              <Moon className="w-4 h-4 text-[#8A5A00]" aria-hidden="true" />
+              {t({ en: 'Tithi and festival', te: 'తిథి మరియు పండుగ' })}
+            </p>
+            <p>
+              {p
+                ? `${t(p.paksha)} ${t(p.tithi)}`
+                : t({ en: 'Tithi is loading', te: 'తిథి లోడ్ అవుతోంది' })}
+            </p>
+            <p className="flex items-start gap-2">
+              <PartyPopper className="w-4 h-4 mt-0.5 text-[#8A5A00] shrink-0" aria-hidden="true" />
+              <span>
+                {todayFestival
+                  ? `${t(todayFestival.name)} (${t({ en: 'approximate date', te: 'సుమారు తేదీ' })})`
+                  : t({
+                      en: 'No festival from our approximate calendar today. Check the Devasthanam for temple notices.',
+                      te: 'మా సుమారు క్యాలెండర్ ప్రకారం ఈ రోజు పండుగ లేదు. ఆలయ ప్రకటనల కోసం దేవస్థానాన్ని చూడండి.',
+                    })}
+              </span>
+            </p>
+            <p className="text-xs text-[#2E0B14]/70">
+              {t({
+                en: 'Tithi is computed for sunrise at Annavaram. It is not an official almanac entry.',
+                te: 'తిథి అన్నవరంలో సూర్యోదయ సమయానికి లెక్కించబడింది. ఇది అధికారిక పంచాంగం కాదు.',
+              })}
+            </p>
+          </div>
+        </div>
+
+        <p className="mt-3 text-xs text-[#2E0B14]/75">
+          {t({ en: 'Unofficial site. Timings from', te: 'అనధికారిక సైట్. వేళల మూలం' })}{' '}
+          <a href={DARSHAN_URL} target="_blank" rel="noopener noreferrer" className="underline">
+            annavaramdevasthanam.nic.in
+          </a>
+          . {t({ en: 'Last verified', te: 'చివరిగా ధృవీకరించిన తేదీ' })}: {VERIFICATION_DATE}.
+        </p>
+      </section>
+    </div>
+  );
+};
