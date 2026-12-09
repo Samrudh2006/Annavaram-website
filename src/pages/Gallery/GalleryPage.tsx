@@ -5,6 +5,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { LightboxModal } from '../../components/Gallery/LightboxModal';
+import LiveDarshan from '../../components/Gallery/LiveDarshan';
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from '../../data/gallery';
 import { MISSING_ASSET_REQUIREMENTS } from '../../data/sourceRegister';
 import { OFFICIAL_VIDEO_GALLERY_SOURCE, BHAKTI_AUDIO_ALBUMS } from '../../data/devasthanamServices';
@@ -50,6 +51,8 @@ export const GalleryPage: React.FC = () => {
         breadcrumb={{ en: 'Gallery', te: 'చిత్రమాలిక' }}
         image="/images/temple/temple-panorama.webp"
       />
+
+      <LiveDarshan />
 
       {/* Masonry Photography Grid */}
       <section className="py-16 sm:py-24 bg-[#FBF7F0]">

@@ -26,10 +26,13 @@ const decodeImage = (src: string) =>
     setTimeout(done, 700);
   });
 
-// Stage F: editorial festival showcase with a page-turn transition.
+// Stage F: editorial festival showcase. The stage never moves: the photograph
+// dissolves to the next one in about a third of a second and the caption
+// crossfades without ever leaving the screen, so a card reads as one card
+// changing rather than two photographs stitched together.
 // Not scroll-hijacked (the one pinned section stays the Ratnagiri story).
 // An archive rail lists every festival; choosing one (click, arrows, keyboard)
-// turns the page: the new photograph sweeps in behind a soft fold shadow.
+// changes the card: the photograph dissolves and the caption crossfades.
 // Reduced motion: instant swap. Only verified festival data is shown.
 const FestivalStory: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -40,7 +43,6 @@ const FestivalStory: React.FC = () => {
   const [textIndex, setTextIndex] = useState(0);
   const [shown, setShown] = useState(0);
   const incomingRef = useRef<HTMLDivElement | null>(null);
-  const foldRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
   const tlRef = useRef<{ kill: () => void } | null>(null);
   const railRef = useRef<HTMLOListElement | null>(null);
@@ -65,34 +67,31 @@ const FestivalStory: React.FC = () => {
       const g = await loadGsap();
       const gsap = g.default;
       const inc = incomingRef.current;
-      const fold = foldRef.current;
       const text = textRef.current;
-      if (!inc || !fold) {
+      if (!inc) {
         setShown(n);
         setTextIndex(n);
         setIncomingSrc(null);
         return;
       }
-      const stageWidth = inc.getBoundingClientRect().width || 0;
-      gsap.set(inc, { clipPath: 'inset(0% 0% 0% 100%)', autoAlpha: 1 });
-      gsap.set(fold, { x: stageWidth, autoAlpha: 1 });
+      gsap.set(inc, { autoAlpha: 0 });
       const tl = gsap.timeline({
         onComplete: () => {
           setShown(n);
           setTextIndex(n);
           setIncomingSrc(null);
           gsap.set(inc, { autoAlpha: 0 });
-          gsap.set(fold, { autoAlpha: 0 });
         },
       });
       tlRef.current = tl;
-      tl.to(inc, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.95, ease: 'power3.inOut' }, 0);
-      // The fold shadow rides on a transform: no layout is recalculated per frame.
-      tl.to(fold, { x: -Math.round(stageWidth * 0.06), duration: 0.95, ease: 'power3.inOut' }, 0);
+      // One card changing: a short dissolve, no travelling seam.
+      tl.to(inc, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' }, 0);
       if (text) {
-        tl.to(text, { autoAlpha: 0, duration: 0.16, ease: 'power1.out' }, 0.32);
-        tl.call(() => setTextIndex(n), [], 0.5);
-        tl.to(text, { autoAlpha: 1, duration: 0.22, ease: 'power1.out' }, 0.54);
+        // The caption dips to 55% and comes straight back, so it is legible
+        // through the whole turn and the copy swaps while it is still visible.
+        tl.to(text, { autoAlpha: 0.55, duration: 0.13, ease: 'power1.out' }, 0.02);
+        tl.call(() => setTextIndex(n), [], 0.16);
+        tl.to(text, { autoAlpha: 1, duration: 0.18, ease: 'power1.out' }, 0.18);
       }
     },
     [index, reducedMotion],
@@ -187,20 +186,15 @@ const FestivalStory: React.FC = () => {
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover opacity-70"
           />
-          {/* Opaque maroon underlay: the incoming photograph composites exactly like
-              the settled state, instead of double-exposing over the outgoing one. */}
+          {/* The incoming photograph dissolves in over the outgoing one: no hard
+              edge, no second exposure, the same card simply changing. */}
           <div
             ref={incomingRef}
             aria-hidden="true"
-            className="invisible absolute inset-0 bg-[#2E0B14]"
+            className="invisible absolute inset-0"
           >
             {incomingSrc && <img src={incomingSrc} alt="" className="h-full w-full object-cover opacity-70" />}
           </div>
-          <div
-            ref={foldRef}
-            aria-hidden="true"
-            className="pointer-events-none invisible absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-black/45 via-black/15 to-transparent"
-          />
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-[#2E0B14] via-[#2E0B14]/55 to-transparent"
