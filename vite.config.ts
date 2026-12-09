@@ -18,9 +18,29 @@ function prefixPublicAssets(): Plugin {
   };
 }
 
+// Writes dist/sw.js with the list of built JS/CSS files to precache.
+function serviceWorker(): Plugin {
+  return {
+    name: 'annavaram-sw',
+    apply: 'build',
+    async closeBundle() {
+      const fs = await import('node:fs');
+      const path = await import('node:path');
+      const dist = path.resolve('dist');
+      const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((f) => f.isDirectory() ? walk(path.join(d, f.name)) : [path.join(d, f.name)]);
+      const assets = walk(path.join(dist, 'assets')).map((f) => path.relative(dist, f).split(path.sep).join('/'));
+      const shell = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', ...assets.filter((a) => !/vendor-three/.test(a))];
+      const tpl = fs.readFileSync(path.resolve('public/sw.template.js'), 'utf8');
+      const version = Date.now().toString(36);
+      fs.writeFileSync(path.join(dist, 'sw.js'), tpl.replace('__VERSION__', version).replace('__SHELL__', JSON.stringify(shell)));
+      fs.rmSync(path.join(dist, 'sw.template.js'), { force: true });
+    },
+  };
+}
+
 export default defineConfig({
   base,
-  plugins: [prefixPublicAssets(), react(), tailwindcss()],
+  plugins: [prefixPublicAssets(), serviceWorker(), react(), tailwindcss()],
   build: {
     rollupOptions: {
       output: {
