@@ -87,7 +87,7 @@ export const Navbar: React.FC = () => {
             aria-label="Annavaram Devasthanam Home"
           >
             <img loading="lazy" decoding="async"
-              src="/images/brand/seal-annavaram.webp"
+              src="/images/brand/seal-clean-80.webp"
               alt="Annavaram Ratnagiri Temple Emblem"
               className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-full transition-transform duration-300 group-hover:scale-105"
             />
