@@ -35,7 +35,6 @@ export const Festivals2027: React.FC = () => {
               <th className="p-3">{t({ en: 'Festival', te: 'ఉత్సవం' })}</th>
               <th className="p-3">{t({ en: 'Approximate date (2027)', te: 'సుమారు తేదీ (2027)' })}</th>
               <th className="p-3">{t({ en: 'Date source', te: 'తేదీ మూలం' })}</th>
-              <th className="p-3">{t({ en: 'Calendar', te: 'క్యాలెండర్' })}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#2E0B14]/15">
@@ -46,6 +45,21 @@ export const Festivals2027: React.FC = () => {
                   {f.dates.map((d) => fmt(d, lang)).join(` ${t({ en: 'or', te: 'లేదా' })} `)}
                   <span className="block text-xs text-[#2E0B14]/70">{t({ en: 'Approximate. Confirm with the Devasthanam.', te: 'సుమారు. దేవస్థానంతో నిర్ధారించుకోండి.' })}</span>
                   {f.note && <span className="block text-xs text-[#2E0B14]/70">{t(f.note)}</span>}
+                  <span className="block mt-2">
+                  {f.dates.length === 1 ? (
+                      <button
+                        type="button"
+                        onClick={() => download(f.id, buildFestivalIcs(f))}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold"
+                        aria-label={`${t({ en: 'Add to calendar', te: 'క్యాలెండర్‌కు జోడించండి' })}: ${f.name.en}`}
+                      >
+                        <CalendarPlus className="w-3.5 h-3.5 text-[#F5A623]" aria-hidden="true" />
+                        .ics
+                      </button>
+                    ) : (
+                      <span className="text-xs text-[#2E0B14]/70">{t({ en: 'Wait for the Devasthanam', te: 'దేవస్థానం ప్రకటన కోసం వేచి ఉండండి' })}</span>
+                    )}
+                  </span>
                 </td>
                 <td className="p-3 text-xs">
                   {f.sources.map((s, i) => (
@@ -56,21 +70,6 @@ export const Festivals2027: React.FC = () => {
                       </a>
                     </span>
                   ))}
-                </td>
-                <td className="p-3">
-                  {f.dates.length === 1 ? (
-                    <button
-                      type="button"
-                      onClick={() => download(f.id, buildFestivalIcs(f))}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold"
-                      aria-label={`${t({ en: 'Add to calendar', te: 'క్యాలెండర్‌కు జోడించండి' })}: ${f.name.en}`}
-                    >
-                      <CalendarPlus className="w-3.5 h-3.5 text-[#F5A623]" aria-hidden="true" />
-                      .ics
-                    </button>
-                  ) : (
-                    <span className="text-xs text-[#2E0B14]/70">{t({ en: 'Wait for the Devasthanam', te: 'దేవస్థానం ప్రకటన కోసం వేచి ఉండండి' })}</span>
-                  )}
                 </td>
               </tr>
             ))}
