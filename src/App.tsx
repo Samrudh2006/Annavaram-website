@@ -148,7 +148,7 @@ export function App() {
           </a>
           <UnofficialBanner />
           <Navbar />
-          <div id="main-content">
+          <div id="main-content" tabIndex={-1} style={{ outline: 'none' }}>
             <ErrorBoundary>
               <Suspense fallback={<RouteFallback />}>
                 <Routes>

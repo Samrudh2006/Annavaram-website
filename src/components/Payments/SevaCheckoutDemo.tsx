@@ -72,8 +72,9 @@ export const SevaCheckoutDemo: React.FC<SevaCheckoutDemoProps> = ({ onReceiptCre
       {!receipt ? (
         <form onSubmit={handleConfirmDemo} className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div>
-            <label className="block font-semibold text-[#2E0B14] mb-1">Select Seva / Donation</label>
+            <label htmlFor="demo-seva" className="block font-semibold text-[#2E0B14] mb-1">Select Seva / Donation</label>
             <select
+              id="demo-seva"
               value={selectedId}
               onChange={(e) => setSelectedId(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-[#FBF7F0] border border-[#2E0B14]/25 text-[#2E0B14]"
@@ -87,8 +88,9 @@ export const SevaCheckoutDemo: React.FC<SevaCheckoutDemoProps> = ({ onReceiptCre
           </div>
 
           <div>
-            <label className="block font-semibold text-[#2E0B14] mb-1">Payment Mode</label>
+            <label htmlFor="demo-method" className="block font-semibold text-[#2E0B14] mb-1">Payment Mode</label>
             <select
+              id="demo-method"
               value={method}
               onChange={(e) => setMethod(e.target.value as DemoReceipt['method'])}
               className="w-full px-3 py-2.5 rounded-xl bg-[#FBF7F0] border border-[#2E0B14]/25 text-[#2E0B14]"
@@ -101,8 +103,9 @@ export const SevaCheckoutDemo: React.FC<SevaCheckoutDemoProps> = ({ onReceiptCre
 
           {selectedId === 'ehundi' && (
             <div>
-              <label className="block font-semibold text-[#2E0B14] mb-1">e-Hundi Amount (₹)</label>
+              <label htmlFor="demo-amount" className="block font-semibold text-[#2E0B14] mb-1">e-Hundi Amount (₹)</label>
               <input
+                id="demo-amount"
                 type="number"
                 min={11}
                 value={customAmount}
@@ -113,8 +116,9 @@ export const SevaCheckoutDemo: React.FC<SevaCheckoutDemoProps> = ({ onReceiptCre
           )}
 
           <div>
-            <label className="block font-semibold text-[#2E0B14] mb-1">Devotee Full Name *</label>
+            <label htmlFor="demo-name" className="block font-semibold text-[#2E0B14] mb-1">Devotee Full Name *</label>
             <input
+              id="demo-name"
               type="text"
               required
               value={devoteeName}
@@ -125,8 +129,9 @@ export const SevaCheckoutDemo: React.FC<SevaCheckoutDemoProps> = ({ onReceiptCre
           </div>
 
           <div>
-            <label className="block font-semibold text-[#2E0B14] mb-1">Gotram (Optional)</label>
+            <label htmlFor="demo-gotram" className="block font-semibold text-[#2E0B14] mb-1">Gotram (Optional)</label>
             <input
+              id="demo-gotram"
               type="text"
               value={gotram}
               onChange={(e) => setGotram(e.target.value)}
@@ -136,8 +141,9 @@ export const SevaCheckoutDemo: React.FC<SevaCheckoutDemoProps> = ({ onReceiptCre
           </div>
 
           <div>
-            <label className="block font-semibold text-[#2E0B14] mb-1">Mobile / WhatsApp *</label>
+            <label htmlFor="demo-phone" className="block font-semibold text-[#2E0B14] mb-1">Mobile / WhatsApp *</label>
             <input
+              id="demo-phone"
               type="tel"
               required
               value={phone}
