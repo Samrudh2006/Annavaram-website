@@ -44,7 +44,7 @@ export const VisitorCount: React.FC = () => {
 
   return (
     <p
-      className={`text-[11px] text-[#FBF7F0]/55 ${lang === 'te' ? 'font-telugu' : ''}`}
+      className={`mt-1.5 whitespace-nowrap text-[11px] text-[#FBF7F0]/55 ${lang === 'te' ? 'font-telugu' : ''}`}
       title={t({
         en: 'Anonymous visit count, no personal tracking',
         te: 'అనామక సందర్శనల లెక్క, వ్యక్తిగత ట్రాకింగ్ లేదు',

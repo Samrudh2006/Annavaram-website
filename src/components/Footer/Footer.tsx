@@ -211,6 +211,7 @@ export const Footer: React.FC = () => {
         <div className="mt-12 pt-6 border-t border-[#F5A623]/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#FBF7F0]/70">
           <div className="flex items-start gap-2 max-w-2xl">
             <ShieldCheck className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
+            <div>
             <p className={lang === 'te' ? 'font-telugu' : ''}>
               {t({
                 en: `Unofficial, independent site. Not run by or affiliated with the Devasthanam. Showcasing Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam. Primary official reference: annavaramdevasthanam.nic.in (NIC, Kakinada · Department of Endowments, Govt. of AP). Official queries: endow-eoanna@gov.in. Verified ${VERIFICATION_DATE}.`,
@@ -218,6 +219,7 @@ export const Footer: React.FC = () => {
               })}
             </p>
             <VisitorCount />
+            </div>
           </div>
           <p className="shrink-0">
             © 2026 Ratnagiri Heritage Showcase
