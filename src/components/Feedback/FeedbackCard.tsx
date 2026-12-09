@@ -7,6 +7,13 @@ import { useLanguage } from '../../context/LanguageContext';
 // the bottom-corner floating buttons (accessibility, back-to-top, Seva Mitra).
 // Feedback goes to a free Google Form owned by the site owner. This site itself collects nothing.
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf0_nZfdctyRu8T78_UiE1TLfMfK7BjEhun06GamSaDM5Iujg/viewform';
+const ENTRY = 'entry.235346603';
+const ANSWERS: { value: string; label: { en: string; te: string } }[] = [
+  { value: 'Yes, useful', label: { en: 'Yes, useful', te: 'అవును, ఉపయోగపడింది' } },
+  { value: 'Somewhat', label: { en: 'Somewhat', te: 'కొంతవరకు' } },
+  { value: 'No, needs work', label: { en: 'No, needs work', te: 'లేదు, మెరుగుపడాలి' } },
+];
+const prefill = (v: string) => `${FORM_URL}?usp=pp_url&${ENTRY}=${encodeURIComponent(v)}`;
 const KEY = 'av-feedback-hidden-until';
 const THIRTY_DAYS = 30 * 24 * 3600 * 1000;
 
@@ -83,9 +90,23 @@ export const FeedbackCard: React.FC = () => {
           te: 'వ్యక్తిగత లేదా గుర్తింపు వివరాలు పంపవద్దు. ఇది అనధికారిక సైట్, దేవస్థానం కాదు. ఫారం Google Forms లో కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది.',
         })}
       </p>
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t({ en: 'Rate this site', te: 'ఈ సైట్‌కు రేటింగ్' })}>
+        {ANSWERS.map((a) => (
+          <a
+            key={a.value}
+            href={prefill(a.value)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={hide}
+            className="inline-flex px-3 py-2 rounded-md bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold"
+          >
+            {t(a.label)}
+          </a>
+        ))}
+      </div>
       <div className="flex items-center justify-between gap-2">
-        <a href={FORM_URL} target="_blank" rel="noopener noreferrer" onClick={hide} className="inline-flex px-4 py-2 rounded-md bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold">
-          {t({ en: 'Give feedback', te: 'అభిప్రాయం తెలపండి' })}
+        <a href={FORM_URL} target="_blank" rel="noopener noreferrer" onClick={hide} className="text-xs underline">
+          {t({ en: 'Open the full form', te: 'పూర్తి ఫారం తెరవండి' })}
         </a>
         <button type="button" onClick={hide} className="text-xs underline">
           {t({ en: 'Not now', te: 'ఇప్పుడు కాదు' })}
