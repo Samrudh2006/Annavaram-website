@@ -36,7 +36,7 @@ export function describeTithi(n: number, elongation: number) {
     paksha = { en: 'Krishna', te: 'కృష్ణ' };
   }
   let moon: { en: string; te: string };
-  if (n === 30) moon = { en: 'New moon', te: 'అమావాస్య చంద్రుడు' };
+  if (n === 30) moon = { en: 'New moon', te: 'అమావాస్య' };
   else if (n === 15) moon = { en: 'Full moon', te: 'పున్నమి చంద్రుడు' };
   else if (elongation < 180) moon = { en: 'Waxing moon', te: 'వృద్ధి చెందే చంద్రుడు' };
   else moon = { en: 'Waning moon', te: 'క్షీణించే చంద్రుడు' };

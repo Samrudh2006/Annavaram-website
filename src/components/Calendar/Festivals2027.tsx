@@ -4,7 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { FESTIVALS_2027, FESTIVALS_2027_NOT_DATED, buildFestivalIcs } from '../../data/festivals2027';
 
 const fmt = (iso: string, lang: string) =>
-  new Intl.DateTimeFormat(lang === 'te' ? 'te-IN' : 'en-IN', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso + 'T00:00:00Z'));
+  new Intl.DateTimeFormat(lang === 'te' ? 'te-IN' : 'en-IN', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso + 'T00:00:00Z'));
 
 function download(id: string, text: string) {
   const blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
