@@ -38,9 +38,40 @@ function serviceWorker(): Plugin {
   };
 }
 
+
+// One real index.html per route (dist/about/index.html ...), so direct links answer HTTP 200
+// on static hosts, with the route's own title and description in the HTML.
+function routeShells(): Plugin {
+  return {
+    name: 'annavaram-route-shells',
+    apply: 'build',
+    async closeBundle() {
+      const fs = await import('node:fs');
+      const path = await import('node:path');
+      const dist = path.resolve('dist');
+      const app = fs.readFileSync(path.resolve('src/App.tsx'), 'utf8');
+      const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+      const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      const re = /'(\/[a-z-]+)':\s*\{\s*title:\s*'([^']*)',\s*description:\s*'([^']*)'/g;
+      let m: RegExpExecArray | null;
+      while ((m = re.exec(app))) {
+        const [, route, title, desc] = m;
+        let out = html
+          .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+          .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${esc(desc)}$2`)
+          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`);
+        out = out.replace(/(<meta property="og:url" content="[^"]*?)\/?(")/, `$1${route}/$2`);
+        const dir = path.join(dist, route.slice(1));
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, 'index.html'), out);
+      }
+    },
+  };
+}
+
 export default defineConfig({
   base,
-  plugins: [prefixPublicAssets(), serviceWorker(), react(), tailwindcss()],
+  plugins: [prefixPublicAssets(), serviceWorker(), routeShells(), react(), tailwindcss()],
   build: {
     rollupOptions: {
       output: {
