@@ -6,6 +6,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { TEMPLE_HERO } from '../../data/temple';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
+import { ListenButton } from '../Navigation/ListenButton';
 import { InstallButton } from '../Navigation/InstallButton';
 import { HERITAGE_EASE } from '../../styles/motion';
 
@@ -228,6 +229,7 @@ export const CinematicHero: React.FC = () => {
             <p className="text-[10px] text-[#FBF7F0]/60 pt-0.5">
               {t({ en: '*Midday break 12:00–12:30 PM for Rajabhoga Nivedana', te: '*మధ్యాహ్నం 12:00–12:30 రాజభోగ నివేదన విరామం' })}
             </p>
+            <ListenButton />
           </div>
 
           <div className="pt-1 flex items-center gap-2.5">
