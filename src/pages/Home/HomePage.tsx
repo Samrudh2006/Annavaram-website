@@ -1,3 +1,4 @@
+import { teLabel } from '../../data/teLabels';
 import { TodayDarshanCard } from '../../components/Calendar/TodayDarshanCard';
 import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
 import React, { useEffect, useRef, useState } from 'react';
@@ -638,7 +639,7 @@ export const HomePage: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2E0B14]/90 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 text-[#FBF7F0]">
                   <span className="text-[10px] uppercase tracking-widest text-[#F5A623]">
-                    {photo.category}
+                    {teLabel(photo.category, lang)}
                   </span>
                   <p
                     className={`font-display font-semibold leading-snug ${

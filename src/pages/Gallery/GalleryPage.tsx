@@ -1,3 +1,4 @@
+import { teLabel } from '../../data/teLabels';
 import React, { useState } from 'react';
 import { ExternalLink, Film, Music } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
@@ -86,7 +87,7 @@ export const GalleryPage: React.FC = () => {
                 />
                 <div className="p-4 bg-[#2E0B14] text-[#FBF7F0]">
                   <span className="text-[10px] uppercase tracking-widest text-[#F5A623]">
-                    {photo.category} · {photo.attribution}
+                    {teLabel(photo.category, lang)} · {teLabel(photo.attribution, lang)}
                   </span>
                   <h3 className={`font-display text-lg font-semibold mt-0.5 ${lang === 'te' ? 'font-telugu' : ''}`}>
                     {t(photo.title)}
@@ -166,7 +167,7 @@ export const GalleryPage: React.FC = () => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E0B14] hover:text-[#F5A623] underline"
                   >
-                    <span>Listen Official</span>
+                    <span>{teLabel('Listen Official', lang)}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>

@@ -1,3 +1,4 @@
+import { teLabel } from '../../data/teLabels';
 import React, { useState } from 'react';
 import { Clock, ExternalLink, Info, ShieldCheck, Sun, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -554,7 +555,7 @@ export const DarshanSevasPage: React.FC = () => {
                 {TRUST_BOARD_DETAILS.members.map((m) => (
                   <div key={m.sl} className="py-2.5 flex justify-between gap-4">
                     <span className="font-semibold text-[#2E0B14]">{m.sl}. {m.name}</span>
-                    <span className="text-[#2E0B14]/80 text-right">{m.designation}</span>
+                    <span className="text-[#2E0B14]/80 text-right">{teLabel(m.designation, lang)}</span>
                   </div>
                 ))}
               </div>

@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
+import { teLabel } from '../../data/teLabels';
 import { useAccessibility } from '../../context/AccessibilityContext';
 
 interface IllustrativeVideoProps {
@@ -11,6 +13,7 @@ interface IllustrativeVideoProps {
 
 /** Muted looping clip that loads only when scrolled near, with a photo poster and an "Illustrative (AI)" label. */
 export const IllustrativeVideo: React.FC<IllustrativeVideoProps> = ({ src, poster, alt, caption, className = '' }) => {
+  const { lang } = useLanguage();
   const { reducedMotion } = useAccessibility();
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -50,7 +53,7 @@ export const IllustrativeVideo: React.FC<IllustrativeVideoProps> = ({ src, poste
         </video>
       )}
       <span className="absolute top-3 left-3 rounded-full bg-[#2E0B14]/90 border border-[#F5A623]/55 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#F5A623]">
-        Illustrative (AI)
+        {teLabel('Illustrative (AI)', lang)}
       </span>
       {caption && (
         <figcaption className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#2E0B14]/90 to-transparent px-4 pb-3 pt-8 text-left text-xs sm:text-sm text-[#FBF7F0]">

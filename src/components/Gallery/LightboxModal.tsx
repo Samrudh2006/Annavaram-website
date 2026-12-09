@@ -1,3 +1,4 @@
+import { teLabel } from '../../data/teLabels';
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -96,9 +97,9 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             <div className="p-5 sm:p-6 text-[#FBF7F0]">
               <div className="flex items-center justify-between gap-4 flex-wrap">
                 <span className="text-[11px] uppercase tracking-[0.2em] text-[#F5A623] font-semibold">
-                  {activePhoto.category}
+                  {teLabel(activePhoto.category, lang)}
                 </span>
-                <span className="text-xs text-[#FBF7F0]/60">{activePhoto.attribution}</span>
+                <span className="text-xs text-[#FBF7F0]/60">{teLabel(activePhoto.attribution, lang)}</span>
               </div>
               <h3 className={`font-display text-2xl font-semibold mt-1 ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t(activePhoto.title)}

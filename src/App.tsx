@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { teLabel } from './data/teLabels';
 import { AccessibilityProvider } from './context/AccessibilityContext';
 import { Navbar } from './components/Header/Navbar';
 import { ScrollProgress } from './components/Navigation/ScrollProgress';
@@ -93,6 +94,11 @@ const ScrollManager: React.FC = () => {
   return null;
 };
 
+const SkipLabel: React.FC = () => {
+  const { lang } = useLanguage();
+  return <>{teLabel('Skip to main content', lang)}</>;
+};
+
 const RouteFallback: React.FC = () => (
   <div className="min-h-[60vh] flex items-center justify-center bg-[#FBF7F0] text-[#2E0B14] text-sm">
     Loading sacred heritage view...
@@ -110,7 +116,7 @@ export function App() {
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#F5A623] focus:text-[#2E0B14] focus:font-semibold"
           >
-            Skip to main content
+            <SkipLabel />
           </a>
           <UnofficialBanner />
           <Navbar />

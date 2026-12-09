@@ -1,3 +1,4 @@
+import { teLabel } from '../../data/teLabels';
 import React from 'react';
 import { CalendarPlus } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
@@ -66,7 +67,7 @@ export const Festivals2027: React.FC = () => {
                     <span key={s.url}>
                       {i > 0 && ', '}
                       <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline text-[#2E0B14] font-semibold">
-                        {s.label}
+                        {teLabel(s.label, lang)}
                       </a>
                     </span>
                   ))}

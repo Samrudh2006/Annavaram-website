@@ -1,3 +1,4 @@
+import { teLabel } from '../../data/teLabels';
 import React, { useState } from 'react';
 import { Calendar, ExternalLink, PlayCircle } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
@@ -51,7 +52,7 @@ export const FestivalsPage: React.FC = () => {
                     : 'bg-[#FBF7F0] text-[#2E0B14] hover:bg-[#2E0B14]/10'
                 }`}
               >
-                {s}
+                {teLabel(s, lang)}
               </button>
             ))}
           </div>
@@ -80,7 +81,7 @@ export const FestivalsPage: React.FC = () => {
                   </div>
                 </div>
                 <div className="px-6 pb-5 pt-2 border-t border-[#2E0B14]/15 flex items-center justify-between text-xs">
-                  <span className="text-[#2E0B14]/75">{fest.season}</span>
+                  <span className="text-[#2E0B14]/75">{teLabel(fest.season, lang)}</span>
                   <a
                     href={fest.sourceUrl}
                     target="_blank"

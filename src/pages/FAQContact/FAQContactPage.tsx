@@ -1,3 +1,4 @@
+import { teLabel } from '../../data/teLabels';
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, ExternalLink, MapPin, Phone, Search } from 'lucide-react';
@@ -98,7 +99,7 @@ export const FAQContactPage: React.FC = () => {
                     >
                       <div>
                         <span className="text-[10px] uppercase tracking-widest font-semibold text-[#F5A623]">
-                          {faq.category}
+                          {teLabel(faq.category, lang)}
                         </span>
                         <h3 className={`font-display text-xl font-semibold text-[#2E0B14] mt-0.5 ${lang === 'te' ? 'font-telugu text-lg' : ''}`}>
                           {t(faq.question)}
@@ -146,7 +147,7 @@ export const FAQContactPage: React.FC = () => {
               <li className="flex items-center gap-2.5 flex-wrap">
                 <Phone className="w-4 h-4 text-[#F5A623] shrink-0" />
                 <span>
-                  General Enquiry:{' '}
+                  {teLabel('General Enquiry:', lang)}{' '}
                   {OFFICIAL_CONTACTS.primaryPhones.map((ph, idx) => (
                     <React.Fragment key={ph}>
                       {idx > 0 && ', '}
@@ -169,7 +170,7 @@ export const FAQContactPage: React.FC = () => {
               <li className="flex items-center gap-2.5">
                 <span className="text-[#F5A623] font-bold text-xs w-4 text-center">@</span>
                 <span>
-                  Official EO Email:{' '}
+                  {teLabel('Official EO Email:', lang)}{' '}
                   <a href={`mailto:${OFFICIAL_CONTACTS.officialEmail}`} className="hover:text-[#F5A623] underline">
                     {OFFICIAL_CONTACTS.officialEmail}
                   </a>
@@ -237,8 +238,8 @@ export const FAQContactPage: React.FC = () => {
                 {DEPARTMENT_DIRECTORY.map((d) => (
                   <tr key={`${d.sl}-${d.section}`}>
                     <td className="p-3 text-[#2E0B14]/65">{d.sl}</td>
-                    <td className="p-3 font-semibold text-[#2E0B14]">{d.section}</td>
-                    <td className="p-3 text-[#2E0B14]/75">{d.designation}</td>
+                    <td className="p-3 font-semibold text-[#2E0B14]">{teLabel(d.section, lang)}</td>
+                    <td className="p-3 text-[#2E0B14]/75">{teLabel(d.designation, lang)}</td>
                     <td className="p-3">
                       <a href={`tel:+91${d.phone}`} className="font-mono font-semibold text-[#2E0B14] hover:text-[#F5A623] underline">
                         +91-{d.phone}

@@ -1,3 +1,4 @@
+import { teLabel } from '../../data/teLabels';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, MapPin, Phone, ShieldCheck } from 'lucide-react';
@@ -85,7 +86,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:text-[#F5A623] transition-colors"
                 >
-                  <span>AP Temples Booking Portal</span>
+                  <span>{teLabel('AP Temples Booking Portal', lang)}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </li>
@@ -96,7 +97,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:text-[#F5A623] transition-colors"
                 >
-                  <span>Utsav Gov.in Reference</span>
+                  <span>{teLabel('Utsav Gov.in Reference', lang)}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </li>
@@ -187,7 +188,7 @@ export const Footer: React.FC = () => {
                     ))}
                   </p>
                   <p>
-                    Central Info Center:{' '}
+                    {teLabel('Central Info Center:', lang)}{' '}
                     <a href={`tel:+91${OFFICIAL_CONTACTS.croAccommodationPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
                       {OFFICIAL_CONTACTS.croAccommodationPhone}
                     </a>
