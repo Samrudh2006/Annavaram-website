@@ -11,7 +11,6 @@ import { InstallButton } from '../Navigation/InstallButton';
 import { HERITAGE_EASE } from '../../styles/motion';
 import { loadGsap } from '../../lib/motionCore';
 import { currentMoodTheme } from '../../lib/moodTheme';
-import { CursorRipple } from './CursorRipple';
 
 const DEFAULT_HERO_SRC = '/images/temple/hero-gopuram.webp';
 const hexAlpha = (opacity: number) =>
@@ -211,8 +210,6 @@ export const CinematicHero: React.FC = () => {
         }}
       />
 
-      {/* Cursor water ripple over the hero imagery (reel effect 1) */}
-      <CursorRipple />
 
       {/* Interactive Bell & Ambient Sound Controls (Top-Right) */}
       <div className="absolute top-[7.25rem] sm:top-28 right-4 sm:right-8 z-30 flex items-center gap-2">
