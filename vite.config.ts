@@ -64,6 +64,8 @@ function routeShells(): Plugin {
         // Same URL as og:url, so every route shell declares one canonical address.
         const canonical = /<meta property="og:url" content="([^"]*)"/.exec(out)?.[1];
         if (canonical) out = out.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${canonical}$2`);
+        // The admin preview is a demo surface, not a public page: keep it out of search indexes.
+        if (route === '/admin') out = out.replace('</head>', '    <meta name="robots" content="noindex, nofollow" />\n  </head>');
         const dir = path.join(dist, route.slice(1));
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(path.join(dir, 'index.html'), out);
