@@ -65,7 +65,7 @@ export const DarshanSevasPage: React.FC = () => {
             {DARSHAN_OPTIONS.map((opt) => (
               <article key={opt.id} className="heritage-card p-6 flex flex-col justify-between">
                 <div className="space-y-3">
-                  <span className="inline-block px-3 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
+                  <span className="inline-block px-2.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
                     {t(opt.badge)}
                   </span>
                   <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
@@ -438,7 +438,7 @@ export const DarshanSevasPage: React.FC = () => {
                   ))}
                 </div>
                 <div className="p-6 space-y-2.5">
-                  <span className="inline-block px-3 py-0.5 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
+                  <span className="inline-block px-2.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
                     Gopooja Ticket: {SRI_GOKULAM_INFO.gopoojaRate}
                   </span>
                   <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>

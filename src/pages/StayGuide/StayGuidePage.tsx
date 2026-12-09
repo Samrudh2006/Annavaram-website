@@ -375,7 +375,7 @@ export const StayGuidePage: React.FC = () => {
                   {tr.mode === 'Rail' && <Train className="w-6 h-6 text-[#F5A623]" />}
                   {tr.mode === 'Air' && <Plane className="w-6 h-6 text-[#F5A623]" />}
                   {tr.mode === 'Road' && <Bus className="w-6 h-6 text-[#F5A623]" />}
-                  <span className="text-xs font-semibold px-3 py-1 rounded-md bg-[#2E0B14] text-[#F5A623]">
+                  <span className="inline-block px-2.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
                     {tr.distance}
                   </span>
                 </div>

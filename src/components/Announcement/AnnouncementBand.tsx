@@ -43,7 +43,7 @@ export const AnnouncementBand: React.FC = () => {
             <article key={notice.id} className="heritage-card p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#2E0B14] text-[#F5A623]">
+                  <span className="inline-block px-2.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
                     {t(notice.category)}
                   </span>
                   <span className="text-[11px] text-[#2E0B14]/75">

@@ -42,7 +42,7 @@ export const SundialExplainer: React.FC = () => {
           <Sun className="w-4 h-4 text-[#F5A623]" />
           <span>{t({ en: 'Interactive 1943 Solar Shadow Guide', te: '1943 సూర్య నీడ సమయ దర్శిని' })}</span>
         </span>
-        <span className="px-2.5 py-0.5 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
+        <span className="inline-block px-2.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
           {current.hour}
         </span>
       </div>

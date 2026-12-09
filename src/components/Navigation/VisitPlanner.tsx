@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar, Check, CheckCircle2, Copy, Info } from 'lucide-react';
+import { Calendar, Check, Copy, Info } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
 
@@ -57,7 +57,7 @@ export const VisitPlanner: React.FC = () => {
             {t({ en: 'Plan Your Ratnagiri Visit', te: 'మీ రత్నగిరి యాత్రను సిద్ధం చేసుకోండి' })}
           </h3>
         </div>
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-[11px] font-semibold">
+        <span className="inline-block px-2.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
           <span>{t({ en: 'Verified Reference Only', te: 'ధృవీకరించబడిన సమాచారం మాత్రమే' })}</span>
         </span>
       </div>
@@ -158,23 +158,19 @@ export const VisitPlanner: React.FC = () => {
           </h4>
           <ul className={`space-y-2.5 text-xs sm:text-sm text-[#FBF7F0]/90 ${lang === 'te' ? 'font-telugu' : ''}`}>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
               <span>
                 <strong>{t(darshanMap[darshan].label)}</strong> — {t(darshanMap[darshan].timing)}
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
               <span>
                 <strong>{t(sevaMap[seva].label)}</strong> — {t(sevaMap[seva].note)}
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
               <span>{t(originMap[origin])}</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
               <span>
                 {stayNeeded === 'stay'
                   ? t({

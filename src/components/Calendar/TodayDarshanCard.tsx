@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { CalendarDays, Clock, Moon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { computeTodayPanchang, istYmd, type TodayPanchang } from '../../lib/panchang';
@@ -57,7 +56,6 @@ export const TodayDarshanCard: React.FC = () => {
         className="rounded-lg border border-[#8A5A00]/40 bg-[#FBF7F0] p-4 sm:p-5 text-[#2E0B14]"
       >
         <h2 className="text-lg sm:text-xl font-semibold flex items-center gap-2">
-          <CalendarDays className="w-5 h-5 text-[#8A5A00]" aria-hidden="true" />
           {t({ en: 'Today at Ratnagiri', te: 'ఈ రోజు రత్నగిరిలో' })}
         </h2>
         <p className="mt-1 text-sm font-medium">{dateText}</p>
@@ -65,7 +63,6 @@ export const TodayDarshanCard: React.FC = () => {
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div className="rounded-lg bg-white/70 border border-[#2E0B14]/15 p-3 text-sm space-y-1.5">
             <p className="font-semibold flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#8A5A00]" aria-hidden="true" />
               {t({ en: 'Darshan timings', te: 'దర్శన వేళలు' })}
             </p>
             {rows.map((r) => (
@@ -86,7 +83,6 @@ export const TodayDarshanCard: React.FC = () => {
 
           <div className="rounded-lg bg-white/70 border border-[#2E0B14]/15 p-3 text-sm space-y-1.5">
             <p className="font-semibold flex items-center gap-2">
-              <Moon className="w-4 h-4 text-[#8A5A00]" aria-hidden="true" />
               {t({ en: 'Tithi and festival', te: 'తిథి మరియు పండుగ' })}
             </p>
             <p>

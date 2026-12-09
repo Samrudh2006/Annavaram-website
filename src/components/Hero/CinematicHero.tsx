@@ -6,6 +6,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { TEMPLE_HERO } from '../../data/temple';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
+import { InstallButton } from '../Navigation/InstallButton';
 import { HERITAGE_EASE } from '../../styles/motion';
 
 function playTempleBellChime() {
@@ -124,7 +125,7 @@ export const CinematicHero: React.FC = () => {
       />
 
       {/* Interactive Bell & Ambient Sound Controls (Top-Right) */}
-      <div className="absolute top-[4.75rem] sm:top-24 right-4 sm:right-8 z-30 flex items-center gap-2">
+      <div className="absolute top-[7.25rem] sm:top-28 right-4 sm:right-8 z-30 flex items-center gap-2">
         <button
           type="button"
           onClick={handleBellClick}
@@ -145,10 +146,12 @@ export const CinematicHero: React.FC = () => {
         >
           {ambientOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
         </button>
+
+        <InstallButton />
       </div>
 
       {/* Main Hero Grid: Left-Aligned Headline + Single Bottom-Right Floating Card */}
-      <div className="relative z-20 mx-auto max-w-7xl w-full px-5 sm:px-8 pt-36 sm:pt-28 pb-32 sm:pb-24 lg:pb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+      <div className="relative z-20 mx-auto max-w-7xl w-full px-5 sm:px-8 pt-44 sm:pt-36 pb-32 sm:pb-24 lg:pb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
         {/* Left-Aligned Cormorant Garamond Headline */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 20 }}

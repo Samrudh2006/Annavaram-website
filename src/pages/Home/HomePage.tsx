@@ -13,15 +13,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import {
   ArrowRight,
-  Calendar,
-  Clock,
-  Compass,
-  Hotel,
-  MapPin,
   PlayCircle,
-  Radio,
-  ShieldCheck,
-  Train,
 } from 'lucide-react';
 
 import { useLanguage } from '../../context/LanguageContext';
@@ -263,7 +255,7 @@ export const HomePage: React.FC = () => {
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute top-4 left-4 px-3.5 py-1 rounded-md text-xs font-semibold bg-[#2E0B14]/90 text-[#F5A623] border border-[#F5A623]/40">
+                <span className="inline-block px-2.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold absolute top-4 left-4">
                   {t(DARSHAN_OPTIONS[0].badge)}
                 </span>
               </div>
@@ -273,12 +265,11 @@ export const HomePage: React.FC = () => {
                     <h3 className={`font-display text-3xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
                       {t(DARSHAN_OPTIONS[0].name)}
                     </h3>
-                    <span className="px-3.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
+                    <span className="inline-block px-2.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
                       {t(DARSHAN_OPTIONS[0].rate)}
                     </span>
                   </div>
                   <div className="flex items-start gap-2 text-xs sm:text-sm text-[#2E0B14] font-medium">
-                    <Clock className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
                     <span className={lang === 'te' ? 'font-telugu' : ''}>{t(DARSHAN_OPTIONS[0].timings)}</span>
                   </div>
                   <p className={`text-sm sm:text-base text-[#2E0B14]/75 leading-relaxed editorial-prose ${lang === 'te' ? 'font-telugu' : ''}`}>
@@ -317,7 +308,7 @@ export const HomePage: React.FC = () => {
                       loading="lazy"
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute top-3 left-3 px-3 py-1 rounded-md text-xs font-semibold bg-[#2E0B14]/90 text-[#F5A623] border border-[#F5A623]/40">
+                    <span className="inline-block px-2.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold absolute top-3 left-3">
                       {t(opt.badge)}
                     </span>
                   </div>
@@ -326,7 +317,6 @@ export const HomePage: React.FC = () => {
                       {t(opt.name)}
                     </h3>
                     <div className="flex items-start gap-2 text-xs text-[#2E0B14] font-medium">
-                      <Clock className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
                       <span className={lang === 'te' ? 'font-telugu' : ''}>{t(opt.timings)}</span>
                     </div>
                     <p className="inline-block px-3 py-1 rounded-lg bg-[#2E0B14]/10 text-[#2E0B14] text-xs font-semibold">
@@ -406,7 +396,7 @@ export const HomePage: React.FC = () => {
                         loading="lazy"
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-md text-[11px] font-semibold bg-[#2E0B14]/90 text-[#F5A623]">
+                      <span className="inline-block px-2.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold absolute top-3 left-3">
                         {t(seva.category)}
                       </span>
                     </div>
@@ -472,7 +462,6 @@ export const HomePage: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2E0B14] via-[#2E0B14]/65 to-transparent" />
                 <div className="relative z-10 p-6 sm:p-8 space-y-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5A623]">
-                    <Calendar className="w-3.5 h-3.5" />
                     {t(fest.lunarTiming)}
                   </span>
                   <h3 className={`font-display text-2xl sm:text-3xl font-semibold ${lang === 'te' ? 'font-telugu' : ''}`}>
@@ -494,7 +483,7 @@ export const HomePage: React.FC = () => {
                 className="p-5 sm:px-7 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-[#FBF7F0]/90 transition-colors"
               >
                 <div className="md:w-1/4 shrink-0">
-                  <span className="inline-block px-3 py-1 rounded-md bg-[#2E0B14]/10 text-[11px] font-semibold uppercase tracking-wider text-[#2E0B14]">
+                  <span className="text-sm font-semibold text-[#8A5A00]">
                     {t(fest.lunarTiming)}
                   </span>
                 </div>
@@ -532,7 +521,6 @@ export const HomePage: React.FC = () => {
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="heritage-card bg-[#FBF7F0] p-4 space-y-1.5">
-                  <Hotel className="w-5 h-5 text-[#F5A623]" />
                   <h3 className="font-display text-lg font-semibold text-[#2E0B14]">
                     {t({ en: 'Hilltop Accommodation', te: 'కొండపై వసతి' })}
                   </h3>
@@ -541,7 +529,6 @@ export const HomePage: React.FC = () => {
                   </p>
                 </div>
                 <div className="heritage-card bg-[#FBF7F0] p-4 space-y-1.5">
-                  <Train className="w-5 h-5 text-[#F5A623]" />
                   <h3 className="font-display text-lg font-semibold text-[#2E0B14]">
                     {t({ en: 'Rail, Air & NH-16', te: 'రైలు, విమాన & రోడ్డు మార్గాలు' })}
                   </h3>
@@ -552,7 +539,6 @@ export const HomePage: React.FC = () => {
               </div>
               <div className="heritage-card bg-[#FBF7F0] p-5 space-y-2">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2E0B14]">
-                  <ShieldCheck className="w-4 h-4 text-[#F5A623]" />
                   <span>{t({ en: 'Dress Code & Sanctum Etiquette', te: 'వస్త్రధారణ & ఆలయ నియమాలు' })}</span>
                 </div>
                 <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
@@ -563,7 +549,6 @@ export const HomePage: React.FC = () => {
                 to="/stay-guide"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] text-sm font-semibold transition-colors"
               >
-                <Compass className="w-4 h-4 text-[#F5A623]" />
                 <span>{t({ en: 'Interactive Map & Stay Guide', te: 'మ్యాప్ & పూర్తి వసతి వివరాలు' })}</span>
               </Link>
             </div>
@@ -664,7 +649,6 @@ export const HomePage: React.FC = () => {
       <section className="py-20 bg-[#2E0B14] text-[#FBF7F0] border-y border-[#F5A623]/25">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#2E0B14] border border-[#F5A623]/40 text-xs text-[#F5A623] font-semibold">
-            <Radio className="w-3.5 h-3.5" />
             <span>{t({ en: 'OFFICIAL DEVASTHANAM BROADCASTS', te: 'అధికారిక ప్రత్యక్ష ప్రసారాలు' })}</span>
           </div>
           <h2 className={`font-display text-3xl sm:text-4xl font-semibold ${lang === 'te' ? 'font-telugu' : ''}`}>
@@ -753,7 +737,6 @@ export const HomePage: React.FC = () => {
               to="/stay-guide"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-[#2E0B14]/90 hover:bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/50 font-semibold text-sm transition-colors"
             >
-              <MapPin className="w-4 h-4 text-[#F5A623]" />
               <span>{t({ en: 'Plan Stay & Travel', te: 'వసతి & ప్రయాణం' })}</span>
             </Link>
           </div>
