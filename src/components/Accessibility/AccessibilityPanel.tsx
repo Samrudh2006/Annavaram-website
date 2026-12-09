@@ -6,6 +6,7 @@ import { useDockVisible } from '../../lib/useDockVisible';
 
 export const AccessibilityPanel: React.FC = () => {
   const [open, setOpen] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
   const {
     fontScale,
     setFontScale,
@@ -21,7 +22,11 @@ export const AccessibilityPanel: React.FC = () => {
   return (
     <div
       className="utility-dock fixed bottom-3 left-3 z-[60] sm:bottom-5 sm:left-5"
-      data-dock-hidden={!dockVisible && !open ? 'true' : undefined}
+      data-dock-hidden={!dockVisible && !open && !focusWithin ? 'true' : undefined}
+      onFocus={() => setFocusWithin(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusWithin(false);
+      }}
     >
       {open && (
         <div
