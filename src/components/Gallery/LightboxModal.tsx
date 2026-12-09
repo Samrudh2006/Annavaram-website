@@ -3,6 +3,19 @@ import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useLanguage, type BilingualText } from '../../context/LanguageContext';
+import { ExternalLink } from 'lucide-react';
+import assetManifest from '../../data/assetManifest.json';
+
+interface ManifestEntry {
+  filename: string;
+  source: string;
+  license: string;
+  author: string;
+}
+
+const CREDIT_BY_SRC = new Map<string, ManifestEntry>(
+  (assetManifest as ManifestEntry[]).map((e) => [`/${e.filename}`, e])
+);
 
 export interface GalleryPhoto {
   id: string;
@@ -101,6 +114,24 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 </span>
                 <span className="text-xs text-[#FBF7F0]/60">{teLabel(activePhoto.attribution, lang)}</span>
               </div>
+              {(() => {
+                const credit = CREDIT_BY_SRC.get(activePhoto.src);
+                if (!credit) return null;
+                return (
+                  <p className={`mt-2 text-xs text-[#FBF7F0]/65 ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    {t({ en: 'Photo credit:', te: 'చిత్ర క్రెడిట్:' })} {credit.author} · {credit.license} ·{' '}
+                    <a
+                      href={credit.source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-[#F5A623]"
+                    >
+                      Wikimedia Commons
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </p>
+                );
+              })()}
               <h3 className={`font-display text-2xl font-semibold mt-1 ${lang === 'te' ? 'font-telugu' : ''}`}>
                 {t(activePhoto.title)}
               </h3>
