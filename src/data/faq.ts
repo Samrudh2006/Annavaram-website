@@ -23,7 +23,7 @@ export const FAQ_LIST: FAQEntry[] = [
     },
     tenglishAnswer:
       'Temple roju udayam 3:30 AM ki open avuthundi, night 9:00 PM ki doors close (official Sevas page). Sarva Darshanam (Free) madhyahnam timing rendu official pages lo bhinnam ga undi: Darshan page 6:00 AM–12:30 PM & 1:00 PM–9:00 PM, Sevas page 6:00 AM–12:00 PM & 12:30 PM–9:00 PM. Temple daggara confirm cheskondi.',
-    keywords: ['timing', 'time', 'open', 'close', 'hours', 'samayam', 'epudu', 'rajabhoga'],
+    keywords: ['timing', 'time', 'open', 'close', 'hours', 'samayam', 'epudu', 'rajabhoga', 'today', 'sunday', 'holiday', 'morning', 'evening'],
   },
   {
     id: 'faq-sarva-darshan',
@@ -83,7 +83,7 @@ export const FAQ_LIST: FAQEntry[] = [
     },
     tenglishAnswer:
       'Satyanarayana Vratham roju 6:00 AM nundi 6:00 PM varaku batches lo jaruguthundi. Official Sevas page prakaram: Vratham ₹300, Special ₹1,000, Visista ₹1,500. Meeru ralekapothe Paroksha Vratham ₹1,116 ki aptemples.ap.gov.in lo book cheyochu.',
-    keywords: ['vratham', 'vratam', 'price', 'rate', 'ticket', 'paroksha', '300', '1116', 'seva'],
+    keywords: ['vratham', 'vratam', 'price', 'rate', 'ticket', 'paroksha', '300', '1116', 'seva', 'satyanarayana', 'pooja', 'online'],
   },
   {
     id: 'faq-nitya-kalyanam',
@@ -143,7 +143,7 @@ export const FAQ_LIST: FAQEntry[] = [
     },
     tenglishAnswer:
       'Ratnagiri hill paina Seetha Rama Choultry, Centenary Cottages, Prakash Sadan, Hari Hara Sadan, Siva Sadan, Satya Niketan lanti rooms unnayi. Booking kosam Central Information Center +91-8868-239999 ki call cheyandi leda aptemples.ap.gov.in lo chudandi.',
-    keywords: ['room', 'stay', 'hotel', 'cottage', 'accommodation', 'guest house', 'cro', 'vasathi'],
+    keywords: ['room', 'stay', 'hotel', 'cottage', 'cottages', 'choultry', 'accommodation', 'guest house', 'cro', 'vasathi', 'tariff', 'rent'],
   },
   {
     id: 'faq-dress-code',
@@ -158,7 +158,7 @@ export const FAQ_LIST: FAQEntry[] = [
     },
     tenglishAnswer:
       'Traditional dress (dhoti/kurta, saree/salwar) best. Garbhalaya mariyu Yantralayam lopala mobile phones & cameras strictly prohibited.',
-    keywords: ['dress', 'clothes', 'etiquette', 'rules', 'mobile', 'camera', 'photo', 'footwear'],
+    keywords: ['dress', 'clothes', 'etiquette', 'rules', 'mobile', 'camera', 'photo', 'footwear', 'shorts', 'jeans', 'dhoti', 'pant', 'lungi', 'wear'],
   },
   {
     id: 'faq-travel',
@@ -173,7 +173,7 @@ export const FAQ_LIST: FAQEntry[] = [
     },
     tenglishAnswer:
       'Annavaram Railway Station (ANV) hill nundi just 2–3 km dooram lo undi. Nearest airport Rajahmundry (RJA ~72–75 km) mariyu Visakhapatnam (VTZ ~110–115 km) via NH-16.',
-    keywords: ['train', 'railway', 'airport', 'bus', 'reach', 'distance', 'kakinada', 'rajahmundry', 'vizag', 'anv'],
+    keywords: ['train', 'railway', 'airport', 'bus', 'reach', 'distance', 'kakinada', 'rajahmundry', 'vizag', 'anv', 'flight'],
   },
   {
     id: 'faq-festivals',
@@ -188,7 +188,37 @@ export const FAQ_LIST: FAQEntry[] = [
     },
     tenglishAnswer:
       'Vaishakha lo 5–7 days Kalyana Mahotsavam, Kartika Masam lo Pampa Teppotsavam & Giri Pradakshina, Sri Jayanthi, Dasara Navaratrulu main festivals.',
-    keywords: ['festival', 'kalyana', 'kartika', 'teppotsavam', 'giri', 'utsavam', 'jayanthi', 'dasara'],
+    keywords: ['festival', 'kalyana', 'kartika', 'teppotsavam', 'giri', 'utsavam', 'jayanthi', 'dasara', 'brahmotsavam', 'utsav', 'crowd', 'rush', 'best time'],
+  },
+  {
+    id: 'faq-annadanam',
+    category: 'Sevas',
+    question: {
+      en: 'Is free food (Nitya Annadanam) available at the temple?',
+      te: 'ఆలయంలో ఉచిత అన్నదానం అందుబాటులో ఉందా?',
+    },
+    answer: {
+      en: 'Yes. The Sri Satyadeva Annaprasada Distribution Trust serves free sacred meals (Nitya Annadanam) daily to 2,500–5,000 visiting pilgrims atop Ratnagiri Hill, sustained by devotees’ contributions.',
+      te: 'అవును. శ్రీ సత్యదేవ అన్నప్రసాద వితరణ ట్రస్ట్ రత్నగిరి కొండపై రోజూ 2,500–5,000 మంది భక్తులకు ఉచిత నిత్యాన్నదానం నిర్వహిస్తుంది.',
+    },
+    tenglishAnswer:
+      'Avunu. Sri Satyadeva Annaprasada Distribution Trust roju Ratnagiri hill paina 2,500–5,000 mandi pilgrims ki free Nitya Annadanam serve chestundi.',
+    keywords: ['annadanam', 'annaprasada', 'food', 'meals', 'bhojanam', 'canteen', 'lunch', 'dinner', 'free food', 'hungry'],
+  },
+  {
+    id: 'faq-hill-shuttle',
+    category: 'Travel',
+    question: {
+      en: 'How do I get from Annavaram railway station to the hilltop temple?',
+      te: 'అన్నవరం రైల్వే స్టేషన్ నుండి కొండపై ఆలయానికి ఎలా చేరుకోవాలి?',
+    },
+    answer: {
+      en: 'Devasthanam shuttle buses run from Annavaram station (ANV) to the hilltop for every train. Autos are also available at the station, and the Ghat Road and stone steps lead up Ratnagiri Hill.',
+      te: 'ప్రతి రైలుకు అనుగుణంగా అన్నవరం స్టేషన్ (ANV) నుండి కొండపైకి దేవస్థానం బస్సులు ఉంటాయి. స్టేషన్ వద్ద ఆటోలు కూడా అందుబాటులో ఉంటాయి; ఘట్ రోడ్ మరియు మెట్ల ద్వారా కూడా కొండ ఎక్కవచ్చు.',
+    },
+    tenglishAnswer:
+      'Prati train ki Devasthanam shuttle buses station (ANV) nundi hill top ki untayi. Autos kuda untayi. Ghat Road leda metlu kuda unnayi.',
+    keywords: ['shuttle', 'uphill', 'ghat', 'steps', 'auto', 'hill', 'climb', 'metlu'],
   },
   {
     id: 'faq-contacts',
@@ -203,6 +233,6 @@ export const FAQ_LIST: FAQEntry[] = [
     },
     tenglishAnswer:
       'General Enquiry: 08868-238121 / 238125 | Central Information Center: 08868-239999 | More numbers: official Contact page, annavaramdevasthanam.nic.in.',
-    keywords: ['phone', 'contact', 'number', 'helpline', 'call', 'pro', 'office', 'address'],
+    keywords: ['phone', 'contact', 'number', 'helpline', 'call', 'pro', 'office', 'address', 'email', 'mail'],
   },
 ];
