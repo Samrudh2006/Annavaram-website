@@ -120,6 +120,17 @@ export const VERIFIED_MAP_MARKERS: MapMarker[] = [
       te: 'హౌరా–చెన్నై మార్గంలోని ప్రధాన రైల్వే స్టేషన్.',
     },
   },
+  {
+    id: 'vana-durga',
+    name: { en: 'Sri Vana Durga Ammavaru Temple', te: 'శ్రీ వనదుర్గా అమ్మవారి ఆలయం' },
+    category: 'Landmark',
+    lat: 17.28234,
+    lng: 82.40383,
+    description: {
+      en: 'Shrine of Goddess Vana Durga on the way up Ratnagiri; special alankarams during Devi Navaratri.',
+      te: 'రత్నగిరి మార్గంలోని శ్రీ వనదుర్గా అమ్మవారి ఆలయం; శరన్నవరాత్రుల్లో విశేష అలంకారాలు.',
+    },
+  },
 ];
 
 export interface TravelMatrixRow {
@@ -147,5 +158,121 @@ export const DISTANCE_MATRIX: TravelMatrixRow[] = [
     roadDistance: '~102–115 km',
     railTime: { en: '1.5 – 2.5 hrs (15+ daily trains)', te: '1.5 – 2.5 గంటలు' },
     roadTime: { en: '2 – 2.5 hrs (via NH-16)', te: '2 – 2.5 గంటలు' },
+  },
+];
+
+export interface NearbySpot {
+  name: BilingualText;
+  description: BilingualText;
+}
+
+// Nearby spots and in-complex facilities; all from this site's verified data (src/data).
+export const NEARBY_SPOTS: NearbySpot[] = [
+  {
+    name: { en: 'Sri Vana Durga Ammavaru Temple', te: 'శ్రీ వనదుర్గా అమ్మవారి ఆలయం' },
+    description: {
+      en: 'Shrine of Goddess Vana Durga on the path up Ratnagiri (shown on the map); special alankarams and Kumkumarchana during Sarannavarathrulu.',
+      te: 'రత్నగిరి మార్గంలోని అమ్మవారి ఆలయం (మ్యాప్‌లో చూపబడింది); శరన్నవరాత్రుల్లో విశేష అలంకారాలు, కుంకుమార్చనలు.',
+    },
+  },
+  {
+    name: { en: 'Sri Gokulam (Temple Goshala)', te: 'శ్రీ గోకులం (గోశాల)' },
+    description: {
+      en: 'Northeast of the main temple; shelters diverse cow breeds around Lord Gopala Krishna. Gopooja ₹116 per person.',
+      te: 'ప్రధాన ఆలయానికి ఈశాన్యంలో ఉన్న గోశాల; శ్రీ గోపాలకృష్ణ స్వామి సన్నిధిలో గోపూజ ₹116.',
+    },
+  },
+  {
+    name: { en: 'Needa Gadiyaram (1943 Sundial)', te: 'నీడ గడియారం (1943)' },
+    description: {
+      en: 'Historic marble sundial in the temple courtyard, refined around 1943, that tells local solar time by shadow.',
+      te: 'ఆలయ ప్రాంగణంలోని చారిత్రక పాలరాతి నీడ గడియారం; సూర్యుని నీడతో సమయం చూపుతుంది.',
+    },
+  },
+  {
+    name: { en: 'Yantralayam', te: 'యంత్రాలయం' },
+    description: {
+      en: 'Ground level beneath the main Garbhalaya, with the Srimathripathvibhutiti Vykunta Maha Narayana Yantra and Panchayatana deities. Entry ₹50 (official Darshan page).',
+      te: 'ప్రధాన గర్భాలయానికి దిగువ అంతస్తులో శ్రీమత్త్రిపాద్విభూతి వైకుంఠ మహా నారాయణ యంత్రం. ప్రవేశం ₹50.',
+    },
+  },
+  {
+    name: { en: 'Pampa River & Reservoir', te: 'పంపా నది & జలాశయం' },
+    description: {
+      en: 'Sacred river at the foothills (shown on the map); venue of the Kartika Masam Teppotsavam boat festival.',
+      te: 'కొండ పాదాల వద్ద ప్రవహించే పవిత్ర నది (మ్యాప్‌లో చూపబడింది); కార్తీక మాస తెప్పోత్సవ స్థలం.',
+    },
+  },
+  {
+    name: { en: 'Kesakandana Shala, Lockers & Canteen', te: 'కేశఖండన శాల, లాకర్లు & భోజనశాల' },
+    description: {
+      en: 'Hilltop tonsure hall, luggage lockers for day visitors, and the pilgrim canteen near the main complex.',
+      te: 'కొండపై కేశఖండన శాల, పగటి సందర్శకుల లాకర్లు మరియు యాత్రికుల భోజనశాల.',
+    },
+  },
+];
+
+export interface AccessTip {
+  title: BilingualText;
+  detail: BilingualText;
+}
+
+// Senior-citizen and accessibility guidance; every point from this site's verified data.
+export const SENIOR_ACCESS_TIPS: AccessTip[] = [
+  {
+    title: { en: 'Skip the steps, take the Ghat Road', te: 'మెట్లకు బదులు ఘట్ రోడ్' },
+    detail: {
+      en: 'Vehicles can drive right up Ratnagiri Hill via the Ghat Road, so the long stone steps are optional.',
+      te: 'ఘట్ రోడ్ ద్వారా వాహనాలు నేరుగా కొండపైకి వెళ్తాయి; రాతి మెట్లు ఎక్కాల్సిన అవసరం లేదు.',
+    },
+  },
+  {
+    title: { en: 'Free shuttle from the station', te: 'స్టేషన్ నుండి ఉచిత బస్సు' },
+    detail: {
+      en: 'Devasthanam shuttle buses run from Annavaram station (ANV) to the hilltop for every train, so there is no climb from the station side either.',
+      te: 'ప్రతి రైలుకు అనుగుణంగా అన్నవరం స్టేషన్ నుండి కొండపైకి దేవస్థానం బస్సులు ఉంటాయి.',
+    },
+  },
+  {
+    title: { en: 'Shorter queue with Seegra Darshan', te: 'శీఘ్ర దర్శనంతో చిన్న క్యూ' },
+    detail: {
+      en: 'Seegra Darshanam (₹200, includes 150g prasadam) is the expedited queue for pilgrims with limited waiting time, as the official Darshan page describes.',
+      te: 'శీఘ్ర దర్శనం (₹200, 150 గ్రా. ప్రసాదంతో) తక్కువ నిరీక్షణ సమయం ఉన్న భక్తులకు అనుకూలమైన క్యూ.',
+    },
+  },
+  {
+    title: { en: 'Plan around the midday break', te: 'మధ్యాహ్న విరామాన్ని గమనించండి' },
+    detail: {
+      en: 'Darshan pauses around midday (about 12:00–1:00 PM depending on the official page), a natural window to rest. Free Nitya Annadanam meals are served daily on the hill.',
+      te: 'మధ్యాహ్నం సుమారు 12:00–1:00 మధ్య దర్శనం విరామం, విశ్రాంతికి అనుకూలమైన సమయం. కొండపై రోజూ ఉచిత నిత్యాన్నదానం జరుగుతుంది.',
+    },
+  },
+  {
+    title: { en: 'Free dispensary on the hill', te: 'కొండపై ఉచిత డిస్పెన్సరీ' },
+    detail: {
+      en: 'The Sri Satya Deva Free Dispensary provides free medicines, and a 40-bedded nature cure hospital serves pilgrims.',
+      te: 'శ్రీ సత్యదేవ ఉచిత డిస్పెన్సరీలో ఉచిత మందులు దొరుకుతాయి; 40 పడకల ప్రకృతి చికిత్సా ఆసుపత్రి కూడా ఉంది.',
+    },
+  },
+  {
+    title: { en: 'Store bags in the lockers', te: 'సామాన్లు లాకర్లలో ఉంచండి' },
+    detail: {
+      en: 'Lockers are available for day visitors to keep luggage, so you need not carry bags through the queue.',
+      te: 'పగటి సందర్శకుల కోసం లాకర్లు ఉన్నాయి; క్యూలో భారమైన సామాన్లు మోయాల్సిన అవసరం లేదు.',
+    },
+  },
+  {
+    title: { en: 'Call ahead for help', te: 'సహాయం కోసం ముందుగా కాల్ చేయండి' },
+    detail: {
+      en: 'For accommodation or darshan assistance, or any special help for elderly pilgrims, call the Central Information Center (+91-8868-239999) or General Enquiry (08868-238121 / 238125 / 238163) before you travel.',
+      te: 'వసతి లేదా దర్శన సహాయం, లేదా వృద్ధ యాత్రికులకు ప్రత్యేక సహాయం కోసం సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్ (+91-8868-239999) లేదా సాధారణ విచారణ (08868-238121 / 238125 / 238163) కు ముందుగా కాల్ చేయండి.',
+    },
+  },
+  {
+    title: { en: 'Use this site’s accessibility panel', te: 'ఈ సైట్ యాక్సెసిబిలిటీ ప్యానెల్ వాడండి' },
+    detail: {
+      en: 'The small ॐ button (bottom-left on every page) offers larger text, high contrast and reduced motion.',
+      te: 'ప్రతి పేజీలో దిగువ ఎడమవైపు ఉన్న చిన్న ॐ బటన్ ద్వారా పెద్ద అక్షరాలు, హై కాంట్రాస్ట్, తగ్గించిన కదలికలు అందుబాటులో ఉన్నాయి.',
+    },
   },
 ];

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
-import { Hotel, MapPin, Phone, Plane, ShieldCheck, Train, Bus } from 'lucide-react';
+import { Hotel, MapPin, Phone, Plane, ShieldCheck, Train, Bus, HeartHandshake } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
@@ -9,6 +9,8 @@ import {
   DISTANCE_MATRIX,
   DRESS_CODE_AND_ETIQUETTE,
   GUEST_HOUSES,
+  NEARBY_SPOTS,
+  SENIOR_ACCESS_TIPS,
   TRAVEL_CONNECTIVITY,
   VERIFIED_MAP_MARKERS,
 } from '../../data/stayGuide';
@@ -459,6 +461,60 @@ export const StayGuidePage: React.FC = () => {
             </div>
             <div ref={mapContainerRef} className="w-full h-[380px] sm:h-[440px] bg-[#FBF7F0]" />
           </div>
+
+          {/* Nearby sacred spots & facilities */}
+          <div className="mt-12" id="nearby">
+            <h3 className={`font-display text-2xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
+              {t({ en: 'Nearby Sacred Spots & Facilities', te: 'సమీప పుణ్యక్షేత్రాలు & సౌకర్యాలు' })}
+            </h3>
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {NEARBY_SPOTS.map((spot) => (
+                <div key={spot.name.en} className="heritage-card p-5">
+                  <h4 className={`font-semibold text-[#2E0B14] text-sm ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    {t(spot.name)}
+                  </h4>
+                  <p className={`mt-1.5 text-xs text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    {t(spot.description)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Senior citizens & accessibility */}
+      <section className="py-16 bg-[#FBF7F0]/70 border-t border-[#2E0B14]/20" id="senior-access">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={{ en: 'CARRY COMFORT, NOT WORRY', te: 'సౌకర్యంగా యాత్ర' }}
+            title={{ en: 'Senior Citizens & Accessibility Tips', te: 'వృద్ధులు & ప్రత్యేక సౌకర్యాల మార్గదర్శిక' }}
+            subtitle={{
+              en: 'Practical, verified pointers so elders and visitors who need support can plan an easier darshan.',
+              te: 'వృద్ధులు మరియు సహాయం అవసరమైన సందర్శకులకు సులభమైన దర్శనానికి ధృవీకరించిన సూచనలు.',
+            }}
+          />
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {SENIOR_ACCESS_TIPS.map((tip) => (
+              <div key={tip.title.en} className="heritage-card p-5 flex gap-3.5">
+                <HeartHandshake className="w-5 h-5 text-[#F5A623] shrink-0 mt-0.5" />
+                <div>
+                  <h3 className={`font-semibold text-[#2E0B14] text-sm ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    {t(tip.title)}
+                  </h3>
+                  <p className={`mt-1 text-xs text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
+                    {t(tip.detail)}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className={`mt-6 text-xs text-[#2E0B14]/75 leading-relaxed rounded-md border border-[#F5A623]/50 bg-[#F5A623]/10 px-4 py-3 ${lang === 'te' ? 'font-telugu' : ''}`}>
+            {t({
+              en: `Compiled from this site's verified data, sourced from the official Devasthanam portals. Facilities can change; confirm with the Central Information Center (+91-8868-239999). Last verified ${VERIFICATION_DATE}.`,
+              te: `ఈ సైట్ ధృవీకరించిన సమాచారం నుండి సంకలనం. సౌకర్యాలు మారవచ్చు; సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్ (+91-8868-239999) తో నిర్ధారించుకోండి. చివరిగా ధృవీకరించిన తేదీ ${VERIFICATION_DATE}.`,
+            })}
+          </p>
         </div>
       </section>
     </main>
