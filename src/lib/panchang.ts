@@ -11,6 +11,7 @@ export interface TodayPanchang {
   paksha: { en: string; te: string };
   tithi: { en: string; te: string };
   moon: { en: string; te: string };
+  nearChange: boolean; // tithi changes within about 2 hours of sunrise
 }
 
 export function istYmd(now: Date = new Date()): { y: number; m: number; d: number } {
@@ -53,5 +54,7 @@ export async function computeTodayPanchang(now: Date = new Date()): Promise<Toda
   const elongation = A.MoonPhase(sunrise.date);
   const n = Math.min(30, Math.floor(elongation / 12) + 1);
   const { tithi, paksha, moon } = describeTithi(n, elongation);
-  return { ymd: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, tithiNumber: n, tithi, paksha, moon };
+  const rem = elongation % 12;
+  const nearChange = rem < 1 || rem > 11;
+  return { nearChange, ymd: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, tithiNumber: n, tithi, paksha, moon };
 }

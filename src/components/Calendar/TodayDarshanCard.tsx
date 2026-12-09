@@ -90,7 +90,12 @@ export const TodayDarshanCard: React.FC = () => {
               {t({ en: 'Tithi and festival', te: 'తిథి మరియు పండుగ' })}
             </p>
             <p>
-              {p
+              {p && p.nearChange
+                ? t({
+                    en: 'The tithi changes close to sunrise today, so we do not show one. Check a panchang or the temple.',
+                    te: 'ఈ రోజు సూర్యోదయానికి దగ్గరగా తిథి మారుతోంది, అందుకే ఇక్కడ చూపడం లేదు. పంచాంగం లేదా ఆలయాన్ని చూడండి.',
+                  })
+                : p
                 ? `${t(p.paksha)} ${t(p.tithi)}`
                 : t({ en: 'Tithi is loading', te: 'తిథి లోడ్ అవుతోంది' })}
             </p>
