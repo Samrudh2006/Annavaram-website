@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
       <div className="gold-hairline w-full" aria-hidden="true" />
 
       {/* Toran strip along the top edge */}
-      <div className="max-w-3xl mx-auto mb-2 overflow-hidden" aria-hidden="true">
+      <div className="max-w-3xl mx-auto mb-3 overflow-hidden" aria-hidden="true">
         <img loading="lazy" decoding="async"
           src="/images/brand/toran-strip-gold.webp"
           alt=""
