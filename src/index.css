@@ -129,3 +129,16 @@ button, a, summary { touch-action: manipulation; }
     break-inside: avoid;
   }
 }
+
+/* Stage G: floating utility controls tuck away while scrolling down on phones,
+   so they never cover a section heading. Desktop keeps them permanently. */
+@media (max-width: 639px) {
+  .utility-dock {
+    transition: transform 0.28s ease, opacity 0.28s ease;
+  }
+  .utility-dock[data-dock-hidden='true'] {
+    transform: translateY(180%);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
