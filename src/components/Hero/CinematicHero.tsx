@@ -103,7 +103,7 @@ export const CinematicHero: React.FC = () => {
         height={720}
         fetchPriority="high"
         decoding="async"
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-70"
+        className="absolute inset-0 w-full h-full object-cover object-center opacity-100"
       />
       {!reducedMotion && videoReady && (
         <video
@@ -115,7 +115,7 @@ export const CinematicHero: React.FC = () => {
           playsInline
           preload="metadata"
           poster="/images/temple/hero-gopuram.webp"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-70 pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-100 pointer-events-none"
         >
           <source src="/media/hero-gopuram-pushin.mp4" type="video/mp4" />
         </video>
@@ -124,11 +124,11 @@ export const CinematicHero: React.FC = () => {
       {/* Dark Maroon Vignette */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#2E0B14]/95 via-[#2E0B14]/70 to-[#2E0B14]/45"
+        className="absolute inset-0 bg-gradient-to-r from-[#2E0B14]/85 via-[#2E0B14]/45 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#2E0B14] via-transparent to-[#2E0B14]/80"
+        className="absolute inset-0 bg-gradient-to-t from-[#2E0B14]/80 via-transparent to-[#2E0B14]/45"
       />
 
       {/* Interactive Bell & Ambient Sound Controls (Top-Right) */}
