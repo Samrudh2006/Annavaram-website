@@ -90,11 +90,19 @@ const ScrollManager: React.FC = () => {
     canonicalEl.href = `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}${pathname === '/' ? '/' : pathname}`;
 
     if (hash) {
-      const target = document.getElementById(hash.slice(1));
-      if (target) {
-        scrollToTarget(target);
-        return;
-      }
+      // The target may not exist yet (lazy route chunk still loading): retry briefly.
+      const targetId = hash.slice(1);
+      let attempts = 0;
+      const tryScroll = () => {
+        const target = document.getElementById(targetId);
+        if (target) {
+          scrollToTarget(target);
+          return;
+        }
+        if (attempts++ < 30) window.setTimeout(tryScroll, 100);
+      };
+      tryScroll();
+      return;
     }
     scrollToTarget(0, true);
   }, [pathname, hash]);
