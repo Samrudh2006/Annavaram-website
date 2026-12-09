@@ -8,7 +8,7 @@ Nothing here takes payments. Donations and seva bookings happen only on the offi
 
 ## What is in it
 
-Home, About, Darshan & Sevas, Festivals, Stay & Guide, Gallery, FAQ & Contact, a demo admin page, and a 404 page. The site works in English and Telugu. There is also a small helper chat (Seva Mitra) that answers from a built-in list of verified information.
+Home, About, Darshan & Sevas, Festivals, Stay & Guide, Gallery, FAQ & Contact and a 404 page. The site works in English and Telugu. There is also a small helper chat (Seva Mitra) that answers from a built-in list of verified information.
 
 ## Run it
 

@@ -24,7 +24,7 @@ export const FeedbackCard: React.FC = () => {
       return 0;
     }
   })();
-  const eligible = Date.now() > hiddenUntil && !loc.pathname.startsWith('/admin');
+  const eligible = Date.now() > hiddenUntil;
 
   // Count distinct pages seen this session.
   useEffect(() => {
@@ -72,7 +72,7 @@ export const FeedbackCard: React.FC = () => {
     <aside
       role="complementary"
       aria-label={t({ en: 'Website feedback', te: 'వెబ్‌సైట్ అభిప్రాయం' })}
-      className="fixed z-[58] top-24 left-3 right-3 sm:left-auto sm:right-5 sm:w-80 rounded-2xl border border-[#8A5A00]/50 bg-[#FBF7F0] text-[#2E0B14] shadow-xl p-4 space-y-3"
+      className="fixed z-[58] top-32 left-3 right-3 sm:left-auto sm:right-5 sm:w-80 rounded-2xl border border-[#8A5A00]/50 bg-[#FBF7F0] text-[#2E0B14] shadow-xl p-4 space-y-3"
       onKeyDown={(e) => {
         if (e.key === 'Escape') hide();
       }}

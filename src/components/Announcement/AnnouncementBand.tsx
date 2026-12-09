@@ -4,34 +4,11 @@ import { useLanguage } from '../../context/LanguageContext';
 import { OFFICIAL_ANNOUNCEMENTS } from '../../data/announcements';
 import { SectionHeading } from '../Cards/SectionHeading';
 
-interface DemoNotice {
-  id: string;
-  category: string;
-  title: string;
-  summary: string;
-  date: string;
-}
-
 export const AnnouncementBand: React.FC = () => {
   const { t, lang } = useLanguage();
 
   const allAnnouncements = useMemo(() => {
-    let custom: DemoNotice[] = [];
-    try {
-      const raw = localStorage.getItem('annavaram-demo-admin-notices');
-      custom = raw ? (JSON.parse(raw) as DemoNotice[]) : [];
-    } catch {
-      custom = [];
-    }
-    const mappedCustom = custom.map((c) => ({
-      id: c.id,
-      category: { en: `${c.category} (Demo)`, te: `${c.category} (డెమో)` },
-      title: { en: c.title, te: c.title },
-      summary: { en: c.summary, te: c.summary },
-      verifiedDate: c.date,
-      link: '/admin',
-    }));
-    return [...mappedCustom, ...OFFICIAL_ANNOUNCEMENTS];
+    return [...OFFICIAL_ANNOUNCEMENTS];
   }, []);
 
   return (

@@ -116,10 +116,10 @@ export const SevaMitraWidget: React.FC = () => {
       sender: 'mitra',
       text:
         mitraLang === 'te'
-          ? `దీనికి సంబంధించిన ఖచ్చితమైన సమాచారం కోసం దయచేసి అధికారిక PRO (${OFFICIAL_CONTACTS.informationProPhone}) లేదా annavaramdevasthanam.nic.in ను సంప్రదించండి.`
+          ? `దీనికి సంబంధించిన ఖచ్చితమైన సమాచారం కోసం దయచేసి అధికారిక సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్ (${OFFICIAL_CONTACTS.croAccommodationPhone}) లేదా annavaramdevasthanam.nic.in ను సంప్రదించండి.`
           : mitraLang === 'tenglish'
-          ? `Ee vishayam lo exact official info kosam dayachesi PRO (${OFFICIAL_CONTACTS.informationProPhone}) ki call cheyandi leda annavaramdevasthanam.nic.in chudandi.`
-          : `I only share verified Devasthanam information. For this specific query, please contact the official PRO Desk at ${OFFICIAL_CONTACTS.informationProPhone} or visit annavaramdevasthanam.nic.in.`,
+          ? `Ee vishayam lo exact official info kosam dayachesi Central Information Center (${OFFICIAL_CONTACTS.croAccommodationPhone}) ki call cheyandi leda annavaramdevasthanam.nic.in chudandi.`
+          : `I only share verified Devasthanam information. For this specific query, please contact the official Central Information Center at ${OFFICIAL_CONTACTS.croAccommodationPhone} or visit annavaramdevasthanam.nic.in.`,
       route: '/faq-contact',
       routeLabel: 'Open FAQ & Helplines',
     };

@@ -64,7 +64,7 @@ export const Navbar: React.FC = () => {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-5 pt-2.5 sm:pt-3.5 pointer-events-none">
+    <header className="fixed top-7 left-0 right-0 z-50 px-3 sm:px-5 pt-2.5 sm:pt-3.5 pointer-events-none">
       <nav
         aria-label="Main Navigation"
         className={`pointer-events-auto mx-auto max-w-6xl rounded-full transition-all duration-500 border ${

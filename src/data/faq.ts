@@ -198,11 +198,11 @@ export const FAQ_LIST: FAQEntry[] = [
       te: 'అన్నవరం దేవస్థానం అధికారిక ఫోన్ నంబర్లు ఏవి?',
     },
     answer: {
-      en: 'General Enquiry: 08868-238121 / 238125 / 238163 | Central Information Center: 08868-239999 | PRO / Info Centre: 08868-239119 | Vrathams Section: 08868-239111.',
-      te: 'సాధారణ విచారణ: 08868-238121 / 238125 / 238163 | సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్: 08868-239999 | PRO: 08868-239119 | వ్రతాల విభాగం: 08868-239111.',
+      en: 'General Enquiry: 08868-238121 / 238125 / 238163 | Central Information Center: 08868-239999 | More numbers: official Contact page, annavaramdevasthanam.nic.in.',
+      te: 'సాధారణ విచారణ: 08868-238121 / 238125 / 238163 | సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్: 08868-239999 | మరిన్ని నంబర్లు: అధికారిక కాంటాక్ట్ పేజీ, annavaramdevasthanam.nic.in.',
     },
     tenglishAnswer:
-      'General Enquiry: 08868-238121 / 238125 | Central Information Center: 08868-239999 | PRO Info: 08868-239119 | Vrathams: 08868-239111.',
+      'General Enquiry: 08868-238121 / 238125 | Central Information Center: 08868-239999 | More numbers: official Contact page, annavaramdevasthanam.nic.in.',
     keywords: ['phone', 'contact', 'number', 'helpline', 'call', 'pro', 'office', 'address'],
   },
 ];

@@ -58,7 +58,6 @@ export const Footer: React.FC = () => {
               <li><Link to="/stay-guide" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Stay & Pilgrim Guide', te: 'వసతి & యాత్రికుల మార్గదర్శి' })}</Link></li>
               <li><Link to="/gallery" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Heritage Gallery', te: 'చిత్రమాలిక' })}</Link></li>
               <li><Link to="/faq-contact" className="hover:text-[#F5A623] transition-colors">{t({ en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు' })}</Link></li>
-              <li><Link to="/admin" className="text-[#F5A623]/90 hover:text-[#F5A623] transition-colors">{t({ en: 'Devasthanam Admin Portal (Demo)', te: 'దేవస్థానం అడ్మిన్ పోర్టల్ (డెమో)' })}</Link></li>
             </ul>
           </div>
 
@@ -194,18 +193,6 @@ export const Footer: React.FC = () => {
                     </a>
                   </p>
                   <p>
-                    PRO / Info:{' '}
-                    <a href={`tel:+91${OFFICIAL_CONTACTS.informationProPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
-                      {OFFICIAL_CONTACTS.informationProPhone}
-                    </a>
-                  </p>
-                  <p>
-                    Vrathams:{' '}
-                    <a href={`tel:+91${OFFICIAL_CONTACTS.vrathamsSectionPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
-                      {OFFICIAL_CONTACTS.vrathamsSectionPhone}
-                    </a>
-                  </p>
-                  <p>
                     Email:{' '}
                     <a href={`mailto:${OFFICIAL_CONTACTS.officialEmail}`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
                       {OFFICIAL_CONTACTS.officialEmail}
@@ -223,8 +210,8 @@ export const Footer: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
             <p className={lang === 'te' ? 'font-telugu' : ''}>
               {t({
-                en: `Independent Digital Heritage Experience showcasing Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam. Primary official reference: annavaramdevasthanam.nic.in (NIC, Kakinada · Department of Endowments, Govt. of AP). Official queries: endow-eoanna@gov.in. Verified ${VERIFICATION_DATE}.`,
-                te: `శ్రీ వీర వేంకట సత్యనారాయణ స్వామి వారి దేవస్థానం కోసం రూపొందించిన డిజిటల్ వారసత్వ వెబ్‌సైట్. అధికారిక మూలం: annavaramdevasthanam.nic.in (NIC, కాకినాడ · దేవాదాయ శాఖ, ఏపీ ప్రభుత్వం). (${VERIFICATION_DATE} నాటికి ధృవీకరించబడింది).`,
+                en: `Unofficial, independent site. Not run by or affiliated with the Devasthanam. Showcasing Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam. Primary official reference: annavaramdevasthanam.nic.in (NIC, Kakinada · Department of Endowments, Govt. of AP). Official queries: endow-eoanna@gov.in. Verified ${VERIFICATION_DATE}.`,
+                te: `అనధికారిక, స్వతంత్ర వెబ్‌సైట్. దేవస్థానం నిర్వహణలో లేదు, దానితో సంబంధం లేదు. అధికారిక మూలం: annavaramdevasthanam.nic.in (NIC, కాకినాడ · దేవాదాయ శాఖ, ఏపీ ప్రభుత్వం). (${VERIFICATION_DATE} నాటికి ధృవీకరించబడింది).`,
               })}
             </p>
           </div>

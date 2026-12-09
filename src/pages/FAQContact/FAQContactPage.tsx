@@ -83,7 +83,7 @@ export const FAQContactPage: React.FC = () => {
           <div className="mt-8 space-y-4">
             {filteredFaqs.length === 0 ? (
               <p className="text-center text-sm text-[#2E0B14]/75 py-8">
-                {t({ en: 'No matching FAQ found. Try Seva Mitra assistant or call PRO 08868-239119.', te: 'సరిపోయే సమాధానం దొరకలేదు. సేవా మిత్ర లేదా 08868-239119 ను సంప్రదించండి.' })}
+                {t({ en: 'No matching FAQ found. Try Seva Mitra assistant or check the official contact page (annavaramdevasthanam.nic.in).', te: 'సరిపోయే సమాధానం దొరకలేదు. సేవా మిత్ర లేదా అధికారిక కాంటాక్ట్ పేజీ (annavaramdevasthanam.nic.in) చూడండి.' })}
               </p>
             ) : (
               filteredFaqs.map((faq) => {
@@ -163,24 +163,6 @@ export const FAQContactPage: React.FC = () => {
                   Central Information Center:{' '}
                   <a href={`tel:+91${OFFICIAL_CONTACTS.croAccommodationPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline">
                     {OFFICIAL_CONTACTS.croAccommodationPhone}
-                  </a>
-                </span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#F5A623] shrink-0" />
-                <span>
-                  PRO / Info Centre:{' '}
-                  <a href={`tel:+91${OFFICIAL_CONTACTS.informationProPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline">
-                    {OFFICIAL_CONTACTS.informationProPhone}
-                  </a>
-                </span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#F5A623] shrink-0" />
-                <span>
-                  Vrathams Section:{' '}
-                  <a href={`tel:+91${OFFICIAL_CONTACTS.vrathamsSectionPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline">
-                    {OFFICIAL_CONTACTS.vrathamsSectionPhone}
                   </a>
                 </span>
               </li>
