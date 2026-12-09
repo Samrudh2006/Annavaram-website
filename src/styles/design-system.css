@@ -202,3 +202,20 @@ html[data-reduced-motion="true"] .animate-marquee {
   background-color: #F5A623;
   transform: scale(1.06);
 }
+
+/* Print styles (pilgrim checklist and general pages) */
+@media print {
+  .fixed,
+  .no-print,
+  footer {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .heritage-card {
+    box-shadow: none !important;
+    border: 1px solid #c9c2b6 !important;
+    break-inside: avoid;
+  }
+}
