@@ -275,3 +275,19 @@ html[data-reduced-motion="true"] .animate-marquee {
     bottom: 1.25rem;
   }
 }
+
+/* When the dock would cover a button or link at the bottom of the screen it
+   tucks away rather than sitting on top of it, and comes back once clear. */
+.seva-dock {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.seva-dock[data-tucked='true'] {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seva-dock {
+    transition: none;
+  }
+}
