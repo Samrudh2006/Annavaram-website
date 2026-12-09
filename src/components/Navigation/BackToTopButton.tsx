@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { scrollToTarget } from '../../lib/motionCore';
+import { useDockVisible } from '../../lib/useDockVisible';
 
 export const BackToTopButton: React.FC = () => {
   const [visible, setVisible] = useState(false);
   const { reducedMotion } = useAccessibility();
+  const dockVisible = useDockVisible();
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 520);
@@ -14,7 +16,7 @@ export const BackToTopButton: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  if (!visible) return null;
+  if (!visible || !dockVisible) return null;
 
   return (
     <button

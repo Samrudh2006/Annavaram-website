@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Accessibility, RotateCcw, X } from 'lucide-react';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { useDockVisible } from '../../lib/useDockVisible';
 
 export const AccessibilityPanel: React.FC = () => {
   const [open, setOpen] = useState(false);
@@ -15,9 +16,13 @@ export const AccessibilityPanel: React.FC = () => {
     resetAll,
   } = useAccessibility();
   const { t } = useLanguage();
+  const dockVisible = useDockVisible();
 
   return (
-    <div className="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-[60]">
+    <div
+      className="utility-dock fixed bottom-3 left-3 z-[60] sm:bottom-5 sm:left-5"
+      data-dock-hidden={!dockVisible && !open ? 'true' : undefined}
+    >
       {open && (
         <div
           role="dialog"
