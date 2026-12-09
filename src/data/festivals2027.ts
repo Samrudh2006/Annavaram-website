@@ -35,6 +35,8 @@ export const FESTIVALS_2027: Festival2027[] = [
 export const FESTIVALS_2027_NOT_DATED: Array<{ name: BilingualText }> = [
   { name: { en: 'Sri Kanaka Durgamma Vari Jatara (Chaitra Bahula Shasti to Amavasya)', te: 'శ్రీ కనకదుర్గమ్మ వారి జాతర (చైత్ర బహుళ షష్ఠి నుండి అమావాస్య)' } },
   { name: { en: 'Boat Festival at Pampa River (Karthika Sudda Dwadasi)', te: 'పంపా నదిలో తెప్పోత్సవం (కార్తీక శుద్ధ ద్వాదశి)' } },
+  { name: { en: 'Sri Swamyvari Kalyana Mahotsavam (Vysakha Sudda Ekadasi, 5 days)', te: 'శ్రీ స్వామి వారి కళ్యాణ మహోత్సవం (వైశాఖ శుద్ధ ఏకాదశి, 5 రోజులు)' } },
+  { name: { en: 'Swami Vari Jayanti (Sravana Sukla Vidiya)', te: 'స్వామి వారి జయంతి (శ్రావణ శుక్ల విదియ)' } },
 ];
 
 const fmtICS = (iso: string) => iso.replace(/-/g, '');
