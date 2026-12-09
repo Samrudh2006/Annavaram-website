@@ -405,7 +405,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* SECTION F: FESTIVALS SHOWCASE */}
-      <section className="py-20 sm:py-28 bg-[#FBF7F0]">
+      {/* Extra bottom room on mobile keeps the archive button clear of the fixed Seva Mitra dock. */}
+      <section className="pt-20 pb-[11.5rem] sm:py-28 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'UTSAVAMS & SACRED CALENDAR', te: 'వార్షిక ఉత్సవాలు' }}
@@ -619,7 +620,7 @@ export const HomePage: React.FC = () => {
       <AnnouncementBand />
 
       {/* SECTION K: FINAL DEVOTIONAL CALL TO ACTION */}
-      <section className="relative py-24 sm:py-32 bg-[#2E0B14] text-[#FBF7F0] overflow-hidden">
+      <section className="relative pt-24 pb-[11.5rem] sm:py-32 bg-[#2E0B14] text-[#FBF7F0] overflow-hidden">
         <img
           src="/images/temple/sunset-ratnagiri.webp"
           alt="Sunset over Ratnagiri Temple"
