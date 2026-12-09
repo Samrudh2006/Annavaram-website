@@ -29,10 +29,10 @@ export const SEASON_HERO_IMAGES: Record<SeasonKey, string | null> = {
   kartikam: null, // '/images/hero/hero-kartikam.webp'
 };
 
-// Kartikam deepam season ~ mid-October to mid-November; the rest follows the
+// Kartikam deepam season ~ mid-October to late November (lunar Kartika masam); the rest follows the
 // Deccan climate: hot Mar-May, monsoon Jun-Sep, cool Nov-Feb.
 export const resolveSeason = (month: number, day: number): SeasonKey => {
-  if ((month === 9 && day >= 15) || (month === 10 && day <= 15)) return 'kartikam';
+  if ((month === 9 && day >= 15) || (month === 10 && day <= 25)) return 'kartikam';
   if (month >= 2 && month <= 4) return 'summer';
   if (month >= 5 && month <= 8) return 'monsoon';
   return 'winter';
