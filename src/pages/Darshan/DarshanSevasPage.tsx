@@ -27,11 +27,14 @@ import {
   SRI_GOKULAM_INFO,
   TRUST_BOARD_DETAILS,
 } from '../../data/devasthanamServices';
+import { getLiveTempleStatus } from '../../data/adminStore';
+import { SevaCheckoutDemo } from '../../components/Payments/SevaCheckoutDemo';
 
 export const DarshanSevasPage: React.FC = () => {
   const { t, lang } = useLanguage();
   const [sevaFilter, setSevaFilter] = useState<'All' | 'In-Person' | 'Remote'>('All');
   const [activeSeva, setActiveSeva] = useState<SevaItem | null>(null);
+  const liveStatus = getLiveTempleStatus();
   const sundial = ARCHITECTURE_FEATURES.find((f) => f.id === 'sundial');
   const prasadam = ARCHITECTURE_FEATURES.find((f) => f.id === 'prasadam');
 
@@ -61,6 +64,16 @@ export const DarshanSevasPage: React.FC = () => {
             eyebrow={{ en: 'DARSHAN QUEUES', te: 'దర్శన పద్ధతులు' }}
             title={{ en: 'Sarva, Seegra & Yantralayam Darshan', te: 'సర్వ, శీఘ్ర & యంత్రాలయ దర్శనం' }}
           />
+          <div className="mt-6 rounded-2xl bg-[#2E0B14] text-[#FBF7F0] px-5 py-3.5 border border-[#F5A623]/40 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="px-2.5 py-1 rounded-full bg-[#F5A623] text-[#2E0B14] font-bold uppercase tracking-wider text-[10px]">
+                {liveStatus.darshanStatus}
+              </span>
+              <span>Queue Wait: <strong>{liveStatus.queueWait}</strong></span>
+              <span className="text-[#FBF7F0]/75">· {liveStatus.vrathamNextBatch}</span>
+            </div>
+            <span className="text-[#FBF7F0]/70">Updated: {liveStatus.updatedAt} ({liveStatus.updatedBy})</span>
+          </div>
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-7">
             {DARSHAN_OPTIONS.map((opt) => (
               <article key={opt.id} className="heritage-card p-6 flex flex-col justify-between">
@@ -665,6 +678,8 @@ export const DarshanSevasPage: React.FC = () => {
               Source: <a href={OFFICIAL_ONLINE_SERVICES_SOURCE} target="_blank" rel="noopener noreferrer" className="underline font-semibold">annavaramdevasthanam.nic.in/Home/OnlineServices</a> (spelling "Nitya Kalanam" as on the official page). Bookings and payments happen only on the official portal, never on this site. Last verified: {VERIFICATION_DATE}.
             </p>
           </div>
+
+          <SevaCheckoutDemo />
         </div>
       </section>
 
