@@ -208,7 +208,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Legal & Disclaimer */}
-        <div className="mt-12 pt-6 border-t border-[#F5A623]/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#FBF7F0]/70 pr-44 sm:pr-52">
+        <div className="mt-12 pt-6 border-t border-[#F5A623]/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#FBF7F0]/70 pr-56 sm:pr-64">
           <div className="flex items-start gap-2 max-w-2xl">
             <ShieldCheck className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
             <div>
