@@ -11,7 +11,7 @@ export const Footer: React.FC = () => {
   const { t, lang } = useLanguage();
 
   return (
-    <footer className="relative bg-[#2E0B14] text-[#FBF7F0] overflow-hidden mt-16 border-t-2 border-[#F5A623]/50 pb-24 sm:pb-28">
+    <footer className="relative bg-[#2E0B14] text-[#FBF7F0] overflow-hidden mt-16 border-t-2 border-[#F5A623]/50 pb-28 sm:pb-32">
       <div className="gold-hairline w-full" aria-hidden="true" />
 
       {/* Subtle Hanging Bell Ornamentation */}
