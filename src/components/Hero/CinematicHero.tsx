@@ -63,10 +63,16 @@ export const CinematicHero: React.FC = () => {
   const [heroSrc, setHeroSrc] = useState(() => mood.heroImage ?? DEFAULT_HERO_SRC);
   useEffect(() => {
     document.documentElement.dataset.mood = mood.key;
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'image';
+    link.href = heroSrc;
+    document.head.appendChild(link);
     return () => {
       delete document.documentElement.dataset.mood;
+      link.remove();
     };
-  }, [mood.key]);
+  }, [mood.key, heroSrc]);
 
   // Reel effect 2 (user-approved): subtle cursor-follow tilt on the hero title.
   // GSAP quickTo lerps a few degrees of rotation toward the pointer; desktop

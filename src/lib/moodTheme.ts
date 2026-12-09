@@ -20,13 +20,18 @@ export interface MoodTheme {
   phaseOpacity: number;
 }
 
-// One hero image per season. Null until the owner's artwork lands in
-// public/images/hero/ - the default hero photo is used meanwhile.
-export const SEASON_HERO_IMAGES: Record<SeasonKey, string | null> = {
-  summer: null, // '/images/hero/hero-summer.webp'
-  monsoon: null, // '/images/hero/hero-monsoon.webp'
-  winter: null, // '/images/hero/hero-winter.webp'
-  kartikam: null, // '/images/hero/hero-kartikam.webp'
+// Six user-approved mood slots, real files under public/images/hero/.
+// Seasons with their own art win over the day phase; summer afternoons keep
+// the default hero photo. Any slot can later be replaced by a real photo.
+const H = (n: string) => `/images/hero/hero-${n}.webp`;
+export const resolveHeroImage = (season: SeasonKey, phase: DayPhase): string | null => {
+  if (season === 'monsoon') return H('monsoon');
+  if (season === 'winter') return H('winter');
+  if (season === 'kartikam') return H('kartikam');
+  if (phase === 'morning') return H('morning');
+  if (phase === 'evening') return H('evening');
+  if (phase === 'night') return H('night');
+  return null; // summer afternoon: default hero
 };
 
 // Kartikam deepam season ~ mid-October to late November (lunar Kartika masam); the rest follows the
@@ -66,7 +71,7 @@ export const resolveMoodTheme = (date: Date = new Date()): MoodTheme => {
     season,
     phase,
     key: `${season}-${phase}`,
-    heroImage: SEASON_HERO_IMAGES[season],
+    heroImage: resolveHeroImage(season, phase),
     seasonTint: SEASON_MOOD[season].tint,
     seasonOpacity: SEASON_MOOD[season].opacity,
     phaseTint: PHASE_MOOD[phase].tint,
