@@ -14,6 +14,7 @@ import {
 import { useLanguage } from '../../context/LanguageContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { CinematicHero } from '../../components/Hero/CinematicHero';
+import { RatnagiriStory } from '../../components/Hero/RatnagiriStory';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { TempleBell } from '../../components/Media/TempleBell';
 import { AnnouncementBand } from '../../components/Announcement/AnnouncementBand';
@@ -100,6 +101,9 @@ export const HomePage: React.FC = () => {
       <PilgrimQuickAccess />
 
       <div className="bg-[#FBF7F0] pt-6"><TodayDarshanCard /></div>
+
+      {/* STAGE B: PINNED RATNAGIRI SCROLL STORY */}
+      <RatnagiriStory />
 
       {/* SECTION B: INTRODUCTION (SPLIT EDITORIAL LAYOUT) */}
       <section id="introduction" className="py-20 sm:py-28 bg-[#FBF7F0]">
