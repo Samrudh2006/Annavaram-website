@@ -199,11 +199,19 @@ export const CinematicHero: React.FC = () => {
       {/* Dark Maroon Vignette */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#2E0B14]/85 via-[#2E0B14]/45 to-transparent"
+        className={
+          mood.heroImage
+            ? 'absolute inset-0 bg-gradient-to-r from-[#2E0B14]/78 via-[#2E0B14]/32 to-transparent'
+            : 'absolute inset-0 bg-gradient-to-r from-[#2E0B14]/85 via-[#2E0B14]/45 to-transparent'
+        }
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#2E0B14]/80 via-transparent to-[#2E0B14]/45"
+        className={
+          mood.heroImage
+            ? 'absolute inset-0 bg-gradient-to-t from-[#2E0B14]/72 via-transparent to-[#2E0B14]/35'
+            : 'absolute inset-0 bg-gradient-to-t from-[#2E0B14]/80 via-transparent to-[#2E0B14]/45'
+        }
       />
 
       {/* Adaptive mood tint: day-phase wash over season color, very subtle */}
@@ -212,7 +220,9 @@ export const CinematicHero: React.FC = () => {
         data-mood={mood.key}
         className="pointer-events-none absolute inset-0 z-[4]"
         style={{
-          background: `linear-gradient(180deg, ${mood.phaseTint}${hexAlpha(mood.phaseOpacity)} 0%, ${mood.seasonTint}${hexAlpha(mood.seasonOpacity)} 100%)`,
+          background: mood.heroImage
+            ? 'transparent'
+            : `linear-gradient(180deg, ${mood.phaseTint}${hexAlpha(mood.phaseOpacity)} 0%, ${mood.seasonTint}${hexAlpha(mood.seasonOpacity)} 100%)`,
         }}
       />
 
