@@ -13,9 +13,10 @@ interface ManifestEntry {
   author: string;
 }
 
-const CREDIT_BY_SRC = new Map<string, ManifestEntry>(
-  (assetManifest as ManifestEntry[]).map((e) => [`/${e.filename}`, e])
-);
+const findCredit = (src: string): ManifestEntry | undefined =>
+  (assetManifest as ManifestEntry[]).find(
+    (e) => src === `/${e.filename}` || src.endsWith(`/${e.filename}`)
+  );
 
 export interface GalleryPhoto {
   id: string;
@@ -115,7 +116,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 <span className="text-xs text-[#FBF7F0]/60">{teLabel(activePhoto.attribution, lang)}</span>
               </div>
               {(() => {
-                const credit = CREDIT_BY_SRC.get(activePhoto.src);
+                const credit = findCredit(activePhoto.src);
                 if (!credit) return null;
                 return (
                   <p className={`mt-2 text-xs text-[#FBF7F0]/65 ${lang === 'te' ? 'font-telugu' : ''}`}>
