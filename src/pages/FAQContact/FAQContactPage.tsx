@@ -85,6 +85,7 @@ export const FAQContactPage: React.FC = () => {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
+                aria-label={t({ en: 'Search frequently asked questions', te: 'తరచుగా అడిగే ప్రశ్నలలో వెతకండి' })}
                 placeholder={t({ en: 'Search darshan, vratham, rooms...', te: 'దర్శనం, వ్రతం, గదులు వెతకండి...' })}
                 className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#FBF7F0] border border-[#2E0B14]/35 text-sm text-[#2E0B14] focus:outline-none focus:border-[#F5A623]"
               />
