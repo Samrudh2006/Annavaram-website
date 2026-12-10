@@ -580,6 +580,8 @@ export const DarshanSevasPage: React.FC = () => {
               <img
                 src="/images/official/upi-qr-banner.webp"
                 alt="Official Annavaram Devasthanam SBI UPI QR Codes (Gosamrakshana, e-Hundi, Nitya Annadanam)"
+                width={1010}
+                height={483}
                 loading="lazy"
                 className="w-full rounded-lg border border-[#2E0B14]/20 shadow-sm"
               />
