@@ -146,6 +146,14 @@ body {
   outline-offset: 3px;
 }
 
+/* Native media controls are focusable but draw no ring of their own. */
+video:focus-visible,
+audio:focus-visible {
+  outline: 2px solid #F5A623;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
