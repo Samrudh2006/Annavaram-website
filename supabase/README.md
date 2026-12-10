@@ -36,3 +36,9 @@ Bilingual fields are `jsonb` shaped `{ "en": "...", "te": "..." }`.
 * `src/lib/seedContent.ts` - one-click import of the content the site already ships with.
 * `src/lib/useSiteContent.ts` - public-site hooks with a static fallback.
 * `src/pages/Admin/AdminPortalPage.tsx` - the admin portal.
+
+## Functions and SQL in this folder
+
+- `functions/seva-mitra`: the assistant. Answers from the knowledge base first, then a chain of free model providers.
+- `functions/seva-mitra-tts`: voice output with automatic fall-through between engines.
+- `mitra-knowledge.sql` and `mitra-knowledge-expansion.sql`: the verified fact rows, each with its official source URL.
