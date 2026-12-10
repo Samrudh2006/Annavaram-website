@@ -184,7 +184,7 @@ Deno.serve(async (req: Request) => {
   const hfToken = Deno.env.get('HF_TOKEN');
   if (!supabaseUrl || !serviceKey) return json({ error: 'not_configured' }, 503, headers);
 
-  let payload: { text?: string; lang?: string; voice?: string; allowGoogle?: boolean };
+  let payload: { text?: string; lang?: string; voice?: string; allowGoogle?: boolean; warm?: boolean };
   try {
     payload = await req.json();
   } catch {
@@ -203,9 +203,19 @@ Deno.serve(async (req: Request) => {
   // widget asks for the open-source layers alone first, so it can try the
   // device voice before anything keyed.
   const allowGoogle = payload.allowGoogle !== false;
+  // IndicF5 costs about a minute of GPU per line and the free quota is five
+  // minutes a day, so a live visitor never waits on it: its cached clips are
+  // served when they exist, and otherwise we go straight to the CPU voice.
+  // A warm run (cron or an admin click) may generate it and fill the cache.
+  const warm = payload.warm === true;
   const openSource: Engine[] = lang === 'te' && hfToken ? ['indicf5', 'tiny-telugu'] : [];
   const chain: Engine[] = allowGoogle ? [...openSource, 'google-tts'] : openSource;
   if (!chain.length) return json({ error: 'no_engine', voice }, 502, headers);
+  const cachedOnly: Record<Engine, boolean> = {
+    indicf5: !warm,
+    'tiny-telugu': false,
+    'google-tts': false,
+  };
 
   const attempts: { engine: Engine; error: string }[] = [];
 
@@ -220,6 +230,11 @@ Deno.serve(async (req: Request) => {
       if (head.ok) return json({ url: publicUrl, voice, engine, cached: true }, 200, headers);
     } catch {
       /* a failed HEAD is not a reason to skip the engine */
+    }
+
+    if (cachedOnly[engine]) {
+      attempts.push({ engine, error: 'not_cached' });
+      continue;
     }
 
     try {
