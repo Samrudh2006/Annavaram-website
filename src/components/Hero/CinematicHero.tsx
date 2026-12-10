@@ -248,7 +248,7 @@ export const CinematicHero: React.FC = () => {
         {/* Left-Aligned Cormorant Garamond Headline */}
         <div
           ref={titleRef}
-          className={`max-w-2xl space-y-5 text-left will-change-transform ${reducedMotion ? '' : 'hero-fade'}`}
+          className="max-w-2xl space-y-5 text-left will-change-transform"
         >
 
           <p className="font-telugu text-lg sm:text-2xl font-semibold text-[#F5A623] leading-snug">
