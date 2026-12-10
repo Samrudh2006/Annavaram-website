@@ -90,6 +90,10 @@ body {
   font-family: var(--font-display);
 }
 
+.font-telugu-hero {
+  font-family: 'Noto Telugu Hero', var(--font-telugu);
+}
+
 .font-telugu {
   font-family: var(--font-telugu);
   line-height: 1.75;

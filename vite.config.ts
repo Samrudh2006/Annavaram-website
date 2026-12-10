@@ -122,9 +122,37 @@ function routeShells(): Plugin {
   };
 }
 
+// Preload the faces the first screen uses, so they arrive before first paint instead
+// of swapping in later and shifting the hero. The Telugu face is a tiny subset of the
+// hero eyebrow's glyphs, so this costs about 8 KB rather than the full 121 KB family.
+function preloadFirstScreenFonts(): Plugin {
+  return {
+    name: 'annavaram-preload-fonts',
+    apply: 'build',
+    async closeBundle() {
+      const fs = await import('node:fs');
+      const path = await import('node:path');
+      const dist = path.resolve('dist');
+      const assetsDir = path.join(dist, 'assets');
+      const indexHtml = path.join(dist, 'index.html');
+      if (!fs.existsSync(assetsDir) || !fs.existsSync(indexHtml)) return;
+      const wanted = [/^Spectral-600-.*\.woff2$/, /^Inter-400-.*\.woff2$/, /^NotoSansTelugu-400-hero-.*\.woff2$/];
+      const files = fs.readdirSync(assetsDir).filter((f) => wanted.some((re) => re.test(f)));
+      if (!files.length) return;
+      const links = files
+        .map((f) => `    <link rel="preload" as="font" type="font/woff2" href="${base}assets/${f}" crossorigin />`)
+        .join('\n');
+      const html = fs.readFileSync(indexHtml, 'utf8');
+      if (html.includes('as="font"')) return;
+      fs.writeFileSync(indexHtml, html.replace('</head>', `${links}\n  </head>`));
+      console.log(`[preload] ${files.length} first-screen font(s) preloaded`);
+    },
+  };
+}
+
 export default defineConfig({
   base,
-  plugins: [prefixPublicAssets(), serviceWorker(), routeShells(), react(), tailwindcss()],
+  plugins: [prefixPublicAssets(), serviceWorker(), routeShells(), preloadFirstScreenFonts(), react(), tailwindcss()],
   build: {
     rollupOptions: {
       output: {

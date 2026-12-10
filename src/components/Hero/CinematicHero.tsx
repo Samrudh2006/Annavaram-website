@@ -251,7 +251,7 @@ export const CinematicHero: React.FC = () => {
           className="max-w-2xl space-y-5 text-left will-change-transform"
         >
 
-          <p className="font-telugu text-lg sm:text-2xl font-semibold text-[#F5A623] leading-snug">
+          <p className="font-telugu-hero text-lg sm:text-2xl font-semibold text-[#F5A623] leading-snug">
             {TEMPLE_HERO.teluguTitle}
           </p>
 
