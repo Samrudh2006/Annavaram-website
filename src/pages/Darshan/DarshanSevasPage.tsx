@@ -28,7 +28,6 @@ import {
   TRUST_BOARD_DETAILS,
 } from '../../data/devasthanamServices';
 import { useLiveStatus } from '../../lib/useSiteContent';
-import { SevaCheckoutDemo } from '../../components/Payments/SevaCheckoutDemo';
 import { linkifyPhones, toTelHref } from '../../lib/phoneLink';
 
 export const DarshanSevasPage: React.FC = () => {
@@ -679,8 +678,6 @@ export const DarshanSevasPage: React.FC = () => {
               Source: <a href={OFFICIAL_ONLINE_SERVICES_SOURCE} target="_blank" rel="noopener noreferrer" className="underline font-semibold">annavaramdevasthanam.nic.in/Home/OnlineServices</a> (spelling "Nitya Kalanam" as on the official page). Bookings and payments happen only on the official portal, never on this site. Last verified: {VERIFICATION_DATE}.
             </p>
           </div>
-
-          <SevaCheckoutDemo />
         </div>
       </section>
 
