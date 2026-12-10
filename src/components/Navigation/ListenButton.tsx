@@ -3,8 +3,8 @@ import { Volume2 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 const TEXT = {
-  en: 'Darshan timings are 3:30 AM to 9:00 PM. Sarva Darshan is free, from 6:00 AM to 9:00 PM. Satyanarayana Vratham batches run from 6:00 AM to 6:00 PM. There is a midday break from 12:00 to 12:30 PM for Rajabhoga Nivedana.',
-  te: 'దర్శన సమయాలు ఉదయం మూడు ముప్పై నుండి రాత్రి తొమ్మిది వరకు. సర్వదర్శనం ఉచితం, ఉదయం ఆరు నుండి రాత్రి తొమ్మిది వరకు. సత్యనారాయణ వ్రతం ఉదయం ఆరు నుండి సాయంత్రం ఆరు వరకు. మధ్యాహ్నం పన్నెండు నుండి పన్నెండు ముప్పై వరకు రాజభోగ నివేదన విరామం ఉంటుంది.',
+  en: 'The temple is open from 3:30 AM to 9:00 PM. Sarva Darshan is free, from 6:00 AM to 9:00 PM. Satyanarayana Vratham batches run from 6:00 AM to 6:00 PM. There is a midday break from 12:00 to 12:30 PM for Rajabhoga Nivedana.',
+  te: 'ఆలయ సమయాలు ఉదయం మూడు ముప్పై నుండి రాత్రి తొమ్మిది వరకు. సర్వదర్శనం ఉచితం, ఉదయం ఆరు నుండి రాత్రి తొమ్మిది వరకు. సత్యనారాయణ వ్రతం ఉదయం ఆరు నుండి సాయంత్రం ఆరు వరకు. మధ్యాహ్నం పన్నెండు నుండి పన్నెండు ముప్పై వరకు రాజభోగ నివేదన విరామం ఉంటుంది.',
 };
 
 export const ListenButton: React.FC = () => {
