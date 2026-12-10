@@ -49,7 +49,7 @@ export const FestivalsPage: React.FC = () => {
                 key={s}
                 type="button"
                 onClick={() => setSeason(s)}
-                className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer relative after:content-[''] after:absolute after:inset-x-0 after:-inset-y-2 ${
                   season === s
                     ? 'bg-[#2E0B14] text-[#F5A623]'
                     : 'bg-[#FBF7F0] text-[#2E0B14] hover:bg-[#2E0B14]/10'
