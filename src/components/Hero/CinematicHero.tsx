@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Bell, CalendarCheck, Clock, Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { TEMPLE_HERO } from '../../data/temple';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { ListenButton } from '../Navigation/ListenButton';
+import { HERITAGE_EASE } from '../../styles/motion';
 import { loadGsap } from '../../lib/motionCore';
 import { currentMoodTheme, type VeilLevel } from '../../lib/moodTheme';
 
@@ -246,9 +248,12 @@ export const CinematicHero: React.FC = () => {
       {/* Main Hero: left-aligned headline; timings live in the slim strip below */}
       <div className="relative z-20 mx-auto max-w-7xl w-full px-5 sm:px-8 pt-40 sm:pt-32 pb-44 sm:pb-32 lg:pb-28 flex flex-col gap-10">
         {/* Left-Aligned Cormorant Garamond Headline */}
-        <div
+        <motion.div
           ref={titleRef}
-          className={`max-w-2xl space-y-5 text-left will-change-transform ${reducedMotion ? '' : 'hero-fade'}`}
+          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: HERITAGE_EASE }}
+          className="max-w-2xl space-y-5 text-left will-change-transform"
         >
 
           <p className="font-telugu text-lg sm:text-2xl font-semibold text-[#F5A623] leading-snug">
@@ -282,7 +287,7 @@ export const CinematicHero: React.FC = () => {
               {t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు', hi: 'दर्शन और सेवाएं' })}
             </Link>
           </div>
-        </div>
+        </motion.div>
 
 
       </div>
