@@ -11,9 +11,17 @@ import { BackToTopButton } from './components/Navigation/BackToTopButton';
 import { ErrorBoundary } from './components/Navigation/ErrorBoundary';
 import { UnofficialBanner } from './components/Header/UnofficialBanner';
 import { Footer } from './components/Footer/Footer';
-import { SevaMitraWidget } from './components/SevaMitra/SevaMitraWidget';
-import { AccessibilityPanel } from './components/Accessibility/AccessibilityPanel';
-import { FeedbackCard } from './components/Feedback/FeedbackCard';
+// The floating docks (assistant, accessibility, feedback) are below the fold and
+// only matter after first paint, so they load after the page is interactive.
+const SevaMitraWidget = lazy(() =>
+  import('./components/SevaMitra/SevaMitraWidget').then((m) => ({ default: m.SevaMitraWidget })),
+);
+const AccessibilityPanel = lazy(() =>
+  import('./components/Accessibility/AccessibilityPanel').then((m) => ({ default: m.AccessibilityPanel })),
+);
+const FeedbackCard = lazy(() =>
+  import('./components/Feedback/FeedbackCard').then((m) => ({ default: m.FeedbackCard })),
+);
 import { HomePage } from './pages/Home/HomePage';
 
 const AboutPage = lazy(() => import('./pages/About/AboutPage').then((m) => ({ default: m.AboutPage })));
@@ -175,9 +183,11 @@ export function App() {
           </div>
           <Footer />
           <BackToTopButton />
-          <AccessibilityPanel />
-          <SevaMitraWidget />
-          <FeedbackCard />
+          <Suspense fallback={null}>
+            <AccessibilityPanel />
+            <SevaMitraWidget />
+            <FeedbackCard />
+          </Suspense>
         </BrowserRouter>
       </LanguageProvider>
     </AccessibilityProvider>
