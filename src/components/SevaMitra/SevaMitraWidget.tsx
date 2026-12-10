@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Mic, Minus, Settings, RotateCcw, Send, ShieldAlert, Square, Volume2, VolumeX, X } from 'lucide-react';
 import { FAQ_LIST } from '../../data/faq';
-import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
+import { OFFICIAL_CONTACTS } from '../../data/officialLinks';
 import { useDockVisible } from '../../lib/useDockVisible';
 
 type MitraLang = 'en' | 'te' | 'tenglish';
@@ -159,7 +159,7 @@ export const SevaMitraWidget: React.FC = () => {
   const [voiceState, setVoiceState] = useState<VoiceState>('idle');
   const [voiceNote, setVoiceNote] = useState('');
   const [heard, setHeard] = useState('');
-  const [handsFree, setHandsFree] = useState(false);
+  const [, setHandsFree] = useState(false);
   const recognitionRef = React.useRef<SpeechRecognitionLike | null>(null);
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
   const handsFreeRef = React.useRef(false);
@@ -196,14 +196,6 @@ export const SevaMitraWidget: React.FC = () => {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
-
-  const handleLangChange = (next: MitraLang) => {
-    setMitraLang(next);
-    setMessages((prev) => [
-      ...prev,
-      { id: `lang-${Date.now()}`, sender: 'mitra', text: GREETINGS[next] },
-    ]);
-  };
 
   const unknownReply = (query: string): ChatMessage => {
     const suggestions = SUGGESTED_CHIPS[langRef.current].slice(0, 3).join(' · ');
@@ -556,13 +548,6 @@ export const SevaMitraWidget: React.FC = () => {
     const next = voiceGender === 'female' ? 'male' : 'female';
     setVoiceGender(next);
     writePref('seva-mitra-voice-gender', next);
-  };
-
-  const toggleHandsFree = () => {
-    const next = !handsFree;
-    setHandsFree(next);
-    handsFreeRef.current = next;
-    if (next && voiceState === 'idle') startListening();
   };
 
   // Closing the panel silences everything.
