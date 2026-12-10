@@ -18,7 +18,9 @@ import { RatnagiriStory } from '../../components/Hero/RatnagiriStory';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { TempleBell } from '../../components/Media/TempleBell';
 import { AnnouncementBand } from '../../components/Announcement/AnnouncementBand';
-import { LightboxModal } from '../../components/Gallery/LightboxModal';
+const LightboxModal = lazy(() =>
+  import('../../components/Gallery/LightboxModal').then((m) => ({ default: m.LightboxModal }))
+);
 
 import { RATNAGIRI_STORY, TEMPLE_INTRO, VERIFIED_TEMPLE_STATS } from '../../data/temple';
 import { StatCounter } from '../../components/Cards/StatCounter';
@@ -488,7 +490,7 @@ sizes="(max-width: 640px) 92vw, 480px"
                 key={cat}
                 type="button"
                 onClick={() => setGalleryCategory(cat)}
-                className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer relative after:content-[''] after:absolute after:inset-x-0 after:-inset-y-2 ${
+                className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                   galleryCategory === cat
                     ? 'bg-[#2E0B14] text-[#F5A623]'
                     : 'bg-[#FBF7F0] text-[#2E0B14] hover:bg-[#2E0B14]/10'
@@ -649,12 +651,16 @@ sizes="(max-width: 640px) 46vw, 300px"
         </div>
       </section>
 
-      <LightboxModal
-        photos={filteredPhotos}
-        activeIndex={lightboxIdx}
-        onClose={() => setLightboxIdx(null)}
-        onSelect={setLightboxIdx}
-      />
+      {lightboxIdx !== null && (
+        <Suspense fallback={null}>
+          <LightboxModal
+            photos={filteredPhotos}
+            activeIndex={lightboxIdx}
+            onClose={() => setLightboxIdx(null)}
+            onSelect={setLightboxIdx}
+          />
+        </Suspense>
+      )}
     </main>
   );
 };

@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, Search, X } from 'lucide-react';
 import { useLanguage, type BilingualText } from '../../context/LanguageContext';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
-import { SiteSearchModal } from '../Navigation/SiteSearchModal';
+const SiteSearchModal = lazy(() =>
+  import('../Navigation/SiteSearchModal').then((m) => ({ default: m.SiteSearchModal }))
+);
 
 interface NavItem {
   to: string;
@@ -241,7 +243,11 @@ export const Navbar: React.FC = () => {
           </div>
         )}
 
-      <SiteSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <SiteSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+        </Suspense>
+      )}
     </header>
   );
 };

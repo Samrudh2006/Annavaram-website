@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { teLabel } from './data/teLabels';
@@ -246,6 +246,21 @@ function LanguageRouteSync() {
 }
 
 export function App() {
+  // The assistant, the accessibility panel and the feedback card are not needed for
+  // the first paint, and they carry an animation library. Mount them once the page
+  // is idle so that library stays off the first load.
+  const [overlaysReady, setOverlaysReady] = useState(false);
+  useEffect(() => {
+    const idle =
+      typeof window.requestIdleCallback === 'function'
+        ? window.requestIdleCallback(() => setOverlaysReady(true), { timeout: 2500 })
+        : window.setTimeout(() => setOverlaysReady(true), 1500);
+    return () => {
+      if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idle as number);
+      window.clearTimeout(idle as number);
+    };
+  }, []);
+
   return (
     <AccessibilityProvider>
       <LanguageProvider>
@@ -271,11 +286,13 @@ export function App() {
           </div>
           <Footer />
           <BackToTopButton />
-          <Suspense fallback={null}>
-            <AccessibilityPanel />
-            <SevaMitraWidget />
-            <FeedbackCard />
-          </Suspense>
+          {overlaysReady && (
+            <Suspense fallback={null}>
+              <AccessibilityPanel />
+              <SevaMitraWidget />
+              <FeedbackCard />
+            </Suspense>
+          )}
         </BrowserRouter>
       </LanguageProvider>
     </AccessibilityProvider>
