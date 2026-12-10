@@ -48,7 +48,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    // Hindi is only partly translated and falls back to English text, so the
+    // page is declared English until the Hindi translation is complete.
+    document.documentElement.lang = lang === 'hi' ? 'en' : lang;
   }, [lang]);
 
   const t = (text: BilingualText | string, teFallback?: string): string => {
