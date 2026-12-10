@@ -319,7 +319,7 @@ export const CinematicHero: React.FC = () => {
                 type="button"
                 onClick={handleBellClick}
                 aria-label={t({ en: 'Ring sacred temple bell', te: 'ఆలయ గంట మోగించండి', hi: 'मंदिर की घंटी बजाएं' })}
-                className={`relative inline-flex h-9 w-9 items-center after:content-[''] after:absolute after:-inset-1 justify-center rounded-md border border-[#F5A623]/55 bg-[#2E0B14]/80 hover:bg-[#2E0B14] text-[#F5A623] transition-[color,background-color,border-color,transform] cursor-pointer ${
+                className={`relative inline-flex h-9 w-9 items-center after:content-[''] after:absolute after:-inset-[5px] justify-center rounded-md border border-[#F5A623]/55 bg-[#2E0B14]/80 hover:bg-[#2E0B14] text-[#F5A623] transition-[color,background-color,border-color,transform] cursor-pointer ${
                   bellRung ? 'scale-105 ring-2 ring-[#F5A623]' : ''
                 }`}
               >
@@ -329,7 +329,7 @@ export const CinematicHero: React.FC = () => {
                 type="button"
                 onClick={toggleAmbient}
                 aria-label={ambientOn ? 'Mute ambient sacred sound' : 'Play ambient sacred sound'}
-                className="relative inline-flex h-9 w-9 items-center after:content-[''] after:absolute after:-inset-1 justify-center rounded-md border border-[#F5A623]/55 bg-[#2E0B14]/80 hover:bg-[#2E0B14] text-[#F5A623] transition-colors cursor-pointer"
+                className="relative inline-flex h-9 w-9 items-center after:content-[''] after:absolute after:-inset-[5px] justify-center rounded-md border border-[#F5A623]/55 bg-[#2E0B14]/80 hover:bg-[#2E0B14] text-[#F5A623] transition-colors cursor-pointer"
               >
                 {ambientOn ? <Volume2 className="h-4 w-4" aria-hidden="true" /> : <VolumeX className="h-4 w-4" aria-hidden="true" />}
               </button>
