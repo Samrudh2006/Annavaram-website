@@ -97,8 +97,14 @@ export const CinematicHero: React.FC = () => {
     if (!section || !target) return;
     let cleanup: (() => void) | undefined;
     let alive = true;
-    void loadGsap().then((g) => {
-      if (!alive) return;
+    let armed = false;
+    // GSAP is fetched on the first real pointer move over the hero, not on mount.
+    const arm = () => {
+      if (armed || !alive) return;
+      armed = true;
+      section.removeEventListener('pointermove', arm);
+      void loadGsap().then((g) => {
+        if (!alive) return;
       const gsap = g.default;
       gsap.set(target, { transformPerspective: 900 });
       const rotY = gsap.quickTo(target, 'rotationY', { duration: 0.9, ease: 'power3.out' });
@@ -114,16 +120,19 @@ export const CinematicHero: React.FC = () => {
         rotY(0);
         rotX(0);
       };
-      section.addEventListener('pointermove', onMove, { passive: true });
-      section.addEventListener('pointerleave', onLeave);
-      cleanup = () => {
-        section.removeEventListener('pointermove', onMove);
-        section.removeEventListener('pointerleave', onLeave);
-        gsap.set(target, { rotationX: 0, rotationY: 0 });
-      };
-    });
+        section.addEventListener('pointermove', onMove, { passive: true });
+        section.addEventListener('pointerleave', onLeave);
+        cleanup = () => {
+          section.removeEventListener('pointermove', onMove);
+          section.removeEventListener('pointerleave', onLeave);
+          gsap.set(target, { rotationX: 0, rotationY: 0 });
+        };
+      });
+    };
+    section.addEventListener('pointermove', arm, { passive: true });
     return () => {
       alive = false;
+      section.removeEventListener('pointermove', arm);
       cleanup?.();
     };
   }, [reducedMotion]);
