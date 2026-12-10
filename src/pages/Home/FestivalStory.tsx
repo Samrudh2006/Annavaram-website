@@ -222,7 +222,7 @@ sizes="(max-width: 640px) 92vw, (max-width: 1200px) 60vw, 900px"
                   type="button"
                   onClick={() => void go(index - 1)}
                   aria-label={t({ en: 'Previous festival', te: 'మునుపటి ఉత్సవం' })}
-                  className="relative inline-flex h-9 w-9 items-center after:content-[''] after:absolute after:-inset-1 justify-center rounded-full border border-[#F5A623]/60 text-[#FBF7F0] transition-colors hover:bg-[#F5A623] hover:text-[#2E0B14]"
+                  className="relative inline-flex h-9 w-9 items-center after:content-[''] after:absolute after:-inset-[5px] justify-center rounded-full border border-[#F5A623]/60 text-[#FBF7F0] transition-colors hover:bg-[#F5A623] hover:text-[#2E0B14]"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -230,7 +230,7 @@ sizes="(max-width: 640px) 92vw, (max-width: 1200px) 60vw, 900px"
                   type="button"
                   onClick={() => void go(index + 1)}
                   aria-label={t({ en: 'Next festival', te: 'తరువాతి ఉత్సవం' })}
-                  className="relative inline-flex h-9 w-9 items-center after:content-[''] after:absolute after:-inset-1 justify-center rounded-full border border-[#F5A623]/60 text-[#FBF7F0] transition-colors hover:bg-[#F5A623] hover:text-[#2E0B14]"
+                  className="relative inline-flex h-9 w-9 items-center after:content-[''] after:absolute after:-inset-[5px] justify-center rounded-full border border-[#F5A623]/60 text-[#FBF7F0] transition-colors hover:bg-[#F5A623] hover:text-[#2E0B14]"
                 >
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
