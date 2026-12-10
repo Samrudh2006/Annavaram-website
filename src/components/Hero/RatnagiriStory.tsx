@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage, type BilingualText } from '../../context/LanguageContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
+import { respSet } from '../../lib/imageVariants';
 
 // PROJECT RATNAGIRI - Stage B: the signature pinned scroll story.
 // Four sequential states (Sacred Hill, Temple, Divine Destination, Pilgrimage),
@@ -198,6 +199,8 @@ export const RatnagiriStory: React.FC = () => {
             >
               <img
                 src={state.image}
+                srcSet={respSet(state.image)}
+                sizes="(max-width: 1200px) 100vw, 1200px"
                 alt={state.alt}
                 loading="lazy"
                 decoding="async"
@@ -242,6 +245,8 @@ export const RatnagiriStory: React.FC = () => {
             <article key={state.id} className="relative">
               <img
                 src={state.image}
+                srcSet={respSet(state.image)}
+                sizes="(max-width: 640px) 92vw, 900px"
                 alt={state.alt}
                 loading="lazy"
                 decoding="async"

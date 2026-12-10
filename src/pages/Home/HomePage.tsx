@@ -30,6 +30,7 @@ import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from '../../data/gallery';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { HERITAGE_EASE, REVEAL_VIEWPORT } from '../../styles/motion';
 import { initCinematicReveals } from '../../lib/reveals';
+import { respSet } from '../../lib/imageVariants';
 
 
 export const HomePage: React.FC = () => {
@@ -117,12 +118,16 @@ export const HomePage: React.FC = () => {
               <div data-reveal="fade" className="relative rounded-lg overflow-hidden border-2 border-[#F5A623]/50 shadow-[0_24px_60px_-15px_rgba(53,16,24,0.28)] bg-[#2E0B14]">
                 <img loading="lazy" decoding="async"
                   src="/images/temple/sanctum-deities.webp"
+                  srcSet={respSet("/images/temple/sanctum-deities.webp")}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1200px) 60vw, 900px"
                   alt="Sri Veera Venkata Satyanarayana Swamy, Anantha Lakshmi Satyavati Ammavaru, and Lord Shiva"
                   className="w-full h-auto object-cover"
                 />
               </div>
               <img loading="lazy" decoding="async"
                 src="/images/brand/surya-emblem.webp"
+                srcSet={respSet("/images/brand/surya-emblem.webp")}
+                sizes="(max-width: 640px) 92vw, (max-width: 1200px) 60vw, 900px"
                 alt=""
                 aria-hidden="true"
                 className="hidden sm:block absolute -bottom-8 -right-6 w-24 h-24 object-contain drop-shadow-lg"
@@ -194,6 +199,8 @@ export const HomePage: React.FC = () => {
             <div className="relative rounded-lg overflow-hidden border border-[#F5A623]/35 group">
               <img
                 src="/images/temple/temple-panorama.webp"
+                srcSet={respSet("/images/temple/temple-panorama.webp")}
+                sizes="(max-width: 640px) 92vw, (max-width: 1200px) 60vw, 900px"
                 alt="Ratnagiri Hilltop Temple Panorama"
                 loading="lazy"
                 className="w-full h-72 sm:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
@@ -214,6 +221,8 @@ export const HomePage: React.FC = () => {
             <div className="relative rounded-lg overflow-hidden border border-[#F5A623]/35 group">
               <img
                 src="/images/temple/pampa-dam-view.webp"
+                srcSet={respSet("/images/temple/pampa-dam-view.webp")}
+                sizes="(max-width: 640px) 92vw, (max-width: 1200px) 60vw, 900px"
                 alt="Pampa River Reservoir viewed from Ratnagiri Hill"
                 loading="lazy"
                 className="w-full h-72 sm:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
@@ -481,6 +490,8 @@ export const HomePage: React.FC = () => {
               <img
                 data-reveal="clip"
                 src="/images/temple/temple-steps.webp"
+                srcSet={respSet("/images/temple/temple-steps.webp")}
+                sizes="(max-width: 640px) 92vw, (max-width: 1200px) 60vw, 900px"
                 alt="Traditional stone steps climbing Ratnagiri Hill"
                 loading="lazy"
                 className="rounded-lg h-72 sm:h-88 w-full object-cover border border-[#2E0B14]/30 shadow-lg"
@@ -488,6 +499,8 @@ export const HomePage: React.FC = () => {
               <img
                 data-reveal="clip"
                 src="/images/temple/entrance-arch.webp"
+                srcSet={respSet("/images/temple/entrance-arch.webp")}
+                sizes="(max-width: 640px) 92vw, (max-width: 1200px) 60vw, 900px"
                 alt="Annavaram Temple Entrance Arch"
                 loading="lazy"
                 className="rounded-lg h-72 sm:h-88 w-full object-cover border border-[#2E0B14]/30 shadow-lg mt-6"
@@ -623,6 +636,8 @@ export const HomePage: React.FC = () => {
       <section className="relative pt-24 pb-[11.5rem] sm:py-32 bg-[#2E0B14] text-[#FBF7F0] overflow-hidden">
         <img
           src="/images/temple/sunset-ratnagiri.webp"
+          srcSet={respSet("/images/temple/sunset-ratnagiri.webp")}
+          sizes="(max-width: 640px) 92vw, (max-width: 1200px) 60vw, 900px"
           alt="Sunset over Ratnagiri Temple"
           loading="lazy"
           data-parallax="8"
@@ -632,6 +647,8 @@ export const HomePage: React.FC = () => {
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center space-y-6">
           <img loading="lazy" decoding="async"
             src="/images/brand/sacred-mandala.webp"
+            srcSet={respSet("/images/brand/sacred-mandala.webp")}
+            sizes="(max-width: 640px) 92vw, (max-width: 1200px) 60vw, 900px"
             alt=""
             aria-hidden="true"
             width={64}
