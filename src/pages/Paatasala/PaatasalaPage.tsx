@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, ExternalLink, GraduationCap, Info, MapPin, Phone } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { toTelHref } from '../../lib/phoneLink';
 import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS, VERIFICATION_DATE } from '../../data/officialLinks';
@@ -360,7 +361,7 @@ export const PaatasalaPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3 text-sm text-[#2E0B14]">
               <Phone className="w-4 h-4 text-[#F5A623]" aria-hidden="true" />
               {OFFICIAL_CONTACTS.primaryPhones.map((phone) => (
-                <a key={phone} href={`tel:${phone.replace(/-/g, '')}`} className="font-semibold underline">
+                <a key={phone} href={toTelHref(phone)} className="font-semibold underline">
                   {phone}
                 </a>
               ))}
