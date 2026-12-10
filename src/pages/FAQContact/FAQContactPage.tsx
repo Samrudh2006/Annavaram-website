@@ -1,5 +1,5 @@
 import { teLabel } from '../../data/teLabels';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, MapPin, Phone, Search } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
@@ -16,6 +16,31 @@ export const FAQContactPage: React.FC = () => {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'All' | 'Darshan' | 'Sevas' | 'Accommodation' | 'Travel'>('All');
   const [openFaqId, setOpenFaqId] = useState<string | null>(FAQ_LIST[0]?.id ?? null);
+
+  // FAQPage structured data, built from the same verified FAQ source this page renders.
+  // Gives answer engines a machine-readable copy of the questions and answers. No visual change.
+  useEffect(() => {
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQ_LIST.map((item) => ({
+        '@type': 'Question',
+        name: item.question.en,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer.en,
+        },
+      })),
+    };
+    const el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.id = 'faq-page-schema';
+    el.textContent = JSON.stringify(schema);
+    document.head.appendChild(el);
+    return () => {
+      el.remove();
+    };
+  }, []);
 
   const filteredFaqs = FAQ_LIST.filter((item) => {
     const matchesCat = category === 'All' || item.category === category;
