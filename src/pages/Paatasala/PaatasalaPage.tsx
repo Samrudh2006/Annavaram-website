@@ -6,7 +6,7 @@ import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS, VERIFICATION_DATE } from '../../data/officialLinks';
 
-const HERO_IMAGE = '/images/paatasala/gopuram-night.webp';
+const HERO_IMAGE = '/images/temple/temple-panorama.webp';
 
 const CHARITABLE_ACTIVITIES_URL = 'https://annavaramdevasthanam.nic.in/SideMenu/CharitableActivities?Length=18';
 const CGF_URL = 'https://admin.tms.ap.gov.in/portal/info/CGF';
