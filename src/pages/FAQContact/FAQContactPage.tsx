@@ -10,6 +10,7 @@ import { FAQ_LIST } from '../../data/faq';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { DEPARTMENT_DIRECTORY } from '../../data/devasthanamServices';
 import { SOURCE_REGISTER } from '../../data/sourceRegister';
+import { PRACTICAL_HELP, PRACTICAL_HELP_SOURCE_NOTE } from '../../data/practicalHelp';
 
 export const FAQContactPage: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -158,6 +159,37 @@ export const FAQContactPage: React.FC = () => {
               })
             )}
           </div>
+        </div>
+      </section>
+
+      {/* Practical help: what people ask at the counter, from the temple's own pages */}
+      <section className="py-16 sm:py-20 bg-[#FBF7F0]">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={{ en: 'AT THE TEMPLE', te: 'ఆలయంలో' }}
+            title={{ en: 'Practical help for your visit', te: 'మీ దర్శనానికి ఉపయోగకరమైన సమాచారం' }}
+          />
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {PRACTICAL_HELP.map((item) => (
+              <article key={item.id} className="rounded-lg border border-[#2E0B14]/20 bg-white/60 p-5">
+                <h3 className={`font-display text-lg font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu text-base' : ''}`}>
+                  {t(item.title)}
+                </h3>
+                <p className={`mt-2 text-sm leading-relaxed text-[#2E0B14]/80 ${lang === 'te' ? 'font-telugu' : ''}`}>
+                  {t(item.body)}
+                </p>
+                <a
+                  href={item.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block text-[11px] font-semibold text-[#2E0B14] underline hover:text-[#F5A623]"
+                >
+                  {item.sourceLabel} · verified {item.verified}
+                </a>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 text-xs text-[#2E0B14]/70 leading-relaxed">{PRACTICAL_HELP_SOURCE_NOTE}</p>
         </div>
       </section>
 
