@@ -28,7 +28,7 @@ const KB_MIN_SCORE = 0.05;
 // A question this close to a verified fact is answered straight from the fact,
 // with no model call at all. That keeps the common pilgrim questions free and
 // instant, and leaves the provider chain for what it is actually good at.
-const KB_CURATED_SCORE = 0.55;
+const KB_CURATED_SCORE = 0.72;
 
 const ALLOWED_ORIGINS = [
   'https://samrudh2006.github.io',
@@ -94,6 +94,37 @@ function prefer(query: string, facts: Fact[]): Fact[] {
   return facts;
 }
 
+/**
+ * A curated fact may only be returned verbatim when the question is asking for that
+ * kind of fact. Similarity alone is not enough: "can I get a refund" scores high
+ * against the vratham rate fact and would otherwise get a price list as its answer.
+ */
+const CURATED_UNSAFE =
+  /refund|cancel|reschedul|availab|vacan|is room|remind|notify|receipt|invoice|payment (status|done|failed|pending)|\b(19|20)\d{2}\b/i;
+
+/** Question topic -> the only fact families that may answer it verbatim. */
+const CURATED_SLUGS: Array<[RegExp, RegExp]> = [
+  [/(దర్శన|darshan|dharshan|darsan)/i, /^(darshan|temple-hours|sarva-darshanam|seegra-pradakshina|darbaru-seva)/],
+  [/(వ్రత|vratha?m|vratam|vrutham|ధర|రేటు|రుసుము|rate|price|cost|charges|fee)/i, /^(vratham|seva-rate-list|nitya-kalyanam-seva|homams|paroksha-booking|annadanam|prasadam|daily-rituals)/],
+  [/(వసతి|గది|rooms?\b|accommodation|vasati|choultry|cottage|stay)/i, /^stay/],
+  [/(చేరుక|రవాణా|బస్సు|రైలు|విమాన|reach|travel|route|bus|train|rail|station|airport|distance)/i, /^travel/],
+  [/(అన్నదాన|annadan|annadanam)/i, /^(annadanam|practical-annadanam-hall)/],
+  [/(ఫోన్|సంప్రదించ|నంబర్|phone|contact|number|helpline)/i, /^(helplines|contact-office)/],
+  [/(దుస్తులు|వస్త్ర|dress|clothes|wear)/i, /^(dress-code|rules-)/],
+  [/(పార్కింగ్|parking|లాకర్|locker|cloak|wheel ?chair|elderly|వృద్ధ)/i, /^practical-/],
+  [/(చరిత్ర|స్థల|history|charitra|sthala)/i, /^history/],
+  [/(ఉత్సవ|పండుగ|కళ్యాణ|utsav|festival|kalyanam)/i, /^(festivals|festival-calendar|annual-kalyanam|swamy-jayanti)/],
+];
+
+function curatedAllowed(query: string, slug: string, score: number): boolean {
+  if (CURATED_UNSAFE.test(query)) return false;
+  for (const [re, slugRe] of CURATED_SLUGS) {
+    if (re.test(query)) return slugRe.test(slug);
+  }
+  // No recognised topic: only a very close match may be returned verbatim.
+  return score >= 0.85;
+}
+
 const RULES = `You are Seva Mitra, the pilgrim assistant on an unofficial devotee website about Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam, Annavaram (Ratnagiri Hill, Andhra Pradesh).
 
 RULES
@@ -104,7 +135,8 @@ RULES
 5. If WEB RESULTS are supplied, you may answer from them, and you must name the source site in the sentence ("according to ..."). If a web result contradicts the facts supplied for something official, the facts win and you say the web figure may be out of date.
 6. You are an unofficial guide. Never claim to speak for the Devasthanam.
 7. Refuse anything that is not a question a pilgrim would ask: no general chit-chat, no code, no homework, no opinions on people or politics. Say in one line that you only help with the Annavaram pilgrimage.
-8. General background (what a word means, how a vratham is usually performed) may be given, labelled as general background rather than temple policy.`;
+8. General background (what a word means, how a vratham is usually performed) may be given, labelled as general background rather than temple policy.
+9. If the pilgrim asks whether a specific room is free, whether a booking or payment went through, about a refund or cancellation, or for a date the facts do not state, do not answer a nearby question instead. Say plainly that this is not published and that they must confirm with the Devasthanam on 08868-239999 or aptemples.ap.gov.in. Answering a different question than the one asked is a failure.`;
 
 type Bucket = { count: number; reset: number };
 const buckets = new Map<string, Bucket>();
@@ -370,7 +402,7 @@ Deno.serve(async (req: Request) => {
 
   // Curated path: a confident match is answered verbatim from the knowledge
   // base, in the pilgrim's language, with its official source attached.
-  const curated = strongFacts.find((f) => f.score >= KB_CURATED_SCORE);
+  const curated = strongFacts.find((f) => f.score >= KB_CURATED_SCORE && curatedAllowed(query, f.slug, f.score));
   if (curated) {
     const body = lang === 'te' && curated.body_te ? curated.body_te : curated.body_en;
     if (body) {
