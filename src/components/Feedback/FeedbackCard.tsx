@@ -80,7 +80,7 @@ export const FeedbackCard: React.FC = () => {
     >
       <div className="flex items-start justify-between gap-2">
         <p className="text-sm font-semibold">{t({ en: 'Was this site helpful?', te: 'ఈ సైట్ ఉపయోగపడిందా?' })}</p>
-        <button type="button" onClick={hide} aria-label={t({ en: 'Close feedback card', te: 'అభిప్రాయ కార్డు మూసివేయండి' })} className="p-1 rounded-full hover:bg-[#2E0B14]/10">
+        <button type="button" onClick={hide} aria-label={t({ en: 'Close feedback card', te: 'అభిప్రాయ కార్డు మూసివేయండి' })} className="p-1 rounded-full hover:bg-[#2E0B14]/10 relative after:content-[''] after:absolute after:-inset-2">
           <X className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
