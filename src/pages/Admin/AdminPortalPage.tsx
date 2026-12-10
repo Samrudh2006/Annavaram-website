@@ -984,7 +984,7 @@ export const AdminPortalPage: React.FC = () => {
                 </div>
                 <div>
                   <h2 className="font-display text-2xl font-semibold text-[#2E0B14]">Admin sign-in</h2>
-                  <p className="text-xs text-[#2E0B14]/75">Only the temple admin account can publish.</p>
+                  <p className="text-xs text-[#2E0B14]/75">Only the temple admin account can publish. There are no default logins: access needs an account created in the temple's Supabase project.</p>
                 </div>
               </div>
               <form onSubmit={signIn} className="space-y-4">
