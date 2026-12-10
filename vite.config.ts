@@ -122,37 +122,9 @@ function routeShells(): Plugin {
   };
 }
 
-// Preload the three faces the first screen actually uses, so they arrive before the
-// first paint instead of swapping in later and shifting the hero (the only layout
-// shift Lighthouse sees on this page). Hashed names are read from the built assets.
-function preloadFirstScreenFonts(): Plugin {
-  return {
-    name: 'annavaram-preload-fonts',
-    apply: 'build',
-    async closeBundle() {
-      const fs = await import('node:fs');
-      const path = await import('node:path');
-      const dist = path.resolve('dist');
-      const assetsDir = path.join(dist, 'assets');
-      const indexHtml = path.join(dist, 'index.html');
-      if (!fs.existsSync(assetsDir) || !fs.existsSync(indexHtml)) return;
-      const wanted = [/^Spectral-600-.*\.woff2$/, /^Inter-400-.*\.woff2$/, /^NotoSansTelugu-400-telugu-.*\.woff2$/];
-      const files = fs.readdirSync(assetsDir).filter((f) => wanted.some((re) => re.test(f)));
-      if (!files.length) return;
-      const links = files
-        .map((f) => `    <link rel="preload" as="font" type="font/woff2" href="${base}assets/${f}" crossorigin />`)
-        .join('\n');
-      const html = fs.readFileSync(indexHtml, 'utf8');
-      if (html.includes('as="font"')) return;
-      fs.writeFileSync(indexHtml, html.replace('</head>', `${links}\n  </head>`));
-      console.log(`[preload] ${files.length} first-screen font(s) preloaded`);
-    },
-  };
-}
-
 export default defineConfig({
   base,
-  plugins: [prefixPublicAssets(), serviceWorker(), routeShells(), preloadFirstScreenFonts(), react(), tailwindcss()],
+  plugins: [prefixPublicAssets(), serviceWorker(), routeShells(), react(), tailwindcss()],
   build: {
     rollupOptions: {
       output: {
