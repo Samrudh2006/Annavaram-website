@@ -49,7 +49,7 @@ const SevaSlider: React.FC = () => {
             ref={prevRef}
             type="button"
             aria-label={t({ en: 'Previous seva', te: 'మునుపటి సేవ' })}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2E0B14]/25 bg-[#FBF7F0] text-[#2E0B14] transition-colors hover:border-[#F5A623] hover:text-[#B5731A] disabled:opacity-40 disabled:hover:border-[#2E0B14]/25 disabled:hover:text-[#2E0B14]"
+            className="relative inline-flex h-9 w-9 items-center after:content-[''] after:absolute after:-inset-1 justify-center rounded-full border border-[#2E0B14]/25 bg-[#FBF7F0] text-[#2E0B14] transition-colors hover:border-[#F5A623] hover:text-[#B5731A] disabled:opacity-40 disabled:hover:border-[#2E0B14]/25 disabled:hover:text-[#2E0B14]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -57,7 +57,7 @@ const SevaSlider: React.FC = () => {
             ref={nextRef}
             type="button"
             aria-label={t({ en: 'Next seva', te: 'తరువాతి సేవ' })}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2E0B14]/25 bg-[#FBF7F0] text-[#2E0B14] transition-colors hover:border-[#F5A623] hover:text-[#B5731A] disabled:opacity-40 disabled:hover:border-[#2E0B14]/25 disabled:hover:text-[#2E0B14]"
+            className="relative inline-flex h-9 w-9 items-center after:content-[''] after:absolute after:-inset-1 justify-center rounded-full border border-[#2E0B14]/25 bg-[#FBF7F0] text-[#2E0B14] transition-colors hover:border-[#F5A623] hover:text-[#B5731A] disabled:opacity-40 disabled:hover:border-[#2E0B14]/25 disabled:hover:text-[#2E0B14]"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
