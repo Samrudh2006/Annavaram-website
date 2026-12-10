@@ -13,7 +13,8 @@ export type ContentTable =
   | 'halls_tariffs'
   | 'gallery_items'
   | 'announcements'
-  | 'page_content';
+  | 'page_content'
+  | 'mitra_knowledge';
 
 export interface ContentRow {
   id: string;
