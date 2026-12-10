@@ -80,7 +80,7 @@ export const ChecklistPage: React.FC = () => {
               <button
                 type="button"
                 onClick={reset}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-[#2E0B14]/30 text-xs font-semibold text-[#2E0B14] hover:bg-[#2E0B14]/10 transition-colors cursor-pointer ${teluguFont}`}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-[#2E0B14]/30 text-xs font-semibold text-[#2E0B14] hover:bg-[#2E0B14]/10 transition-colors cursor-pointer relative after:content-[''] after:absolute after:inset-x-0 after:-inset-y-[6px] ${teluguFont}`}
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 {t({ en: 'Reset', te: 'రీసెట్' })}
@@ -88,7 +88,7 @@ export const ChecklistPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 text-xs font-semibold hover:bg-[#2E0B14]/90 transition-colors cursor-pointer ${teluguFont}`}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#2E0B14] text-[#F5A623] border border-[#F5A623]/50 text-xs font-semibold hover:bg-[#2E0B14]/90 transition-colors cursor-pointer relative after:content-[''] after:absolute after:inset-x-0 after:-inset-y-[6px] ${teluguFont}`}
               >
                 <Printer className="w-3.5 h-3.5" />
                 {t({ en: 'Print checklist', te: 'జాబితాను ప్రింట్ చేయండి' })}
