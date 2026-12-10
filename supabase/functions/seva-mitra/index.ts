@@ -67,7 +67,7 @@ const TOPIC_TERMS: Array<[RegExp, string]> = [
   [/చరిత్ర|స్థల పురాణ|history|charitra|sthala/i, 'history name legend ratnagiri'],
   [/దుస్తులు|డ్రెస్|వస్త్ర|dress|clothes|wear/i, 'dress code what not to wear'],
   [/పార్కింగ్|parking/i, 'parking'],
-  [/లాకర్|locker|cloak/i, 'lockers'],
+  [/లాకర్|locker|cloak|bags?|luggage|baggage|suitcase/i, 'lockers luggage bag'],
   [/నియమ|rules?|niyam/i, 'rules conduct'],
   [/అన్నవరం|annavaram/i, 'annavaram'],
 ];
