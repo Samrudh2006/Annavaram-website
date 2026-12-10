@@ -275,3 +275,33 @@ html[data-reduced-motion="true"] .animate-marquee {
     bottom: 1.25rem;
   }
 }
+
+
+/* Hero headline entrance, as a CSS animation so it does not pull an animation
+   library onto the first load. Reduced motion skips it (the component also
+   drops the class when the visitor has asked for reduced motion). */
+@keyframes hero-fade-in {
+  from { opacity: 0; transform: translate3d(0, 20px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.hero-fade { animation: hero-fade-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade { animation: none; }
+}
+
+
+/* Nav dropdown and mobile menu entrances: CSS only, so the first load does not
+   carry an animation library for two small panels. */
+@keyframes nav-pop-in {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nav-drop-in {
+  from { opacity: 0; transform: translate3d(0, -12px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.nav-pop { animation: nav-pop-in 0.18s ease-out both; }
+.nav-drop { animation: nav-drop-in 0.22s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-pop, .nav-drop { animation: none; }
+}

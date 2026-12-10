@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Search, X } from 'lucide-react';
 import { useLanguage, type BilingualText } from '../../context/LanguageContext';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
-import { SiteSearchModal } from '../Navigation/SiteSearchModal';
+const SiteSearchModal = lazy(() =>
+  import('../Navigation/SiteSearchModal').then((m) => ({ default: m.SiteSearchModal }))
+);
 
 interface NavItem {
   to: string;
@@ -128,25 +129,15 @@ export const Navbar: React.FC = () => {
                     <>
                       <span>{t(item.label)}</span>
                       {isActive && (
-                        <motion.span
-                          layoutId="nav-gold-dot"
-                          className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-4 h-[2px] bg-[#F5A623] rounded-full"
-                        />
+                        <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-4 h-[2px] bg-[#F5A623] rounded-full" />
                       )}
                     </>
                   )}
                 </NavLink>
 
                 {/* Dropdown Menu */}
-                <AnimatePresence>
-                  {item.children && openDropdown === item.to && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 6 }}
-                      transition={{ duration: 0.18 }}
-                      className="absolute left-0 top-full pt-2 w-56"
-                    >
+                {item.children && openDropdown === item.to && (
+                    <div className="nav-pop absolute left-0 top-full pt-2 w-56">
                       <div className="rounded-lg bg-[#2E0B14]/98 border border-[#F5A623]/35 shadow-2xl p-1.5">
                         {item.children.map((sub) => (
                           <Link
@@ -160,9 +151,8 @@ export const Navbar: React.FC = () => {
                           </Link>
                         ))}
                       </div>
-                    </motion.div>
+                    </div>
                   )}
-                </AnimatePresence>
               </li>
             ))}
           </ul>
@@ -219,15 +209,8 @@ export const Navbar: React.FC = () => {
       </nav>
 
       {/* Mobile Navigation Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
-            className="pointer-events-auto lg:hidden mt-2 mx-auto max-w-md rounded-lg bg-[#2E0B14]/98 border border-[#F5A623]/40 shadow-2xl p-4"
-          >
+      {mobileOpen && (
+          <div className="nav-drop pointer-events-auto lg:hidden mt-2 mx-auto max-w-md rounded-lg bg-[#2E0B14]/98 border border-[#F5A623]/40 shadow-2xl p-4">
             <ul className="space-y-1">
               {NAV_ITEMS.map((item) => (
                 <li key={item.to}>
@@ -257,11 +240,14 @@ export const Navbar: React.FC = () => {
                 <span>{t({ en: 'Official AP Temples Booking', te: 'అధికారిక బుకింగ్ పోర్టల్' })}</span>
               </a>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
 
-      <SiteSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <SiteSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+        </Suspense>
+      )}
     </header>
   );
 };
