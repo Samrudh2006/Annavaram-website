@@ -120,8 +120,15 @@ const CURATED_SLUGS: Array<[RegExp, RegExp]> = [
   [/(ఉత్సవ|పండుగ|కళ్యాణ|utsav|festival|kalyanam)/i, /^(festivals|festival-calendar|annual-kalyanam|swamy-jayanti)/],
 ];
 
+/** Questions about a facility (luggage, parking, access) are only ever answered by
+ * the practical facts. "luggage room" contains the word "room", which would
+ * otherwise hand a pilgrim the choultry rent list. */
+const CURATED_FACILITY =
+  /(cloak ?room|luggage|baggage|\bbags?\b|suitcase|locker|లాకర్|parking|పార్కింగ్|wheel ?chair|elderly|వృద్ధ)/i;
+
 function curatedAllowed(query: string, slug: string, score: number): boolean {
   if (CURATED_UNSAFE.test(query)) return false;
+  if (CURATED_FACILITY.test(query)) return /^practical-/.test(slug);
   for (const [re, slugRe] of CURATED_SLUGS) {
     if (re.test(query)) return slugRe.test(slug);
   }
