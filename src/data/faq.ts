@@ -123,8 +123,8 @@ export const FAQ_LIST: FAQEntry[] = [
       te: 'అన్నవరంలోని చారిత్రక నీడ గడియారం గురించి తెలపండి?',
     },
     answer: {
-      en: 'Installed on a marble block in the temple courtyard, the historic Sundial (Needa Gadiyaram) measures local solar time by shadow alignment; its astronomical calculations were refined around 1943.',
-      te: 'ఆలయ ప్రాంగణంలో పాలరాతి పీఠంపై ఉన్న నీడ గడియారం సూర్యుని నీడ ఆధారంగా సమయాన్ని చూపుతుంది; 1943 ప్రాంతంలో దీని ఖగోళ గణనలు శుద్ధీకరించబడ్డాయి.',
+      en: 'Installed on a marble block in the temple courtyard, the historic Sundial (Needa Gadiyaram) measures local solar time by shadow alignment. The 1943 refinement date is not in the Devasthanam published history.',
+      te: 'ఆలయ ప్రాంగణంలో పాలరాతి పీఠంపై ఉన్న నీడ గడియారం సూర్యుని నీడ ఆధారంగా సమయాన్ని చూపుతుంది. 1943 శుద్ధీకరణ తేదీ దేవస్థానం ప్రచురిత చరిత్రలో లేదు.',
     },
     tenglishAnswer:
       'Temple courtyard lo marble Sundial (Needa Gadiyaram) undi — 1943 lo calibrate chesina astronomical clock idi, sun shadow tho exact time chupisthundi.',

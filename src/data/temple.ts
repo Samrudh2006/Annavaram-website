@@ -74,7 +74,7 @@ export const VERIFIED_TEMPLE_STATS: VerifiedStat[] = [
   {
     value: 1943,
     suffix: '',
-    label: { en: 'Sundial Calibration Year', te: 'నీడ గడియారం అమరిక' },
+    label: { en: 'Sundial Year - not published by the Devasthanam', te: 'నీడ గడియారం సంవత్సరం - దేవస్థానం ప్రచురించలేదు' },
   },
 ];
 
@@ -121,8 +121,8 @@ export const RATNAGIRI_STORY = {
         te: 'ఫలభా యంత్రం (చారిత్రక నీడ గడియారం)',
       },
       description: {
-        en: 'Rebuilt in July 1943 by Raja Sri Inuganti Venkata Rajagopala Rama Suryaprakash Rayani Bahadur and calibrated on milk-stone by Daivajna Sarvabhauma Jyotishacharya Brahma Sri Pidaparthi Krishnamurti Shastri of Rajahmundry.',
-        te: '1943 జూలైలో రాజా శ్రీ ఇనుగంటి వేంకట రాజగోపాల రామ సూర్యప్రకాశ రాయని బహదూర్ గారిచే పునర్నిర్మించబడి, రాజమండ్రి జ్యోతిషాచార్య శ్రీ పిడపర్తి కృష్ణమూర్తి శాస్త్రి గారిచే పాలరాతిపై ఖగోళ గణనలతో అమర్చబడింది.',
+        en: 'Rebuilt in July 1943 by Raja Sri Inuganti Venkata Rajagopala Rama Suryaprakash Rayani Bahadur and calibrated on milk-stone by Daivajna Sarvabhauma Jyotishacharya Brahma Sri Pidaparthi Krishnamurti Shastri of Rajahmundry. These names and the 1943 date are not in the Devasthanam published history - check before relying on them.',
+        te: '1943 జూలైలో రాజా శ్రీ ఇనుగంటి వేంకట రాజగోపాల రామ సూర్యప్రకాశ రాయని బహదూర్ గారిచే పునర్నిర్మించబడి, రాజమండ్రి జ్యోతిషాచార్య శ్రీ పిడపర్తి కృష్ణమూర్తి శాస్త్రి గారిచే పాలరాతిపై ఖగోళ గణనలతో అమర్చబడింది. ఈ పేర్లు, 1943 సంవత్సరం దేవస్థానం ప్రచురిత చరిత్రలో లేవు - నమ్మే ముందు నిర్ధారించుకోండి.',
       },
     },
     {
@@ -179,8 +179,8 @@ export const ARCHITECTURE_FEATURES: ArchitectureFeature[] = [
       te: 'చారిత్రక నీడ గడియారం',
     },
     subtitle: {
-      en: 'Solar Timekeeping Since 1943 Refinement',
-      te: 'సూర్యగమన ఆధారిత కాలగణన',
+      en: 'Heritage Solar Timekeeping',
+      te: 'చారిత్రక సూర్యగమన కాలగణన',
     },
     description: {
       en: 'Set on a carved marble pedestal in the temple courtyard, this heritage sundial accurately indicates local solar time from sunrise to sunset.',

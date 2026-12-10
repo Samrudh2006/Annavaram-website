@@ -77,8 +77,8 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
       te: 'చారిత్రక నీడ గడియారం',
     },
     caption: {
-      en: 'Calibrated marble sundial (Needa Gadiyaram) refined in 1943 to measure solar time.',
-      te: 'సూర్యగమనం ఆధారంగా సమయాన్ని సూచించే పాలరాతి నీడ గడియారం.',
+      en: 'Calibrated marble sundial (Needa Gadiyaram); the 1943 refinement date is not in the Devasthanam history.',
+      te: 'పాలరాతి నీడ గడియారం (నీడ గడియారం); 1943 శుద్ధీకరణ తేదీ దేవస్థానం చరిత్రలో లేదు.',
     },
     category: 'Temple Architecture',
     attribution: 'Wikimedia Commons · CC BY-SA',
