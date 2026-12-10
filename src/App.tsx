@@ -23,6 +23,7 @@ const StayGuidePage = lazy(() => import('./pages/StayGuide/StayGuidePage').then(
 const ChecklistPage = lazy(() => import('./pages/Checklist/ChecklistPage').then((m) => ({ default: m.ChecklistPage })));
 const GalleryPage = lazy(() => import('./pages/Gallery/GalleryPage').then((m) => ({ default: m.GalleryPage })));
 const FAQContactPage = lazy(() => import('./pages/FAQContact/FAQContactPage').then((m) => ({ default: m.FAQContactPage })));
+const PaatasalaPage = lazy(() => import('./pages/Paatasala/PaatasalaPage').then((m) => ({ default: m.PaatasalaPage })));
 const AdminPortalPage = lazy(() => import('./pages/Admin/AdminPortalPage').then((m) => ({ default: m.AdminPortalPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFound/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
@@ -66,6 +67,11 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
     title: 'FAQ, Helplines & Source Register | Annavaram Devasthanam',
     description:
       'Searchable pilgrim FAQ, verified Devasthanam telephone helplines, official portals, and source verification register.',
+  },
+  '/paatasala': {
+    title: 'Smartha Agama Paatasala | Annavaram Devasthanam',
+    description:
+      'The devasthanam Vedic and Agama school on Ratnagiri hill: what the official site publishes, what its principal describes, and what is still unverified.',
   },
   '/admin': {
     title: 'Admin Portal & Payments Demo | Annavaram Devasthanam',
@@ -160,6 +166,7 @@ export function App() {
                   <Route path="/checklist" element={<ChecklistPage />} />
                   <Route path="/gallery" element={<GalleryPage />} />
                   <Route path="/faq-contact" element={<FAQContactPage />} />
+                  <Route path="/paatasala" element={<PaatasalaPage />} />
                   <Route path="/admin" element={<AdminPortalPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
