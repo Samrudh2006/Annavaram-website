@@ -125,32 +125,38 @@ export const Footer: React.FC = () => {
 
               <WhatsAppShare />
 
-              {/* Facebook, Instagram & X: icons shown cleanly without invented URLs */}
-              <span
-                role="img"
-                title={t({ en: 'Facebook: Official handle not verified — refer to annavaramdevasthanam.nic.in', te: 'Facebook: అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
-                aria-label="Facebook (official handle not verified)"
-                className="p-2 rounded-lg bg-[#2E0B14] text-[#FBF7F0]/40 border border-[#F5A623]/15 cursor-not-allowed"
+              {/* Official Devasthanam social pages (Facebook & Instagram), X withheld */}
+              <a
+                href="https://www.facebook.com/AnnavaramDevasthanam"
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t({ en: 'Official Annavaram Devasthanam Facebook page', te: 'అధికారిక అన్నవరం దేవస్థానం ఫేస్‌బుక్ పేజీ' })}
+                aria-label={t({ en: 'Official Annavaram Devasthanam Facebook page', te: 'అధికారిక అన్నవరం దేవస్థానం ఫేస్‌బుక్ పేజీ' })}
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#2E0B14] hover:bg-[#2E0B14] text-xs font-medium text-[#FBF7F0] border border-[#F5A623]/40 transition-colors"
               >
-                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#F5A623]" aria-hidden="true">
                   <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z" />
                 </svg>
-              </span>
+                <span>{t({ en: 'Facebook (official)', te: 'ఫేస్‌బుక్ (అధికారికం)' })}</span>
+              </a>
 
-              <span
-                role="img"
-                title={t({ en: 'Instagram: Official handle not verified — refer to annavaramdevasthanam.nic.in', te: 'Instagram: అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
-                aria-label="Instagram (official handle not verified)"
-                className="p-2 rounded-lg bg-[#2E0B14] text-[#FBF7F0]/40 border border-[#F5A623]/15 cursor-not-allowed"
+              <a
+                href="https://www.instagram.com/annavaram_devasthanam/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t({ en: 'Official Annavaram Devasthanam Instagram page (@annavaram_devasthanam)', te: 'అధికారిక అన్నవరం దేవస్థానం ఇన్‌స్టాగ్రామ్ పేజీ (@annavaram_devasthanam)' })}
+                aria-label={t({ en: 'Official Annavaram Devasthanam Instagram page (@annavaram_devasthanam)', te: 'అధికారిక అన్నవరం దేవస్థానం ఇన్‌స్టాగ్రామ్ పేజీ' })}
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#2E0B14] hover:bg-[#2E0B14] text-xs font-medium text-[#FBF7F0] border border-[#F5A623]/40 transition-colors"
               >
-                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#F5A623]" aria-hidden="true">
                   <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
                 </svg>
-              </span>
+                <span>{t({ en: 'Instagram (official)', te: 'ఇన్‌స్టాగ్రామ్ (అధికారికం)' })}</span>
+              </a>
 
               <span
                 role="img"
-                title={t({ en: 'X (Twitter): Official handle not verified — refer to annavaramdevasthanam.nic.in', te: 'X (Twitter): అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
+                title={t({ en: 'X (Twitter): official handle not verified — refer to annavaramdevasthanam.nic.in', te: 'X (ట్విట్టర్): అధికారిక ఖాతా ధృవీకరించబడలేదు' })}
                 aria-label="X (official handle not verified)"
                 className="p-2 rounded-lg bg-[#2E0B14] text-[#FBF7F0]/40 border border-[#F5A623]/15 cursor-not-allowed"
               >
@@ -161,8 +167,8 @@ export const Footer: React.FC = () => {
             </div>
             <p className="mt-2 text-[10px] text-[#FBF7F0]/55">
               {t({
-                en: 'Only YouTube is officially verified; other social links are withheld to prevent impersonation.',
-                te: 'YouTube మాత్రమే అధికారికంగా ధృవీకరించబడింది.',
+                en: 'YouTube, Facebook and Instagram are the devasthanam official channels linked here. X is withheld until an official handle is confirmed. This site itself is unofficial.',
+                te: 'ఇక్కడ లింక్ చేసిన YouTube, ఫేస్‌బుక్, ఇన్‌స్టాగ్రామ్ దేవస్థానం అధికారిక ఛానెల్‌లు. అధికారిక X ఖాతా ధృవీకరణ వరకు జోడించలేదు. ఈ వెబ్‌సైట్ అధికారికం కాదు.',
               })}
             </p>
           </div>
