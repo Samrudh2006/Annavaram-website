@@ -10,6 +10,7 @@ import { MISSING_ASSET_REQUIREMENTS } from '../../data/sourceRegister';
 import { OFFICIAL_VIDEO_GALLERY_SOURCE, BHAKTI_AUDIO_ALBUMS } from '../../data/devasthanamServices';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
 import assetManifest from '../../data/assetManifest.json';
+import { respSet } from '../../lib/imageVariants';
 
 const HERITAGE_FILMS = [
   {
@@ -81,6 +82,8 @@ export const GalleryPage: React.FC = () => {
               >
                 <img
                   src={photo.src}
+                  srcSet={respSet(photo.src)}
+sizes="(max-width: 640px) 46vw, 320px"
                   alt={t(photo.title)}
                   loading="lazy"
                   className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105 opacity-95 group-hover:opacity-100"

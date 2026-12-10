@@ -4,6 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { FESTIVALS_LIST } from '../../data/festivals';
 import { loadGsap } from '../../lib/motionCore';
+import { respSet } from '../../lib/imageVariants';
 
 // Resolve once the photograph is decoded, capped so a slow image can never
 // stall the turn.
@@ -182,6 +183,8 @@ const FestivalStory: React.FC = () => {
         >
           <img
             src={base.image}
+            srcSet={respSet(base.image)}
+sizes="(max-width: 640px) 92vw, (max-width: 1200px) 60vw, 900px"
             alt={t(base.name)}
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover opacity-70"
