@@ -293,7 +293,7 @@ export const CinematicHero: React.FC = () => {
             <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 max-w-[12.5rem] sm:max-w-none text-[11px] sm:text-xs text-[#FBF7F0]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>
               <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.16em] text-[#F5A623]">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{t({ en: 'Darshan Timings', te: 'దర్శన వేళలు', hi: 'दर्शन समय' })}</span>
+                <span>{t({ en: 'Temple Hours', te: 'ఆలయ వేళలు', hi: 'मंदिर समय' })}</span>
                 <span className="tracking-normal normal-case text-[#FBF7F0]">3:30 AM – 9:00 PM</span>
               </span>
               <span className="hidden sm:inline text-[#FBF7F0]/75">
