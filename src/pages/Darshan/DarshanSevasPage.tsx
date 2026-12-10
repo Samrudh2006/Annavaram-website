@@ -29,7 +29,7 @@ import {
 } from '../../data/devasthanamServices';
 import { useLiveStatus } from '../../lib/useSiteContent';
 import { SevaCheckoutDemo } from '../../components/Payments/SevaCheckoutDemo';
-import { linkifyPhones } from '../../lib/phoneLink';
+import { linkifyPhones, toTelHref } from '../../lib/phoneLink';
 
 export const DarshanSevasPage: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -573,7 +573,7 @@ export const DarshanSevasPage: React.FC = () => {
                 {t({ en: 'Official Donation Bank Accounts, UPI QRs & Paroksha Helpline', te: 'అధికారిక బ్యాంకు ఖాతాలు, UPI QR & పరోక్ష సేవ సహాయం' })}
               </h3>
               <span className="text-xs text-[#2E0B14]/75">
-                Paroksha Queries: <a href={`tel:${PAROKSHA_CONTACT.enquiryPhone}`} className="font-semibold underline">{PAROKSHA_CONTACT.enquiryPhone}</a> · WhatsApp Gotram: <a href={`tel:${PAROKSHA_CONTACT.whatsappGotramPhone}`} className="font-semibold underline">{PAROKSHA_CONTACT.whatsappGotramPhone}</a>
+                Paroksha Queries: <a href={toTelHref(PAROKSHA_CONTACT.enquiryPhone)} className="font-semibold underline">{PAROKSHA_CONTACT.enquiryPhone}</a> · WhatsApp Gotram: <a href={toTelHref(PAROKSHA_CONTACT.whatsappGotramPhone)} className="font-semibold underline">{PAROKSHA_CONTACT.whatsappGotramPhone}</a>
               </span>
             </div>
 

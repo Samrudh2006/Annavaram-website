@@ -10,7 +10,7 @@ import { FAQ_LIST } from '../../data/faq';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { DEPARTMENT_DIRECTORY } from '../../data/devasthanamServices';
 import { SOURCE_REGISTER } from '../../data/sourceRegister';
-import { linkifyPhones } from '../../lib/phoneLink';
+import { linkifyPhones, toTelHref } from '../../lib/phoneLink';
 import { PRACTICAL_HELP, PRACTICAL_HELP_SOURCE_NOTE } from '../../data/practicalHelp';
 
 export const FAQContactPage: React.FC = () => {
@@ -209,7 +209,7 @@ export const FAQContactPage: React.FC = () => {
                   {OFFICIAL_CONTACTS.primaryPhones.map((ph, idx) => (
                     <React.Fragment key={ph}>
                       {idx > 0 && ', '}
-                      <a href={`tel:+91${ph.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline">
+                      <a href={toTelHref(ph)} className="hover:text-[#F5A623] underline">
                         {ph}
                       </a>
                     </React.Fragment>
@@ -220,7 +220,7 @@ export const FAQContactPage: React.FC = () => {
                 <Phone className="w-4 h-4 text-[#F5A623] shrink-0" />
                 <span>
                   Central Information Center:{' '}
-                  <a href={`tel:+91${OFFICIAL_CONTACTS.croAccommodationPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline">
+                  <a href={toTelHref(OFFICIAL_CONTACTS.croAccommodationPhone)} className="hover:text-[#F5A623] underline">
                     {OFFICIAL_CONTACTS.croAccommodationPhone}
                   </a>
                 </span>
@@ -297,13 +297,13 @@ export const FAQContactPage: React.FC = () => {
                     <td className="p-3 font-semibold text-[#2E0B14]">{teLabel(d.section, lang)}</td>
                     <td className="p-3 text-[#2E0B14]/75">{teLabel(d.designation, lang)}</td>
                     <td className="p-3">
-                      <a href={`tel:+91${d.phone}`} className="font-mono font-semibold text-[#2E0B14] hover:text-[#F5A623] underline">
+                      <a href={toTelHref(d.phone)} className="font-mono font-semibold text-[#2E0B14] hover:text-[#F5A623] underline">
                         +91-{d.phone}
                       </a>
                       {d.alt?.map((a) => (
                         <span key={a}>
                           {' / '}
-                          <a href={`tel:${a.startsWith('0') ? '+91' + a.slice(1) : '+91' + a}`} className="font-mono font-semibold text-[#2E0B14] hover:text-[#F5A623] underline">
+                          <a href={toTelHref(a)} className="font-mono font-semibold text-[#2E0B14] hover:text-[#F5A623] underline">
                             {a.startsWith('0') ? '0' + a.slice(1, 5) + '-' + a.slice(5) : '+91-' + a}
                           </a>
                         </span>

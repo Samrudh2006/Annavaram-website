@@ -6,6 +6,7 @@ import { WhatsAppShare } from '../Navigation/WhatsAppShare';
 import { InstallButton } from '../Navigation/InstallButton';
 import { VisitorCount } from './VisitorCount';
 import { useLanguage } from '../../context/LanguageContext';
+import { toTelHref } from '../../lib/phoneLink';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS, VERIFICATION_DATE } from '../../data/officialLinks';
 
 export const Footer: React.FC = () => {
@@ -191,7 +192,7 @@ export const Footer: React.FC = () => {
                     {OFFICIAL_CONTACTS.primaryPhones.map((ph, idx) => (
                       <React.Fragment key={ph}>
                         {idx > 0 && ', '}
-                        <a href={`tel:+91${ph.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
+                        <a href={toTelHref(ph)} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
                           {ph}
                         </a>
                       </React.Fragment>
@@ -199,7 +200,7 @@ export const Footer: React.FC = () => {
                   </p>
                   <p>
                     {teLabel('Central Info Center:', lang)}{' '}
-                    <a href={`tel:+91${OFFICIAL_CONTACTS.croAccommodationPhone.replace(/-/g, '')}`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
+                    <a href={toTelHref(OFFICIAL_CONTACTS.croAccommodationPhone)} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
                       {OFFICIAL_CONTACTS.croAccommodationPhone}
                     </a>
                   </p>
