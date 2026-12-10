@@ -29,6 +29,7 @@ import {
 } from '../../data/devasthanamServices';
 import { useLiveStatus } from '../../lib/useSiteContent';
 import { SevaCheckoutDemo } from '../../components/Payments/SevaCheckoutDemo';
+import { linkifyPhones } from '../../lib/phoneLink';
 
 export const DarshanSevasPage: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -358,7 +359,7 @@ export const DarshanSevasPage: React.FC = () => {
                   {t(fac.title)}
                 </h3>
                 <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
-                  {t(fac.detail)}
+                  {linkifyPhones(t(fac.detail))}
                 </p>
               </div>
             ))}
