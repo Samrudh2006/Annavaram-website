@@ -120,7 +120,7 @@ sizes="(max-width: 640px) 46vw, 320px"
                 key={film.id}
                 type="button"
                 onClick={() => setActiveFilmId(film.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer after:content-[''] after:absolute after:inset-x-0 after:-inset-y-1.5 ${
                   activeFilmId === film.id
                     ? 'bg-[#F5A623] text-[#2E0B14]'
                     : 'bg-[#2E0B14] text-[#FBF7F0] hover:bg-[#2E0B14]'
