@@ -174,7 +174,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setSearchOpen(true)}
               aria-label="Search website (Ctrl+K)"
               title="Search (Ctrl+K)"
-              className="p-1.5 rounded-full text-[#2E0B14] hover:bg-[#2E0B14]/10 border border-[#2E0B14]/25 transition-colors cursor-pointer relative after:content-[''] after:absolute after:-inset-2"
+              className="p-1.5 rounded-full text-[#2E0B14] hover:bg-[#2E0B14]/10 border border-[#2E0B14]/25 transition-colors cursor-pointer relative after:content-[''] after:absolute after:-inset-[9px]"
             >
               <Search className="w-3.5 h-3.5" />
             </button>
