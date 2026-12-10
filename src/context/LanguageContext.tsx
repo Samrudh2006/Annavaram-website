@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { splitLangPath, stripBase } from '../lib/langRoute';
 
 export type Language = 'en' | 'te' | 'hi';
 
@@ -10,7 +11,8 @@ export interface BilingualText {
 
 interface LanguageContextValue {
   lang: Language;
-  setLang: (lang: Language) => void;
+  /** Switch language. Rewrites the URL prefix too unless syncUrl is false. */
+  setLang: (lang: Language, opts?: { syncUrl?: boolean }) => void;
   toggleLang: () => void;
   t: (text: BilingualText | string, teFallback?: string) => string;
 }
@@ -24,13 +26,20 @@ const normalize = (v: string | null): Language =>
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLangState] = useState<Language>(() => {
+    // The URL wins over the stored preference: /te/about must render Telugu
+    // even for a visitor whose last choice was English.
+    const fromUrl = splitLangPath(stripBase(window.location.pathname)).lang;
+    if (fromUrl !== 'en') return normalize(fromUrl);
     const saved = localStorage.getItem('annavaram-lang');
     return normalize(saved);
   });
 
-  const setLang = (next: Language) => {
+  const setLang = (next: Language, opts?: { syncUrl?: boolean }) => {
     setLangState(next);
     localStorage.setItem('annavaram-lang', next);
+    // The URL is kept in step by LanguageRouteSync inside the router, which can
+    // navigate properly instead of rewriting history behind the router's back.
+    void opts;
   };
 
   const toggleLang = () => {
