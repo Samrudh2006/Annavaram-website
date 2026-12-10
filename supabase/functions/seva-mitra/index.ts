@@ -465,7 +465,27 @@ Deno.serve(async (req: Request) => {
   try {
     const answer = await askModel(RULES, userContent);
     if ('error' in answer) {
-      return json({ error: answer.error }, answer.status, headers);
+      // No model available: never invent, never leave the pilgrim with an error.
+      // Fall back to the official pointer, in their language.
+      const fallback =
+        lang === 'te'
+          ? 'ఈ విషయం దేవస్థానం అధికారిక పేజీల్లో లేదు, కాబట్టి నేను ఊహించను. సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్ 08868-239999 లేదా endow-eoanna@gov.in ను సంప్రదించండి. బుకింగ్ aptemples.ap.gov.in లోనే చేయండి.'
+          : 'That is not on the Devasthanam pages, so I will not guess. Please confirm with the Central Information Center on 08868-239999 or endow-eoanna@gov.in, and book only on aptemples.ap.gov.in.';
+      return json(
+        {
+          reply: fallback,
+          mode: 'official',
+          reason: 'model_unavailable',
+          sources: strongFacts.slice(0, 2).map((f) => ({
+            title: f.source_name ?? f.title_en,
+            url: f.source_url ?? '',
+            label: f.source_label === 'official' ? 'official' : f.source_label,
+            kind: 'kb' as const,
+          })),
+        },
+        200,
+        headers,
+      );
     }
     const reply = answer.reply;
 
