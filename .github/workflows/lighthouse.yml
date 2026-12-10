@@ -1,0 +1,59 @@
+name: Lighthouse
+
+# Scores regress silently otherwise: a new dependency or a heavier hero photo
+# shows up as a slower phone experience nobody notices. This runs against the
+# live URL after each deploy and warns when a category drops below its floor.
+#
+# It warns rather than fails on purpose: a slow GitHub runner should not block a
+# deploy, but the run summary shows the numbers so a real drop gets caught.
+
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wait for the deployed site to serve the new build
+        run: sleep 45
+
+      - name: Run Lighthouse on the live site (mobile)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://samrudh2006.github.io/Annavaram-website/
+            https://samrudh2006.github.io/Annavaram-website/te/
+          uploadArtifacts: true
+          temporaryPublicStorage: false
+          runs: 1
+          configPath: ./.github/lighthouse-config.json
+
+      - name: Print the scores
+        if: always()
+        run: |
+          node -e "
+            const fs = require('fs');
+            const dir = '.lighthouseci';
+            if (!fs.existsSync(dir)) { console.log('no results'); process.exit(0); }
+            for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.json'))) {
+              const r = JSON.parse(fs.readFileSync(dir + '/' + f, 'utf8'));
+              const c = r.categories || {};
+              const a = r.audits || {};
+              console.log(r.finalUrl || r.requestedUrl);
+              for (const k of ['performance', 'accessibility', 'best-practices', 'seo']) {
+                if (c[k]) console.log('  ' + k + ': ' + Math.round(c[k].score * 100));
+              }
+              for (const k of ['largest-contentful-paint', 'cumulative-layout-shift', 'total-blocking-time', 'first-contentful-paint']) {
+                if (a[k]) console.log('  ' + k + ': ' + a[k].displayValue);
+              }
+            }
+          "
