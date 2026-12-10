@@ -211,7 +211,7 @@ export const VisitPlanner: React.FC = () => {
                 setCopied(true);
                 window.setTimeout(() => setCopied(false), 2400);
               }}
-              className="sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/40 text-xs font-semibold transition-colors cursor-pointer"
+              className="sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#FBF7F0] border border-[#F5A623]/40 text-xs font-semibold transition-colors cursor-pointer relative after:content-[''] after:absolute after:inset-x-0 after:-inset-y-1"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-[#F5A623]" /> : <Copy className="w-3.5 h-3.5 text-[#F5A623]" />}
               <span>{copied ? t({ en: 'Copied for WhatsApp!', te: 'కాపీ చేయబడింది!' }) : t({ en: 'Copy Itinerary', te: 'ప్రణాళిక కాపీ చేయండి' })}</span>
