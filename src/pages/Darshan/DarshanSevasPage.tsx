@@ -27,14 +27,14 @@ import {
   SRI_GOKULAM_INFO,
   TRUST_BOARD_DETAILS,
 } from '../../data/devasthanamServices';
-import { getLiveTempleStatus } from '../../data/adminStore';
+import { useLiveStatus } from '../../lib/useSiteContent';
 import { SevaCheckoutDemo } from '../../components/Payments/SevaCheckoutDemo';
 
 export const DarshanSevasPage: React.FC = () => {
   const { t, lang } = useLanguage();
   const [sevaFilter, setSevaFilter] = useState<'All' | 'In-Person' | 'Remote'>('All');
   const [activeSeva, setActiveSeva] = useState<SevaItem | null>(null);
-  const liveStatus = getLiveTempleStatus();
+  const liveStatus = useLiveStatus();
   const sundial = ARCHITECTURE_FEATURES.find((f) => f.id === 'sundial');
   const prasadam = ARCHITECTURE_FEATURES.find((f) => f.id === 'prasadam');
 
