@@ -1,5 +1,5 @@
 import { teLabel } from '../../data/teLabels';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { CalendarPlus } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { FESTIVALS_2027, FESTIVALS_2027_NOT_DATED, buildFestivalIcs } from '../../data/festivals2027';
@@ -21,6 +21,37 @@ function download(id: string, text: string) {
 
 export const Festivals2027: React.FC = () => {
   const { t, lang } = useLanguage();
+
+  // Event structured data from the same cited list this table renders.
+  // Only festivals with a single agreed date are included; where sources disagree, no date is claimed.
+  useEffect(() => {
+    const events = FESTIVALS_2027.filter((f) => f.dates.length === 1).map((f) => ({
+      '@type': 'Event',
+      name: f.name.en,
+      startDate: f.dates[0],
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      description: f.officialRitual,
+      location: {
+        '@type': 'Place',
+        name: 'Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam, Ratnagiri Hill',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Annavaram',
+          addressRegion: 'Andhra Pradesh',
+          addressCountry: 'IN',
+        },
+      },
+    }));
+    const el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.id = 'festival-events-schema';
+    el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': events });
+    document.head.appendChild(el);
+    return () => {
+      el.remove();
+    };
+  }, []);
+
   return (
     <div className="mt-8 space-y-4">
       <p className="text-sm text-[#2E0B14]/85 rounded-lg border border-[#8A5A00]/40 bg-[#FBF7F0] p-4">
