@@ -21,6 +21,7 @@ const NAV_ITEMS: NavItem[] = [
       { to: '/about#history', label: { en: 'Ratnagiri History', te: 'రత్నగిరి చరిత్ర', hi: 'रत्नगिरि इतिहास' } },
       { to: '/about#architecture', label: { en: 'Chariot Architecture', te: 'రథాకృతి నిర్మాణం', hi: 'रथाकार वास्तुकला' } },
       { to: '/about#timeline', label: { en: 'Heritage Timeline', te: 'చారిత్రక క్రమం', hi: 'धरोहर समयरेखा' } },
+      { to: '/paatasala', label: { en: 'Smartha Paatasala', te: 'స్మార్త ఆగమ పాఠశాల', hi: 'स्मार्त आगम पाठशाला' } },
     ],
   },
   {
