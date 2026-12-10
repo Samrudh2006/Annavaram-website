@@ -109,13 +109,13 @@ const CURATED_UNSAFE =
 const CURATED_SLUGS: Array<[RegExp, RegExp]> = [
   [/(book|reserve|advance|booking)/i, /(booking|advance)/],
   [/(దర్శన|darshan|dharshan|darsan)/i, /^(darshan|temple-hours|sarva-darshanam|seegra-pradakshina|darbaru-seva)/],
-  [/(వ్రత|vratha?m|vratam|vrutham|ధర|రేటు|రుసుము|rate|price|cost|charges|fee)/i, /^(vratham|seva-rate-list|nitya-kalyanam-seva|homams|paroksha-booking|annadanam|prasadam|daily-rituals)/],
-  [/(వసతి|గది|rooms?\b|accommodation|vasati|choultry|cottage|stay)/i, /^stay/],
-  [/(చేరుక|రవాణా|బస్సు|రైలు|విమాన|reach|travel|route|bus|train|rail|station|airport|distance)/i, /^travel/],
+  [/(వ్రత|vratha?m|vratam|vrutham|ధర|రేటు|రుసుము|\b(rates?|prices?|costs?|charges?|fees?)\b)/i, /^(vratham|seva-rate-list|nitya-kalyanam-seva|homams|paroksha-booking|annadanam|prasadam|daily-rituals)/],
+  [/(వసతి|గది|\brooms?\b|accommodation|vasati|choultry|cottage|\bstay)/i, /^stay/],
+  [/(చేరుక|రవాణా|బస్సు|రైలు|విమాన|\b(reach|travel|route|buses?|trains?|rails?|station|airport|distance)\b)/i, /^travel/],
   [/(అన్నదాన|annadan|annadanam)/i, /^(annadanam|practical-annadanam-hall)/],
   [/(ఫోన్|సంప్రదించ|నంబర్|phone|contact|number|helpline)/i, /^(helplines|contact-office)/],
   [/(దుస్తులు|వస్త్ర|dress|clothes|wear)/i, /^(dress-code|rules-)/],
-  [/(పార్కింగ్|parking|లాకర్|locker|cloak|wheel ?chair|elderly|వృద్ధ)/i, /^practical-/],
+  [/(పార్కింగ్|parking|లాకర్|locker|cloak|luggage|baggage|\bbags?\b|suitcase|wheel ?chair|elderly|వృద్ధ)/i, /^practical-/],
   [/(చరిత్ర|స్థల|history|charitra|sthala)/i, /^history/],
   [/(ఉత్సవ|పండుగ|కళ్యాణ|utsav|festival|kalyanam)/i, /^(festivals|festival-calendar|annual-kalyanam|swamy-jayanti)/],
 ];
