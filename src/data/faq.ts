@@ -168,11 +168,11 @@ export const FAQ_LIST: FAQEntry[] = [
       te: 'అన్నవరానికి సమీప రైల్వే స్టేషన్ మరియు విమానాశ్రయాలు ఏవి?',
     },
     answer: {
-      en: 'Annavaram Railway Station (ANV) is ~2–3 km from the hill on the Howrah–Chennai line. Rajahmundry Airport (RJA) is ~72–75 km away, and Visakhapatnam International Airport (VTZ) is ~110–115 km away via NH-16.',
-      te: 'అన్నవరం రైల్వే స్టేషన్ (ANV) కొండ నుండి ~2–3 కి.మీ. దూరంలో ఉంది. రాజమండ్రి విమానాశ్రయం ~72–75 కి.మీ. మరియు విశాఖపట్నం విమానాశ్రయం ~110–115 కి.మీ. దూరంలో ఉన్నాయి.',
+      en: 'Annavaram Railway Station (ANV) is about 3 km (two miles) from the hill on the Howrah–Chennai line, as the official How to Reach page says. Rajahmundry Airport (RJA) is about 1 hr by road and Visakhapatnam Airport (VTZ) about 2 hrs; airport road distances are not published by the Devasthanam.',
+      te: 'అన్నవరం రైల్వే స్టేషన్ (ANV) కొండ నుండి సుమారు 3 కి.మీ. (రెండు మైళ్లు) దూరంలో ఉంది (అధికారిక How to Reach పేజీ). రాజమండ్రి విమానాశ్రయం రోడ్డు మార్గంలో సుమారు 1 గంట, విశాఖపట్నం సుమారు 2 గంటలు; విమానాశ్రయాల రోడ్డు దూరం దేవస్థానం ప్రచురించలేదు.',
     },
     tenglishAnswer:
-      'Annavaram Railway Station (ANV) hill nundi just 2–3 km dooram lo undi. Nearest airport Rajahmundry (RJA ~72–75 km) mariyu Visakhapatnam (VTZ ~110–115 km) via NH-16.',
+      'Annavaram Railway Station (ANV) hill nundi about 3 km (two miles) dooram lo undi, official How to Reach page prakaram. Rajahmundry airport (RJA) road margam lo about 1 hr, Visakhapatnam (VTZ) about 2 hrs; airport road distance Devasthanam publish cheyyaledu.',
     keywords: ['train', 'railway', 'airport', 'bus', 'reach', 'distance', 'kakinada', 'rajahmundry', 'vizag', 'anv', 'flight'],
   },
   {

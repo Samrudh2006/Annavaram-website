@@ -44,9 +44,9 @@ export const VisitPlanner: React.FC = () => {
   };
 
   const originMap = {
-    kakinada: { en: 'From Kakinada (~45 km · 45–60 mins road / 1–1.5 hrs rail)', te: 'కాకినాడ నుండి (~45 కి.మీ. · 45–60 నిమి. రోడ్డు)' },
-    rajahmundry: { en: 'From Rajahmundry (~72–82 km · 1–1.25 hrs rail / 1.5–2 hrs road)', te: 'రాజమండ్రి నుండి (~72–82 కి.మీ. · 1–1.25 గం. రైలు)' },
-    vizag: { en: 'From Visakhapatnam (~102–115 km · 1.5–2.5 hrs rail / 2–2.5 hrs road)', te: 'విశాఖపట్నం నుండి (~102–115 కి.మీ. · 1.5–2.5 గం. రైలు)' },
+    kakinada: { en: 'From Kakinada (~50–51 km; the two official pages differ)', te: 'కాకినాడ నుండి (~50–51 కి.మీ.; అధికారిక పేజీలు భిన్నంగా ఉన్నాయి)' },
+    rajahmundry: { en: 'From Rajahmundry (~72–80 km; the two official pages differ)', te: 'రాజమండ్రి నుండి (~72–80 కి.మీ.; అధికారిక పేజీలు భిన్నంగా ఉన్నాయి)' },
+    vizag: { en: 'From Visakhapatnam (~120 km)', te: 'విశాఖపట్నం నుండి (~120 కి.మీ.)' },
   };
 
   return (
@@ -178,8 +178,8 @@ export const VisitPlanner: React.FC = () => {
                       te: `సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్ (${OFFICIAL_CONTACTS.croAccommodationPhone}) లేదా aptemples.ap.gov.in ద్వారా గదుల లభ్యత నిర్ధారించుకోండి.`,
                     })
                   : t({
-                      en: 'Note the brief midday Rajabhoga Mahanivedana pause (12:00 PM–12:30 PM) when planning your queue time.',
-                      te: 'మధ్యాహ్నం 12:00–12:30 మధ్య రాజభోగ నివేదన విరామం ఉంటుందని గమనించండి.',
+                      en: 'Midday darshan pause falls somewhere between 12:00 and 1:00 PM; the official Darshan and Sevas pages give different windows, so confirm at the temple.',
+                      te: 'మధ్యాహ్న దర్శన విరామం 12:00–1:00 మధ్య ఉంటుంది; అధికారిక దర్శన, సేవల పేజీలు వేర్వేరు సమయాలు చూపుతున్నాయి, ఆలయంలో నిర్ధారించుకోండి.',
                     })}
               </span>
             </li>
@@ -204,7 +204,7 @@ export const VisitPlanner: React.FC = () => {
                   `• Darshan: ${darshanMap[darshan].label.en} (${darshanMap[darshan].timing.en})`,
                   `• Seva: ${sevaMap[seva].label.en} — ${sevaMap[seva].note.en}`,
                   `• Travel: ${originMap[origin].en}`,
-                  `• Stay: ${stayNeeded === 'stay' ? `Overnight (Info Center: ${OFFICIAL_CONTACTS.croAccommodationPhone})` : 'Day Pilgrimage (Note 12:00–12:30 PM midday break)'}`,
+                  `• Stay: ${stayNeeded === 'stay' ? `Overnight (Info Center: ${OFFICIAL_CONTACTS.croAccommodationPhone})` : 'Day Pilgrimage (Midday pause 12:00–1:00 PM, official pages differ)'}`,
                   `• Official Booking: ${OFFICIAL_PORTALS.apTemplesBooking}`,
                 ].join('\n');
                 navigator.clipboard?.writeText(summary);

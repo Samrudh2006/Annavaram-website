@@ -57,8 +57,8 @@ export const DARSHAN_OPTIONS: DarshanOption[] = [
   {
     id: 'seegra-darshan',
     name: {
-      en: 'Seegra / Pradakshina Darshanam',
-      te: 'శీఘ్ర / ప్రదక్షిణ దర్శనం',
+      en: 'Seegra Darshanam',
+      te: 'శీఘ్ర దర్శనం',
     },
     badge: {
       en: 'Priority Queue · ₹200',
@@ -73,12 +73,47 @@ export const DARSHAN_OPTIONS: DarshanOption[] = [
       te: '₹200 ఒక్కొక్కరికి (150 గ్రా. భోగం ప్రసాదంతో)',
     },
     rateNote: {
-      en: 'Source note (official Darshan page): Seegra Darshanam ₹200 (with 150g Bhangi Prasadam), Pradakshina Darshanam ₹300, Yantralayam ₹50. The official Sevas page also lists Darbaru Mandapam ₹40 and Yantralayam Abhishekam ₹100.',
-      te: 'గమనిక (అధికారిక దర్శన పేజీ): శీఘ్ర దర్శనం ₹200 (150 గ్రా. ప్రసాదంతో), ప్రదక్షిణ దర్శనం ₹300, యంత్రాలయం ₹50. అధికారిక సేవల పేజీలో దర్బారు మండపం ₹40, యంత్రాలయం అభిషేకం ₹100 కూడా ఉన్నాయి.',
+      en: 'Source note (official Darshan page): Seegra Darshanam ₹200 (with 150g Bhangi Prasadam), listed separately from Pradakshina Darshanam at ₹300. The official Sevas page also lists Darbaru Mandapam ₹40 and Yantralayam Abhishekam ₹100.',
+      te: 'గమనిక (అధికారిక దర్శన పేజీ): శీఘ్ర దర్శనం ₹200 (150 గ్రా. ప్రసాదంతో), ప్రదక్షిణ దర్శనం వేరుగా ₹300. అధికారిక సేవల పేజీలో దర్బారు మండపం ₹40, యంత్రాలయం అభిషేకం ₹100 కూడా ఉన్నాయి.',
     },
     description: {
       en: 'Expedited darshan queue designed for pilgrims with limited waiting time, including one packet (150 gms) of sacred Bhogam (Bhangi Prasadam).',
       te: 'తక్కువ సమయంలో దర్శనం కోసం ప్రత్యేక శీఘ్ర దర్శన క్యూ; టికెట్‌తో పాటు 150 గ్రా. భోగం ప్రసాదం అందజేయబడుతుంది.',
+    },
+    accessDetails: {
+      en: 'Tickets available at Devasthanam counters and online via AP Endowments portal.',
+      te: 'దేవస్థానం కౌంటర్లు మరియు ఏపీ ఎండోమెంట్స్ అధికారిక పోర్టల్ ద్వారా టికెట్లు లభిస్తాయి.',
+    },
+    bookingUrl: OFFICIAL_PORTALS.apTemplesBooking,
+    image: '/images/temple/complex-view.webp',
+    sourceUrl: OFFICIAL_PORTALS.devasthanamHome,
+    lastVerified: VERIFICATION_DATE,
+  },
+  {
+    id: 'pradakshina-darshan',
+    name: {
+      en: 'Pradakshina Darshanam',
+      te: 'ప్రదక్షిణ దర్శనం',
+    },
+    badge: {
+      en: 'Priority Queue · ₹300',
+      te: 'ప్రదక్షిణ దర్శనం · ₹300',
+    },
+    timings: {
+      en: '6:00 AM – 12:30 PM & 1:00 PM – 9:00 PM',
+      te: 'ఉదయం 6:00 – మధ్యాహ్నం 12:30 & మధ్యాహ్నం 1:00 – రాత్రి 9:00',
+    },
+    rate: {
+      en: '₹300 per head',
+      te: '₹300 ఒక్కొక్కరికి',
+    },
+    rateNote: {
+      en: 'The official Darshan page lists Pradakshina Darshanam as a separate ticket at ₹300, alongside Seegra Darshanam at ₹200.',
+      te: 'అధికారిక దర్శన పేజీలో ప్రదక్షిణ దర్శనం ₹300 గా, శీఘ్ర దర్శనం ₹200 గా విడివిడిగా ఉన్నాయి.',
+    },
+    description: {
+      en: 'Priority darshan ticket listed separately from Seegra Darshanam on the official Darshan page, in the same darshan timings through a different queue.',
+      te: 'అధికారిక దర్శన పేజీలో శీఘ్ర దర్శనం నుండి వేరుగా ఉన్న ప్రాధాన్య దర్శన టికెట్; దర్శన సమయాలు ఒకటే, క్యూ వేరు.',
     },
     accessDetails: {
       en: 'Tickets available at Devasthanam counters and online via AP Endowments portal.',
@@ -108,8 +143,8 @@ export const DARSHAN_OPTIONS: DarshanOption[] = [
       te: '₹50 దర్శనం · ₹100 అభిషేకం (ఉదయం 8:00–12:00)',
     },
     description: {
-      en: 'Located on the ground level beneath the main sanctum, Yantralayam houses the sacred Srimathripathvibhutiti Vykunta Maha Narayana Yantra flanked by the Panchayatana deities: Ganapathi, Surya, Bala Tripurasundari, Satyanarayana Swamy, and Maheshwara.',
-      te: 'ప్రధాన గర్భాలయానికి దిగువన ఉన్న యంత్రాలయంలో శ్రీమత్త్రిపాద్విభూతి వైకుంఠ మహా నారాయణ యంత్రం మరియు పంచాయతన దేవతలు (గణపతి, సూర్య, బాలా త్రిపురసుందరి, సత్యనారాయణ స్వామి, మహేశ్వర) కొలువై ఉన్నారు.',
+      en: 'Located on the ground level beneath the main sanctum, Yantralayam houses the sacred Srimathripathvibhutiti Vykunta Maha Narayana Yantra flanked by the Panchayatana deities: Ganapathi, Suryanarayanaswamy, Bala Tripurasundari, and Maheswaraswamy.',
+      te: 'ప్రధాన గర్భాలయానికి దిగువన ఉన్న యంత్రాలయంలో శ్రీమత్త్రిపాద్విభూతి వైకుంఠ మహా నారాయణ యంత్రం మరియు పంచాయతన దేవతలు (గణపతి, సూర్యనారాయణస్వామి, బాలా త్రిపురసుందరి, మహేశ్వరస్వామి) కొలువై ఉన్నారు.',
     },
     accessDetails: {
       en: 'Accessible directly beneath the upper Garbhalaya mandapam.',

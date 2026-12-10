@@ -305,7 +305,7 @@ export const CinematicHero: React.FC = () => {
                 <span className="font-semibold text-[#F5A623]">6:00 AM – 6:00 PM</span>
               </span>
               <span className="hidden xl:inline text-[10px] text-[#FBF7F0]/55">
-                {t({ en: '*Midday break 12:00–12:30 PM for Rajabhoga Nivedana', te: '*మధ్యాహ్నం 12:00–12:30 రాజభోగ నివేదన విరామం', hi: '*राजभोग निवेदना के लिए दोपहर 12:00–12:30 का विराम' })}
+                {t({ en: '*Midday pause 12:00–1:00 PM; the two official pages differ', te: '*మధ్యాహ్న విరామం 12:00–1:00; అధికారిక పేజీలు భిన్నంగా ఉన్నాయి', hi: '*दोपहर का विराम 12:00–1:00; दो आधिकारिक पृष्ठ अलग-अलग हैं' })}
               </span>
             </div>
 
