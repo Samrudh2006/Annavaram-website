@@ -91,9 +91,13 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
 
 const ScrollManager: React.FC = () => {
   const { pathname, hash } = useLocation();
+  // The language prefix is part of the URL but not of the route, so /te/about
+  // has to look up the same metadata as /about. Without this every Telugu and
+  // Hindi page carried the 404 title and description.
+  const { path: routePath } = splitLangPath(pathname);
 
   useEffect(() => {
-    const meta = ROUTE_META[pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname] ?? {
+    const meta = ROUTE_META[routePath.length > 1 ? routePath.replace(/\/+$/, '') : routePath] ?? {
       title: 'Page Not Found | Annavaram Devasthanam',
       description: ROUTE_META['/'].description,
     };
@@ -131,7 +135,7 @@ const ScrollManager: React.FC = () => {
       return;
     }
     scrollToTarget(0, true);
-  }, [pathname, hash]);
+  }, [pathname, hash, routePath]);
 
   return null;
 };
