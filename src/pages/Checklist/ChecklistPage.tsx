@@ -4,6 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { CHECKLIST_GROUPS } from '../../data/checklist';
+import { linkifyPhones } from '../../lib/phoneLink';
 import { CODE_OF_CONDUCT } from '../../data/devasthanamServices';
 import { OFFICIAL_PORTALS, VERIFICATION_DATE } from '../../data/officialLinks';
 
@@ -153,7 +154,7 @@ export const ChecklistPage: React.FC = () => {
                                   : 'text-[#2E0B14]/85'
                               } ${teluguFont}`}
                             >
-                              {t(item.text)}
+                              {linkifyPhones(t(item.text))}
                             </span>
                           </label>
                         </li>

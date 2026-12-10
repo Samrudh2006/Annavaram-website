@@ -10,6 +10,7 @@ import { FAQ_LIST } from '../../data/faq';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { DEPARTMENT_DIRECTORY } from '../../data/devasthanamServices';
 import { SOURCE_REGISTER } from '../../data/sourceRegister';
+import { linkifyPhones } from '../../lib/phoneLink';
 import { PRACTICAL_HELP, PRACTICAL_HELP_SOURCE_NOTE } from '../../data/practicalHelp';
 
 export const FAQContactPage: React.FC = () => {
@@ -148,7 +149,7 @@ export const FAQContactPage: React.FC = () => {
                         >
                           <div className="px-5 sm:px-6 pb-5 pt-3">
                             <p className={`text-sm text-[#2E0B14]/75 leading-relaxed ${lang === 'te' ? 'font-telugu' : ''}`}>
-                              {t(faq.answer)}
+                              {linkifyPhones(t(faq.answer))}
                             </p>
                           </div>
                         </motion.div>
@@ -341,7 +342,7 @@ export const FAQContactPage: React.FC = () => {
               <tbody className="divide-y divide-[#2E0B14]/15">
                 {SOURCE_REGISTER.map((rec) => (
                   <tr key={rec.id}>
-                    <td className={`p-3.5 text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>{t(rec.fact)}</td>
+                    <td className={`p-3.5 text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>{linkifyPhones(t(rec.fact))}</td>
                     <td className="p-3.5 font-semibold text-[#2E0B14] whitespace-nowrap">{rec.status}</td>
                     <td className="p-3.5">
                       <a

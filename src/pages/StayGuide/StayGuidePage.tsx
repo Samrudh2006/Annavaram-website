@@ -5,6 +5,7 @@ import { Hotel, MapPin, Phone, Plane, ShieldCheck, Train, Bus, HeartHandshake } 
 import { useLanguage } from '../../context/LanguageContext';
 import { PageHero } from '../../components/Hero/PageHero';
 import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
+import { linkifyPhones } from '../../lib/phoneLink';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import {
   DISTANCE_MATRIX,
@@ -519,10 +520,10 @@ export const StayGuidePage: React.FC = () => {
             ))}
           </div>
           <p className={`mt-6 text-xs text-[#2E0B14]/75 leading-relaxed rounded-md border border-[#F5A623]/50 bg-[#F5A623]/10 px-4 py-3 ${lang === 'te' ? 'font-telugu' : ''}`}>
-            {t({
+            {linkifyPhones(t({
               en: `Compiled from this site's verified data, sourced from the official Devasthanam portals. Facilities can change; confirm with the Central Information Center (+91-8868-239999). Last verified ${VERIFICATION_DATE}.`,
               te: `ఈ సైట్ ధృవీకరించిన సమాచారం నుండి సంకలనం. సౌకర్యాలు మారవచ్చు; సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్ (+91-8868-239999) తో నిర్ధారించుకోండి. చివరిగా ధృవీకరించిన తేదీ ${VERIFICATION_DATE}.`,
-            })}
+            }))}
           </p>
         </div>
       </section>
