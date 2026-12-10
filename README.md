@@ -32,3 +32,18 @@ The Seva Mitra live-AI function in `functions/api/` needs Cloudflare Pages Funct
 ## Data and credits
 
 Rates, timings and festival dates were copied from the official site on 8 December 2026 and have not been re-checked against it yet. Treat them as a snapshot, not as current information. Photos and tariff details come from the official Devasthanam website and other public sources, and their reuse rights are not confirmed. Credits will be added before any public launch.
+
+## Security headers, and what GitHub Pages cannot do
+
+The site sets a Content-Security-Policy through a `<meta http-equiv>` tag in `index.html`, which covers scripts, styles, fonts, images, media, frames and network calls. GitHub Pages serves static files and cannot send response headers, so `public/_headers` is ignored there and these remain unset in production:
+
+- `X-Frame-Options` / `frame-ancestors` (clickjacking protection)
+- `Referrer-Policy`
+- `Permissions-Policy`
+- `Cross-Origin-Opener-Policy` / `Cross-Origin-Resource-Policy`
+
+HSTS is sent by GitHub Pages itself. Setting the missing headers needs a host or proxy that can rewrite responses; that is a DNS and account decision for the owner, not something the repository can do.
+
+## Monitoring, honestly
+
+This is a static site on GitHub Pages: there is no server process, so there is no `/metrics` endpoint to scrape and no place to run Prometheus, Grafana or Uptime Kuma inside this project. What can be monitored today is external uptime only, from a separate checker pointed at the live URL and the `/te/` route. If a host is ever available for the open-source stack, the natural next step is Uptime Kuma for availability plus a small Prometheus exporter for the Supabase functions.

@@ -74,13 +74,91 @@ const writePref = (key: string, value: string) => {
 };
 
 /** What the voice reads: the answer without the source line or extra spacing. */
-const spokenForm = (text: string) =>
-  text
+const TE_DIGITS = ['సున్నా', 'ఒకటి', 'రెండు', 'మూడు', 'నాలుగు', 'ఐదు', 'ఆరు', 'ఏడు', 'ఎనిమిది', 'తొమ్మిది'];
+const TE_TEENS = ['పది', 'పదకొండు', 'పన్నెండు', 'పదమూడు', 'పద్నాలుగు', 'పదిహేను', 'పదహారు', 'పదిహేడు', 'పద్దెనిమిది', 'పంతొమ్మిది'];
+const TE_TENS = ['', '', 'ఇరవై', 'ముప్పై', 'నలభై', 'యాభై', 'అరవై', 'డెబ్బై', 'ఎనభై', 'తొంభై'];
+const EN_ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
+  'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const EN_TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+/** A number said the way a Telugu speaker says it, up to thousands. */
+const teNumber = (n: number): string => {
+  if (n < 10) return TE_DIGITS[n];
+  if (n < 20) return TE_TEENS[n - 10];
+  if (n < 100) {
+    const tens = Math.floor(n / 10);
+    const unit = n % 10;
+    return TE_TENS[tens] + (unit ? ` ${TE_DIGITS[unit]}` : '');
+  }
+  if (n < 1000) {
+    const hundreds = Math.floor(n / 100);
+    const rest = n % 100;
+    const head = hundreds === 1 ? 'వంద' : `${teNumber(hundreds)} వందలు`;
+    return head + (rest ? ` ${teNumber(rest)}` : '');
+  }
+  const thousands = Math.floor(n / 1000);
+  const rest = n % 1000;
+  const head = thousands === 1 ? 'వెయ్యి' : `${teNumber(thousands)} వేలు`;
+  return head + (rest ? ` ${teNumber(rest)}` : '');
+};
+
+/** The same in English, so the English voice does not read digits. */
+const enNumber = (n: number): string => {
+  if (n < 20) return EN_ONES[n];
+  if (n < 100) {
+    const tens = Math.floor(n / 10);
+    const unit = n % 10;
+    return EN_TENS[tens] + (unit ? ` ${EN_ONES[unit]}` : '');
+  }
+  if (n < 1000) {
+    const hundreds = Math.floor(n / 100);
+    const rest = n % 100;
+    return `${EN_ONES[hundreds]} hundred` + (rest ? ` ${enNumber(rest)}` : '');
+  }
+  const thousands = Math.floor(n / 1000);
+  const rest = n % 1000;
+  return `${enNumber(thousands)} thousand` + (rest ? ` ${enNumber(rest)}` : '');
+};
+
+const speakDigits = (digits: string, te: boolean): string =>
+  digits
+    .split('')
+    .map((d) => (te ? TE_DIGITS[Number(d)] : EN_ONES[Number(d)]))
+    .join(' ');
+
+/**
+ * Turns an answer into the words a voice should say: no source footers, no URLs,
+ * numbers and clock times spelled out in the language being spoken, and long
+ * digit runs (phone numbers) read one digit at a time.
+ */
+const spokenForm = (text: string, lang: 'te' | 'en' = 'te') => {
+  const te = lang === 'te';
+  let out = text
     .split('\n')
     .filter((line) => !line.trim().startsWith('— Source'))
-    .join(' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .join(' ');
+  // Links and handles are for the eye, not the ear.
+  out = out.replace(/\bhttps?:\/\/\S+/g, ' ');
+  out = out.replace(/\bwww\.\S+/g, ' ');
+  out = out.replace(/\b[a-z0-9.-]+\.(?:nic\.in|gov\.in|com|in|org)\b/gi, ' ');
+  out = out.replace(/\S+@\S+/g, ' ');
+  // Clock times first, so "6:30" is not treated as two plain numbers.
+  out = out.replace(/(\d{1,2}):(\d{2})/g, (_m, h, mm) => {
+    const hour = Number(h);
+    const minute = Number(mm);
+    if (te) return `${teNumber(hour)} గంటల` + (minute ? ` ${teNumber(minute)} నిమిషాల` : '');
+    return minute ? `${enNumber(hour)} ${enNumber(minute)}` : `${enNumber(hour)} o'clock`;
+  });
+  // Long digit runs are read one digit at a time.
+  out = out.replace(/\d{6,}/g, (m) => speakDigits(m, te));
+  // Everything else as a whole number.
+  out = out.replace(/\d+/g, (m) => {
+    const n = Number(m);
+    if (!Number.isFinite(n) || n > 999999) return speakDigits(m, te);
+    return te ? teNumber(n) : enNumber(n);
+  });
+  return out.replace(/\s+/g, ' ').trim();
+};
 
 /** Stable per-tab id, used only for the assistant's own rate limiting. */
 const sessionId = (() => {
@@ -397,10 +475,10 @@ export const SevaMitraWidget: React.FC = () => {
    */
   const speak = React.useCallback(
     async (text: string): Promise<boolean> => {
-      const clean = spokenForm(text).slice(0, 600);
+      const lang = langRef.current === 'en' ? 'en' : 'te';
+      const clean = spokenForm(text, lang).slice(0, 600);
       if (!clean) return false;
       setVoiceState('speaking');
-      const lang = langRef.current === 'en' ? 'en' : 'te';
       const voice = VOICE_NAMES[lang][voiceGender];
       if (await playServerVoice(clean, lang, voice, false)) return true;
       if (await playDeviceVoice(clean, lang)) return true;
