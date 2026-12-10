@@ -104,6 +104,7 @@ const CURATED_UNSAFE =
 
 /** Question topic -> the only fact families that may answer it verbatim. */
 const CURATED_SLUGS: Array<[RegExp, RegExp]> = [
+  [/(book|reserve|advance|booking)/i, /(booking|advance)/],
   [/(దర్శన|darshan|dharshan|darsan)/i, /^(darshan|temple-hours|sarva-darshanam|seegra-pradakshina|darbaru-seva)/],
   [/(వ్రత|vratha?m|vratam|vrutham|ధర|రేటు|రుసుము|rate|price|cost|charges|fee)/i, /^(vratham|seva-rate-list|nitya-kalyanam-seva|homams|paroksha-booking|annadanam|prasadam|daily-rituals)/],
   [/(వసతి|గది|rooms?\b|accommodation|vasati|choultry|cottage|stay)/i, /^stay/],
