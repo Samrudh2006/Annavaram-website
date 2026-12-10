@@ -21,6 +21,9 @@ interface ChatMessage {
 const SUPABASE_URL =
   (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() ||
   'https://utnrogbxyndihnodszzt.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY =
+  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ||
+  'sb_publishable_tUyvRtJpH-pTQMbObegYrQ_-93nuq1V';
 const ASSISTANT_URL = `${SUPABASE_URL}/functions/v1/seva-mitra`;
 const REQUEST_TIMEOUT_MS = 9000;
 
@@ -204,7 +207,11 @@ export const SevaMitraWidget: React.FC = () => {
     try {
       const resp = await fetch(ASSISTANT_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        },
         body: JSON.stringify({ query: question, lang: mitraLang, sessionId }),
         signal: controller.signal,
       });
