@@ -61,8 +61,8 @@ export const TRAVEL_CONNECTIVITY: TravelMode[] = [
     mode: 'Rail',
     title: { en: 'Annavaram Railway Station (ANV)', te: 'అన్నవరం రైల్వే స్టేషన్ (ANV)' },
     details: {
-      en: 'Located on the major Howrah–Chennai mainline (~2–3 km from Ratnagiri Hill). Regular trains connect directly from Visakhapatnam (1.5–2.5 hrs), Rajahmundry (~1–1.25 hrs), and Kakinada via Samalkot.',
-      te: 'హౌరా–చెన్నై ప్రధాన రైల్వే మార్గంలో (కొండ నుండి ~2–3 కి.మీ.) ఉంది. విశాఖపట్నం, రాజమండ్రి, కాకినాడ నుండి నిరంతర రైలు సదుపాయం కలదు.',
+      en: 'Located on the major Howrah–Chennai mainline, about 3 km (two miles) from Ratnagiri Hill, as the official How to Reach page says. Trains connect from Visakhapatnam, Rajahmundry and Kakinada via Samalkot; the Devasthanam does not publish journey times.',
+      te: 'హౌరా–చెన్నై ప్రధాన రైల్వే మార్గంలో, కొండ నుండి సుమారు 3 కి.మీ. (రెండు మైళ్లు) దూరంలో ఉంది (అధికారిక How to Reach పేజీ). విశాఖపట్నం, రాజమండ్రి, కాకినాడ (సామర్లకోట మీదుగా) నుండి రైళ్లు ఉన్నాయి; ప్రయాణ సమయం దేవస్థానం ప్రచురించలేదు.',
     },
     distance: '~3 km from Hill',
   },
@@ -70,17 +70,17 @@ export const TRAVEL_CONNECTIVITY: TravelMode[] = [
     mode: 'Air',
     title: { en: 'Rajahmundry (RJA) & Visakhapatnam (VTZ)', te: 'రాజమండ్రి (RJA) & విశాఖపట్నం (VTZ) విమానాశ్రయాలు' },
     details: {
-      en: 'Rajahmundry Airport (RJA) is the nearest domestic airport (~72–75 km). Visakhapatnam International Airport (VTZ) is ~110–115 km away via NH-16.',
-      te: 'సమీప దేశీయ విమానాశ్రయం రాజమండ్రి (సుమారు 72–75 కి.మీ.). అంతర్జాతీయ విమానాశ్రయం విశాఖపట్నం (సుమారు 110–115 కి.మీ.).',
+      en: 'Rajahmundry Airport (RJA) is the nearest, about 1 hr by road; Visakhapatnam Airport (VTZ) is about 2 hrs by road, as the official How to Reach page says. Airport road distances are not published by the Devasthanam.',
+      te: 'సమీప విమానాశ్రయం రాజమండ్రి (RJA), రోడ్డు మార్గంలో సుమారు 1 గంట; విశాఖపట్నం (VTZ) సుమారు 2 గంటలు (అధికారిక How to Reach పేజీ). విమానాశ్రయాల రోడ్డు దూరం దేవస్థానం ప్రచురించలేదు.',
     },
-    distance: '72 km / 110 km',
+    distance: '1 hr / 2 hrs by road',
   },
   {
     mode: 'Road',
     title: { en: 'National Highway 16 & APSRTC Buses', te: 'జాతీయ రహదారి 16 & ఏపీఎస్‌ఆర్టీసీ బస్సులు' },
     details: {
-      en: 'Situated right off NH-16. Frequent APSRTC buses operate from Kakinada (~45 km), Rajahmundry (~82 km), and Visakhapatnam (~102–113 km). Ghat road and stone steps lead up Ratnagiri Hill.',
-      te: 'NH-16 జాతీయ రహదారికి ఆనుకుని ఉంది. కాకినాడ (~45 కి.మీ.), రాజమండ్రి (~82 కి.మీ.), విశాఖపట్నం (~102–113 కి.మీ.) నుండి తరచుగా బస్సులు ఉన్నాయి.',
+      en: 'Situated right off NH-16 between Kathipudi and Tuni. Frequent APSRTC buses operate from Kakinada (~50–51 km), Rajahmundry (~72–80 km; the two official pages differ) and Visakhapatnam (~120 km). Ghat road and stone steps lead up Ratnagiri Hill.',
+      te: 'కఠిపూడి, తుని మధ్య NH-16 కి ఆనుకుని ఉంది. కాకినాడ (~50–51 కి.మీ.), రాజమండ్రి (~72–80 కి.మీ.; అధికారిక పేజీలు భిన్నంగా ఉన్నాయి), విశాఖపట్నం (~120 కి.మీ.) నుండి తరచుగా బస్సులు ఉన్నాయి.',
     },
     distance: 'On NH-16',
   },
@@ -143,21 +143,21 @@ export interface TravelMatrixRow {
 export const DISTANCE_MATRIX: TravelMatrixRow[] = [
   {
     city: { en: 'Kakinada (CCT / COA)', te: 'కాకినాడ (CCT / COA)' },
-    roadDistance: '~45 km',
-    railTime: { en: '1 – 1.5 hrs (via Samalkot / Direct)', te: '1 – 1.5 గంటలు' },
-    roadTime: { en: '45 – 60 mins', te: '45 – 60 నిమిషాలు' },
+    roadDistance: '~50–51 km',
+    railTime: { en: '~1 – 1.5 hrs — estimate, check before you travel', te: '~1 – 1.5 గంటలు — అంచనా, ప్రయాణానికి ముందు నిర్ధారించుకోండి' },
+    roadTime: { en: '~45 – 60 mins — estimate, check before you travel', te: '~45 – 60 నిమిషాలు — అంచనా, ప్రయాణానికి ముందు నిర్ధారించుకోండి' },
   },
   {
     city: { en: 'Rajahmundry & Airport (RJY / RJA)', te: 'రాజమండ్రి & విమానాశ్రయం' },
-    roadDistance: '~72–82 km',
-    railTime: { en: '1 – 1.25 hrs (Direct Express)', te: '1 – 1.25 గంటలు' },
-    roadTime: { en: '1.5 – 2 hrs (via NH-16)', te: '1.5 – 2 గంటలు' },
+    roadDistance: '~72–80 km',
+    railTime: { en: '~1 – 1.25 hrs — estimate, check before you travel', te: '~1 – 1.25 గంటలు — అంచనా, ప్రయాణానికి ముందు నిర్ధారించుకోండి' },
+    roadTime: { en: '~1.5 – 2 hrs — estimate, check before you travel', te: '~1.5 – 2 గంటలు — అంచనా, ప్రయాణానికి ముందు నిర్ధారించుకోండి' },
   },
   {
     city: { en: 'Visakhapatnam & Airport (VSKP / VTZ)', te: 'విశాఖపట్నం & విమానాశ్రయం' },
-    roadDistance: '~102–115 km',
-    railTime: { en: '1.5 – 2.5 hrs (15+ daily trains)', te: '1.5 – 2.5 గంటలు' },
-    roadTime: { en: '2 – 2.5 hrs (via NH-16)', te: '2 – 2.5 గంటలు' },
+    roadDistance: '~120 km',
+    railTime: { en: '~1.5 – 2.5 hrs — estimate, check before you travel', te: '~1.5 – 2.5 గంటలు — అంచనా, ప్రయాణానికి ముందు నిర్ధారించుకోండి' },
+    roadTime: { en: '~2 – 2.5 hrs — estimate, check before you travel', te: '~2 – 2.5 గంటలు — అంచనా, ప్రయాణానికి ముందు నిర్ధారించుకోండి' },
   },
 ];
 

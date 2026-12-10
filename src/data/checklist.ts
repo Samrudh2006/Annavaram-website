@@ -50,8 +50,8 @@ export const CHECKLIST_GROUPS: ChecklistGroup[] = [
       {
         id: 'plan-arrival',
         text: {
-          en: 'Annavaram station (ANV) is ~2–3 km from the hill; Devasthanam shuttle buses run from the station to the hilltop for every train.',
-          te: 'అన్నవరం స్టేషన్ (ANV) కొండ నుండి ~2–3 కి.మీ.; ప్రతి రైలుకు అనుగుణంగా స్టేషన్ నుండి కొండపైకి దేవస్థానం బస్సులు ఉంటాయి.',
+          en: 'Annavaram station (ANV) is about 3 km (two miles) from the hill; Devasthanam shuttle buses run from the station to the hilltop for every train.',
+          te: 'అన్నవరం స్టేషన్ (ANV) కొండ నుండి సుమారు 3 కి.మీ. (రెండు మైళ్లు); ప్రతి రైలుకు అనుగుణంగా స్టేషన్ నుండి కొండపైకి దేవస్థానం బస్సులు ఉంటాయి.',
         },
       },
     ],

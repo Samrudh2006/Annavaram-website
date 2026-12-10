@@ -62,7 +62,7 @@ export const DarshanSevasPage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'DARSHAN QUEUES', te: 'దర్శన పద్ధతులు' }}
-            title={{ en: 'Sarva, Seegra & Yantralayam Darshan', te: 'సర్వ, శీఘ్ర & యంత్రాలయ దర్శనం' }}
+            title={{ en: 'Sarva, Seegra, Pradakshina & Yantralayam Darshan', te: 'సర్వ, శీఘ్ర, ప్రదక్షిణ & యంత్రాలయ దర్శనం' }}
           />
           <div className="mt-6 rounded-2xl bg-[#2E0B14] text-[#FBF7F0] px-5 py-3.5 border border-[#F5A623]/40 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex flex-wrap items-center gap-3">

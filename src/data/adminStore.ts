@@ -15,18 +15,18 @@ export const DEMO_ADMIN_ACCOUNTS: AdminOfficerAccount[] = [
 
 export interface LiveTempleStatus {
   queueWait: string;
-  darshanStatus: 'Open · Normal Flow' | 'Open · Moderate Rush' | 'Open · Festival Peak' | 'Break (Dhoopa Deepa)';
+  darshanStatus: 'Open · Normal Flow' | 'Open · Moderate Rush' | 'Open · Festival Peak' | 'Break (Dhoopa Deepa)' | 'Status not published';
   vrathamNextBatch: string;
   updatedBy: string;
   updatedAt: string;
 }
 
 export const DEFAULT_LIVE_STATUS: LiveTempleStatus = {
-  queueWait: '20–30 mins (Free Sarva Darshan)',
-  darshanStatus: 'Open · Normal Flow',
-  vrathamNextBatch: 'Next Batch: 10:00 AM',
-  updatedBy: 'Temple Control Room',
-  updatedAt: 'Default Schedule',
+  queueWait: 'Check at the temple - the Devasthanam publishes no live queue figure',
+  darshanStatus: 'Status not published',
+  vrathamNextBatch: 'Vratham batches 6:00 AM to 6:00 PM (official Sevas page)',
+  updatedBy: 'no live feed from the Devasthanam',
+  updatedAt: 'Not published',
 };
 
 const STATUS_KEY = 'annavaram-live-status';

@@ -11,28 +11,29 @@ interface Route {
   air?: BilingualText;
 }
 
-// Figures are the ones already on the Stay & Guide page (How to Reach). No new facts.
+// Figures are the ones published on the official How to Reach page. Journey times are not published
+// by the Devasthanam and are labelled as such rather than estimated.
 const ROUTES: Route[] = [
   {
     id: 'vizag',
     city: { en: 'Visakhapatnam', te: 'విశాఖపట్నం' },
-    road: '~102–113 km',
-    rail: { en: 'Direct trains to Annavaram (ANV), about 1.5–2.5 hrs', te: 'అన్నవరం (ANV) కి నేరుగా రైళ్లు, సుమారు 1.5–2.5 గంటలు' },
+    road: '~120 km',
+    rail: { en: 'Direct trains to Annavaram (ANV); the Devasthanam does not publish journey times', te: 'అన్నవరం (ANV) కి నేరుగా రైళ్లు; ప్రయాణ సమయం దేవస్థానం ప్రచురించలేదు' },
     bus: { en: 'APSRTC buses via NH-16', te: 'NH-16 మీదుగా ఏపీఎస్‌ఆర్టీసీ బస్సులు' },
-    air: { en: 'Visakhapatnam Airport (VTZ) is ~110–115 km away', te: 'విశాఖపట్నం విమానాశ్రయం (VTZ) సుమారు 110–115 కి.మీ.' },
+    air: { en: 'Visakhapatnam Airport (VTZ) is about 2 hrs by road, as the official How to Reach page says', te: 'విశాఖపట్నం విమానాశ్రయం (VTZ) నుండి రోడ్డు మార్గంలో సుమారు 2 గంటలు (అధికారిక How to Reach పేజీ)' },
   },
   {
     id: 'rajahmundry',
     city: { en: 'Rajahmundry', te: 'రాజమండ్రి' },
-    road: '~82 km',
-    rail: { en: 'Direct trains to Annavaram (ANV), about 1–1.25 hrs', te: 'అన్నవరం (ANV) కి నేరుగా రైళ్లు, సుమారు 1–1.25 గంటలు' },
+    road: '~72–80 km',
+    rail: { en: 'Direct trains to Annavaram (ANV); the Devasthanam does not publish journey times', te: 'అన్నవరం (ANV) కి నేరుగా రైళ్లు; ప్రయాణ సమయం దేవస్థానం ప్రచురించలేదు' },
     bus: { en: 'Frequent APSRTC buses', te: 'తరచుగా ఏపీఎస్‌ఆర్టీసీ బస్సులు' },
-    air: { en: 'Rajahmundry Airport (RJA) is ~72–75 km away', te: 'రాజమండ్రి విమానాశ్రయం (RJA) సుమారు 72–75 కి.మీ.' },
+    air: { en: 'Rajahmundry Airport (RJA) is about 1 hr by road, as the official How to Reach page says', te: 'రాజమండ్రి విమానాశ్రయం (RJA) నుండి రోడ్డు మార్గంలో సుమారు 1 గంట (అధికారిక How to Reach పేజీ)' },
   },
   {
     id: 'kakinada',
     city: { en: 'Kakinada', te: 'కాకినాడ' },
-    road: '~45 km',
+    road: '~50–51 km',
     rail: { en: 'Trains connect via Samalkot to Annavaram (ANV)', te: 'సామర్లకోట మీదుగా అన్నవరం (ANV) కి రైలు సదుపాయం' },
     bus: { en: 'Frequent APSRTC buses', te: 'తరచుగా ఏపీఎస్‌ఆర్టీసీ బస్సులు' },
   },
@@ -77,7 +78,7 @@ export const RoutePlanner: React.FC = () => {
         </div>
         <div>
           <dt className="font-semibold">{t({ en: 'By train', te: 'రైలు మార్గం' })}</dt>
-          <dd className="text-[#2E0B14]/80">{t(r.rail)}. {t({ en: 'The station is ~2–3 km from the hill.', te: 'స్టేషన్ కొండ నుండి ~2–3 కి.మీ.' })}</dd>
+          <dd className="text-[#2E0B14]/80">{t(r.rail)}. {t({ en: 'The station is about 3 km (two miles) from the hill.', te: 'స్టేషన్ కొండ నుండి సుమారు 3 కి.మీ. (రెండు మైళ్లు).' })}</dd>
         </div>
         {r.air && (
           <div>
