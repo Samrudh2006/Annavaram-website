@@ -82,7 +82,7 @@ export const Festivals2027: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => download(f.id, buildFestivalIcs(f))}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#2E0B14] text-[#FBF7F0] text-xs font-semibold relative after:content-[''] after:absolute after:inset-x-0 after:-inset-y-2"
                         aria-label={`${t({ en: 'Add to calendar', te: 'క్యాలెండర్‌కు జోడించండి' })}: ${f.name.en} .ics`}
                       >
                         <CalendarPlus className="w-3.5 h-3.5 text-[#F5A623]" aria-hidden="true" />
