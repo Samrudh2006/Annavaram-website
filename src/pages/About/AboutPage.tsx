@@ -190,7 +190,7 @@ export const AboutPage: React.FC = () => {
                 key={z.id}
                 type="button"
                 onClick={() => setActiveZoneId(z.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer relative after:content-[''] after:absolute after:inset-x-0 after:-inset-y-[6px] ${
                   activeZoneId === z.id
                     ? 'bg-[#2E0B14] text-[#F5A623] shadow-md'
                     : 'bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/30 hover:border-[#F5A623]'
