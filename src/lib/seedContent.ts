@@ -107,6 +107,10 @@ function rowsByTable(): Record<ContentTable, Array<Record<string, unknown>>> {
       published: true,
     })),
 
+    // Seeded from supabase/mitra-knowledge.sql, which holds the verified facts the
+    // assistant answers from. Rows are edited in the admin, not seeded from here.
+    mitra_knowledge: [],
+
     page_content: [
       {
         page: 'home',
