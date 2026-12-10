@@ -59,32 +59,6 @@ export const HomePage: React.FC = () => {
   const [galleryCategory, setGalleryCategory] = useState<(typeof GALLERY_CATEGORIES)[number]>('All');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
-  useEffect(() => {
-    if (reducedMotion || !storyRef.current) return;
-    let revert: (() => void) | undefined;
-    let cancelled = false;
-    void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([g, st]) => {
-      if (cancelled || !storyRef.current) return;
-      const gsap = g.default;
-      gsap.registerPlugin(st.ScrollTrigger);
-      const ctx = gsap.context(() => {
-        gsap.from('.timeline-card', {
-          y: 28,
-          opacity: 0,
-          duration: 0.7,
-          stagger: 0.14,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: storyRef.current, start: 'top 78%', once: true },
-        });
-      }, storyRef);
-      revert = () => ctx.revert();
-    });
-    return () => {
-      cancelled = true;
-      revert?.();
-    };
-  }, [reducedMotion]);
-
   const filteredPhotos =
     galleryCategory === 'All'
       ? GALLERY_PHOTOS.slice(0, 8)
@@ -243,6 +217,7 @@ export const HomePage: React.FC = () => {
             {RATNAGIRI_STORY.timeline.map((item) => (
               <div
                 key={item.year}
+                data-reveal="fade-up"
                 className="timeline-card rounded-lg bg-[#2E0B14]/55 border border-[#F5A623]/30 p-6 flex flex-col justify-between"
               >
                 <div>
