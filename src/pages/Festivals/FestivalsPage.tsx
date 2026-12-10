@@ -13,6 +13,7 @@ import { Users, TrendingUp, Leaf } from 'lucide-react';
 import { FESTIVALS_LIST } from '../../data/festivals';
 import { OFFICIAL_FESTIVAL_CALENDAR_13 } from '../../data/devasthanamServices';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
+import { respSet } from '../../lib/imageVariants';
 
 export const FestivalsPage: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -65,6 +66,8 @@ export const FestivalsPage: React.FC = () => {
                 <div>
                   <img
                     src={fest.image}
+                    srcSet={respSet(fest.image)}
+sizes="(max-width: 640px) 92vw, (max-width: 1200px) 48vw, 620px"
                     alt={t(fest.name)}
                     loading="lazy"
                     className="w-full h-52 object-cover"

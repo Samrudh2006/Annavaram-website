@@ -339,6 +339,8 @@ export const HomePage: React.FC = () => {
                   <div data-reveal="clip" className="relative h-52 overflow-hidden">
                     <img
                       src={opt.image}
+                      srcSet={respSet(opt.image)}
+sizes="(max-width: 640px) 92vw, 480px"
                       alt={t(opt.name)}
                       loading="lazy"
                       className="w-full h-full object-cover"
@@ -551,6 +553,8 @@ export const HomePage: React.FC = () => {
               >
                 <img
                   src={photo.src}
+                  srcSet={respSet(photo.src)}
+sizes="(max-width: 640px) 46vw, 300px"
                   alt={t(photo.title)}
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"

@@ -9,6 +9,7 @@ import { ArrowLeft, ArrowRight, Clock, BadgeCheck } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { SEVAS_LIST } from '../../data/sevas';
+import { respSet } from '../../lib/imageVariants';
 
 // Stage E: premium horizontal seva carousel.
 // Controlled, not scroll-hijacked: mouse drag, touch swipe, keyboard arrows and
@@ -95,6 +96,8 @@ const SevaSlider: React.FC = () => {
               <div className="relative h-48 overflow-hidden">
                 <img
                   src={seva.image}
+                  srcSet={respSet(seva.image)}
+sizes="(max-width: 640px) 60vw, 420px"
                   alt={t(seva.title)}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
