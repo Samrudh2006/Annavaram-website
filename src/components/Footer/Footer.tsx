@@ -62,6 +62,7 @@ export const Footer: React.FC = () => {
               <li><Link to="/stay-guide" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Stay & Pilgrim Guide', te: 'వసతి & యాత్రికుల మార్గదర్శి' })}</Link></li>
               <li><Link to="/checklist" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Pilgrim Checklist', te: 'యాత్రికుల జాబితా' })}</Link></li>
               <li><Link to="/gallery" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Heritage Gallery', te: 'చిత్రమాలిక' })}</Link></li>
+              <li><Link to="/paatasala" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Smartha Agama Paatasala', te: 'స్మార్త ఆగమ పాఠశాల' })}</Link></li>
               <li><Link to="/faq-contact" className="hover:text-[#F5A623] transition-colors">{t({ en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు' })}</Link></li>
             </ul>
           </div>
