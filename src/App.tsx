@@ -114,28 +114,6 @@ const ScrollManager: React.FC = () => {
     }
     canonicalEl.href = `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}${pathname === '/' ? '/' : pathname}`;
 
-    // Language alternates: each Telugu page is a translation of its English
-    // page, so the pair points at each other and x-default is English. Hindi
-    // is left out while it is only partly translated and falls back to
-    // English, which would make it a duplicate of the English page.
-    const siteRoot = `${window.location.origin}${siteBase()}`;
-    const bare = routePath === '/' ? '/' : `${routePath.replace(/\/+$/, '')}/`;
-    const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
-    const alternates: Array<[string, string]> = [
-      ['en', `${siteRoot}${bare}`],
-      ['te', `${siteRoot}${withSlash(withLang(bare, 'te'))}`],
-      ['x-default', `${siteRoot}${bare}`],
-    ];
-    document.querySelectorAll('link[rel="alternate"][data-lang-alt]').forEach((el) => el.remove());
-    for (const [hreflang, href] of alternates) {
-      const alt = document.createElement('link');
-      alt.rel = 'alternate';
-      alt.hreflang = hreflang;
-      alt.href = href;
-      alt.setAttribute('data-lang-alt', '');
-      document.head.appendChild(alt);
-    }
-
     if (hash) {
       // The target may not exist yet (lazy route chunk still loading): retry briefly.
       // Jump immediately once found, then re-correct after layout settles.
