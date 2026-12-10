@@ -60,7 +60,7 @@ export const RoutePlanner: React.FC = () => {
             role="radio"
             aria-checked={x.id === id}
             onClick={() => setId(x.id)}
-            className={`px-4 py-2 rounded-md text-sm font-semibold border cursor-pointer transition-colors ${
+            className={`px-4 py-2 rounded-md text-sm font-semibold border cursor-pointer transition-colors relative after:content-[''] after:absolute after:inset-x-0 after:-inset-y-1 ${
               x.id === id
                 ? 'bg-[#2E0B14] text-[#F5A623] border-[#2E0B14]'
                 : 'bg-[#FBF7F0] text-[#2E0B14] border-[#2E0B14]/40 hover:border-[#2E0B14]'
