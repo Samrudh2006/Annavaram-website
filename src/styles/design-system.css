@@ -202,6 +202,35 @@ html[data-reduced-motion="true"] .animate-marquee {
   --swiper-pagination-bullet-inactive-opacity: 0.3;
 }
 
+/* Slide dots: the dot stays the size it always was, but the tappable box around it
+   grows to 24x24 so a thumb on a phone can hit it (Lighthouse target-size). */
+.seva-pagination .swiper-pagination-bullet,
+.seva-pagination .swiper-pagination-bullet-active {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  opacity: 1;
+}
+.seva-pagination .swiper-pagination-bullet::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--swiper-pagination-bullet-inactive-color, #2E0B14);
+  opacity: var(--swiper-pagination-bullet-inactive-opacity, 0.3);
+}
+.seva-pagination .swiper-pagination-bullet-active::after {
+  background: var(--swiper-pagination-color, #2E0B14);
+  opacity: 1;
+}
+
 .swiper-button-prev,
 .swiper-button-next {
   width: 40px !important;
