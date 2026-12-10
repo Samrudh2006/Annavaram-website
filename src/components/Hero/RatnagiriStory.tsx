@@ -93,6 +93,27 @@ export const RatnagiriStory: React.FC = () => {
     let cancelled = false;
 
     void (async () => {
+      // The pinned story sits well below the fold. Wait until it is nearly in view
+      // before pulling GSAP + ScrollTrigger, so first load stays light.
+      const near = sectionRef.current;
+      if (near && 'IntersectionObserver' in window) {
+        await new Promise<void>((resolve) => {
+          const io = new IntersectionObserver(
+            (entries) => {
+              if (!entries.some((e) => e.isIntersecting)) return;
+              io.disconnect();
+              resolve();
+            },
+            { rootMargin: '200px 0px' }
+          );
+          io.observe(near);
+          if (cancelled) {
+            io.disconnect();
+            resolve();
+          }
+        });
+      }
+      if (cancelled || !sectionRef.current) return;
       const [g, st] = await Promise.all([
         (await import('../../lib/motionCore')).loadGsap(),
         (await import('../../lib/motionCore')).loadScrollTrigger(),
