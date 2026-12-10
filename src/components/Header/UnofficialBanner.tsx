@@ -12,6 +12,7 @@ export const UnofficialBanner: React.FC = () => {
         {t({
           en: 'Unofficial site. Not the Devasthanam. Check annavaramdevasthanam.nic.in',
           te: 'అనధికారిక సైట్. దేవస్థానం కాదు. annavaramdevasthanam.nic.in చూడండి',
+          hi: 'हिन्दी अनुवाद आंशिक है, शेष पृष्ठ अंग्रेज़ी में है। Hindi is only partly translated; the rest is English. Unofficial site.',
         })}
       </span>
     </div>
