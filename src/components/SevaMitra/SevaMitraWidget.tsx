@@ -339,18 +339,9 @@ export const SevaMitraWidget: React.FC = () => {
     }
   }, []);
 
-  /**
-   * Speaks an answer with the server-side neural voice, cached in Supabase Storage.
-   * If that endpoint is unreachable, the device's own voice reads it instead, so the
-   * assistant is never silent. Returns false when nothing could be spoken.
-   */
-  const speak = React.useCallback(
-    async (text: string): Promise<boolean> => {
-      const clean = spokenForm(text).slice(0, 600);
-      if (!clean) return false;
-      setVoiceState('speaking');
-      const lang = langRef.current === 'en' ? 'en' : 'te';
-      const voice = VOICE_NAMES[lang][voiceGender];
+  /** Plays one layer of the server chain: IndicF5, the tiny CPU voice, or Google. */
+  const playServerVoice = React.useCallback(
+    async (clean: string, lang: 'te' | 'en', voice: string, allowGoogle: boolean): Promise<boolean> => {
       try {
         const controller = new AbortController();
         const timer = window.setTimeout(() => controller.abort(), 15000);
@@ -361,42 +352,69 @@ export const SevaMitraWidget: React.FC = () => {
             apikey: SUPABASE_PUBLISHABLE_KEY,
             Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
           },
-          body: JSON.stringify({ text: clean, lang, voice }),
+          body: JSON.stringify({ text: clean, lang, voice, allowGoogle }),
           signal: controller.signal,
         });
         window.clearTimeout(timer);
-        if (resp.ok) {
-          const data = (await resp.json()) as { url?: string };
-          if (data.url) {
-            await new Promise<void>((resolve) => {
-              const audio = new Audio(data.url);
-              audioRef.current = audio;
-              audio.onended = () => resolve();
-              audio.onerror = () => resolve();
-              void audio.play().catch(() => resolve());
-            });
-            audioRef.current = null;
-            return true;
-          }
-        }
+        if (!resp.ok) return false;
+        const data = (await resp.json()) as { url?: string };
+        if (!data.url) return false;
+        await new Promise<void>((resolve) => {
+          const audio = new Audio(data.url);
+          audioRef.current = audio;
+          audio.onended = () => resolve();
+          audio.onerror = () => resolve();
+          void audio.play().catch(() => resolve());
+        });
+        audioRef.current = null;
+        return true;
       } catch {
-        /* fall through to the device voice */
+        return false;
       }
-
-      const synth = window.speechSynthesis;
-      if (!synth) return false;
-      await new Promise<void>((resolve) => {
-        const utter = new SpeechSynthesisUtterance(clean);
-        utter.lang = langRef.current === 'en' ? 'en-IN' : 'te-IN';
-        utter.rate = 0.95;
-        utter.onend = () => resolve();
-        utter.onerror = () => resolve();
-        synth.speak(utter);
-        window.setTimeout(resolve, Math.min(30000, 4000 + clean.length * 90));
-      });
-      return true;
     },
-    [mitraLang, voiceGender],
+    [],
+  );
+
+  /** The device's own voice. Free and offline, but only when it has the language. */
+  const playDeviceVoice = React.useCallback(async (clean: string, lang: 'te' | 'en'): Promise<boolean> => {
+    const synth = window.speechSynthesis;
+    if (!synth) return false;
+    const wanted = lang === 'en' ? 'en' : 'te';
+    const match = synth
+      .getVoices()
+      .find((v) => v.lang.toLowerCase().replace('_', '-').startsWith(wanted));
+    if (!match) return false;
+    await new Promise<void>((resolve) => {
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.voice = match;
+      utter.lang = match.lang;
+      utter.rate = 0.95;
+      utter.onend = () => resolve();
+      utter.onerror = () => resolve();
+      synth.speak(utter);
+      window.setTimeout(resolve, Math.min(30000, 4000 + clean.length * 90));
+    });
+    return true;
+  }, []);
+
+  /**
+   * Speaks an answer, open source first: IndicF5, then the tiny CPU Telugu voice,
+   * then the device's own voice, and only last the keyless Google endpoint. The
+   * assistant is never silent while any of those can speak. Returns false when
+   * nothing could be spoken.
+   */
+  const speak = React.useCallback(
+    async (text: string): Promise<boolean> => {
+      const clean = spokenForm(text).slice(0, 600);
+      if (!clean) return false;
+      setVoiceState('speaking');
+      const lang = langRef.current === 'en' ? 'en' : 'te';
+      const voice = VOICE_NAMES[lang][voiceGender];
+      if (await playServerVoice(clean, lang, voice, false)) return true;
+      if (await playDeviceVoice(clean, lang)) return true;
+      return playServerVoice(clean, lang, voice, true);
+    },
+    [mitraLang, voiceGender, playServerVoice, playDeviceVoice],
   );
 
   const handleSend = async (textToSend?: string) => {

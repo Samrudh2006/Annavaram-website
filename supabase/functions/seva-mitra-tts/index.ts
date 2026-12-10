@@ -184,7 +184,7 @@ Deno.serve(async (req: Request) => {
   const hfToken = Deno.env.get('HF_TOKEN');
   if (!supabaseUrl || !serviceKey) return json({ error: 'not_configured' }, 503, headers);
 
-  let payload: { text?: string; lang?: string; voice?: string };
+  let payload: { text?: string; lang?: string; voice?: string; allowGoogle?: boolean };
   try {
     payload = await req.json();
   } catch {
@@ -198,10 +198,14 @@ Deno.serve(async (req: Request) => {
   const requested = (payload.voice ?? '').toString();
   const voice = (VOICES[lang] as readonly string[]).includes(requested) ? requested : VOICES[lang][0];
 
-  // Order matters: best voice first, cheapest reliable one second, keyless last.
-  const chain: Engine[] = lang === 'te' && hfToken
-    ? ['indicf5', 'tiny-telugu', 'google-tts']
-    : ['google-tts'];
+  // Order matters: open-source voices first, then the device's own voice (the
+  // widget does that itself), and only last the keyless Google endpoint. The
+  // widget asks for the open-source layers alone first, so it can try the
+  // device voice before anything keyed.
+  const allowGoogle = payload.allowGoogle !== false;
+  const openSource: Engine[] = lang === 'te' && hfToken ? ['indicf5', 'tiny-telugu'] : [];
+  const chain: Engine[] = allowGoogle ? [...openSource, 'google-tts'] : openSource;
+  if (!chain.length) return json({ error: 'no_engine', voice }, 502, headers);
 
   const attempts: { engine: Engine; error: string }[] = [];
 
