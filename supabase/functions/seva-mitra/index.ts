@@ -199,25 +199,30 @@ type Provider = { name: string; style: 'openai' | 'gemini'; url: string; model: 
 // provider running dry never stops the assistant from answering.
 function providerChain(): Provider[] {
   const out: Provider[] = [];
+  const addGemini = (name: string, env: string) => {
+    const key = Deno.env.get(env);
+    if (!key) return;
+    const model = Deno.env.get('GEMINI_MODEL') ?? GEMINI_MODEL;
+    out.push({ name, style: 'gemini', url: `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, model, key });
+  };
   const add = (name: string, env: string, url: string, model: string) => {
     const key = Deno.env.get(env);
     if (key) out.push({ name, style: 'openai', url, model, key });
   };
+  // Order: primary Gemini, a second Gemini key from another project, then the free
+  // backups. A rung is only tried when the one before it failed (quota or error).
+  addGemini('gemini', 'GEMINI_API_KEY');
+  addGemini('gemini-backup', 'GEMINI_API_KEY_2');
   add('groq', 'GROQ_API_KEY', 'https://api.groq.com/openai/v1/chat/completions',
-    Deno.env.get('GROQ_MODEL') ?? 'llama-3.3-70b-versatile');
+    Deno.env.get('GROQ_MODEL') ?? 'openai/gpt-oss-120b');
+  add('openrouter', 'OPENROUTER_API_KEY', 'https://openrouter.ai/api/v1/chat/completions',
+    Deno.env.get('OPENROUTER_MODEL') ?? 'google/gemma-4-31b-it:free');
   add('cerebras', 'CEREBRAS_API_KEY', 'https://api.cerebras.ai/v1/chat/completions',
     Deno.env.get('CEREBRAS_MODEL') ?? 'llama-3.3-70b');
   add('nvidia', 'NVIDIA_API_KEY', 'https://integrate.api.nvidia.com/v1/chat/completions',
     Deno.env.get('NVIDIA_MODEL') ?? 'meta/llama-3.3-70b-instruct');
-  add('openrouter', 'OPENROUTER_API_KEY', 'https://openrouter.ai/api/v1/chat/completions',
-    Deno.env.get('OPENROUTER_MODEL') ?? 'meta-llama/llama-3.3-70b-instruct:free');
   add('together', 'TOGETHER_API_KEY', 'https://api.together.xyz/v1/chat/completions',
     Deno.env.get('TOGETHER_MODEL') ?? 'meta-llama/Llama-3.3-70B-Instruct-Turbo-Free');
-  const geminiKey = Deno.env.get('GEMINI_API_KEY');
-  if (geminiKey) {
-    const model = Deno.env.get('GEMINI_MODEL') ?? GEMINI_MODEL;
-    out.push({ name: 'gemini', style: 'gemini', url: `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, model, key: geminiKey });
-  }
   return out;
 }
 
