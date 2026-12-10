@@ -5,6 +5,7 @@ import { Mic, Minus, RotateCcw, Send, ShieldAlert, Square, Volume2, VolumeX, X }
 import { FAQ_LIST } from '../../data/faq';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { useDockVisible } from '../../lib/useDockVisible';
+import { useLanguage } from '../../context/LanguageContext';
 
 type MitraLang = 'en' | 'te' | 'tenglish';
 
@@ -118,11 +119,25 @@ const formatTime = (d: Date) => d.toLocaleTimeString('en-IN', { hour: '2-digit',
 export const SevaMitraWidget: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [minimized, setMinimized] = useState(false);
-  const [mitraLang, setMitraLang] = useState<MitraLang>('en');
+  // The page language decides the assistant's starting language: a visitor
+  // reading the Telugu site should not have to switch the widget as well.
+  const { lang: siteLang } = useLanguage();
+  const [mitraLang, setMitraLang] = useState<MitraLang>(siteLang === 'te' ? 'te' : 'en');
+  React.useEffect(() => {
+    setMitraLang((current) => (current === 'tenglish' ? current : siteLang === 'te' ? 'te' : 'en'));
+  }, [siteLang]);
+
+  // The opening greeting follows the chosen language too, as long as the
+  // conversation has not started yet.
+  React.useEffect(() => {
+    setMessages((prev) =>
+      prev.length === 1 && prev[0].id === 'greet' ? [{ ...prev[0], text: GREETINGS[mitraLang] }] : prev,
+    );
+  }, [mitraLang]);
   const [input, setInput] = useState('');
   const [pending, setPending] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { id: 'greet', sender: 'mitra', text: GREETINGS.en },
+    { id: 'greet', sender: 'mitra', text: GREETINGS[siteLang === 'te' ? 'te' : 'en'] },
   ]);
   const [voiceOn, setVoiceOn] = useState(() => readPref('seva-mitra-voice', 'on') === 'on');
   const [voiceGender, setVoiceGender] = useState<'female' | 'male'>(() =>
