@@ -301,7 +301,7 @@ export const CinematicHero: React.FC = () => {
                 <span className="font-semibold text-[#FBF7F0]">6:00 AM – 9:00 PM*</span>
               </span>
               <span className="hidden lg:inline text-[#FBF7F0]/75">
-                {t({ en: 'Vratham batches', te: 'వ్రతం బ్యాచ్‌లు', hi: 'व्रत बैच' })}{' '}
+                {t({ en: 'Vratham batches', te: 'వ్రతం బ్యాచ్‌లు', hi: 'व्रत सत्र' })}{' '}
                 <span className="font-semibold text-[#F5A623]">6:00 AM – 6:00 PM</span>
               </span>
               <span className="hidden xl:inline text-[10px] text-[#FBF7F0]/55">
