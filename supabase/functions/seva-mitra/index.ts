@@ -120,6 +120,18 @@ function rateLimited(key: string, limit: number): boolean {
   return b.count > limit;
 }
 
+/**
+ * Short-lived reply cache. The knowledge base barely changes and the same few
+ * questions come back all day (the chips are exactly those), so a repeated
+ * question should not pay for a round trip every time. Per isolate, ten minutes.
+ */
+const REPLY_TTL_MS = 10 * 60_000;
+const replyCache = new Map<string, { at: number; body: unknown }>();
+
+function cacheKeyFor(lang: string, query: string): string {
+  return `${lang}|${query.toLowerCase().replace(/\s+/g, ' ').trim()}`;
+}
+
 function corsHeaders(origin: string | null): Record<string, string> {
   const allowed = origin && ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
   return {
@@ -331,6 +343,12 @@ Deno.serve(async (req: Request) => {
   if (sessionId && rateLimited(`s:${sessionId}`, SESSION_LIMIT)) return json({ error: 'rate_limited' }, 429, headers);
   if (rateLimited(`ip:${ip}`, IP_LIMIT)) return json({ error: 'rate_limited' }, 429, headers);
 
+  const cacheKey = cacheKeyFor(lang, query);
+  const cachedReply = replyCache.get(cacheKey);
+  if (cachedReply && Date.now() - cachedReply.at < REPLY_TTL_MS) {
+    return json(cachedReply.body, 200, headers);
+  }
+
   const searchQuery = expandQuery(query);
   const isTempleQuestion = TEMPLE_TOPIC.test(searchQuery);
   const facts = supabaseUrl && anonKey ? await retrieveFacts(searchQuery, supabaseUrl, anonKey) : [];
@@ -356,24 +374,23 @@ Deno.serve(async (req: Request) => {
   if (curated) {
     const body = lang === 'te' && curated.body_te ? curated.body_te : curated.body_en;
     if (body) {
-      return json(
-        {
-          reply: body,
-          mode: 'official',
-          curated: true,
-          model: null,
-          sources: [
-            {
-              title: curated.source_name ?? curated.title_en,
-              url: curated.source_url ?? '',
-              label: curated.source_label === 'official' ? 'official' : curated.source_label,
-              kind: 'kb' as const,
-            },
-          ],
-        },
-        200,
-        headers,
-      );
+      const curatedBody = {
+        reply: body,
+        mode: 'official',
+        curated: true,
+        model: null,
+        sources: [
+          {
+            title: curated.source_name ?? curated.title_en,
+            url: curated.source_url ?? '',
+            label: curated.source_label === 'official' ? 'official' : curated.source_label,
+            kind: 'kb' as const,
+          },
+        ],
+      };
+      if (replyCache.size > 500) replyCache.clear();
+      replyCache.set(cacheKey, { at: Date.now(), body: curatedBody });
+      return json(curatedBody, 200, headers);
     }
   }
 
