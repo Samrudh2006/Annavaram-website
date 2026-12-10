@@ -174,7 +174,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setSearchOpen(true)}
               aria-label="Search website (Ctrl+K)"
               title="Search (Ctrl+K)"
-              className="p-1.5 rounded-full text-[#2E0B14] hover:bg-[#2E0B14]/10 border border-[#2E0B14]/25 transition-colors cursor-pointer relative after:content-[''] after:absolute after:-inset-2"
+              className="p-1.5 rounded-full text-[#2E0B14] hover:bg-[#2E0B14]/10 border border-[#2E0B14]/25 transition-colors cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
             </button>
@@ -189,7 +189,7 @@ export const Navbar: React.FC = () => {
                     ? 'Switch to Hindi'
                     : 'Switch to English'
               }
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#2E0B14] hover:bg-[#2E0B14]/90 text-[#FBF7F0] transition-colors cursor-pointer relative after:content-[''] after:absolute after:-inset-y-2 after:inset-x-0"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#2E0B14] hover:bg-[#2E0B14]/90 text-[#FBF7F0] transition-colors cursor-pointer"
             >
               <span className={lang === 'en' ? 'font-telugu' : ''}>
                 {lang === 'en' ? 'తెలుగు' : lang === 'te' ? 'हिन्दी' : 'English'}
@@ -210,7 +210,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="lg:hidden p-2 rounded-md text-[#2E0B14] hover:bg-[#2E0B14]/10 transition-colors cursor-pointer relative after:content-[''] after:absolute after:-inset-1"
+              className="lg:hidden p-2 rounded-md text-[#2E0B14] hover:bg-[#2E0B14]/10 transition-colors cursor-pointer"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
