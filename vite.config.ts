@@ -161,7 +161,6 @@ export default defineConfig({
           if (id.includes('node_modules/leaflet')) return 'vendor-map';
           if (id.includes('node_modules/swiper')) return 'vendor-swiper';
           if (id.includes('node_modules/gsap')) return 'vendor-gsap';
-          if (id.includes('node_modules/framer-motion') || id.includes('node_modules/motion-')) return 'vendor-motion';
           if (id.includes('node_modules/react')) return 'vendor-react';
         },
       },
