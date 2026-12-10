@@ -146,12 +146,28 @@ body {
   outline-offset: 3px;
 }
 
-/* Native media controls are focusable but draw no ring of their own. */
+/* Native media controls are focusable but draw no ring of their own.
+   Players sit inside a rounded overflow-hidden card, which clips an
+   outward ring, so the ring is drawn on the card instead where :has is
+   available and inset on the player where it is not. */
 video:focus-visible,
 audio:focus-visible {
   outline: 2px solid #F5A623;
-  outline-offset: 3px;
+  outline-offset: -6px;
   border-radius: 6px;
+}
+
+@supports selector(:has(*)) {
+  video:focus-visible,
+  audio:focus-visible {
+    outline: none;
+  }
+
+  div:has(> video:focus-visible),
+  div:has(> audio:focus-visible) {
+    outline: 2px solid #F5A623;
+    outline-offset: 3px;
+  }
 }
 
 ::-webkit-scrollbar {
