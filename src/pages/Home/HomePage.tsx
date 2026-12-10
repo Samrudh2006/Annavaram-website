@@ -6,6 +6,7 @@ import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 const SevaSlider = lazy(() => import('./SevaSlider'));
 const FestivalStory = lazy(() => import('./FestivalStory'));
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   PlayCircle,
@@ -18,9 +19,7 @@ import { RatnagiriStory } from '../../components/Hero/RatnagiriStory';
 import { SectionHeading } from '../../components/Cards/SectionHeading';
 import { TempleBell } from '../../components/Media/TempleBell';
 import { AnnouncementBand } from '../../components/Announcement/AnnouncementBand';
-const LightboxModal = lazy(() =>
-  import('../../components/Gallery/LightboxModal').then((m) => ({ default: m.LightboxModal }))
-);
+import { LightboxModal } from '../../components/Gallery/LightboxModal';
 
 import { RATNAGIRI_STORY, TEMPLE_INTRO, VERIFIED_TEMPLE_STATS } from '../../data/temple';
 import { StatCounter } from '../../components/Cards/StatCounter';
@@ -29,6 +28,7 @@ import { DARSHAN_OPTIONS } from '../../data/darshan';
 import { DRESS_CODE_AND_ETIQUETTE, GUEST_HOUSES, TRAVEL_CONNECTIVITY } from '../../data/stayGuide';
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from '../../data/gallery';
 import { OFFICIAL_PORTALS } from '../../data/officialLinks';
+import { HERITAGE_EASE, REVEAL_VIEWPORT } from '../../styles/motion';
 import { initCinematicReveals } from '../../lib/reveals';
 import { respSet } from '../../lib/imageVariants';
 
@@ -82,7 +82,13 @@ export const HomePage: React.FC = () => {
       <section id="introduction" className="py-20 sm:py-28 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div data-reveal="fade-up" className="lg:col-span-6 relative">
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.7 }}
+              className="lg:col-span-6 relative"
+            >
               <div data-reveal="fade" className="relative rounded-lg overflow-hidden border-2 border-[#F5A623]/50 shadow-[0_24px_60px_-15px_rgba(53,16,24,0.28)] bg-[#2E0B14]">
                 <img loading="lazy" decoding="async"
                   src="/images/temple/sanctum-deities.webp"
@@ -100,9 +106,15 @@ export const HomePage: React.FC = () => {
                 aria-hidden="true"
                 className="hidden sm:block absolute -bottom-8 -right-6 w-24 h-24 object-contain drop-shadow-lg"
               />
-            </div>
+            </motion.div>
 
-            <div data-reveal="fade-up" className="lg:col-span-6 space-y-5">
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, x: 24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.7 }}
+              className="lg:col-span-6 space-y-5"
+            >
               <SectionHeading
                 eyebrow={TEMPLE_INTRO.eyebrow}
                 title={TEMPLE_INTRO.heading}
@@ -129,7 +141,7 @@ export const HomePage: React.FC = () => {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -239,8 +251,11 @@ export const HomePage: React.FC = () => {
 
           {/* Featured Primary Darshan (Horizontal Editorial Split) */}
           {DARSHAN_OPTIONS[0] && (
-            <article
-              data-reveal="fade-up"
+            <motion.article
+              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={{ duration: 0.65, ease: HERITAGE_EASE }}
               className="mt-12 heritage-card overflow-hidden grid grid-cols-1 lg:grid-cols-12"
             >
               <div data-reveal="clip" className="lg:col-span-5 relative min-h-[260px] overflow-hidden">
@@ -288,7 +303,7 @@ export const HomePage: React.FC = () => {
                   </a>
                 </div>
               </div>
-            </article>
+            </motion.article>
           )}
 
           {/* Secondary Darshan Pair */}
@@ -651,16 +666,12 @@ sizes="(max-width: 640px) 46vw, 300px"
         </div>
       </section>
 
-      {lightboxIdx !== null && (
-        <Suspense fallback={null}>
-          <LightboxModal
-            photos={filteredPhotos}
-            activeIndex={lightboxIdx}
-            onClose={() => setLightboxIdx(null)}
-            onSelect={setLightboxIdx}
-          />
-        </Suspense>
-      )}
+      <LightboxModal
+        photos={filteredPhotos}
+        activeIndex={lightboxIdx}
+        onClose={() => setLightboxIdx(null)}
+        onSelect={setLightboxIdx}
+      />
     </main>
   );
 };
