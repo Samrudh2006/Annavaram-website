@@ -49,6 +49,25 @@ function cors(origin: string | null): Record<string, string> {
   };
 }
 
+/**
+ * Simple per-IP throttle. Supabase runs several isolates, so this is a floor,
+ * not a wall: it stops one client hammering a warm instance. The limit is far
+ * above what a real visitor does (a question every few seconds at most).
+ */
+const RATE_WINDOW_MS = 60_000;
+const RATE_LIMIT = 30;
+const rateHits = new Map<string, number[]>();
+
+function rateLimited(req: Request): boolean {
+  const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
+  const now = Date.now();
+  const recent = (rateHits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  recent.push(now);
+  rateHits.set(ip, recent);
+  if (rateHits.size > 5000) rateHits.clear();
+  return recent.length > RATE_LIMIT;
+}
+
 function json(body: unknown, status: number, headers: Record<string, string>) {
   return new Response(JSON.stringify(body), {
     status,
@@ -178,6 +197,9 @@ Deno.serve(async (req: Request) => {
 
   if (req.method === 'OPTIONS') return new Response('ok', { headers });
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, headers);
+  if (rateLimited(req)) {
+    return json({ error: 'rate_limited', message: 'Too many requests. Please wait a moment.' }, 429, headers);
+  }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
