@@ -29,11 +29,14 @@ function serviceWorker(): Plugin {
       const dist = path.resolve('dist');
       const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((f) => f.isDirectory() ? walk(path.join(d, f.name)) : [path.join(d, f.name)]);
       const assets = walk(path.join(dist, 'assets')).map((f) => path.relative(dist, f).split(path.sep).join('/'));
-      const shell = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', ...assets.filter((a) => !/vendor-three/.test(a))];
+      const shell = ['./', 'index.html', 'offline.html', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', ...assets.filter((a) => !/vendor-three/.test(a))];
       const tpl = fs.readFileSync(path.resolve('public/sw.template.js'), 'utf8');
       const version = Date.now().toString(36);
       fs.writeFileSync(path.join(dist, 'sw.js'), tpl.replace('__VERSION__', version).replace('__SHELL__', JSON.stringify(shell)));
       fs.rmSync(path.join(dist, 'sw.template.js'), { force: true });
+      // GitHub Pages serves 404.html for unknown paths. A copy of the built
+      // index keeps deep links (and a refresh mid-visit) inside the app.
+      fs.copyFileSync(path.join(dist, 'index.html'), path.join(dist, '404.html'));
     },
   };
 }
@@ -68,8 +71,53 @@ function routeShells(): Plugin {
         if (route === '/admin') out = out.replace('</head>', '    <meta name="robots" content="noindex, nofollow" />\n  </head>');
         const dir = path.join(dist, route.slice(1));
         fs.mkdirSync(dir, { recursive: true });
+        // hreflang alternates: the same page in English and Telugu, so search
+        // engines index each language separately instead of one swapping page.
+        const origin = 'https://samrudh2006.github.io';
+        const site = `${origin}${base}`.replace(/\/$/, '');
+        const enUrl = `${site}${route === '/' ? '/' : `${route}/`}`;
+        const teUrl = `${site}/te${route === '/' ? '/' : `${route}/`}`;
+        const alternates = [
+          `    <link rel="alternate" hreflang="en" href="${enUrl}" />`,
+          `    <link rel="alternate" hreflang="te" href="${teUrl}" />`,
+          `    <link rel="alternate" hreflang="x-default" href="${enUrl}" />`,
+        ].join('\n');
+        out = out.replace('</head>', `${alternates}\n  </head>`);
         fs.writeFileSync(path.join(dir, 'index.html'), out);
+        // Telugu shell: same markup, its own address, declared as Telugu.
+        const teOut = out
+          .replace('<html lang="en">', '<html lang="te">')
+          .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)} | తెలుగు</title>`)
+          .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${teUrl}$2`)
+          .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${teUrl}$2`)
+          .replace(/(<meta property="og:locale" content=")[^"]*(")/, `$1te_IN$2`);
+        const teDir = path.join(dist, 'te', route.slice(1));
+        fs.mkdirSync(teDir, { recursive: true });
+        fs.writeFileSync(path.join(teDir, 'index.html'), teOut);
       }
+
+      // The home page is not in the loop above (its route key is just '/'),
+      // so it gets the same alternates and its own Telugu shell here.
+      const originHome = 'https://samrudh2006.github.io';
+      const siteHome = `${originHome}${base}`.replace(/\/$/, '');
+      const enHome = `${siteHome}/`;
+      const teHome = `${siteHome}/te/`;
+      const homeAlts = [
+        `    <link rel="alternate" hreflang="en" href="${enHome}" />`,
+        `    <link rel="alternate" hreflang="te" href="${teHome}" />`,
+        `    <link rel="alternate" hreflang="x-default" href="${enHome}" />`,
+      ].join('\n');
+      let home = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+      if (!home.includes('hreflang=')) {
+        home = home.replace('</head>', `${homeAlts}\n  </head>`);
+        fs.writeFileSync(path.join(dist, 'index.html'), home);
+      }
+      const teHomeHtml = home
+        .replace('<html lang="en">', '<html lang="te">')
+        .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${teHome}$2`)
+        .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${teHome}$2`);
+      fs.mkdirSync(path.join(dist, 'te'), { recursive: true });
+      fs.writeFileSync(path.join(dist, 'te', 'index.html'), teHomeHtml);
     },
   };
 }
