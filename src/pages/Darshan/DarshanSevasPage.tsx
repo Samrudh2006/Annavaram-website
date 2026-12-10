@@ -192,7 +192,7 @@ export const DarshanSevasPage: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => setSevaFilter(tab.id)}
-                className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer relative after:content-[''] after:absolute after:inset-x-0 after:-inset-y-[7px] ${
                   sevaFilter === tab.id
                     ? 'bg-[#2E0B14] text-[#F5A623]'
                     : 'bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/30 hover:border-[#F5A623]'
@@ -229,7 +229,7 @@ export const DarshanSevasPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setActiveSeva(seva)}
-                      className="text-xs font-semibold text-[#2E0B14] hover:text-[#F5A623] underline cursor-pointer"
+                      className="text-xs font-semibold text-[#2E0B14] hover:text-[#F5A623] underline cursor-pointer relative after:content-[''] after:absolute after:inset-x-0 after:-inset-y-[14px]"
                     >
                       {t({ en: 'View Seva Details', te: 'పూర్తి వివరాలు' })}
                     </button>
