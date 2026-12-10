@@ -1,6 +1,7 @@
 import { teLabel } from '../../data/teLabels';
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useFocusTrap } from '../../lib/useFocusTrap';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useLanguage, type BilingualText } from '../../context/LanguageContext';
 import { ExternalLink } from 'lucide-react';
@@ -60,10 +61,14 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [activeIndex, photos.length, onClose, onSelect]);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, activeIndex !== null);
+
   return (
     <AnimatePresence>
       {activePhoto && activeIndex !== null && (
         <motion.div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={t(activePhoto.title)}

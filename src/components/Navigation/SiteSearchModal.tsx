@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useFocusTrap } from '../../lib/useFocusTrap';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { useLanguage, type BilingualText } from '../../context/LanguageContext';
 import { DARSHAN_OPTIONS } from '../../data/darshan';
@@ -107,6 +108,9 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
     return entries;
   }, []);
 
+  const panelRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(panelRef, open);
+
   useEffect(() => {
     if (!open) return;
     const timer = window.setTimeout(() => inputRef.current?.focus(), 60);
@@ -155,6 +159,7 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
           onClick={onClose}
         >
           <motion.div
+            ref={panelRef}
             initial={{ opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}

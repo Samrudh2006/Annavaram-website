@@ -76,7 +76,7 @@ export const VisitPlanner: React.FC = () => {
                 type="date"
                 value={visitDate}
                 onChange={(e) => setVisitDate(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#FBF7F0] border border-[#2E0B14]/35 text-sm text-[#2E0B14]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#FBF7F0] border border-[#2E0B14]/35 text-sm text-[#2E0B14] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E0B14] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF7F0]"
               />
             </div>
           </div>
