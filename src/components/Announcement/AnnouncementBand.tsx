@@ -1,15 +1,13 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Megaphone } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import { OFFICIAL_ANNOUNCEMENTS } from '../../data/announcements';
+import { useAnnouncements } from '../../lib/useSiteContent';
 import { SectionHeading } from '../Cards/SectionHeading';
 
 export const AnnouncementBand: React.FC = () => {
   const { t, lang } = useLanguage();
 
-  const allAnnouncements = useMemo(() => {
-    return [...OFFICIAL_ANNOUNCEMENTS];
-  }, []);
+  const allAnnouncements = useAnnouncements();
 
   return (
     <section aria-label="Official Temple Notices" className="py-16 bg-[#FBF7F0]/65 border-y border-[#2E0B14]/25">
