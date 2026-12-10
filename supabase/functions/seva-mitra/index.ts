@@ -20,7 +20,10 @@ const GEMINI_MODEL = 'gemini-3.5-flash';
 const TAVILY_URL = 'https://api.tavily.com/search';
 
 const MAX_QUERY_CHARS = 400;
-const MAX_OUTPUT_TOKENS = 340;
+// Reasoning models spend part of this budget on hidden reasoning tokens before
+// they write the reply. 340 cut answers off mid-sentence on gpt-oss-120b, so
+// the cap covers reasoning plus a complete answer.
+const MAX_OUTPUT_TOKENS = 1024;
 const WINDOW_MS = 60 * 60 * 1000;
 const SESSION_LIMIT = 20;
 const IP_LIMIT = 45;
