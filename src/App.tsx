@@ -50,7 +50,7 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   '/darshan-sevas': {
     title: 'Darshan, Vrathams & Sevas | Annavaram Devasthanam',
     description:
-      'Verified daily darshan timings (3:30 AM–9:00 PM), Sarva & Seegra Darshan, Satyanarayana Swamy Vratham rates, Godhuma Ravva Prasadam, and official booking links.',
+      'Verified temple hours (3:30 AM–9:00 PM), darshan from 6:00 AM, Sarva & Seegra Darshan, Satyanarayana Swamy Vratham rates, Godhuma Ravva Prasadam, and official booking links.',
   },
   '/festivals': {
     title: 'Festivals & Lunar Calendar | Annavaram Devasthanam',
@@ -83,9 +83,9 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
       'The devasthanam Vedic and Agama school on Ratnagiri hill: what the official site publishes, what its principal describes, and what is still unverified.',
   },
   '/admin': {
-    title: 'Admin Portal & Payments Demo | Annavaram Devasthanam',
+    title: 'Admin Portal | Annavaram Devasthanam',
     description:
-      'Devasthanam administration preview with role-based sign-in, live queue controls, and Seva/Annadanam checkout receipt demo.',
+      'Devasthanam administration page with role-based sign-in and queue status controls.',
   },
 };
 
