@@ -199,7 +199,7 @@ export const RatnagiriStory: React.FC = () => {
               <img
                 src={state.image}
                 alt={state.alt}
-                loading={i === 0 ? 'eager' : 'lazy'}
+                loading="lazy"
                 decoding="async"
                 className="absolute inset-0 w-full h-full object-cover"
               />
