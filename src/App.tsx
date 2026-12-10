@@ -1,7 +1,8 @@
 import React, { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { teLabel } from './data/teLabels';
+import { siteBase, splitLangPath, stripBase, withLang } from './lib/langRoute';
 import { AccessibilityProvider } from './context/AccessibilityContext';
 import { Navbar } from './components/Header/Navbar';
 import { ScrollProgress } from './components/Navigation/ScrollProgress';
@@ -146,6 +147,100 @@ const RouteFallback: React.FC = () => (
   </div>
 );
 
+
+// The Telugu and Hindi pages live under /te and /hi. Routes match the
+// language-free path, and the prefix decides which language renders.
+function LanguageRoutes() {
+  const location = useLocation();
+  const { path } = splitLangPath(location.pathname);
+  const stripped = React.useMemo(() => ({ ...location, pathname: path }), [location, path]);
+  return (
+    <Routes location={stripped}>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/darshan-sevas" element={<DarshanSevasPage />} />
+      <Route path="/festivals" element={<FestivalsPage />} />
+      <Route path="/stay-guide" element={<StayGuidePage />} />
+      <Route path="/checklist" element={<ChecklistPage />} />
+      <Route path="/gallery" element={<GalleryPage />} />
+      <Route path="/faq-contact" element={<FAQContactPage />} />
+      <Route path="/paatasala" element={<PaatasalaPage />} />
+      <Route path="/admin" element={<AdminPortalPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+}
+
+// Keeps the language in step with the URL: landing on /te/... switches to
+// Telugu, and every in-site link carries the current language prefix so the
+// visitor stays in the language they are reading.
+function LanguageRouteSync() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { lang, setLang } = useLanguage();
+
+  const urlLang = splitLangPath(location.pathname).lang;
+  // Only follow the URL when the URL itself changed. Reacting to `lang` here
+  // would undo a language switch for the one render before the router catches up.
+  const lastUrlLang = React.useRef(urlLang);
+  useEffect(() => {
+    if (lastUrlLang.current === urlLang) return;
+    lastUrlLang.current = urlLang;
+    if (urlLang !== lang) setLang(urlLang, { syncUrl: false });
+  }, [urlLang, lang, setLang]);
+
+  // Choosing a language moves the visitor to that language's URL, so the
+  // address bar, the shared link and the rendered page always agree.
+  useEffect(() => {
+    const target = withLang(splitLangPath(location.pathname).path, lang);
+    if (location.pathname !== target) {
+      navigate(`${target}${location.search}${location.hash}`, { replace: true });
+    }
+  }, [lang, location.pathname, location.search, location.hash, navigate]);
+
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = (event.target as HTMLElement | null)?.closest?.('a');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href');
+      if (!href || !href.startsWith('/') || href.startsWith('//') || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
+      const { path } = splitLangPath(stripBase(href.split(/[?#]/)[0]));
+      const target = withLang(path, lang);
+      const rest = href.slice(href.split(/[?#]/)[0].length);
+      const current = `${withLang(splitLangPath(location.pathname).path, lang)}${location.search}${location.hash}`;
+      if (`${target}${rest}` === current) return;
+      event.preventDefault();
+      navigate(`${target}${rest}`);
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, [lang, navigate, location.pathname, location.search, location.hash]);
+
+  // Rewrite the visible hrefs too, so copying a link or opening one in a new
+  // tab keeps the language. The router still owns in-app navigation, so this
+  // only changes the address the browser shows.
+  useEffect(() => {
+    const rewrite = () => {
+      document.querySelectorAll('a[href^="/"]').forEach((node) => {
+        const a = node as HTMLAnchorElement;
+        const href = a.getAttribute('href');
+        if (!href || href.startsWith('//')) return;
+        const [pathPart, ...rest] = href.split(/(?=[?#])/);
+        const { path } = splitLangPath(stripBase(pathPart));
+        const wanted = `${siteBase()}${withLang(path, lang)}${rest.join('')}`;
+        if (a.getAttribute('href') !== wanted) a.setAttribute('href', wanted);
+      });
+    };
+    rewrite();
+    const observer = new MutationObserver(rewrite);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [lang, location.pathname]);
+
+  return null;
+}
+
 export function App() {
   return (
     <AccessibilityProvider>
@@ -153,6 +248,7 @@ export function App() {
         <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
           <SmoothScroll />
           <ScrollManager />
+          <LanguageRouteSync />
           <ScrollProgress />
           <a
             href="#main-content"
@@ -165,19 +261,7 @@ export function App() {
           <div id="main-content" tabIndex={-1} style={{ outline: 'none' }}>
             <ErrorBoundary>
               <Suspense fallback={<RouteFallback />}>
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/about" element={<AboutPage />} />
-                  <Route path="/darshan-sevas" element={<DarshanSevasPage />} />
-                  <Route path="/festivals" element={<FestivalsPage />} />
-                  <Route path="/stay-guide" element={<StayGuidePage />} />
-                  <Route path="/checklist" element={<ChecklistPage />} />
-                  <Route path="/gallery" element={<GalleryPage />} />
-                  <Route path="/faq-contact" element={<FAQContactPage />} />
-                  <Route path="/paatasala" element={<PaatasalaPage />} />
-                  <Route path="/admin" element={<AdminPortalPage />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Routes>
+                <LanguageRoutes />
               </Suspense>
             </ErrorBoundary>
           </div>
