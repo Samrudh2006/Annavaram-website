@@ -10,16 +10,76 @@ export const IMAGE_VARIANTS: Record<string, number[]> = {
   "/images/media/teppotsavam-illustrative.webp": [
     800
   ],
+  "/images/official/DSC_0170.webp": [
+    800
+  ],
+  "/images/official/DSC_0185.webp": [
+    800
+  ],
+  "/images/official/DSC_0220.webp": [
+    800
+  ],
+  "/images/official/DSC_0225.webp": [
+    800
+  ],
   "/images/official/accomdation.webp": [
+    800
+  ],
+  "/images/official/accommodation-1.webp": [
+    800
+  ],
+  "/images/official/annadanam-hall-2.webp": [
+    800
+  ],
+  "/images/official/annadanam-hall-3.webp": [
+    800
+  ],
+  "/images/official/annadanam.webp": [
+    800
+  ],
+  "/images/official/canteen.webp": [
     800
   ],
   "/images/official/darshan2.webp": [
     800
   ],
+  "/images/official/facility-dispensary.webp": [
+    800
+  ],
+  "/images/official/facility-sahaja-yoga.webp": [
+    800
+  ],
+  "/images/official/festival-lighting-4.webp": [
+    800
+  ],
+  "/images/official/festival-lighting-5.webp": [
+    800
+  ],
+  "/images/official/gokulam-p2.webp": [
+    800
+  ],
+  "/images/official/gokulam-p3.webp": [
+    800
+  ],
   "/images/official/history.webp": [
     800
   ],
+  "/images/official/kalaradhana-1.webp": [
+    800
+  ],
   "/images/official/kalyanam-utsav-1.webp": [
+    800
+  ],
+  "/images/official/p1.webp": [
+    800
+  ],
+  "/images/official/prasadam.webp": [
+    800
+  ],
+  "/images/official/sundialMain.webp": [
+    800
+  ],
+  "/images/official/transport.webp": [
     800
   ],
   "/images/official/upi-qr-banner.webp": [
@@ -58,7 +118,13 @@ export const IMAGE_VARIANTS: Record<string, number[]> = {
   "/images/temple/sanctum-deities.webp": [
     800
   ],
+  "/images/temple/simhasana-mandapam.webp": [
+    800
+  ],
   "/images/temple/sunset-ratnagiri.webp": [
+    800
+  ],
+  "/images/temple/temple-garden.webp": [
     800
   ],
   "/images/temple/temple-panorama.webp": [
