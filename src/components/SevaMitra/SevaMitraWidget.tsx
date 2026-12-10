@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Mic, Minus, RotateCcw, Send, ShieldAlert, Square, Volume2, VolumeX, X } from 'lucide-react';
+import { Mic, Minus, Settings, RotateCcw, Send, ShieldAlert, Square, Volume2, VolumeX, X } from 'lucide-react';
 import { FAQ_LIST } from '../../data/faq';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { useDockVisible } from '../../lib/useDockVisible';
-import { useLanguage } from '../../context/LanguageContext';
 
 type MitraLang = 'en' | 'te' | 'tenglish';
 
@@ -116,16 +115,30 @@ const PRICE_INTENT = /(price|cost|rate|fee|fees|charge|charges|how much|entha|dh
 
 const formatTime = (d: Date) => d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 
+/** Common Telugu words as people type them in English letters. */
+const TENGLISH_WORDS = /\b(enti|emi|em|ela|ekkada|eppudu|enta|entha|cheyandi|cheppandi|cheppu|undi|unnaya|unnadi|kavali|ledu|ledha|naaku|naku|nenu|meeru|mee|gurinchi|samayalu|samayam|dharalu|dhara|gadulu|gadi|vasati|vasathi|darshanam|chusukovali|cheraali|cheraalante|ravali|velali|ante|andi|ayyindi|kadha|kada|inka|chala|tondaraga|sahayam|pooja|puja|ochadam|adagali|cheyali)\b/i;
+
+/** Telugu script means Telugu; English letters mean English, or Tenglish when Telugu words show up. */
+function detectLang(text: string, current: MitraLang): MitraLang {
+  if (/[\u0C00-\u0C7F]/.test(text)) return 'te';
+  if (TENGLISH_WORDS.test(text)) return 'tenglish';
+  if (!/[A-Za-z]{2}/.test(text)) return current;
+  return 'en';
+}
+
 export const SevaMitraWidget: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [minimized, setMinimized] = useState(false);
-  // The page language decides the assistant's starting language: a visitor
-  // reading the Telugu site should not have to switch the widget as well.
-  const { lang: siteLang } = useLanguage();
-  const [mitraLang, setMitraLang] = useState<MitraLang>(siteLang === 'te' ? 'te' : 'en');
-  React.useEffect(() => {
-    setMitraLang((current) => (current === 'tenglish' ? current : siteLang === 'te' ? 'te' : 'en'));
-  }, [siteLang]);
+  const [showSettings, setShowSettings] = useState(false);
+  // Telugu is the default on every page. After that the language follows the
+  // visitor automatically: Telugu script gives Telugu, English words give English,
+  // Telugu written in English letters gives Tenglish (see detectLang).
+  const [mitraLang, setMitraLang] = useState<MitraLang>('te');
+
+  // The language in use right now, readable synchronously so an answer and its voice
+  // follow what the visitor just typed or said, not the previous message.
+  const langRef = React.useRef<MitraLang>(mitraLang);
+  langRef.current = mitraLang;
 
   // The opening greeting follows the chosen language too, as long as the
   // conversation has not started yet.
@@ -137,7 +150,7 @@ export const SevaMitraWidget: React.FC = () => {
   const [input, setInput] = useState('');
   const [pending, setPending] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { id: 'greet', sender: 'mitra', text: GREETINGS[siteLang === 'te' ? 'te' : 'en'] },
+    { id: 'greet', sender: 'mitra', text: GREETINGS.te },
   ]);
   const [voiceOn, setVoiceOn] = useState(() => readPref('seva-mitra-voice', 'on') === 'on');
   const [voiceGender, setVoiceGender] = useState<'female' | 'male'>(() =>
@@ -193,14 +206,14 @@ export const SevaMitraWidget: React.FC = () => {
   };
 
   const unknownReply = (query: string): ChatMessage => {
-    const suggestions = SUGGESTED_CHIPS[mitraLang].slice(0, 3).join(' · ');
+    const suggestions = SUGGESTED_CHIPS[langRef.current].slice(0, 3).join(' · ');
     return {
       id: `m-${Date.now()}`,
       sender: 'mitra',
       text:
-        mitraLang === 'te'
+        langRef.current === 'te'
           ? `దీనికి ఖచ్చితమైన సమాచారం నా దగ్గర లేదు. దయచేసి సెంట్రల్ ఇన్ఫర్మేషన్ సెంటర్ (${OFFICIAL_CONTACTS.croAccommodationPhone}) కు కాల్ చేయండి. ఇవి కూడా అడగవచ్చు: ${suggestions}`
-          : mitraLang === 'tenglish'
+          : langRef.current === 'tenglish'
           ? `Deeni ki exact info naa daggara ledu. Dayachesi Central Information Center (${OFFICIAL_CONTACTS.croAccommodationPhone}) ki call cheyandi. Evi kuda adagochu: ${suggestions}`
           : `I do not have a verified answer for "${query.slice(0, 60)}". Please call the official Central Information Center at ${OFFICIAL_CONTACTS.croAccommodationPhone}. Things I can answer right now: ${suggestions}.`,
       route: '/faq-contact',
@@ -218,9 +231,9 @@ export const SevaMitraWidget: React.FC = () => {
         id: `m-${Date.now()}`,
         sender: 'mitra',
         text:
-          mitraLang === 'te'
+          langRef.current === 'te'
             ? 'భద్రతా సూచన: సేవా మిత్ర ఎప్పుడూ OTPలు, కార్డ్ వివరాలు లేదా చెల్లింపులను స్వీకరించదు. దయచేసి అధికారిక aptemples.ap.gov.in పోర్టల్‌ను మాత్రమే ఉపయోగించండి.'
-            : mitraLang === 'tenglish'
+            : langRef.current === 'tenglish'
             ? 'Safety Alert: Seva Mitra eppudu OTPs, card details leda payments teesukodu. Official aptemples.ap.gov.in portal matrame vadandi.'
             : 'Safety Notice: Seva Mitra never accepts payments, OTPs, or banking details. Please complete all bookings directly on the official aptemples.ap.gov.in portal.',
       };
@@ -253,9 +266,9 @@ export const SevaMitraWidget: React.FC = () => {
 
     if (match) {
       const text =
-        mitraLang === 'te'
+        langRef.current === 'te'
           ? match.answer.te
-          : mitraLang === 'tenglish'
+          : langRef.current === 'tenglish'
           ? match.tenglishAnswer
           : match.answer.en;
 
@@ -294,7 +307,7 @@ export const SevaMitraWidget: React.FC = () => {
           apikey: SUPABASE_PUBLISHABLE_KEY,
           Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
         },
-        body: JSON.stringify({ query: question, lang: mitraLang, sessionId }),
+        body: JSON.stringify({ query: question, lang: langRef.current, sessionId }),
         signal: controller.signal,
       });
       if (!resp.ok) return null;
@@ -336,7 +349,7 @@ export const SevaMitraWidget: React.FC = () => {
       const clean = spokenForm(text).slice(0, 600);
       if (!clean) return false;
       setVoiceState('speaking');
-      const lang = mitraLang === 'en' ? 'en' : 'te';
+      const lang = langRef.current === 'en' ? 'en' : 'te';
       const voice = VOICE_NAMES[lang][voiceGender];
       try {
         const controller = new AbortController();
@@ -374,7 +387,7 @@ export const SevaMitraWidget: React.FC = () => {
       if (!synth) return false;
       await new Promise<void>((resolve) => {
         const utter = new SpeechSynthesisUtterance(clean);
-        utter.lang = mitraLang === 'en' ? 'en-IN' : 'te-IN';
+        utter.lang = langRef.current === 'en' ? 'en-IN' : 'te-IN';
         utter.rate = 0.95;
         utter.onend = () => resolve();
         utter.onerror = () => resolve();
@@ -390,9 +403,20 @@ export const SevaMitraWidget: React.FC = () => {
     const clean = (textToSend ?? input).trim();
     if (!clean) return;
     stopSpeaking();
+    // Auto-detect: Telugu script means Telugu; plain English letters bring a Telugu
+    // session back to English. Tenglish is only ever chosen in settings.
+    const detected: MitraLang = detectLang(clean, langRef.current);
+    if (detected !== langRef.current) {
+      langRef.current = detected;
+      setMitraLang(detected);
+    }
     const userMsg: ChatMessage = { id: `u-${Date.now()}`, sender: 'user', text: clean };
     setMessages((prev) => [...prev, userMsg]);
-    if (!textToSend) setInput('');
+    if (!textToSend) {
+      setInput('');
+      handsFreeRef.current = false;
+      setHandsFree(false);
+    }
     setPending(true);
     setVoiceState('thinking');
     setHeard('');
@@ -570,6 +594,26 @@ export const SevaMitraWidget: React.FC = () => {
               <div className="flex items-center gap-0.5">
                 <button
                   type="button"
+                  onClick={toggleVoice}
+                  aria-pressed={voiceOn}
+                  aria-label={voiceOn ? 'Voice on, tap to mute' : 'Muted, tap to turn voice on'}
+                  title={voiceOn ? 'Voice on' : 'Muted'}
+                  className="p-2.5 min-w-11 min-h-11 inline-flex items-center justify-center rounded-full hover:bg-[#2E0B14] text-[#F5A623] cursor-pointer"
+                >
+                  {voiceOn ? <Volume2 className="w-4 h-4" aria-hidden="true" /> : <VolumeX className="w-4 h-4" aria-hidden="true" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowSettings((v) => !v)}
+                  aria-label="Settings"
+                  aria-expanded={showSettings}
+                  title="Settings"
+                  className="p-2.5 min-w-11 min-h-11 inline-flex items-center justify-center rounded-full hover:bg-[#2E0B14] text-[#FBF7F0] cursor-pointer"
+                >
+                  <Settings className="w-4 h-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
                   onClick={() =>
                     setMessages([{ id: `greet-${Date.now()}`, sender: 'mitra', text: GREETINGS[mitraLang] }])
                   }
@@ -601,71 +645,21 @@ export const SevaMitraWidget: React.FC = () => {
 
             {!minimized && (
               <>
-                {/* Language Switcher */}
-                <div className="px-3 py-2 bg-[#FBF7F0] border-b border-[#2E0B14]/20 flex items-center justify-between gap-2 shrink-0">
-                  <div className="flex gap-1">
-                    {(['en', 'te', 'tenglish'] as const).map((l) => (
+                {/* Settings: language, voice and hands-free live here so the header stays clean. */}
+                {showSettings && (
+                  <div className="px-3 py-2.5 bg-[#FBF7F0] border-b border-[#2E0B14]/20 space-y-2 shrink-0" role="group" aria-label="Seva Mitra settings">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       <button
-                        key={l}
                         type="button"
-                        onClick={() => handleLangChange(l)}
-                        aria-pressed={mitraLang === l}
-                        className={`px-3 min-h-11 inline-flex items-center rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
-                          mitraLang === l
-                            ? 'bg-[#2E0B14] text-[#F5A623]'
-                            : 'bg-[#FBF7F0] text-[#2E0B14] hover:bg-[#2E0B14]/10'
-                        }`}
+                        onClick={switchGender}
+                        aria-pressed={voiceGender === 'male'}
+                        className="px-2.5 min-h-11 inline-flex items-center rounded-md text-[11px] font-semibold bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/30 hover:border-[#F5A623] transition-colors cursor-pointer"
                       >
-                        {l === 'en' ? 'English' : l === 'te' ? 'తెలుగు' : 'Tenglish'}
+                        {voiceGender === 'female' ? 'Female voice' : 'Male voice'}
                       </button>
-                    ))}
+                    </div>
                   </div>
-                  <a
-                    href={OFFICIAL_PORTALS.apTemplesBooking}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2E0B14] hover:underline min-h-11 px-1"
-                  >
-                    <span>Portal</span>
-                  </a>
-                </div>
-
-                {/* Voice controls: what the assistant speaks with, and whether it speaks at all. */}
-                <div className="px-3 pb-2 bg-[#FBF7F0] border-b border-[#2E0B14]/20 flex items-center gap-1.5 flex-wrap shrink-0">
-                  <button
-                    type="button"
-                    onClick={toggleVoice}
-                    aria-pressed={voiceOn}
-                    className={`px-2.5 min-h-11 inline-flex items-center gap-1.5 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer ${
-                      voiceOn
-                        ? 'bg-[#2E0B14] text-[#F5A623] border-[#2E0B14]'
-                        : 'bg-[#FBF7F0] text-[#2E0B14] border-[#2E0B14]/30 hover:border-[#F5A623]'
-                    }`}
-                  >
-                    {voiceOn ? <Volume2 className="w-3.5 h-3.5" aria-hidden="true" /> : <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />}
-                    <span>{voiceOn ? 'Voice on' : 'Muted'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={switchGender}
-                    aria-pressed={voiceGender === 'male'}
-                    className="px-2.5 min-h-11 inline-flex items-center rounded-md text-[11px] font-semibold bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/30 hover:border-[#F5A623] transition-colors cursor-pointer"
-                  >
-                    {voiceGender === 'female' ? 'Female voice' : 'Male voice'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={toggleHandsFree}
-                    aria-pressed={handsFree}
-                    className={`px-2.5 min-h-11 inline-flex items-center rounded-md text-[11px] font-semibold border transition-colors cursor-pointer ${
-                      handsFree
-                        ? 'bg-[#2E0B14] text-[#F5A623] border-[#2E0B14]'
-                        : 'bg-[#FBF7F0] text-[#2E0B14] border-[#2E0B14]/30 hover:border-[#F5A623]'
-                    }`}
-                  >
-                    {handsFree ? 'Hands-free on' : 'Hands-free'}
-                  </button>
-                </div>
+                )}
 
                 {/* Messages */}
                 <div
@@ -831,7 +825,16 @@ export const SevaMitraWidget: React.FC = () => {
                   />
                   <button
                     type="button"
-                    onClick={() => (voiceState === 'listening' ? stopAll() : startListening())}
+                    onClick={() => {
+                      if (voiceState === 'listening') {
+                        stopAll();
+                      } else {
+                        // Using the mic means hands-free: the assistant listens again after it speaks.
+                        handsFreeRef.current = true;
+                        setHandsFree(true);
+                        startListening();
+                      }
+                    }}
                     aria-label={voiceState === 'listening' ? 'Stop listening' : 'Ask by voice'}
                     aria-pressed={voiceState === 'listening'}
                     title={micSupported ? 'Ask by voice' : 'Voice input needs Chrome, Edge or Safari'}
