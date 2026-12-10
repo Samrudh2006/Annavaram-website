@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Minus, RotateCcw, Send, ShieldAlert, X } from 'lucide-react';
+import { Mic, Minus, RotateCcw, Send, ShieldAlert, Square, Volume2, VolumeX, X } from 'lucide-react';
 import { FAQ_LIST } from '../../data/faq';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
 import { useDockVisible } from '../../lib/useDockVisible';
@@ -26,6 +26,61 @@ const SUPABASE_PUBLISHABLE_KEY =
   'sb_publishable_tUyvRtJpH-pTQMbObegYrQ_-93nuq1V';
 const ASSISTANT_URL = `${SUPABASE_URL}/functions/v1/seva-mitra`;
 const REQUEST_TIMEOUT_MS = 9000;
+const TTS_URL = `${SUPABASE_URL}/functions/v1/seva-mitra-tts`;
+
+/** Server-side neural voices. Female is the default, switchable in the widget. */
+const VOICE_NAMES = {
+  te: { female: 'te-IN-ShrutiNeural', male: 'te-IN-MohanNeural' },
+  en: { female: 'en-IN-NeerjaNeural', male: 'en-IN-PrabhatNeural' },
+} as const;
+
+type VoiceState = 'idle' | 'listening' | 'thinking' | 'speaking' | 'error';
+
+interface SpeechRecognitionLike {
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
+  start: () => void;
+  stop: () => void;
+  abort: () => void;
+  onresult: ((event: { resultIndex: number; results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void) | null;
+  onerror: ((event: { error?: string }) => void) | null;
+  onend: (() => void) | null;
+}
+
+/** Speech input uses the browser's own recogniser; it is the only free, keyless route to it. */
+const recognitionCtor = (): (new () => SpeechRecognitionLike) | null => {
+  const w = window as unknown as {
+    SpeechRecognition?: new () => SpeechRecognitionLike;
+    webkitSpeechRecognition?: new () => SpeechRecognitionLike;
+  };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+};
+
+const readPref = (key: string, fallback: string) => {
+  try {
+    return window.localStorage.getItem(key) ?? fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const writePref = (key: string, value: string) => {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    /* private mode: keep the session default */
+  }
+};
+
+/** What the voice reads: the answer without the source line or extra spacing. */
+const spokenForm = (text: string) =>
+  text
+    .split('\n')
+    .filter((line) => !line.trim().startsWith('— Source'))
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 /** Stable per-tab id, used only for the assistant's own rate limiting. */
 const sessionId = (() => {
@@ -69,6 +124,18 @@ export const SevaMitraWidget: React.FC = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: 'greet', sender: 'mitra', text: GREETINGS.en },
   ]);
+  const [voiceOn, setVoiceOn] = useState(() => readPref('seva-mitra-voice', 'on') === 'on');
+  const [voiceGender, setVoiceGender] = useState<'female' | 'male'>(() =>
+    readPref('seva-mitra-voice-gender', 'female') === 'male' ? 'male' : 'female',
+  );
+  const [voiceState, setVoiceState] = useState<VoiceState>('idle');
+  const [voiceNote, setVoiceNote] = useState('');
+  const [heard, setHeard] = useState('');
+  const [handsFree, setHandsFree] = useState(false);
+  const recognitionRef = React.useRef<SpeechRecognitionLike | null>(null);
+  const audioRef = React.useRef<HTMLAudioElement | null>(null);
+  const handsFreeRef = React.useRef(false);
+  const micSupported = React.useMemo(() => Boolean(recognitionCtor()), []);
   const messagesEndRef = React.useRef<HTMLDivElement>(null);
   const panelRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -231,26 +298,220 @@ export const SevaMitraWidget: React.FC = () => {
     }
   };
 
+  /** Stops any speech in flight, from the server clip or the device. */
+  const stopSpeaking = React.useCallback(() => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    try {
+      window.speechSynthesis?.cancel();
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  /**
+   * Speaks an answer with the server-side neural voice, cached in Supabase Storage.
+   * If that endpoint is unreachable, the device's own voice reads it instead, so the
+   * assistant is never silent. Returns false when nothing could be spoken.
+   */
+  const speak = React.useCallback(
+    async (text: string): Promise<boolean> => {
+      const clean = spokenForm(text).slice(0, 600);
+      if (!clean) return false;
+      setVoiceState('speaking');
+      const lang = mitraLang === 'en' ? 'en' : 'te';
+      const voice = VOICE_NAMES[lang][voiceGender];
+      try {
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), 15000);
+        const resp = await fetch(TTS_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          },
+          body: JSON.stringify({ text: clean, lang, voice }),
+          signal: controller.signal,
+        });
+        window.clearTimeout(timer);
+        if (resp.ok) {
+          const data = (await resp.json()) as { url?: string };
+          if (data.url) {
+            await new Promise<void>((resolve) => {
+              const audio = new Audio(data.url);
+              audioRef.current = audio;
+              audio.onended = () => resolve();
+              audio.onerror = () => resolve();
+              void audio.play().catch(() => resolve());
+            });
+            audioRef.current = null;
+            return true;
+          }
+        }
+      } catch {
+        /* fall through to the device voice */
+      }
+
+      const synth = window.speechSynthesis;
+      if (!synth) return false;
+      await new Promise<void>((resolve) => {
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = mitraLang === 'en' ? 'en-IN' : 'te-IN';
+        utter.rate = 0.95;
+        utter.onend = () => resolve();
+        utter.onerror = () => resolve();
+        synth.speak(utter);
+        window.setTimeout(resolve, Math.min(30000, 4000 + clean.length * 90));
+      });
+      return true;
+    },
+    [mitraLang, voiceGender],
+  );
+
   const handleSend = async (textToSend?: string) => {
     const clean = (textToSend ?? input).trim();
     if (!clean) return;
+    stopSpeaking();
     const userMsg: ChatMessage = { id: `u-${Date.now()}`, sender: 'user', text: clean };
     setMessages((prev) => [...prev, userMsg]);
     if (!textToSend) setInput('');
     setPending(true);
+    setVoiceState('thinking');
+    setHeard('');
 
     const answer = await askAssistant(clean);
     setPending(false);
 
-    if (answer) {
-      setMessages((prev) => [
-        ...prev,
-        { id: `ai-${Date.now()}`, sender: 'mitra', text: answer.reply, mode: answer.mode, sources: answer.sources },
-      ]);
+    const reply: ChatMessage = answer
+      ? { id: `ai-${Date.now()}`, sender: 'mitra', text: answer.reply, mode: answer.mode, sources: answer.sources }
+      : resolveReply(clean);
+    setMessages((prev) => [...prev, reply]);
+
+    if (!voiceOn) {
+      setVoiceState('idle');
       return;
     }
-    setMessages((prev) => [...prev, resolveReply(clean)]);
+    const spoke = await speak(reply.text);
+    if (spoke && handsFreeRef.current) startListening();
+    else setVoiceState('idle');
   };
+
+  /** Stops listening, speaking and hands-free mode in one go. */
+  const stopAll = React.useCallback(() => {
+    handsFreeRef.current = false;
+    setHandsFree(false);
+    const rec = recognitionRef.current;
+    recognitionRef.current = null;
+    try {
+      rec?.abort();
+    } catch {
+      /* ignore */
+    }
+    stopSpeaking();
+    setVoiceState('idle');
+    setVoiceNote('');
+    setHeard('');
+  }, [stopSpeaking]);
+
+  /** One tap on the mic: listen, transcribe, ask, answer out loud. */
+  const startListening = () => {
+    const Ctor = recognitionCtor();
+    if (!Ctor) {
+      setVoiceState('error');
+      setVoiceNote('Voice input needs Chrome, Edge or Safari. You can type your question instead.');
+      return;
+    }
+    stopSpeaking();
+    try {
+      recognitionRef.current?.abort();
+    } catch {
+      /* ignore */
+    }
+    const rec = new Ctor();
+    recognitionRef.current = rec;
+    rec.lang = mitraLang === 'en' ? 'en-IN' : 'te-IN';
+    rec.continuous = false;
+    rec.interimResults = true;
+    setHeard('');
+    setVoiceNote('');
+    setVoiceState('listening');
+    let finalText = '';
+
+    rec.onresult = (event) => {
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i += 1) {
+        const result = event.results[i];
+        if (result.isFinal) finalText += result[0].transcript;
+        else interim += result[0].transcript;
+      }
+      setHeard((finalText || interim).trim());
+    };
+
+    rec.onerror = (event) => {
+      const code = String(event?.error ?? '');
+      handsFreeRef.current = false;
+      setHandsFree(false);
+      if (code === 'aborted') {
+        setVoiceState('idle');
+        return;
+      }
+      setVoiceState('error');
+      setVoiceNote(
+        code === 'no-speech'
+          ? 'I did not catch that. Tap the mic and speak again.'
+          : code === 'not-allowed' || code === 'service-not-allowed'
+            ? 'Microphone is blocked. Allow it in your browser, or type your question.'
+            : 'I could not hear that clearly. Please try again or type.',
+      );
+    };
+
+    rec.onend = () => {
+      recognitionRef.current = null;
+      const said = finalText.trim();
+      if (said) {
+        setHeard('');
+        void handleSend(said);
+      } else {
+        setVoiceState((prev) => (prev === 'listening' ? 'idle' : prev));
+      }
+    };
+
+    try {
+      rec.start();
+    } catch {
+      setVoiceState('error');
+      setVoiceNote('Microphone could not start. Please type your question.');
+    }
+  };
+
+  const toggleVoice = () => {
+    const next = !voiceOn;
+    setVoiceOn(next);
+    writePref('seva-mitra-voice', next ? 'on' : 'off');
+    if (!next) stopSpeaking();
+    if (next) setVoiceState('idle');
+  };
+
+  const switchGender = () => {
+    const next = voiceGender === 'female' ? 'male' : 'female';
+    setVoiceGender(next);
+    writePref('seva-mitra-voice-gender', next);
+  };
+
+  const toggleHandsFree = () => {
+    const next = !handsFree;
+    setHandsFree(next);
+    handsFreeRef.current = next;
+    if (next && voiceState === 'idle') startListening();
+  };
+
+  // Closing the panel silences everything.
+  React.useEffect(() => {
+    if (!open) stopAll();
+  }, [open, stopAll]);
 
   return (
     <div
@@ -354,6 +615,43 @@ export const SevaMitraWidget: React.FC = () => {
                   </a>
                 </div>
 
+                {/* Voice controls: what the assistant speaks with, and whether it speaks at all. */}
+                <div className="px-3 pb-2 bg-[#FBF7F0] border-b border-[#2E0B14]/20 flex items-center gap-1.5 flex-wrap shrink-0">
+                  <button
+                    type="button"
+                    onClick={toggleVoice}
+                    aria-pressed={voiceOn}
+                    className={`px-2.5 min-h-11 inline-flex items-center gap-1.5 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer ${
+                      voiceOn
+                        ? 'bg-[#2E0B14] text-[#F5A623] border-[#2E0B14]'
+                        : 'bg-[#FBF7F0] text-[#2E0B14] border-[#2E0B14]/30 hover:border-[#F5A623]'
+                    }`}
+                  >
+                    {voiceOn ? <Volume2 className="w-3.5 h-3.5" aria-hidden="true" /> : <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />}
+                    <span>{voiceOn ? 'Voice on' : 'Muted'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={switchGender}
+                    aria-pressed={voiceGender === 'male'}
+                    className="px-2.5 min-h-11 inline-flex items-center rounded-md text-[11px] font-semibold bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/30 hover:border-[#F5A623] transition-colors cursor-pointer"
+                  >
+                    {voiceGender === 'female' ? 'Female voice' : 'Male voice'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleHandsFree}
+                    aria-pressed={handsFree}
+                    className={`px-2.5 min-h-11 inline-flex items-center rounded-md text-[11px] font-semibold border transition-colors cursor-pointer ${
+                      handsFree
+                        ? 'bg-[#2E0B14] text-[#F5A623] border-[#2E0B14]'
+                        : 'bg-[#FBF7F0] text-[#2E0B14] border-[#2E0B14]/30 hover:border-[#F5A623]'
+                    }`}
+                  >
+                    {handsFree ? 'Hands-free on' : 'Hands-free'}
+                  </button>
+                </div>
+
                 {/* Messages */}
                 <div
                   className="flex-1 min-h-0 p-3.5 space-y-3 overflow-y-auto bg-[#FBF7F0]"
@@ -429,6 +727,51 @@ export const SevaMitraWidget: React.FC = () => {
                   <div ref={messagesEndRef} />
                 </div>
 
+                {/* Live voice state: what it is doing right now, with one tap to stop. */}
+                {(voiceState !== 'idle' || heard || voiceNote) && (
+                  <div
+                    className="px-3 py-2 bg-[#2E0B14] text-[#FBF7F0] text-[11px] flex items-center justify-between gap-2 shrink-0"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    <span className="flex items-center gap-2 min-w-0">
+                      <span
+                        className={`w-2 h-2 rounded-full shrink-0 ${
+                          voiceState === 'listening'
+                            ? 'bg-[#F5A623] animate-pulse'
+                            : voiceState === 'speaking' || voiceState === 'thinking'
+                              ? 'bg-[#F5A623]'
+                              : voiceState === 'error'
+                                ? 'bg-red-400'
+                                : 'bg-[#FBF7F0]/60'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className={`truncate ${mitraLang === 'te' ? 'font-telugu' : ''}`}>
+                        {voiceNote ||
+                          heard ||
+                          (voiceState === 'listening'
+                            ? mitraLang === 'te'
+                              ? 'వినిపిస్తోంది… మాట్లాడండి'
+                              : 'Listening… speak now'
+                            : voiceState === 'thinking'
+                              ? 'Looking this up…'
+                              : voiceState === 'speaking'
+                                ? 'Speaking…'
+                                : '')}
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={stopAll}
+                      className="min-h-9 px-2.5 inline-flex items-center gap-1 rounded-md bg-[#FBF7F0]/15 hover:bg-[#FBF7F0]/25 text-[#FBF7F0] text-[11px] font-semibold cursor-pointer shrink-0"
+                    >
+                      <Square className="w-3 h-3" aria-hidden="true" />
+                      <span>Stop</span>
+                    </button>
+                  </div>
+                )}
+
                 {/* Suggested Chips */}
                 <div className="px-3 py-2 flex flex-wrap gap-1.5 bg-[#FBF7F0]/60 border-t border-[#2E0B14]/15 shrink-0">
                   {SUGGESTED_CHIPS[mitraLang].map((chip) => (
@@ -465,13 +808,29 @@ export const SevaMitraWidget: React.FC = () => {
                     maxLength={400}
                     autoComplete="off"
                     placeholder={
-                      mitraLang === 'te' ? 'మీ ప్రశ్నను టైప్ చేయండి...' : 'Ask about darshan, sevas, stay...'
+                      mitraLang === 'te'
+                        ? 'టైప్ చేయండి, లేదా మైక్ నొక్కి మాట్లాడండి…'
+                        : 'Type, or tap the mic and speak…'
                     }
                     className="flex-1 min-h-11 px-3 py-2 rounded-md bg-[#FBF7F0] border border-[#2E0B14]/30 text-xs text-[#2E0B14] focus:outline-none focus:border-[#F5A623]"
                   />
                   <button
+                    type="button"
+                    onClick={() => (voiceState === 'listening' ? stopAll() : startListening())}
+                    aria-label={voiceState === 'listening' ? 'Stop listening' : 'Ask by voice'}
+                    aria-pressed={voiceState === 'listening'}
+                    title={micSupported ? 'Ask by voice' : 'Voice input needs Chrome, Edge or Safari'}
+                    className={`p-2.5 min-w-12 min-h-12 inline-flex items-center justify-center rounded-full cursor-pointer transition-colors ${
+                      voiceState === 'listening'
+                        ? 'bg-[#2E0B14] text-[#F5A623] ring-2 ring-[#F5A623]'
+                        : 'bg-[#F5A623] text-[#2E0B14] hover:bg-[#F5A623]'
+                    }`}
+                  >
+                    {voiceState === 'listening' ? <Square className="w-4 h-4" /> : <Mic className="w-5 h-5" />}
+                  </button>
+                  <button
                     type="submit"
-                    aria-label="Send message"
+                    aria-label="Send typed message"
                     className="p-2.5 min-w-11 min-h-11 inline-flex items-center justify-center rounded-md bg-[#2E0B14] hover:bg-[#2E0B14] text-[#F5A623] cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
