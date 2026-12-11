@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { Calendar, Check, Copy, Info } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { OFFICIAL_CONTACTS, OFFICIAL_PORTALS } from '../../data/officialLinks';
+import { DARSHAN_OPTIONS } from '../../data/darshan';
+import { SEVAS_LIST } from '../../data/sevas';
+import { DISTANCE_MATRIX } from '../../data/stayGuide';
 
 export const VisitPlanner: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -12,13 +15,32 @@ export const VisitPlanner: React.FC = () => {
   const [stayNeeded, setStayNeeded] = useState<'day' | 'stay'>('day');
   const [copied, setCopied] = useState(false);
 
+  // Prices and distances are read from the data layer, so this planner cannot
+  // drift from the darshan, seva and travel pages.
+  const rateOf = (id: string): string => {
+    const row = DARSHAN_OPTIONS.find((o) => o.id === id);
+    if (!row) return '';
+    const match = row.rate.en.match(/₹[0-9,]+/);
+    return match ? match[0] : row.rate.en;
+  };
+  const vrathamRates = (() => {
+    const row = SEVAS_LIST.find((s) => s.id === 'satyanarayana-vratham');
+    if (!row) return '';
+    const prices = (row.rate.en.match(/₹[0-9,]+/g) || []).slice(0, 2);
+    return prices.length === 2 ? `${prices[0]} / ${prices[1]}+` : prices.join(' / ');
+  })();
+  const distanceOf = (index: number): string => {
+    const row = DISTANCE_MATRIX[index];
+    return row ? row.roadDistance : '';
+  };
+
   const darshanMap = {
     sarva: {
       label: { en: 'Sarva Darshanam (Free · ₹0)', te: 'సర్వ దర్శనం (ఉచితం · ₹0)' },
       timing: { en: '6:00 AM–12:00 PM & 12:30 PM–9:00 PM', te: 'ఉదయం 6:00–12:00 & మధ్యాహ్నం 12:30–9:00' },
     },
     seegra: {
-      label: { en: 'Seegra (₹200) / Pradakshina (₹300) Darshanam', te: 'శీఘ్ర (₹200) / ప్రదక్షిణ (₹300) దర్శనం' },
+      label: { en: `Seegra (${rateOf('seegra-darshan')}) / Pradakshina (${rateOf('pradakshina-darshan')}) Darshanam`, te: `శీఘ్ర (${rateOf('seegra-darshan')}) / ప్రదక్షిణ (${rateOf('pradakshina-darshan')}) దర్శనం` },
       timing: { en: '6:00 AM–12:30 PM & 1:00 PM–9:00 PM', te: 'ఉదయం 6:00–12:30 & మధ్యాహ్నం 1:00–9:00' },
     },
     yantralayam: {
@@ -30,7 +52,7 @@ export const VisitPlanner: React.FC = () => {
   const sevaMap = {
     none: { label: { en: 'Darshan Only', te: 'దర్శనం మాత్రమే' }, note: { en: 'No additional seva scheduled', te: 'ప్రత్యేక సేవ లేదు' } },
     vratham: {
-      label: { en: 'Sri Satyanarayana Swamy Vratham (₹300 / ₹1,000+)', te: 'శ్రీ సత్యనారాయణ వ్రతం (₹300 / ₹1,000+)' },
+      label: { en: `Sri Satyanarayana Swamy Vratham (${vrathamRates})`, te: `శ్రీ సత్యనారాయణ వ్రతం (${vrathamRates})` },
       note: { en: 'Batches 6:00 AM–6:00 PM (around 1 hour)', te: 'ఉదయం 6:00–సాయంత్రం 6:00 బ్యాచ్‌లు' },
     },
     kalyanam: {
@@ -44,9 +66,9 @@ export const VisitPlanner: React.FC = () => {
   };
 
   const originMap = {
-    kakinada: { en: 'From Kakinada (~50–51 km; the two official pages differ)', te: 'కాకినాడ నుండి (~50–51 కి.మీ.; అధికారిక పేజీలు భిన్నంగా ఉన్నాయి)' },
-    rajahmundry: { en: 'From Rajahmundry (~72–80 km; the two official pages differ)', te: 'రాజమండ్రి నుండి (~72–80 కి.మీ.; అధికారిక పేజీలు భిన్నంగా ఉన్నాయి)' },
-    vizag: { en: 'From Visakhapatnam (~120 km)', te: 'విశాఖపట్నం నుండి (~120 కి.మీ.)' },
+    kakinada: { en: `From Kakinada (${distanceOf(0)}; the two official pages differ)`, te: `కాకినాడ నుండి (${distanceOf(0)}; అధికారిక పేజీలు భిన్నంగా ఉన్నాయి)` },
+    rajahmundry: { en: `From Rajahmundry (${distanceOf(1)}; the two official pages differ)`, te: `రాజమండ్రి నుండి (${distanceOf(1)}; అధికారిక పేజీలు భిన్నంగా ఉన్నాయి)` },
+    vizag: { en: `From Visakhapatnam (${distanceOf(2)})`, te: `విశాఖపట్నం నుండి (${distanceOf(2)})` },
   };
 
   return (

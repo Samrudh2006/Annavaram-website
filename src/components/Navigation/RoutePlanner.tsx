@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useLanguage, type BilingualText } from '../../context/LanguageContext';
 import { VERIFICATION_DATE } from '../../data/officialLinks';
+import { DISTANCE_MATRIX } from '../../data/stayGuide';
 
 interface Route {
   id: string;
@@ -17,7 +18,7 @@ const ROUTES: Route[] = [
   {
     id: 'vizag',
     city: { en: 'Visakhapatnam', te: 'విశాఖపట్నం' },
-    road: '~120 km',
+    road: DISTANCE_MATRIX[2].roadDistance,
     rail: { en: 'Direct trains to Annavaram (ANV); the Devasthanam does not publish journey times', te: 'అన్నవరం (ANV) కి నేరుగా రైళ్లు; ప్రయాణ సమయం దేవస్థానం ప్రచురించలేదు' },
     bus: { en: 'APSRTC buses via NH-16', te: 'NH-16 మీదుగా ఏపీఎస్‌ఆర్టీసీ బస్సులు' },
     air: { en: 'Visakhapatnam Airport (VTZ) is about 2 hrs by road, as the official How to Reach page says', te: 'విశాఖపట్నం విమానాశ్రయం (VTZ) నుండి రోడ్డు మార్గంలో సుమారు 2 గంటలు (అధికారిక How to Reach పేజీ)' },
@@ -25,7 +26,7 @@ const ROUTES: Route[] = [
   {
     id: 'rajahmundry',
     city: { en: 'Rajahmundry', te: 'రాజమండ్రి' },
-    road: '~72–80 km',
+    road: DISTANCE_MATRIX[1].roadDistance,
     rail: { en: 'Direct trains to Annavaram (ANV); the Devasthanam does not publish journey times', te: 'అన్నవరం (ANV) కి నేరుగా రైళ్లు; ప్రయాణ సమయం దేవస్థానం ప్రచురించలేదు' },
     bus: { en: 'Frequent APSRTC buses', te: 'తరచుగా ఏపీఎస్‌ఆర్టీసీ బస్సులు' },
     air: { en: 'Rajahmundry Airport (RJA) is about 1 hr by road, as the official How to Reach page says', te: 'రాజమండ్రి విమానాశ్రయం (RJA) నుండి రోడ్డు మార్గంలో సుమారు 1 గంట (అధికారిక How to Reach పేజీ)' },
@@ -33,7 +34,7 @@ const ROUTES: Route[] = [
   {
     id: 'kakinada',
     city: { en: 'Kakinada', te: 'కాకినాడ' },
-    road: '~50–51 km',
+    road: DISTANCE_MATRIX[0].roadDistance,
     rail: { en: 'Trains connect via Samalkot to Annavaram (ANV)', te: 'సామర్లకోట మీదుగా అన్నవరం (ANV) కి రైలు సదుపాయం' },
     bus: { en: 'Frequent APSRTC buses', te: 'తరచుగా ఏపీఎస్‌ఆర్టీసీ బస్సులు' },
   },
