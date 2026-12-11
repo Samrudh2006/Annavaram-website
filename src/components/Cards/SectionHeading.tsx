@@ -1,11 +1,13 @@
 import React from 'react';
 import { useLanguage, type BilingualText } from '../../context/LanguageContext';
 import { TempleArchDivider } from './HeritageMotifs';
+import { BrandIcon, type BrandIconName } from '../Brand/BrandIcon';
 
 interface SectionHeadingProps {
   eyebrow?: BilingualText;
   showEyebrow?: boolean;
   title: BilingualText;
+  icon?: BrandIconName;
   subtitle?: BilingualText;
   align?: 'left' | 'center';
   dark?: boolean;
@@ -15,6 +17,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   eyebrow,
   showEyebrow = false,
   title,
+  icon,
   subtitle,
   align = 'center',
   dark = false,
@@ -24,6 +27,11 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
   return (
     <div className={`${isCenter ? 'text-center mx-auto max-w-3xl' : 'text-left max-w-3xl'} space-y-3`}>
+      {icon && (
+        <div className={isCenter ? 'flex justify-center' : 'flex'}>
+          <BrandIcon name={icon} tone={dark ? 'gold' : 'maroon'} className="h-14 w-auto" />
+        </div>
+      )}
       {showEyebrow && eyebrow && (
         <p className={`text-xs uppercase tracking-widest font-semibold ${dark ? 'text-[#F5A623]' : 'text-[#8A5A00]'}`}>
           {t(eyebrow)}

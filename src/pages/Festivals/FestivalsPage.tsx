@@ -39,6 +39,7 @@ export const FestivalsPage: React.FC = () => {
       <section className="py-16 sm:py-24 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            icon="bell"
             eyebrow={{ en: 'SEASONAL FESTIVAL CALENDAR', te: 'ఉత్సవ క్యాలెండర్' }}
             title={{ en: 'Annual Temple Celebrations', te: 'వార్షిక పర్వదినాలు' }}
           />
@@ -106,6 +107,7 @@ sizes="(max-width: 640px) 92vw, (max-width: 1200px) 48vw, 620px"
       <section className="py-16 bg-[#FBF7F0]/70 border-t border-[#2E0B14]/20" id="best-time">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            icon="clock"
             eyebrow={{ en: 'PLAN AROUND THE CROWDS', te: 'రద్దీని బట్టి ప్రణాళిక' }}
             title={{ en: 'Best Time to Visit (Approximate)', te: 'సందర్శనకు అనుకూల సమయాలు (సుమారు)' }}
             subtitle={{

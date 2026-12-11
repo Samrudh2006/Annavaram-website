@@ -116,8 +116,16 @@ sizes="(max-width: 640px) 60vw, 420px"
 
               <div className="flex flex-1 flex-col justify-between">
                 <div className="space-y-2.5 p-5">
-                  <h3 className="font-display text-xl font-semibold leading-snug text-[#2E0B14]">
-                    {lang === 'te' ? seva.title.te : seva.title.en}
+                  <h3 className="flex items-start gap-2 font-display text-xl font-semibold leading-snug text-[#2E0B14]">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src="/images/brand/icons/lotus-maroon.webp"
+                      alt=""
+                      aria-hidden="true"
+                      className="mt-0.5 h-[26px] w-[26px] shrink-0"
+                    />
+                    <span>{lang === 'te' ? seva.title.te : seva.title.en}</span>
                   </h3>
                   <p className={`text-sm leading-relaxed text-[#2E0B14]/75 ${lang === 'te' ? 'font-telugu' : ''}`}>
                     {t(seva.description)}
