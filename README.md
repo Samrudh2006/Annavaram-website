@@ -35,14 +35,18 @@ Rates, timings and festival dates were copied from the official site on 8 Decemb
 
 ## Security headers, and what GitHub Pages cannot do
 
-The site sets a Content-Security-Policy through a `<meta http-equiv>` tag in `index.html`, which covers scripts, styles, fonts, images, media, frames and network calls. GitHub Pages serves static files and cannot send response headers, so `public/_headers` is ignored there and these remain unset in production:
+The site sets a Content-Security-Policy through a `<meta http-equiv>` tag in `index.html`, which covers scripts, styles, fonts, images, media, frames and network calls, and a referrer policy through `<meta name="referrer">`. Those two are live in production.
+
+GitHub Pages serves static files and cannot send response headers, so `public/_headers` is ignored there. It is kept anyway, and its `Content-Security-Policy` is byte-identical to the meta tag plus `frame-ancestors 'none'`, so a host that honours the file would enforce the same policy rather than a looser one. If the meta tag changes, change that line in the same commit.
+
+Still unset in production, because no meta equivalent exists:
 
 - `X-Frame-Options` / `frame-ancestors` (clickjacking protection)
-- `Referrer-Policy`
+- `X-Content-Type-Options: nosniff`
 - `Permissions-Policy`
 - `Cross-Origin-Opener-Policy` / `Cross-Origin-Resource-Policy`
 
-HSTS is sent by GitHub Pages itself. Setting the missing headers needs a host or proxy that can rewrite responses; that is a DNS and account decision for the owner, not something the repository can do.
+HSTS is sent by GitHub Pages itself. Setting the missing headers needs a host or proxy that can rewrite responses; that is a DNS and account decision for the owner, not something the repository can do. The owner has decided to accept the gap for now and keep the github.io URL.
 
 ## Monitoring, honestly
 
