@@ -21,16 +21,20 @@ export const FAQContactPage: React.FC = () => {
 
   // FAQPage structured data, built from the same verified FAQ source this page renders.
   // Gives answer engines a machine-readable copy of the questions and answers. No visual change.
+  // The markup follows the language of the page: on /te/ the visible questions are Telugu,
+  // so the structured copy has to be the same Telugu text or it does not match the page.
   useEffect(() => {
+    const isTelugu = lang === 'te';
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
+      inLanguage: isTelugu ? 'te' : 'en',
       mainEntity: FAQ_LIST.map((item) => ({
         '@type': 'Question',
-        name: item.question.en,
+        name: isTelugu ? item.question.te : item.question.en,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: item.answer.en,
+          text: isTelugu ? item.answer.te : item.answer.en,
         },
       })),
     };
@@ -42,7 +46,7 @@ export const FAQContactPage: React.FC = () => {
     return () => {
       el.remove();
     };
-  }, []);
+  }, [lang]);
 
   const filteredFaqs = FAQ_LIST.filter((item) => {
     const matchesCat = category === 'All' || item.category === category;
