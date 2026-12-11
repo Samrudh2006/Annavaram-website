@@ -14,11 +14,19 @@ export const TodayDarshanCard: React.FC = () => {
 
   useEffect(() => {
     let alive = true;
-    computeTodayPanchang(now)
-      .then((r) => alive && setP(r))
-      .catch(() => alive && setP(null));
+    // The tithi needs astronomy-engine, 41 KB over the wire. It is one small
+    // line below the fold, so wait for an idle moment instead of competing
+    // with the hero image for the first paint.
+    const run = () => {
+      computeTodayPanchang(now)
+        .then((r) => alive && setP(r))
+        .catch(() => alive && setP(null));
+    };
+    const idle = typeof requestIdleCallback === 'function' ? requestIdleCallback(run, { timeout: 2500 }) : window.setTimeout(run, 1200);
     return () => {
       alive = false;
+      if (typeof cancelIdleCallback === 'function') cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
     };
   }, [now]);
 
