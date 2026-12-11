@@ -7,6 +7,11 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://countapi.mileshilliard.com https://*.supabase.co https://huggingface.co https://*.hf.space https://unpkg.com; worker-src 'self' blob:; frame-src https://www.youtube.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'"
     />
+    <!-- GitHub Pages cannot send response headers, so the security headers the
+         site wants live here as meta tags where the spec allows it. nosniff,
+         X-Frame-Options and Permissions-Policy have no meta equivalent and can
+         only be set by a host that lets us send headers. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam | Annavaram, Ratnagiri</title>
     <meta
       name="description"
@@ -40,7 +45,8 @@
         "@type": "HinduTemple",
         "name": "Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam",
         "alternateName": "Annavaram Temple",
-        "url": "https://www.annavaramdevasthanam.nic.in/",
+        "url": "https://samrudh2006.github.io/Annavaram-website/",
+        "sameAs": ["https://www.annavaramdevasthanam.nic.in/"],
         "telephone": "+91-8868-238121",
         "address": {
           "@type": "PostalAddress",
