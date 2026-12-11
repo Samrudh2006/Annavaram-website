@@ -112,7 +112,11 @@ const ScrollManager: React.FC = () => {
       canonicalEl.rel = 'canonical';
       document.head.appendChild(canonicalEl);
     }
-    canonicalEl.href = `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}${pathname === '/' ? '/' : pathname}`;
+    // Every prerendered page is served with a trailing slash and GitHub Pages 301s
+    // the bare path to it, so the canonical has to carry that slash. The router's
+    // pathname arrives without it.
+    const canonicalPath = pathname === '/' ? '/' : `${pathname.replace(/\/+$/, '')}/`;
+    canonicalEl.href = `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}${canonicalPath}`;
 
     if (hash) {
       // The target may not exist yet (lazy route chunk still loading): retry briefly.
