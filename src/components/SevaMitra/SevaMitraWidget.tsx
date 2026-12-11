@@ -969,6 +969,8 @@ export const SevaMitraWidget: React.FC = () => {
             loading="lazy"
             decoding="async"
             src="/images/brand/seva-mitra-garuda-full.webp"
+            srcSet="/images/brand/seva-mitra-garuda-full-320.webp 320w, /images/brand/seva-mitra-garuda-full.webp 530w"
+            sizes="(min-width: 640px) 288px, 64px"
             alt=""
             className="h-16 sm:h-32 w-auto object-contain drop-shadow-[0_16px_28px_rgba(23,16,15,0.55)] transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1 select-none"
           />
