@@ -118,7 +118,13 @@ for (const { route, lang, url } of urls) {
     // Let the first frame settle after the last lazy section mounts.
     await page.waitForTimeout(400);
     const captured = '<!doctype html>\n' + (await page.evaluate(() => document.documentElement.outerHTML));
-    const html = captured.split(origin).join(publicOrigin);
+    // Some URLs are already percent-encoded in the DOM, such as the WhatsApp share
+    // link, so swap the encoded form of the origin as well.
+    const html = captured
+      .split(origin)
+      .join(publicOrigin)
+      .split(encodeURIComponent(origin))
+      .join(encodeURIComponent(publicOrigin));
     const text = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').trim());
     if (text.length < 400) throw new Error(`only ${text.length} characters of body text`);
     const outDir = lang === 'te' ? path.join(dist, 'te', route.slice(1)) : path.join(dist, route.slice(1));
