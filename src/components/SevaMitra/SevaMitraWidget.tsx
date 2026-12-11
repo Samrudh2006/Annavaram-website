@@ -654,9 +654,10 @@ export const SevaMitraWidget: React.FC = () => {
             className="fixed inset-x-0 bottom-0 z-[70] flex max-h-[85dvh] flex-col overflow-hidden rounded-t-2xl border-2 border-[#F5A623] bg-[#FBF7F0] shadow-2xl outline-none sm:static sm:z-auto sm:mb-3 sm:w-96 sm:max-h-[min(34rem,80dvh)] sm:rounded-lg"
           >
             {/* Header */}
-            <div className="bg-[#2E0B14] text-[#FBF7F0] px-4 py-3 flex items-center justify-between shrink-0">
+            <div data-mitra-head className="bg-[#2E0B14] text-[#FBF7F0] px-4 py-3 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
                 <img
+                  data-mitra-avatar
                   loading="lazy"
                   decoding="async"
                   src="/images/brand/seva-mitra-garuda.webp"
@@ -667,7 +668,7 @@ export const SevaMitraWidget: React.FC = () => {
                   <h2 id="seva-mitra-title" className="font-display text-lg font-semibold leading-none text-[#FBF7F0]">
                     Seva Mitra
                   </h2>
-                  <span className="text-[10px] text-[#F5A623] tracking-wider uppercase">
+                  <span data-mitra-sub className="text-[10px] text-[#F5A623] tracking-wider uppercase">
                     Verified Pilgrim Guide
                   </span>
                 </div>
@@ -814,6 +815,23 @@ export const SevaMitraWidget: React.FC = () => {
                       </div>
                     </div>
                   )}
+                  {/* Suggested chips scroll with the conversation: keeping them out of the
+                      fixed column is what stops the input row being pushed out of a short
+                      panel (landscape phone with the keyboard open). */}
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {SUGGESTED_CHIPS[mitraLang].map((chip) => (
+                      <button
+                        key={chip}
+                        type="button"
+                        onClick={() => handleSend(chip)}
+                        className={`px-3 min-h-11 inline-flex items-center rounded-md bg-[#FBF7F0] border border-[#2E0B14]/30 text-[11px] text-[#2E0B14] hover:border-[#F5A623] transition-colors cursor-pointer ${
+                          mitraLang === 'te' ? 'font-telugu' : ''
+                        }`}
+                      >
+                        {chip}
+                      </button>
+                    ))}
+                  </div>
                   <div ref={messagesEndRef} />
                 </div>
 
@@ -861,22 +879,6 @@ export const SevaMitraWidget: React.FC = () => {
                     </button>
                   </div>
                 )}
-
-                {/* Suggested Chips */}
-                <div className="px-3 py-2 flex flex-wrap gap-1.5 bg-[#FBF7F0]/60 border-t border-[#2E0B14]/15 shrink-0">
-                  {SUGGESTED_CHIPS[mitraLang].map((chip) => (
-                    <button
-                      key={chip}
-                      type="button"
-                      onClick={() => handleSend(chip)}
-                      className={`px-3 min-h-11 inline-flex items-center rounded-md bg-[#FBF7F0] border border-[#2E0B14]/30 text-[11px] text-[#2E0B14] hover:border-[#F5A623] transition-colors cursor-pointer ${
-                        mitraLang === 'te' ? 'font-telugu' : ''
-                      }`}
-                    >
-                      {chip}
-                    </button>
-                  ))}
-                </div>
 
                 {/* Input */}
                 <form
@@ -936,7 +938,7 @@ export const SevaMitraWidget: React.FC = () => {
                   </button>
                 </form>
 
-                <div className="px-3 py-1.5 bg-[#2E0B14] text-[10px] text-[#FBF7F0]/75 flex items-center gap-1.5 shrink-0">
+                <div data-mitra-foot className="px-3 py-1.5 bg-[#2E0B14] text-[10px] text-[#FBF7F0]/75 flex items-center gap-1.5 shrink-0">
                   <ShieldAlert className="w-3 h-3 text-[#F5A623] shrink-0" aria-hidden="true" />
                   <span>Answers follow the official Devasthanam pages · Never share OTPs or bank details</span>
                 </div>

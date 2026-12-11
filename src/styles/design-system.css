@@ -362,3 +362,28 @@ html[data-reduced-motion="true"] .animate-marquee {
 @media (prefers-reduced-motion: reduce) {
   .nav-pop, .nav-drop { animation: none; }
 }
+
+/*
+ * Short viewports (a phone in landscape with the keyboard open leaves about
+ * 200px). The assistant panel's header and disclaimer were eating the whole
+ * budget and pushing the message input out of the panel, so in that state the
+ * header goes compact and the disclaimer is dropped: the input and send button
+ * matter more than the label.
+ */
+@media (max-height: 340px) {
+  #seva-mitra-panel [data-mitra-head] {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  #seva-mitra-panel [data-mitra-sub],
+  #seva-mitra-panel [data-mitra-foot] {
+    display: none;
+  }
+  #seva-mitra-panel [data-mitra-avatar] {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  #seva-mitra-panel [data-mitra-head] h2 {
+    font-size: 1rem;
+  }
+}
