@@ -955,7 +955,11 @@ export const SevaMitraWidget: React.FC = () => {
             setOpen(true);
             setMinimized(false);
           }}
-          aria-label="Open Seva Mitra assistant"
+          aria-label={
+            mitraLang === 'te'
+              ? 'సేవా మిత్ర సహాయకుడిని తెరవండి'
+              : 'Open Seva Mitra assistant'
+          }
           aria-expanded={open}
           aria-controls="seva-mitra-panel"
           aria-haspopup="dialog"
