@@ -27,6 +27,16 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /Annavaram-website/
+      # The app renders on the client, so a crawler that does not run JavaScript
+      # sees an empty page. This walks the built routes in a headless browser
+      # and writes the settled HTML back, so each page answers with its real
+      # headings and text.
+      - name: Install the browser used for prerendering
+        run: npx playwright install --with-deps chromium
+      - name: Render the public routes to static HTML
+        run: npm run prerender
+        env:
+          VITE_BASE: /Annavaram-website/
       - name: SPA fallback for deep links
         # The build writes dist/404.html itself, with a not-found title, a
         # noindex tag and no home canonical. Copy the shell only if it is
