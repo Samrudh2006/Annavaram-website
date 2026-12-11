@@ -94,7 +94,7 @@ export const StayGuidePage: React.FC = () => {
       </section>
 
       {/* Accommodation */}
-      <section className="py-16 sm:py-24 bg-[#FBF7F0]">
+      <section className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'DEVASTHANAM ACCOMMODATION', te: 'దేవస్థానం వసతి గృహాలు' }}
@@ -365,7 +365,7 @@ export const StayGuidePage: React.FC = () => {
       </section>
 
       {/* How to Reach & Interactive Leaflet Map */}
-      <section className="py-16 sm:py-24 bg-[#FBF7F0]">
+      <section className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             icon="pin"

@@ -117,7 +117,7 @@ export const HomePage: React.FC = () => {
       <RatnagiriStory />
 
       {/* SECTION B: INTRODUCTION (SPLIT EDITORIAL LAYOUT) */}
-      <section id="introduction" className="py-20 sm:py-28 bg-[#FBF7F0]">
+      <section id="introduction" className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div data-reveal="fade-up" className="lg:col-span-6 relative">
@@ -183,7 +183,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* SECTION C: RATNAGIRI STORY & HISTORICAL TIMELINE */}
-      <section ref={storyRef} className="py-20 sm:py-28 bg-[#2E0B14] text-[#FBF7F0] relative overflow-hidden">
+      <section ref={storyRef} className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#2E0B14] text-[#FBF7F0] relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
           <SectionHeading
             icon="conch"
@@ -266,7 +266,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* SECTION D: DARSHAN COMPARISON (ASYMMETRIC EDITORIAL LAYOUT) */}
-      <section className="py-20 sm:py-28 bg-[#FBF7F0]">
+      <section className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             icon="lamp"
@@ -393,7 +393,7 @@ sizes="(max-width: 640px) 92vw, 480px"
       </section>
 
       {/* SECTION E: SACRED SEVAS CAROUSEL */}
-      <section id="sevas" className="py-20 sm:py-28 bg-[#FBF7F0]/70 border-y border-[#2E0B14]/20 scroll-mt-24">
+      <section id="sevas" className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]/70 border-y border-[#2E0B14]/20 scroll-mt-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <SectionHeading
@@ -426,7 +426,7 @@ sizes="(max-width: 640px) 92vw, 480px"
 
       {/* SECTION F: FESTIVALS SHOWCASE */}
       {/* Extra bottom room on mobile keeps the archive button clear of the fixed Seva Mitra dock. */}
-      <section className="relative overflow-hidden pt-20 pb-[11.5rem] sm:py-28 bg-[#FBF7F0]">
+      <section className="relative overflow-hidden pt-8 pb-[11.5rem] sm:pt-14 bg-[#FBF7F0]">
         <img loading="lazy" decoding="async"
           src="/images/brand/mandala-gold.webp"
           alt=""
@@ -461,7 +461,7 @@ sizes="(max-width: 640px) 92vw, 480px"
       </section>
 
       {/* SECTION G: PILGRIM EXPERIENCE SPLIT */}
-      <section className="py-20 sm:py-28 bg-[#FBF7F0]/65 border-t border-[#2E0B14]/20">
+      <section className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]/65 border-t border-[#2E0B14]/20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
@@ -530,7 +530,7 @@ sizes="(max-width: 640px) 92vw, 480px"
       </section>
 
       {/* SECTION H: EDITORIAL PHOTOGRAPHY GALLERY */}
-      <section className="py-20 sm:py-28 bg-[#FBF7F0]">
+      <section className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             icon="lotus"
@@ -655,7 +655,7 @@ sizes="(max-width: 640px) 46vw, 300px"
       <AnnouncementBand />
 
       {/* SECTION K: FINAL DEVOTIONAL CALL TO ACTION */}
-      <section className="relative pt-24 pb-[11.5rem] sm:py-32 bg-[#2E0B14] text-[#FBF7F0] overflow-hidden">
+      <section className="relative pt-8 pb-[11.5rem] sm:pt-14 bg-[#2E0B14] text-[#FBF7F0] overflow-hidden">
         <img
           src="/images/temple/sunset-ratnagiri.webp"
           srcSet={respSet("/images/temple/sunset-ratnagiri.webp")}

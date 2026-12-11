@@ -53,7 +53,7 @@ export const GalleryPage: React.FC = () => {
       />
 
       {/* Masonry Photography Grid */}
-      <section className="py-16 sm:py-24 bg-[#FBF7F0]">
+      <section className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* The grid sits directly under the page title, so its card titles were
               h3s with no h2 above them and the heading outline skipped a level.

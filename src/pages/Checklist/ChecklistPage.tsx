@@ -64,7 +64,7 @@ export const ChecklistPage: React.FC = () => {
         image="/images/temple/entrance-arch.webp"
       />
 
-      <section className="py-16 sm:py-24 bg-[#FBF7F0]">
+      <section className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'TICK OFF AS YOU PACK', te: 'సిద్ధమయ్యే కొద్దీ గుర్తు పెట్టండి' }}
