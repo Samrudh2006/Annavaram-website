@@ -47,6 +47,7 @@ const FestivalStory: React.FC = () => {
   const textRef = useRef<HTMLDivElement | null>(null);
   const tlRef = useRef<{ kill: () => void } | null>(null);
   const railRef = useRef<HTMLOListElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const [incomingSrc, setIncomingSrc] = useState<string | null>(null);
 
   const go = useCallback(
@@ -98,13 +99,38 @@ const FestivalStory: React.FC = () => {
     [index, reducedMotion],
   );
 
-  // Warm every festival photograph once, so a turn never waits on the network
-  // or reveals a half-decoded image.
+  // Warm every festival photograph so a turn never waits on the network or
+  // reveals a half-decoded image. This archive sits well below the hero, so the
+  // warming waits until it is within 600px of the viewport: at full size the six
+  // photographs are about 1 MB, and downloading them during first paint made
+  // them compete with the hero image and the fonts for the same connection.
   useEffect(() => {
-    FESTIVALS_LIST.forEach((f) => {
-      const img = new Image();
-      img.src = f.image;
-    });
+    const node = rootRef.current;
+    if (!node) return;
+    let warmed = false;
+    const warm = () => {
+      if (warmed) return;
+      warmed = true;
+      FESTIVALS_LIST.forEach((f) => {
+        const img = new Image();
+        img.src = f.image;
+      });
+    };
+    if (typeof IntersectionObserver !== 'function') {
+      warm();
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          warm();
+          io.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+    io.observe(node);
+    return () => io.disconnect();
   }, []);
 
   // Keep the chosen card centred in the horizontal rail on small screens.
@@ -125,6 +151,7 @@ const FestivalStory: React.FC = () => {
 
   return (
     <div
+      ref={rootRef}
       role="region"
       aria-roledescription="carousel"
       aria-label={t({ en: 'Festival archive', te: 'ఉత్సవ చరిత్ర' })}
