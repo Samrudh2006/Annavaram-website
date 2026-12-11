@@ -166,7 +166,7 @@ export const PaatasalaPage: React.FC = () => {
         </div>
       </nav>
 
-      <section id="official" className="py-16 sm:py-24 bg-[#FBF7F0]">
+      <section id="official" className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
           <SectionHeading
             eyebrow={{ en: 'ON THE DEVASHANAM RECORD', te: 'దేవస్థానం నివేదికలో' }}

@@ -102,7 +102,7 @@ export const AboutPage: React.FC = () => {
       </nav>
 
       {/* Spiritual Significance */}
-      <section id="history" className="py-16 sm:py-24 bg-[#FBF7F0]">
+      <section id="history" className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <img loading="lazy" decoding="async"
@@ -240,7 +240,7 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Architecture & Heritage Features */}
-      <section id="architecture" className="py-16 sm:py-24 bg-[#FBF7F0]/50 border-y border-[#2E0B14]/20">
+      <section id="architecture" className="pt-8 pb-0 sm:pt-14 sm:pb-0 bg-[#FBF7F0]/50 border-y border-[#2E0B14]/20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'SACRED ARCHITECTURE', te: 'ఆలయ శిల్పకళ' }}
@@ -273,7 +273,7 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Historical Timeline */}
-      <section id="timeline" className="py-16 sm:py-24 bg-[#2E0B14] text-[#FBF7F0]">
+      <section id="timeline" className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#2E0B14] text-[#FBF7F0]">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'CHRONICLE OF RATNAGIRI', te: 'కాలక్రమం' }}

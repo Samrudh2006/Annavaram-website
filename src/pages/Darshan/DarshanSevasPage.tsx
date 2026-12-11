@@ -58,7 +58,7 @@ export const DarshanSevasPage: React.FC = () => {
       />
 
       {/* Darshan Methods */}
-      <section id="darshan" className="py-16 sm:py-24 bg-[#FBF7F0]">
+      <section id="darshan" className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'DARSHAN QUEUES', te: 'దర్శన పద్ధతులు' }}
@@ -173,7 +173,7 @@ export const DarshanSevasPage: React.FC = () => {
       </section>
 
       {/* Sacred Sevas Grid */}
-      <section id="sevas" className="py-16 sm:py-24 bg-[#FBF7F0]/65">
+      <section id="sevas" className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]/65">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={{ en: 'VRATHAMS & HOMAMS', te: 'సేవలు & వ్రతాలు' }}
@@ -249,7 +249,7 @@ export const DarshanSevasPage: React.FC = () => {
       </section>
 
       {/* Sundial & Prasadam */}
-      <section id="sundial" className="py-16 sm:py-24 bg-[#FBF7F0]">
+      <section id="sundial" className="pt-8 pb-8 sm:pt-14 sm:pb-14 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
           {sundial && (
             <div className="heritage-card p-6 sm:p-8 flex flex-col justify-between gap-4">
