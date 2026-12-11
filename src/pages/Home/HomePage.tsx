@@ -4,6 +4,44 @@ import { IllustrativeVideo } from '../../components/Media/IllustrativeVideo';
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 
 const SevaSlider = lazy(() => import('./SevaSlider'));
+
+// The carousel pulls in the swiper bundle, which costs about a second of main
+// thread work and sits well below the fold. Mount it only when the reader gets
+// close, with the same placeholder height so nothing moves.
+const DeferredSevaSlider: React.FC = () => {
+  const holder = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (near) return;
+    const el = holder.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setNear(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+  return (
+    <div ref={holder}>
+      {near ? (
+        <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
+          <SevaSlider />
+        </Suspense>
+      ) : (
+        <div className="h-96" aria-hidden="true" />
+      )}
+    </div>
+  );
+};
 const FestivalStory = lazy(() => import('./FestivalStory'));
 import { Link } from 'react-router-dom';
 import {
@@ -369,9 +407,7 @@ sizes="(max-width: 640px) 92vw, 480px"
             </Link>
           </div>
 
-          <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
-            <SevaSlider />
-          </Suspense>
+          <DeferredSevaSlider />
         </div>
       </section>
 
