@@ -55,6 +55,12 @@ export const GalleryPage: React.FC = () => {
       {/* Masonry Photography Grid */}
       <section className="py-16 sm:py-24 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* The grid sits directly under the page title, so its card titles were
+              h3s with no h2 above them and the heading outline skipped a level.
+              This label names the grid for screen readers without showing text. */}
+          <h2 className="sr-only">
+            {t({ en: 'Photographs in the archive', te: 'చిత్రమాలికలోని ఛాయాచిత్రాలు' })}
+          </h2>
           <div className="flex flex-wrap justify-center gap-2 mb-10">
             {GALLERY_CATEGORIES.map((cat) => (
               <button
