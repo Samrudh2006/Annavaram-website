@@ -66,15 +66,15 @@ export const Footer: React.FC = () => {
             <h3 className="font-display text-lg font-semibold text-[#F5A623] mb-4">
               {t({ en: 'Explore Heritage', te: 'క్షేత్ర దర్శిని' })}
             </h3>
-            <ul className={`space-y-2.5 text-sm text-[#FBF7F0]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>
-              <li><Link to="/about" className="hover:text-[#F5A623] transition-colors">{t({ en: 'About the Temple', te: 'ఆలయ చరిత్ర & విశేషాలు' })}</Link></li>
-              <li><Link to="/darshan-sevas" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు' })}</Link></li>
-              <li><Link to="/festivals" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Festivals & Calendar', te: 'ఉత్సవాలు & పంచాంగం' })}</Link></li>
-              <li><Link to="/stay-guide" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Stay & Pilgrim Guide', te: 'వసతి & యాత్రికుల మార్గదర్శి' })}</Link></li>
-              <li><Link to="/checklist" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Pilgrim Checklist', te: 'యాత్రికుల జాబితా' })}</Link></li>
-              <li><Link to="/gallery" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Heritage Gallery', te: 'చిత్రమాలిక' })}</Link></li>
-              <li><Link to="/paatasala" className="hover:text-[#F5A623] transition-colors">{t({ en: 'Smartha Agama Paatasala', te: 'స్మార్త ఆగమ పాఠశాల' })}</Link></li>
-              <li><Link to="/faq-contact" className="hover:text-[#F5A623] transition-colors">{t({ en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు' })}</Link></li>
+            <ul className={`space-y-1.5 text-sm text-[#FBF7F0]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>
+              <li><Link to="/about" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'About the Temple', te: 'ఆలయ చరిత్ర & విశేషాలు' })}</Link></li>
+              <li><Link to="/darshan-sevas" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు' })}</Link></li>
+              <li><Link to="/festivals" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'Festivals & Calendar', te: 'ఉత్సవాలు & పంచాంగం' })}</Link></li>
+              <li><Link to="/stay-guide" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'Stay & Pilgrim Guide', te: 'వసతి & యాత్రికుల మార్గదర్శి' })}</Link></li>
+              <li><Link to="/checklist" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'Pilgrim Checklist', te: 'యాత్రికుల జాబితా' })}</Link></li>
+              <li><Link to="/gallery" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'Heritage Gallery', te: 'చిత్రమాలిక' })}</Link></li>
+              <li><Link to="/paatasala" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'Smartha Agama Paatasala', te: 'స్మార్త ఆగమ పాఠశాల' })}</Link></li>
+              <li><Link to="/faq-contact" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు' })}</Link></li>
             </ul>
           </div>
 
@@ -83,13 +83,13 @@ export const Footer: React.FC = () => {
             <h3 className="font-display text-lg font-semibold text-[#F5A623] mb-4">
               {t({ en: 'Official Portals', te: 'అధికారిక పోర్టల్స్' })}
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#FBF7F0]/85">
+            <ul className="space-y-1.5 text-sm text-[#FBF7F0]/85">
               <li>
                 <a
                   href={OFFICIAL_PORTALS.devasthanamHome}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#F5A623] transition-colors"
+                  className="inline-flex items-center gap-1.5 py-1 hover:text-[#F5A623] transition-colors"
                 >
                   <span>annavaramdevasthanam.nic.in</span>
                 </a>
@@ -99,7 +99,7 @@ export const Footer: React.FC = () => {
                   href={OFFICIAL_PORTALS.apTemplesBooking}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#F5A623] transition-colors"
+                  className="inline-flex items-center gap-1.5 py-1 hover:text-[#F5A623] transition-colors"
                 >
                   <span>{teLabel('AP Temples Booking Portal', lang)}</span>
                 </a>
@@ -109,7 +109,7 @@ export const Footer: React.FC = () => {
                   href={OFFICIAL_PORTALS.utsavTourism}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#F5A623] transition-colors"
+                  className="inline-flex items-center gap-1.5 py-1 hover:text-[#F5A623] transition-colors"
                 >
                   <span>{teLabel('Utsav Gov.in Reference', lang)}</span>
                 </a>
