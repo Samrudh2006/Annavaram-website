@@ -62,8 +62,25 @@ function serviceWorker(): Plugin {
       fs.writeFileSync(path.join(dist, 'sw.js'), tpl.replace('__VERSION__', version).replace('__SHELL__', JSON.stringify(shell)));
       fs.rmSync(path.join(dist, 'sw.template.js'), { force: true });
       // GitHub Pages serves 404.html for unknown paths. A copy of the built
-      // index keeps deep links (and a refresh mid-visit) inside the app.
-      fs.copyFileSync(path.join(dist, 'index.html'), path.join(dist, '404.html'));
+      // index keeps deep links (and a refresh mid-visit) inside the app, but a
+      // plain copy also advertised itself as the home page: a mistyped address
+      // answered with the home title and a canonical pointing at '/'. This copy
+      // says what it is and asks not to be indexed.
+      const notFound = fs
+        .readFileSync(path.join(dist, 'index.html'), 'utf8')
+        .replace(/<title>[^<]*<\/title>/, '<title>Page Not Found | Annavaram Devasthanam</title>')
+        .replace(
+          /(<meta\s+name="description"\s+content=")[^"]*(")/,
+          '$1That page is not part of the Annavaram Devasthanam guide. Use the menu for darshan timings, sevas, festivals, the gallery and the pilgrim planner.$2',
+        )
+        .replace(/(<meta\s+property="og:title" content=")[^"]*(")/, '$1Page Not Found | Annavaram Devasthanam$2')
+        .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, '$1That page is not part of the Annavaram Devasthanam guide.$2')
+        .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, '$1Page Not Found | Annavaram Devasthanam$2')
+        .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, '$1That page is not part of the Annavaram Devasthanam guide.$2')
+        .replace(/\s*<link rel="canonical"[^>]*>/, '')
+        .replace(/\s*<link rel="alternate"[^>]*hreflang[^>]*>/g, '')
+        .replace('</head>', '    <meta name="robots" content="noindex, follow" />\n  </head>');
+      fs.writeFileSync(path.join(dist, '404.html'), notFound);
     },
   };
 }
