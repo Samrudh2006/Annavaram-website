@@ -18,6 +18,33 @@ function prefixPublicAssets(): Plugin {
   };
 }
 
+// Inlines the one built stylesheet into index.html, so the first paint does not
+// wait on a render-blocking CSS request. Every page shell below is generated
+// from this file, so all routes get the same inline copy.
+function inlineStylesheet(): Plugin {
+  return {
+    name: 'annavaram-inline-css',
+    apply: 'build',
+    async closeBundle() {
+      const fs = await import('node:fs');
+      const path = await import('node:path');
+      const dist = path.resolve('dist');
+      const file = path.join(dist, 'index.html');
+      if (!fs.existsSync(file)) return;
+      let html = fs.readFileSync(file, 'utf8');
+      const link = /<link[^>]*rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/;
+      const m = link.exec(html);
+      if (!m) return;
+      const rel = m[1].startsWith(base) ? m[1].slice(base.length) : m[1];
+      const cssPath = path.join(dist, rel.replace(/^\//, ''));
+      if (!fs.existsSync(cssPath)) return;
+      const css = fs.readFileSync(cssPath, 'utf8').replace(/<\/style/gi, '<\\/style');
+      html = html.replace(m[0], `<style>${css}</style>`);
+      fs.writeFileSync(file, html);
+    },
+  };
+}
+
 // Writes dist/sw.js with the list of built JS/CSS files to precache.
 function serviceWorker(): Plugin {
   return {
@@ -152,7 +179,7 @@ function preloadFirstScreenFonts(): Plugin {
 
 export default defineConfig({
   base,
-  plugins: [prefixPublicAssets(), serviceWorker(), routeShells(), preloadFirstScreenFonts(), react(), tailwindcss()],
+  plugins: [inlineStylesheet(), prefixPublicAssets(), serviceWorker(), routeShells(), preloadFirstScreenFonts(), react(), tailwindcss()],
   build: {
     rollupOptions: {
       output: {
