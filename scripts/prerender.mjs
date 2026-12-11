@@ -80,6 +80,11 @@ const server = await serveDist();
 const { port } = server.address();
 const origin = `http://127.0.0.1:${port}`;
 const prefix = `${origin}${base}`;
+// The app builds its canonical link, og:url and modulepreload hrefs from
+// window.location. During the capture that is this local server, so the snapshot
+// would ship http://127.0.0.1:<port>/... to every visitor. Swap the public origin
+// back in before writing the file.
+const publicOrigin = (process.env.SITE_ORIGIN ?? 'https://samrudh2006.github.io').replace(/\/$/, '');
 
 const browser = await chromium.launch();
 const context = await browser.newContext({
@@ -112,7 +117,8 @@ for (const { route, lang, url } of urls) {
     await page.waitForFunction(() => document.querySelectorAll('h1, h2').length >= 2, { timeout: 15000 });
     // Let the first frame settle after the last lazy section mounts.
     await page.waitForTimeout(400);
-    const html = '<!doctype html>\n' + (await page.evaluate(() => document.documentElement.outerHTML));
+    const captured = '<!doctype html>\n' + (await page.evaluate(() => document.documentElement.outerHTML));
+    const html = captured.split(origin).join(publicOrigin);
     const text = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').trim());
     if (text.length < 400) throw new Error(`only ${text.length} characters of body text`);
     const outDir = lang === 'te' ? path.join(dist, 'te', route.slice(1)) : path.join(dist, route.slice(1));
