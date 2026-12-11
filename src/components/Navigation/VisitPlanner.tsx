@@ -53,9 +53,9 @@ export const VisitPlanner: React.FC = () => {
     <div id="visit-planner" className="rounded-lg border-2 border-[#F5A623]/45 bg-[#FBF7F0]/70 p-6 sm:p-8 shadow-lg">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h3 className={`font-display text-2xl sm:text-3xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
+          <h2 className={`font-display text-2xl sm:text-3xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
             {t({ en: 'Plan Your Ratnagiri Visit', te: 'మీ రత్నగిరి యాత్రను సిద్ధం చేసుకోండి' })}
-          </h3>
+          </h2>
         </div>
         <span className="inline-block px-2.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
           <span>{t({ en: 'Verified Reference Only', te: 'ధృవీకరించబడిన సమాచారం మాత్రమే' })}</span>
@@ -152,10 +152,10 @@ export const VisitPlanner: React.FC = () => {
 
         {/* Structured Visit Overview */}
         <div className="lg:col-span-6 rounded-lg bg-[#2E0B14] text-[#FBF7F0] p-6 space-y-4 border border-[#F5A623]/40">
-          <h4 className="font-display text-xl font-semibold text-[#F5A623]">
+          <h3 className="font-display text-xl font-semibold text-[#F5A623]">
             {t({ en: 'Your Verified Visit Summary', te: 'మీ యాత్రా సారాంశం' })}
             {visitDate ? ` · ${visitDate}` : ''}
-          </h4>
+          </h3>
           <ul className={`space-y-2.5 text-xs sm:text-sm text-[#FBF7F0]/90 ${lang === 'te' ? 'font-telugu' : ''}`}>
             <li className="flex items-start gap-2">
               <span>
