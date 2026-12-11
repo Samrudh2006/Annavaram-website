@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useAccessibility } from '../../context/AccessibilityContext';
 
 /**
- * Stage D - subtle interactive 3D brass temple bell (Ghanta).
+ * Stage D - the brass temple bell (Ghanta) under the hero.
  *
  * The bell mesh is an original procedural model (lathe + hanging ring)
  * generated in-repo, exported as GLB - no third-party model licence needed.
@@ -10,11 +10,18 @@ import { useAccessibility } from '../../context/AccessibilityContext';
  * Poly Haven (https://polyhaven.com/a/brown_photostudio_03, CC0 - no
  * attribution required, credit kept here for provenance).
  *
- * Behaviour:
- * - three.js and the model load lazily, only when the bell nears the viewport.
- * - Slow auto-rotation; visitors can drag to turn the bell.
+ * Cost decides the default. The still is 16KB and reads better at this size
+ * than the model does; the 3D path is 773KB of three.js plus a 1.5MB HDR and a
+ * 1.3MB GLB (about 790KB over the wire, 3.7MB decoded). So:
+ *
+ * - The still renders on every visit, cold, with no three.js request at all.
+ * - three.js and the model load only after an explicit "Turn the bell" tap.
+ * - The still stays behind the canvas as a poster, and if the model's own
+ *   textures fail to load the canvas is dropped and the still remains, so a
+ *   visitor never sees an untextured white bell.
  * - Reduced motion: a single static frame is rendered (no animation loop).
- * - WebGL unavailable or asset load failure: static image fallback.
+ * - Mobile keeps the still only: it is the same image, and the tap would cost
+ *   a phone visitor the whole download for a drag gesture.
  */
 const isMobileDevice = () =>
   typeof window !== 'undefined' &&
@@ -23,22 +30,21 @@ const isMobileDevice = () =>
 export function TempleBell({ className = '' }: { className?: string }) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const [failed, setFailed] = useState(false);
+  const [wanted, setWanted] = useState(false);
+  const [ready, setReady] = useState(false);
   const { reducedMotion } = useAccessibility();
   const base = import.meta.env.BASE_URL || '/';
-  // Plan rule: mobile disables heavy 3D - serve the Blender-rendered still.
-  const staticOnly = failed || isMobileDevice();
+  const canOffer3d = !isMobileDevice();
+  const show3d = wanted && !failed && canOffer3d;
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host || staticOnly) return;
+    if (!host || !show3d) return;
 
     let disposed = false;
     let cleanup: (() => void) | undefined;
-    let started = false;
 
     const start = async () => {
-      if (started || disposed) return;
-      started = true;
       try {
         const THREE = await import('three');
         const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
@@ -52,7 +58,6 @@ export function TempleBell({ className = '' }: { className?: string }) {
         renderer.setSize(width, height);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.15;
-        host.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 20);
@@ -72,6 +77,26 @@ export function TempleBell({ className = '' }: { className?: string }) {
 
         const gltf = await new GLTFLoader().loadAsync(`${base}models/bell-v6.glb`);
         if (disposed) return;
+
+        // A model whose textures failed to decode renders as a plain white
+        // silhouette. Any missing map keeps the still and drops the canvas: a
+        // finished still beats an untextured bell.
+        let textured = 0;
+        let missing = 0;
+        gltf.scene.traverse((obj) => {
+          const mesh = obj as unknown as { material?: { map?: { image?: { width?: number } } } };
+          const map = mesh.material?.map;
+          if (!map) return;
+          if (map.image && (map.image.width ?? 0) > 0) textured += 1;
+          else missing += 1;
+        });
+        if (missing > 0) {
+          pmrem.dispose();
+          renderer.dispose();
+          setFailed(true);
+          return;
+        }
+
         const bell = gltf.scene;
         // Hang it: rotation origin at the very top of the hook/chain, bell
         // body below, so the sway pivots like a real hanging bell.
@@ -115,6 +140,7 @@ export function TempleBell({ className = '' }: { className?: string }) {
         let raf = 0;
         let last = performance.now();
         let onScreen = true;
+        let shown = false;
         const render = (now: number) => {
           const dt = Math.min((now - last) / 1000, 0.05);
           last = now;
@@ -127,6 +153,12 @@ export function TempleBell({ className = '' }: { className?: string }) {
           const idle = reducedMotion ? 0 : 0.035 * Math.sin(idlePhase * 1.1);
           bell.rotation.z = swing + idle;
           renderer.render(scene, camera);
+          if (!shown) {
+            shown = true;
+            // First real frame is on screen: reveal the canvas over the poster.
+            host.appendChild(renderer.domElement);
+            setReady(true);
+          }
           raf = 0;
           if (onScreen && (!reducedMotion || dragging)) raf = requestAnimationFrame(render);
         };
@@ -165,43 +197,42 @@ export function TempleBell({ className = '' }: { className?: string }) {
       }
     };
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          void start();
-        }
-      },
-      { rootMargin: '300px' }
-    );
-    io.observe(host);
+    void start();
 
     return () => {
       disposed = true;
-      io.disconnect();
       cleanup?.();
+      setReady(false);
     };
-  }, [base, reducedMotion, staticOnly]);
-
-  if (staticOnly) {
-    return (
-      <div className={className} aria-hidden="true">
-        <img
-          src={`${base}models/brass-bell-fallback.webp`}
-          alt=""
-          loading="lazy"
-          className="mx-auto h-64 w-auto opacity-90"
-        />
-      </div>
-    );
-  }
+  }, [base, reducedMotion, show3d]);
 
   return (
-    <div
-      ref={hostRef}
-      className={className}
-      role="img"
-      aria-label="Interactive 3D brass temple bell - drag to rotate"
-    />
+    <div className={`relative ${className}`}>
+      {/* The still is the default, the poster under the canvas, and the fallback. */}
+      <img
+        src={`${base}models/brass-bell-fallback.webp`}
+        alt="Brass temple bell hanging from its chain"
+        loading="lazy"
+        width={640}
+        height={640}
+        className={`h-full w-full object-contain transition-opacity duration-500 ${ready ? 'opacity-0' : 'opacity-90'}`}
+      />
+      <div
+        ref={hostRef}
+        className="absolute inset-0"
+        role={ready ? 'img' : undefined}
+        aria-label={ready ? 'Interactive 3D brass temple bell - drag to rotate' : undefined}
+        aria-hidden={ready ? undefined : true}
+      />
+      {canOffer3d && !wanted && !failed && (
+        <button
+          type="button"
+          onClick={() => setWanted(true)}
+          className="absolute inset-x-0 bottom-0 mx-auto w-max rounded-md border border-[#F5A623]/60 bg-[#2E0B14]/80 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#F5A623] backdrop-blur-sm transition-colors hover:bg-[#2E0B14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623]"
+        >
+          Turn the bell
+        </button>
+      )}
+    </div>
   );
 }
