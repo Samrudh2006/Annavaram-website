@@ -28,7 +28,10 @@ jobs:
         env:
           VITE_BASE: /Annavaram-website/
       - name: SPA fallback for deep links
-        run: cp dist/index.html dist/404.html
+        # The build writes dist/404.html itself, with a not-found title, a
+        # noindex tag and no home canonical. Copy the shell only if it is
+        # missing, so this step cannot overwrite that with the home page.
+        run: test -f dist/404.html || cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
