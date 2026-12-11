@@ -142,6 +142,7 @@ export const HomePage: React.FC = () => {
 
             <div data-reveal="fade-up" className="lg:col-span-6 space-y-5">
               <SectionHeading
+                icon="temple"
                 eyebrow={TEMPLE_INTRO.eyebrow}
                 title={TEMPLE_INTRO.heading}
                 align="left"
@@ -185,6 +186,7 @@ export const HomePage: React.FC = () => {
       <section ref={storyRef} className="py-20 sm:py-28 bg-[#2E0B14] text-[#FBF7F0] relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
           <SectionHeading
+            icon="conch"
             eyebrow={{ en: 'THE SACRED HILL & RIVER', te: 'రత్నగిరి & పంపా నది' }}
             title={RATNAGIRI_STORY.heading}
             subtitle={RATNAGIRI_STORY.lead}
@@ -267,6 +269,7 @@ export const HomePage: React.FC = () => {
       <section className="py-20 sm:py-28 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            icon="lamp"
             eyebrow={{ en: 'VERIFIED DARSHAN PATHWAYS', te: 'దర్శన విధానాలు' }}
             title={{ en: 'Sacred Darshan & Timings', te: 'స్వామివారి దర్శన వేళలు & వివరములు' }}
             subtitle={{
@@ -394,6 +397,7 @@ sizes="(max-width: 640px) 92vw, 480px"
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <SectionHeading
+              icon="kalash"
               eyebrow={{ en: 'VRATHAMS & VEDIC RITUALS', te: 'పవిత్ర సేవలు & వ్రతాలు' }}
               title={{ en: 'Sacred Sevas at Ratnagiri', te: 'రత్నగిరిపై నిర్వహించే ముఖ్య సేవలు' }}
               align="left"
@@ -411,11 +415,27 @@ sizes="(max-width: 640px) 92vw, 480px"
         </div>
       </section>
 
+      {/* Lotus divider between the sevas and festivals sections */}
+      <div className="flex justify-center bg-[#FBF7F0] py-2" aria-hidden="true">
+        <img loading="lazy" decoding="async"
+          src="/images/brand/divider-lotus.webp"
+          alt=""
+          className="w-56 sm:w-80 h-auto opacity-90 pointer-events-none select-none"
+        />
+      </div>
+
       {/* SECTION F: FESTIVALS SHOWCASE */}
       {/* Extra bottom room on mobile keeps the archive button clear of the fixed Seva Mitra dock. */}
-      <section className="pt-20 pb-[11.5rem] sm:py-28 bg-[#FBF7F0]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden pt-20 pb-[11.5rem] sm:py-28 bg-[#FBF7F0]">
+        <img loading="lazy" decoding="async"
+          src="/images/brand/mandala-gold.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute left-1/2 top-4 -translate-x-1/2 w-[340px] sm:w-[520px] h-auto opacity-[0.12]"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            icon="bell"
             eyebrow={{ en: 'UTSAVAMS & SACRED CALENDAR', te: 'వార్షిక ఉత్సవాలు' }}
             title={{ en: 'Grand Festivals of Annavaram', te: 'అన్నవరం క్షేత్ర మహోత్సవాలు' }}
             subtitle={{
@@ -446,6 +466,7 @@ sizes="(max-width: 640px) 92vw, 480px"
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <SectionHeading
+                icon="pin"
                 eyebrow={{ en: 'PILGRIM HOSPITALITY & TRAVEL', te: 'యాత్రికుల వసతి & ప్రయాణం' }}
                 title={{ en: 'Plan Your Pilgrimage to Ratnagiri', te: 'రత్నగిరి యాత్రా మార్గదర్శి' }}
                 align="left"
@@ -512,6 +533,7 @@ sizes="(max-width: 640px) 92vw, 480px"
       <section className="py-20 sm:py-28 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            icon="lotus"
             eyebrow={{ en: 'AUTHENTIC VISUAL ARCHIVE', te: 'సజీవ దృశ్య మాలిక' }}
             title={{ en: 'Sacred Spaces of Annavaram', te: 'అన్నవరం క్షేత్ర చిత్రమాలిక' }}
             subtitle={{

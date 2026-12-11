@@ -105,6 +105,11 @@ export const AboutPage: React.FC = () => {
       <section id="history" className="py-16 sm:py-24 bg-[#FBF7F0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
+            <img loading="lazy" decoding="async"
+              src="/images/brand/seal-clean-512.webp"
+              alt="Seal of Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam"
+              className="w-[110px] h-auto"
+            />
             <SectionHeading
               eyebrow={TEMPLE_INTRO.eyebrow}
               title={TEMPLE_INTRO.heading}
@@ -116,6 +121,17 @@ export const AboutPage: React.FC = () => {
               ))}
               <p>{t(RATNAGIRI_STORY.pampaNote)}</p>
             </div>
+            <figure className="flex items-center gap-3 pt-2">
+              <img loading="lazy" decoding="async"
+                src="/images/brand/garuda-namaste.webp"
+                alt=""
+                aria-hidden="true"
+                className="w-14 sm:w-16 h-auto shrink-0"
+              />
+              <figcaption className="text-xs text-[#2E0B14]/70">
+                {t({ en: 'Garuda in namaste, the vahana of Lord Vishnu', te: 'నమస్కార భంగిమలో గరుత్మంతుడు' })}
+              </figcaption>
+            </figure>
           </div>
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             <img loading="lazy" decoding="async"
@@ -143,6 +159,7 @@ export const AboutPage: React.FC = () => {
       <section id="legends" className="py-16 sm:py-20 bg-[#FBF7F0] border-t border-[#2E0B14]/20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8">
           <SectionHeading
+            icon="conch"
             eyebrow={{ en: 'LEGENDS & HISTORY', te: 'స్థల పురాణం & చరిత్ర' }}
             title={{ en: 'Stories Behind the Temple', te: 'ఆలయం వెనుక కథలు' }}
             subtitle={{
