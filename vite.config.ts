@@ -89,7 +89,12 @@ function routeShells(): Plugin {
         let out = html
           .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
           .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${esc(desc)}$2`)
-          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`);
+          .replace(/(<meta\s+property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+          // Share previews read og:description and the twitter tags, so leaving
+          // them at the home page's wording made every page link look alike.
+          .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${esc(desc)}$2`)
+          .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, `$1${esc(title)}$2`)
+          .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, `$1${esc(desc)}$2`);
         out = out.replace(/(<meta property="og:url" content="[^"]*?)\/?(")/, `$1${route}/$2`);
         // Same URL as og:url, so every route shell declares one canonical address.
         const canonical = /<meta property="og:url" content="([^"]*)"/.exec(out)?.[1];
