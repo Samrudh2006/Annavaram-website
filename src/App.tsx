@@ -112,9 +112,9 @@ const ScrollManager: React.FC = () => {
       canonicalEl.rel = 'canonical';
       document.head.appendChild(canonicalEl);
     }
-    // Every prerendered page is served with a trailing slash and GitHub Pages 301s
-    // the bare path to it, so the canonical has to carry that slash. The router's
-    // pathname arrives without it.
+    // Every page is a directory served with a trailing slash: GitHub Pages answers
+    // /about and 301s to /about/. The router strips that slash from pathname, so put
+    // it back, otherwise the canonical points at a redirect instead of the page.
     const canonicalPath = pathname === '/' ? '/' : `${pathname.replace(/\/+$/, '')}/`;
     canonicalEl.href = `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}${canonicalPath}`;
 
