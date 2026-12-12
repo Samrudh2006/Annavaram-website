@@ -261,7 +261,7 @@ export const CinematicHero: React.FC = () => {
             Vari Devasthanam
           </h1>
 
-          <p className={`text-sm sm:text-base text-[#FBF7F0]/85 leading-relaxed max-w-xl ${lang === 'te' ? 'font-telugu' : ''}`}>
+          <p data-hero-copy className={`text-sm sm:text-base text-[#FBF7F0]/85 leading-relaxed max-w-xl ${lang === 'te' ? 'font-telugu' : ''}`}>
             {t({
               en: 'Atop the sacred Ratnagiri Hill overlooking the Pampa River, experience the Trimurtyatmaka sanctum, daily Satyanarayana Swamy Vratham, and unbroken Vedic heritage.',
               te: 'పవిత్ర పంపా నది తీరాన రత్నగిరి కొండపై త్రిమూర్త్యాత్మక సత్యనారాయణ స్వామి దర్శనం మరియు నిత్య వ్రత సంప్రదాయాలను అనుభవించండి.',

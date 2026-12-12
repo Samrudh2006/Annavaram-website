@@ -227,15 +227,6 @@ export const SevaMitraWidget: React.FC = () => {
           offset = Math.max(offset, Math.round(window.innerHeight - r.top) + 12);
         }
       }
-      // A large mascot would otherwise reach into the hero's buttons, so lift the
-      // whole unit above them rather than shrinking it.
-      const cta = document.querySelector('[data-hero-cta]');
-      if (cta) {
-        const c = cta.getBoundingClientRect();
-        if (c.top < window.innerHeight && c.bottom > 0) {
-          offset = Math.max(offset, Math.round(window.innerHeight - c.top) + 12);
-        }
-      }
       setDockBottom(offset);
     };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(measure); };
