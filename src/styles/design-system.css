@@ -325,11 +325,15 @@ html[data-reduced-motion="true"] .animate-marquee {
 /* Seva Mitra mascot dock: keep the artwork off the bottom edge on phones
    (iOS home indicator / browser bar) and give the larger artwork room. */
 .seva-dock {
-  bottom: max(1rem, env(safe-area-inset-bottom));
+  /* Sit above the home indicator and any browser toolbar, never on the edge:
+     the offset is the safe area plus a real gap, not the safe area alone. */
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 @media (min-width: 640px) {
   .seva-dock {
-    bottom: 1.25rem;
+    bottom: 1.5rem;
+    padding-bottom: 0;
   }
 }
 

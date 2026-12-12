@@ -14,9 +14,9 @@ import { UnofficialBanner } from './components/Header/UnofficialBanner';
 import { Footer } from './components/Footer/Footer';
 // The floating docks (assistant, accessibility, feedback) are below the fold and
 // only matter after first paint, so they load after the page is interactive.
-const SevaMitraWidget = lazy(() =>
-  import('./components/SevaMitra/SevaMitraWidget').then((m) => ({ default: m.SevaMitraWidget })),
-);
+// The assistant's pill belongs to the first screen, so it is imported eagerly:
+// behind a lazy chunk the corner stayed empty for the first seconds on a phone.
+import { SevaMitraWidget } from './components/SevaMitra/SevaMitraWidget';
 const AccessibilityPanel = lazy(() =>
   import('./components/Accessibility/AccessibilityPanel').then((m) => ({ default: m.AccessibilityPanel })),
 );
@@ -290,10 +290,10 @@ export function App() {
           </div>
           <Footer />
           <BackToTopButton />
+          <SevaMitraWidget />
           {overlaysReady && (
             <Suspense fallback={null}>
               <AccessibilityPanel />
-              <SevaMitraWidget />
               <FeedbackCard />
             </Suspense>
           )}
