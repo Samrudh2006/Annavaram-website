@@ -221,12 +221,17 @@ export const SevaMitraWidget: React.FC = () => {
       const strip = document.querySelector('[data-hero-strip]');
       const safe = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--seva-safe-bottom')) || 0;
       let offset = 20 + safe;
+      const dockEl = document.querySelector('.seva-dock') as HTMLElement | null;
+      const dockH = dockEl ? dockEl.offsetHeight : 0;
       if (strip) {
         const r = strip.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) {
+        // Only lift while the strip still occupies the lower part of the screen.
+        // As it scrolls past, the lift would otherwise push the dock off the top.
+        if (r.top < window.innerHeight && r.bottom > 0 && r.top > window.innerHeight * 0.45) {
           offset = Math.max(offset, Math.round(window.innerHeight - r.top) + 12);
         }
       }
+      if (dockH) offset = Math.min(offset, Math.round(window.innerHeight - dockH - 8));
       setDockBottom(offset);
     };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(measure); };
