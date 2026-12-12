@@ -28,11 +28,14 @@ export const AnnouncementBand: React.FC = () => {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow={{ en: 'VERIFIED DEVASTHANAM NOTICES', te: 'అధికారిక ప్రకటనలు' }}
-          title={{ en: 'Pilgrim Advisories & Official Updates', te: 'భక్తుల సమాచారం & ముఖ్య సూచనలు' }}
+          eyebrow={{ en: 'VERIFIED DEVASTHANAM NOTICES', te: 'అధికారిక ప్రకటనలు',
+  hi: 'सत्यापित देवस्थानम सूचनाएं' }}
+          title={{ en: 'Pilgrim Advisories & Official Updates', te: 'భక్తుల సమాచారం & ముఖ్య సూచనలు',
+  hi: 'तीर्थयात्री परामर्श एवं आधिकारिक सूचनाएं' }}
           subtitle={{
             en: 'Verified operational timings and booking advisories sourced from official government portals.',
             te: 'అధికారిక ప్రభుత్వ పోర్టల్స్ నుండి ధృవీకరించబడిన దర్శన మరియు బుకింగ్ సూచనలు.',
+  hi: 'आधिकारिक सरकारी पोर्टलों से लिए गए सत्यापित संचालन समय और बुकिंग परामर्श।',
           }}
         />
 
@@ -45,7 +48,8 @@ export const AnnouncementBand: React.FC = () => {
                     {t(notice.category)}
                   </span>
                   <span className="text-[11px] text-[#2E0B14]/75">
-                    {t({ en: 'Verified:', te: 'ధృవీకరణ:' })} {notice.verifiedDate}
+                    {t({ en: 'Verified:', te: 'ధృవీకరణ:',
+  hi: 'सत्यापित:' })} {notice.verifiedDate}
                   </span>
                 </div>
                 <h3 className={`font-display text-xl font-semibold text-[#2E0B14] ${lang === 'te' ? 'font-telugu' : ''}`}>
@@ -61,7 +65,8 @@ export const AnnouncementBand: React.FC = () => {
                 rel="noopener noreferrer"
                 className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E0B14] hover:text-[#F5A623] transition-colors"
               >
-                <span>{t({ en: 'Verify on Official Portal', te: 'అధికారిక పోర్టల్‌లో చూడండి' })}</span>
+                <span>{t({ en: 'Verify on Official Portal', te: 'అధికారిక పోర్టల్‌లో చూడండి',
+  hi: 'आधिकारिक पोर्टल पर जाँचिए' })}</span>
               </a>
             </article>
           ))}

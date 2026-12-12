@@ -48,7 +48,8 @@ export const GalleryPage: React.FC = () => {
           en: 'Authentic photography of Sri Veera Venkata Satyanarayana Swamy Temple, Ratnagiri Hill, Pampa River, and historic monuments.',
           te: 'శ్రీ సత్యనారాయణ స్వామి వారి ఆలయం, రత్నగిరి కొండ, పంపానది మరియు చారిత్రక కట్టడాల అసలైన ఛాయాచిత్రాలు.',
         }}
-        breadcrumb={{ en: 'Gallery', te: 'చిత్రమాలిక' }}
+        breadcrumb={{ en: 'Gallery', te: 'చిత్రమాలిక',
+  hi: 'चित्रशाला' }}
         image="/images/temple/temple-panorama.webp"
       />
 

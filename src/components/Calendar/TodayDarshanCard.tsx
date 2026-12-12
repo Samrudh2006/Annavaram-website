@@ -43,18 +43,24 @@ export const TodayDarshanCard: React.FC = () => {
   const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
   const todayFestival = FESTIVALS_2027.find((f) => f.dates.includes(iso));
 
-  const rows: Array<{ label: { en: string; te: string }; value: { en: string; te: string } }> = [
+  const rows: Array<{ label: { en: string; te: string; hi?: string }; value: { en: string; te: string; hi?: string } }> = [
     {
-      label: { en: 'Sarva Darshanam (free)', te: 'సర్వ దర్శనం (ఉచితం)' },
-      value: { en: '6:00 AM to 9:00 PM, with a short midday break', te: 'ఉ. 6:00 నుండి రా. 9:00 వరకు, మధ్యాహ్నం కొద్దిసేపు విరామం' },
+      label: { en: 'Sarva Darshanam (free)', te: 'సర్వ దర్శనం (ఉచితం)',
+  hi: 'सर्व दर्शनम् (निःशुल्क)' },
+      value: { en: '6:00 AM to 9:00 PM, with a short midday break', te: 'ఉ. 6:00 నుండి రా. 9:00 వరకు, మధ్యాహ్నం కొద్దిసేపు విరామం',
+  hi: 'प्रातः 6:00 से रात 9:00 बजे तक, दोपहर में थोड़ा अंतराल' },
     },
     {
-      label: { en: 'Satyanarayana Swamy Vratham', te: 'శ్రీ సత్యనారాయణ స్వామి వ్రతం' },
-      value: { en: 'Batches 6:00 AM to 6:00 PM', te: 'బ్యాచ్‌లు ఉ. 6:00 నుండి సా. 6:00 వరకు' },
+      label: { en: 'Satyanarayana Swamy Vratham', te: 'శ్రీ సత్యనారాయణ స్వామి వ్రతం',
+  hi: 'सत्यनारायण स्वामी व्रत' },
+      value: { en: 'Batches 6:00 AM to 6:00 PM', te: 'బ్యాచ్‌లు ఉ. 6:00 నుండి సా. 6:00 వరకు',
+  hi: 'बैच प्रातः 6:00 से सायं 6:00 बजे तक' },
     },
     {
-      label: { en: 'Temple doors', te: 'ఆలయ ద్వారాలు' },
-      value: { en: 'Open 3:30 AM, close 9:00 PM', te: 'ఉ. 3:30 కి తెరుస్తారు, రా. 9:00 కి మూసివేస్తారు' },
+      label: { en: 'Temple doors', te: 'ఆలయ ద్వారాలు',
+  hi: 'मंदिर के द्वार' },
+      value: { en: 'Open 3:30 AM, close 9:00 PM', te: 'ఉ. 3:30 కి తెరుస్తారు, రా. 9:00 కి మూసివేస్తారు',
+  hi: 'प्रातः 3:30 खुलते हैं, रात 9:00 बजे बंद' },
     },
   ];
 
@@ -84,6 +90,7 @@ export const TodayDarshanCard: React.FC = () => {
               {t({
                 en: 'The official Darshan and Sevas pages differ slightly at midday. Confirm at the temple.',
                 te: 'మధ్యాహ్న సమయంలో అధికారిక దర్శన, సేవల పేజీలు కొద్దిగా భిన్నంగా ఉన్నాయి. ఆలయంలో నిర్ధారించుకోండి.',
+  hi: 'आधिकारिक दर्शन और सेवा पृष्ठों में दोपहर के समय में थोड़ा अंतर है। मंदिर में पुष्टि करें।',
               })}{' '}
               <Link to="/darshan-sevas" className="underline">
                 {t({ en: 'Full timings', te: 'పూర్తి వేళలు', hi: 'पूरा समय' })}
@@ -101,10 +108,12 @@ export const TodayDarshanCard: React.FC = () => {
                 ? t({
                     en: 'The tithi changes close to sunrise today, so we do not show one. Check a panchang or the temple.',
                     te: 'ఈ రోజు సూర్యోదయానికి దగ్గరగా తిథి మారుతోంది, అందుకే ఇక్కడ చూపడం లేదు. పంచాంగం లేదా ఆలయాన్ని చూడండి.',
+  hi: 'आज सूर्योदय के निकट तिथि बदल रही है, इसलिए हम एक तिथि नहीं दिखा रहे। पंचांग या मंदिर से देख लें।',
                   })
                 : p
                 ? `${t(p.paksha)} ${t(p.tithi)}`
-                : t({ en: 'Tithi is loading', te: 'తిథి లోడ్ అవుతోంది' })}
+                : t({ en: 'Tithi is loading', te: 'తిథి లోడ్ అవుతోంది',
+  hi: 'तिथि लोड हो रही है' })}
             </p>
             <p className="flex items-start gap-2">
               <span>
@@ -113,6 +122,7 @@ export const TodayDarshanCard: React.FC = () => {
                   : t({
                       en: 'No festival from our approximate calendar today. Check the Devasthanam for temple notices.',
                       te: 'మా సుమారు క్యాలెండర్ ప్రకారం ఈ రోజు పండుగ లేదు. ఆలయ ప్రకటనల కోసం దేవస్థానాన్ని చూడండి.',
+  hi: 'हमारे अनुमानित पंचांग में आज कोई उत्सव नहीं है। मंदिर की सूचनाओं के लिए देवस्थानम देखें।',
                     })}
               </span>
             </p>
@@ -120,6 +130,7 @@ export const TodayDarshanCard: React.FC = () => {
               {t({
                 en: 'Tithi is computed for sunrise at Annavaram. It is not an official almanac entry.',
                 te: 'తిథి అన్నవరంలో సూర్యోదయ సమయానికి లెక్కించబడింది. ఇది అధికారిక పంచాంగం కాదు.',
+  hi: 'तिथि अन्नवरम में सूर्योदय के आधार पर गणना की गई है। यह आधिकारिक पंचांग प्रविष्टि नहीं है।',
               })}
             </p>
           </div>

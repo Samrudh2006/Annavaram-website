@@ -6,27 +6,32 @@ const SOLAR_STOPS = [
   {
     hour: '6:00 AM',
     angle: -65,
-    ritual: { en: 'Sarva Darshan & Morning Vratham Batches Begin', te: 'సర్వదర్శనం & ఉదయ వ్రతాలు ప్రారంభం' },
+    ritual: { en: 'Sarva Darshan & Morning Vratham Batches Begin', te: 'సర్వదర్శనం & ఉదయ వ్రతాలు ప్రారంభం',
+  hi: 'सर्व दर्शन एवं प्रातःकालीन व्रत बैच आरंभ' },
   },
   {
     hour: '9:30 AM',
     angle: -30,
-    ritual: { en: 'Sri Vari Nitya Kalyanam', te: 'శ్రీ వారి నిత్య కల్యాణం' },
+    ritual: { en: 'Sri Vari Nitya Kalyanam', te: 'శ్రీ వారి నిత్య కల్యాణం',
+  hi: 'श्री वारि नित्य कल्याणम्' },
   },
   {
     hour: '12:00 PM',
     angle: 0,
-    ritual: { en: 'Solar Noon · Rajabhoga Mahanivedana Pause', te: 'మధ్యాహ్నం · రాజభోగ మహానివేదన విరామం' },
+    ritual: { en: 'Solar Noon · Rajabhoga Mahanivedana Pause', te: 'మధ్యాహ్నం · రాజభోగ మహానివేదన విరామం',
+  hi: 'सौर मध्याह्न · राजभोग महानिवेदन अंतराल' },
   },
   {
     hour: '3:30 PM',
     angle: 35,
-    ritual: { en: 'Afternoon Darshan & Vratham Batches', te: 'మధ్యాహ్న దర్శనం & వ్రతాలు' },
+    ritual: { en: 'Afternoon Darshan & Vratham Batches', te: 'మధ్యాహ్న దర్శనం & వ్రతాలు',
+  hi: 'अपराह्न दर्शन एवं व्रत बैच' },
   },
   {
     hour: '6:00 PM',
     angle: 65,
-    ritual: { en: 'Final Vratham Batch & Evening Lamps', te: 'సాయంకాల వ్రత సమాప్తి & దీపారాధన' },
+    ritual: { en: 'Final Vratham Batch & Evening Lamps', te: 'సాయంకాల వ్రత సమాప్తి & దీపారాధన',
+  hi: 'अंतिम व्रत बैच एवं संध्या दीप' },
   },
 ];
 
@@ -40,7 +45,8 @@ export const SundialExplainer: React.FC = () => {
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E0B14]">
           <Sun className="w-4 h-4 text-[#F5A623]" />
-          <span>{t({ en: 'Interactive 1943 Solar Shadow Guide', te: '1943 సూర్య నీడ సమయ దర్శిని' })}</span>
+          <span>{t({ en: 'Interactive 1943 Solar Shadow Guide', te: '1943 సూర్య నీడ సమయ దర్శిని',
+  hi: 'इंटरैक्टिव 1943 सौर छाया मार्गदर्शिका' })}</span>
         </span>
         <span className="inline-block px-2.5 py-1 rounded-md bg-[#2E0B14] text-[#F5A623] text-xs font-semibold">
           {current.hour}

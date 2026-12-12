@@ -125,7 +125,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 if (!credit) return null;
                 return (
                   <p className={`mt-2 text-xs text-[#FBF7F0]/65 ${lang === 'te' ? 'font-telugu' : ''}`}>
-                    {t({ en: 'Photo credit:', te: 'చిత్ర క్రెడిట్:' })} {credit.author} · {credit.license} ·{' '}
+                    {t({ en: 'Photo credit:', te: 'చిత్ర క్రెడిట్:',
+  hi: 'चित्र श्रेय:' })} {credit.author} · {credit.license} ·{' '}
                     <a
                       href={credit.source}
                       target="_blank"

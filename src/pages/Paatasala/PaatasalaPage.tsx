@@ -143,12 +143,14 @@ export const PaatasalaPage: React.FC = () => {
     <main>
       <PageHero
         eyebrow={{ en: 'VIDYADANAM · THE DEVASHANAM SCHOOLS', te: 'విద్యాదానం · దేవస్థాన విద్యాసంస్థలు' }}
-        title={{ en: 'Smartha Agama Paatasala', te: 'స్మార్త ఆగమ పాఠశాల' }}
+        title={{ en: 'Smartha Agama Paatasala', te: 'స్మార్త ఆగమ పాఠశాల',
+  hi: 'स्मार्त आगम पाठशाला' }}
         subtitle={{
           en: 'The devasthanam Vedic and Agama school on Ratnagiri hill: what the official site publishes, what its principal describes, and what is still unverified.',
           te: 'రత్నగిరి కొండపై దేవస్థానం నడిపే స్మార్త, ఆగమ విద్యా కేంద్రం: అధికారిక వెబ్‌సైట్‌లో ఉన్నది, ప్రధాన అధ్యాపకులు చెప్పినది, ఇంకా ధృవీకరించనిది.',
         }}
-        breadcrumb={{ en: 'Smartha Agama Paatasala', te: 'స్మార్త ఆగమ పాఠశాల' }}
+        breadcrumb={{ en: 'Smartha Agama Paatasala', te: 'స్మార్త ఆగమ పాఠశాల',
+  hi: 'स्मार्त आगम पाठशाला' }}
         image={HERO_IMAGE}
       />
 

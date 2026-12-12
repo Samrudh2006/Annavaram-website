@@ -9,8 +9,8 @@
 
 export interface PracticalHelp {
   id: string;
-  title: { en: string; te: string };
-  body: { en: string; te: string };
+  title: { en: string; te: string; hi?: string };
+  body: { en: string; te: string; hi?: string };
   source: string;
   sourceLabel: string;
   verified: string;

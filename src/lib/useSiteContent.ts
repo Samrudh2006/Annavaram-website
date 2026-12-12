@@ -14,9 +14,9 @@ import { DEFAULT_LIVE_STATUS, getLiveTempleStatus } from '../data/adminStore';
 interface AnnouncementRow {
   id: string;
   slug: string;
-  category: { en: string; te: string };
-  title: { en: string; te: string };
-  summary: { en: string; te: string };
+  category: { en: string; te: string; hi?: string };
+  title: { en: string; te: string; hi?: string };
+  summary: { en: string; te: string; hi?: string };
   verified_date: string | null;
   link: string | null;
   sort_order: number;

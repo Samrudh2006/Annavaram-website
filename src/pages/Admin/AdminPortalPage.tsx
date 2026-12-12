@@ -305,7 +305,7 @@ const inputClass =
 const BiField: React.FC<{
   label: string;
   value: unknown;
-  onChange: (value: { en: string; te: string }) => void;
+  onChange: (value: { en: string; te: string; hi?: string }) => void;
   multiline?: boolean;
 }> = ({ label, value, onChange, multiline }) => {
   const bi = readBi(value);

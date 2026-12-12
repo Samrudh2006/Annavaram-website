@@ -75,7 +75,8 @@ export const AboutPage: React.FC = () => {
           en: 'Discover the sacred 1891 origin, Trimurtyatmaka sanctum, chariot architecture, and Ratnagiri Hill heritage.',
           te: '1891 నాటి ఆవిర్భావ గాథ, త్రిమూర్త్యాత్మక గర్భాలయం, రథాకృతి నిర్మాణం మరియు రత్నగిరి వైభవం.',
         }}
-        breadcrumb={{ en: 'About the Temple', te: 'ఆలయ విశేషాలు' }}
+        breadcrumb={{ en: 'About the Temple', te: 'ఆలయ విశేషాలు',
+  hi: 'मंदिर का परिचय' }}
         image="/images/official/history.webp"
       />
 

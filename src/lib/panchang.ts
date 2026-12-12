@@ -8,9 +8,9 @@ const TITHI_TE = ['పాడ్యమి', 'విదియ', 'తదియ', '�
 export interface TodayPanchang {
   ymd: string;
   tithiNumber: number; // 1..30
-  paksha: { en: string; te: string };
-  tithi: { en: string; te: string };
-  moon: { en: string; te: string };
+  paksha: { en: string; te: string; hi?: string };
+  tithi: { en: string; te: string; hi?: string };
+  moon: { en: string; te: string; hi?: string };
   nearChange: boolean; // tithi changes within about 2 hours of sunrise
 }
 
@@ -21,8 +21,8 @@ export function istYmd(now: Date = new Date()): { y: number; m: number; d: numbe
 }
 
 export function describeTithi(n: number, elongation: number) {
-  let tithi: { en: string; te: string };
-  let paksha: { en: string; te: string };
+  let tithi: { en: string; te: string; hi?: string };
+  let paksha: { en: string; te: string; hi?: string };
   if (n === 15) {
     tithi = { en: 'Purnima', te: 'పౌర్ణమి' };
     paksha = { en: 'Shukla', te: 'శుక్ల' };
@@ -36,7 +36,7 @@ export function describeTithi(n: number, elongation: number) {
     tithi = { en: TITHI_EN[n - 16], te: TITHI_TE[n - 16] };
     paksha = { en: 'Krishna', te: 'కృష్ణ' };
   }
-  let moon: { en: string; te: string };
+  let moon: { en: string; te: string; hi?: string };
   if (n === 30) moon = { en: 'New moon', te: 'అమావాస్య' };
   else if (n === 15) moon = { en: 'Full moon', te: 'పున్నమి చంద్రుడు' };
   else if (elongation < 180) moon = { en: 'Waxing moon', te: 'వృద్ధి చెందే చంద్రుడు' };

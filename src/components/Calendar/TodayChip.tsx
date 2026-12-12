@@ -38,11 +38,13 @@ export const TodayChip: React.FC<{ className?: string }> = ({ className = '' }) 
     <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}>
       <div
         className="rounded-lg border border-[#8A5A00]/40 bg-[#FBF7F0] px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#2E0B14]"
-        aria-label={t({ en: 'Today', te: 'ఈ రోజు' })}
+        aria-label={t({ en: 'Today', te: 'ఈ రోజు',
+  hi: 'आज' })}
       >
         <span className="inline-flex items-center gap-2 font-semibold">
           <CalendarDays className="w-4 h-4 text-[#8A5A00]" aria-hidden="true" />
-          {t({ en: 'Today', te: 'ఈ రోజు' })}: {dateText}
+          {t({ en: 'Today', te: 'ఈ రోజు',
+  hi: 'आज' })}: {dateText}
         </span>
         {p && (
           <span className="inline-flex items-center gap-2">
@@ -54,6 +56,7 @@ export const TodayChip: React.FC<{ className?: string }> = ({ className = '' }) 
           {t({
             en: 'Tithi is computed for sunrise at Annavaram. Not an official almanac entry; confirm with the Devasthanam.',
             te: 'తిథి అన్నవరంలో సూర్యోదయ సమయానికి లెక్కించబడింది. అధికారిక పంచాంగం కాదు; దేవస్థానంతో నిర్ధారించుకోండి.',
+  hi: 'तिथि अन्नवरम में सूर्योदय के आधार पर गणना की गई है। यह आधिकारिक पंचांग प्रविष्टि नहीं है; देवस्थानम से पुष्टि करें।',
           })}
         </span>
       </div>

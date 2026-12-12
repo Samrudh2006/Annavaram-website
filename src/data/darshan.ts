@@ -180,7 +180,8 @@ export const DAILY_TEMPLE_SCHEDULE: DailyScheduleItem[] = [
   },
   {
     time: '09:30 AM',
-    ritual: { en: 'Sri Vari Nitya Kalyanam', te: 'శ్రీ వారి నిత్య కల్యాణం' },
+    ritual: { en: 'Sri Vari Nitya Kalyanam', te: 'శ్రీ వారి నిత్య కల్యాణం',
+  hi: 'श्री वारि नित्य कल्याणम्' },
     notes: { en: 'Daily celestial wedding ritual', te: 'ప్రతిరోజూ నిర్వహించే కల్యాణోత్సవం' },
   },
   {

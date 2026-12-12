@@ -697,7 +697,8 @@ sizes="(max-width: 640px) 46vw, 300px"
               to="/darshan-sevas"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-[#F5A623] hover:bg-[#F5A623] text-[#2E0B14] font-semibold text-sm transition-colors"
             >
-              <span>{t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు' })}</span>
+              <span>{t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు',
+  hi: 'दर्शन एवं सेवाएं' })}</span>
             </Link>
             <Link
               to="/stay-guide"
