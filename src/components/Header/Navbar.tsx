@@ -106,15 +106,19 @@ export const Navbar: React.FC = () => {
               className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-full transition-transform duration-300 group-hover:scale-105"
             />
             <div className="block sm:hidden min-w-0 font-display font-semibold text-[#2E0B14] text-[10px] leading-[1.15] tracking-normal">
-              <span className="block whitespace-nowrap">{t({ en: 'Sri Veera Venkata', te: 'శ్రీ వీర వేంకట' })}</span>
-              <span className="block whitespace-nowrap">{t({ en: 'Satyanarayana Swamy', te: 'సత్యనారాయణ స్వామి' })}</span>
+              <span className="block whitespace-nowrap">{t({ en: 'Sri Veera Venkata', te: 'శ్రీ వీర వేంకట',
+  hi: 'श्री वीर वेंकट' })}</span>
+              <span className="block whitespace-nowrap">{t({ en: 'Satyanarayana Swamy', te: 'సత్యనారాయణ స్వామి',
+  hi: 'सत्यनारायण स्वामी' })}</span>
             </div>
             <div className="hidden sm:block leading-tight min-w-0">
               <span className="block font-display text-sm font-semibold tracking-wide text-[#2E0B14]">
-                {t({ en: 'Annavaram', te: 'అన్నవరం' })}
+                {t({ en: 'Annavaram', te: 'అన్నవరం',
+  hi: 'अन्नवरम' })}
               </span>
               <span className="block text-[9px] uppercase tracking-[0.18em] whitespace-nowrap text-[#2E0B14]/75 font-semibold">
-                {t({ en: 'Ratnagiri Heritage', te: 'రత్నగిరి క్షేత్రం' })}
+                {t({ en: 'Ratnagiri Heritage', te: 'రత్నగిరి క్షేత్రం',
+  hi: 'रत्नगिरि धरोहर' })}
               </span>
             </div>
           </Link>
@@ -251,7 +255,8 @@ export const Navbar: React.FC = () => {
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#F5A623] text-[#2E0B14]"
               >
-                <span>{t({ en: 'Official AP Temples Booking', te: 'అధికారిక బుకింగ్ పోర్టల్' })}</span>
+                <span>{t({ en: 'Official AP Temples Booking', te: 'అధికారిక బుకింగ్ పోర్టల్',
+  hi: 'आधिकारिक AP मंदिर बुकिंग' })}</span>
               </a>
             </div>
           </div>

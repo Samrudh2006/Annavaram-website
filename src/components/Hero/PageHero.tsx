@@ -41,7 +41,8 @@ export const PageHero: React.FC<PageHeroProps> = ({
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#F5A623]">
           <Link to="/" className="hover:underline">
-            {t({ en: 'Home', te: 'ముఖపేజీ' })}
+            {t({ en: 'Home', te: 'ముఖపేజీ',
+  hi: 'मुखपृष्ठ' })}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 opacity-70" />
           <span className="text-[#FBF7F0]/90">{t(breadcrumb)}</span>

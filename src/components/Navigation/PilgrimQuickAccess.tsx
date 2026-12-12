@@ -11,37 +11,44 @@ export const PilgrimQuickAccess: React.FC = () => {
     {
       to: '/darshan-sevas#darshan',
       icon: Clock,
-      label: { en: 'Darshan Timings', te: 'దర్శన వేళలు' },
+      label: { en: 'Darshan Timings', te: 'దర్శన వేళలు',
+  hi: 'दर्शन समय' },
     },
     {
       to: '/darshan-sevas#sevas',
       icon: BookOpen,
-      label: { en: 'Satyanarayana Vratham', te: 'సత్యనారాయణ వ్రతం' },
+      label: { en: 'Satyanarayana Vratham', te: 'సత్యనారాయణ వ్రతం',
+  hi: 'सत्यनारायण व्रत' },
     },
     {
       to: '/darshan-sevas#sundial',
       icon: Utensils,
-      label: { en: 'Prasadam & Sundial', te: 'ప్రసాదం & నీడ గడియారం' },
+      label: { en: 'Prasadam & Sundial', te: 'ప్రసాదం & నీడ గడియారం',
+  hi: 'प्रसाद एवं धूपघड़ी' },
     },
     {
       to: '/stay-guide#visit-planner',
       icon: Hotel,
-      label: { en: 'Visit Planner & Stay', te: 'యాత్రా ప్రణాళిక & వసతి' },
+      label: { en: 'Visit Planner & Stay', te: 'యాత్రా ప్రణాళిక & వసతి',
+  hi: 'यात्रा योजना एवं ठहरना' },
     },
     {
       to: '/stay-guide#travel-map',
       icon: Compass,
-      label: { en: 'How to Reach & Map', te: 'రవాణా & మ్యాప్' },
+      label: { en: 'How to Reach & Map', te: 'రవాణా & మ్యాప్',
+  hi: 'कैसे पहुँचें एवं नक्शा' },
     },
     {
       to: '/checklist',
       icon: ListChecks,
-      label: { en: 'Pilgrim Checklist', te: 'యాత్రికుల జాబితా' },
+      label: { en: 'Pilgrim Checklist', te: 'యాత్రికుల జాబితా',
+  hi: 'तीर्थयात्री सूची' },
     },
     {
       to: '/faq-contact',
       icon: HelpCircle,
-      label: { en: 'FAQ & Helplines', te: 'సందేహాలు & ఫోన్లు' },
+      label: { en: 'FAQ & Helplines', te: 'సందేహాలు & ఫోన్లు',
+  hi: 'प्रश्न एवं हेल्पलाइन' },
     },
   ];
 
@@ -75,7 +82,8 @@ export const PilgrimQuickAccess: React.FC = () => {
               lang === 'te' ? 'font-telugu' : ''
             }`}
           >
-            <span>{t({ en: 'Official e-Booking', te: 'అధికారిక బుకింగ్' })}</span>
+            <span>{t({ en: 'Official e-Booking', te: 'అధికారిక బుకింగ్',
+  hi: 'आधिकारिक ई-बुकिंग' })}</span>
           </a>
         </div>
       </div>

@@ -36,7 +36,8 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
     DARSHAN_OPTIONS.forEach((d) =>
       entries.push({
         id: `d-${d.id}`,
-        category: { en: 'Darshan', te: 'దర్శనం' },
+        category: { en: 'Darshan', te: 'దర్శనం',
+  hi: 'दर्शन' },
         title: d.name,
         snippet: d.timings,
         route: '/darshan-sevas#darshan',
@@ -45,7 +46,8 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
     SEVAS_LIST.forEach((s) =>
       entries.push({
         id: `s-${s.id}`,
-        category: { en: 'Seva & Vratham', te: 'సేవ & వ్రతం' },
+        category: { en: 'Seva & Vratham', te: 'సేవ & వ్రతం',
+  hi: 'सेवा एवं व्रत' },
         title: s.title,
         snippet: s.rate,
         route: '/darshan-sevas#sevas',
@@ -54,7 +56,8 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
     FESTIVALS_LIST.forEach((f) =>
       entries.push({
         id: `f-${f.id}`,
-        category: { en: 'Festival', te: 'ఉత్సవం' },
+        category: { en: 'Festival', te: 'ఉత్సవం',
+  hi: 'उत्सव' },
         title: f.name,
         snippet: f.lunarTiming,
         route: '/festivals',
@@ -63,7 +66,8 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
     ARCHITECTURE_FEATURES.forEach((a) =>
       entries.push({
         id: `a-${a.id}`,
-        category: { en: 'Heritage', te: 'ఆలయ విశేషాలు' },
+        category: { en: 'Heritage', te: 'ఆలయ విశేషాలు',
+  hi: 'धरोहर' },
         title: a.title,
         snippet: a.subtitle,
         route: '/about#architecture',
@@ -72,7 +76,8 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
     GUEST_HOUSES.forEach((g) =>
       entries.push({
         id: `g-${g.name.en}`,
-        category: { en: 'Accommodation', te: 'వసతి' },
+        category: { en: 'Accommodation', te: 'వసతి',
+  hi: 'आवास' },
         title: g.name,
         snippet: g.bookingNote,
         route: '/stay-guide',
@@ -81,7 +86,8 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
     TRAVEL_CONNECTIVITY.forEach((tr) =>
       entries.push({
         id: `tr-${tr.mode}`,
-        category: { en: 'Travel', te: 'రవాణా' },
+        category: { en: 'Travel', te: 'రవాణా',
+  hi: 'यात्रा' },
         title: tr.title,
         snippet: tr.details,
         route: '/stay-guide',
@@ -90,7 +96,8 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
     FAQ_LIST.forEach((q) =>
       entries.push({
         id: `q-${q.id}`,
-        category: { en: 'FAQ', te: 'సందేహం' },
+        category: { en: 'FAQ', te: 'సందేహం',
+  hi: 'प्रश्न' },
         title: q.question,
         snippet: q.answer,
         route: '/faq-contact',
@@ -99,7 +106,8 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
     OFFICIAL_ANNOUNCEMENTS.forEach((ann) =>
       entries.push({
         id: `ann-${ann.id}`,
-        category: { en: 'Notice', te: 'ప్రకటన' },
+        category: { en: 'Notice', te: 'ప్రకటన',
+  hi: 'सूचना' },
         title: ann.title,
         snippet: ann.summary,
         route: '/faq-contact',
@@ -177,6 +185,7 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
                 placeholder={t({
                   en: 'Search darshan, vratham, rooms, sundial, festivals...',
                   te: 'దర్శనం, వ్రతం, గదులు, నీడ గడియారం, ఉత్సవాలు వెతకండి...',
+  hi: 'दर्शन, व्रत, कमरे, धूपघड़ी, उत्सव खोजिए...',
                 })}
                 className="flex-1 bg-transparent text-sm text-[#FBF7F0] placeholder:text-[#FBF7F0]/60 focus:outline-none"
               />
@@ -196,6 +205,7 @@ export const SiteSearchModal: React.FC<SiteSearchModalProps> = ({ open, onClose 
                   {t({
                     en: 'No matching temple information found. Try "Vratham", "Sarva Darshan", "Sundial", or "CRO".',
                     te: 'సరిపోయే సమాచారం దొరకలేదు. "వ్రతం", "దర్శనం", లేదా "వసతి" అని వెతకండి.',
+  hi: 'मंदिर की कोई मिलती जानकारी नहीं मिली। "व्रत", "सर्व दर्शन", "धूपघड़ी" या "CRO" आज़माइए।',
                   })}
                 </div>
               ) : (

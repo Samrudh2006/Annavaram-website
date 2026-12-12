@@ -265,6 +265,7 @@ export const CinematicHero: React.FC = () => {
             {t({
               en: 'Atop the sacred Ratnagiri Hill overlooking the Pampa River, experience the Trimurtyatmaka sanctum, daily Satyanarayana Swamy Vratham, and unbroken Vedic heritage.',
               te: 'పవిత్ర పంపా నది తీరాన రత్నగిరి కొండపై త్రిమూర్త్యాత్మక సత్యనారాయణ స్వామి దర్శనం మరియు నిత్య వ్రత సంప్రదాయాలను అనుభవించండి.',
+  hi: 'पम्पा नदी को निहारते पवित्र रत्नगिरि शिखर पर, त्रिमूर्त्यात्मक गर्भगृह, प्रतिदिन का सत्यनारायण स्वामी व्रत और अखंड वैदिक परंपरा का अनुभव कीजिए।',
             })}
           </p>
 
@@ -287,7 +288,7 @@ export const CinematicHero: React.FC = () => {
 
       </div>
       {/* Slim darshan strip: timings, audio and seva booking in one row, gopuram stays open */}
-      <div className="absolute inset-x-0 bottom-0 z-30 border-t border-[#F5A623]/30 bg-[#2E0B14]/90 backdrop-blur-sm">
+      <div data-hero-strip className="absolute inset-x-0 bottom-0 z-30 border-t border-[#F5A623]/30 bg-[#2E0B14]/90 backdrop-blur-sm">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-8 py-2 sm:py-2.5 pl-16 sm:pl-20 pr-20 sm:pr-28">
           <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
             <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 max-w-[12.5rem] sm:max-w-none text-[11px] sm:text-xs text-[#FBF7F0]/85 ${lang === 'te' ? 'font-telugu' : ''}`}>

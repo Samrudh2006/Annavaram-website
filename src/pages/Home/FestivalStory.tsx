@@ -163,7 +163,8 @@ const FestivalStory: React.FC = () => {
     >
       {/* Archive rail */}
       <nav
-        aria-label={t({ en: 'Festivals', te: 'ఉత్సవాలు' })}
+        aria-label={t({ en: 'Festivals', te: 'ఉత్సవాలు',
+  hi: 'उत्सव' })}
         className="order-2 lg:order-1 lg:col-span-4"
       >
         <ol

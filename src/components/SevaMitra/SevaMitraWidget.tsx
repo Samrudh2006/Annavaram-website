@@ -209,6 +209,37 @@ export const SevaMitraWidget: React.FC = () => {
   // Telugu is the default on every page. After that the language follows the
   // visitor automatically: Telugu script gives Telugu, English words give English,
   // Telugu written in English letters gives Tenglish (see detectLang).
+  const [dockBottom, setDockBottom] = useState<number | null>(null);
+
+  // The hero carries a slim timings strip pinned to its own bottom edge, and on a
+  // phone that strip fills the bottom of the first screen. A dock fixed to the
+  // viewport floor lands on top of it, so measure the strip and sit above it.
+  React.useEffect(() => {
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const strip = document.querySelector('[data-hero-strip]');
+      const safe = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--seva-safe-bottom')) || 0;
+      let offset = 20 + safe;
+      if (strip) {
+        const r = strip.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {
+          offset = Math.max(offset, Math.round(window.innerHeight - r.top) + 12);
+        }
+      }
+      setDockBottom(offset);
+    };
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(measure); };
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const [mitraLang, setMitraLang] = useState<MitraLang>('te');
 
   // The language in use right now, readable synchronously so an answer and its voice
@@ -633,6 +664,7 @@ export const SevaMitraWidget: React.FC = () => {
   return (
     <div
       className="seva-dock fixed right-3 z-[60] sm:right-5"
+      style={dockBottom === null ? undefined : { bottom: `${dockBottom}px` }}
     >
         {open && (
           <div

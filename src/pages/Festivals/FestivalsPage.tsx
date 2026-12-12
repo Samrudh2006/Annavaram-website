@@ -31,7 +31,8 @@ export const FestivalsPage: React.FC = () => {
           en: 'Celebrate Vaishakha Kalyana Mahotsavam, Kartika Masam Pampa Teppotsavam, Sri Jayanthi, and Devi Navaratrulu.',
           te: 'వైశాఖ కల్యాణ మహోత్సవం, కార్తీక మాస పంపా నది తెప్పోత్సవం, శ్రీ జయంతి మరియు దేవీ నవరాత్రుల విశేషాలు.',
         }}
-        breadcrumb={{ en: 'Festivals', te: 'ఉత్సవాలు' }}
+        breadcrumb={{ en: 'Festivals', te: 'ఉత్సవాలు',
+  hi: 'उत्सव' }}
         image="/images/official/kalyanam-utsav-1.webp"
       />
 

@@ -36,7 +36,8 @@ export const AccessibilityPanel: React.FC = () => {
         >
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg font-semibold text-[#F5A623]">
-              {t({ en: 'Accessibility', te: 'సౌలభ్య నియంత్రణలు' })}
+              {t({ en: 'Accessibility', te: 'సౌలభ్య నియంత్రణలు',
+  hi: 'सुगम्यता' })}
             </h2>
             <button
               type="button"
@@ -51,7 +52,8 @@ export const AccessibilityPanel: React.FC = () => {
           {/* Font Scale */}
           <div className="space-y-1.5">
             <span className="text-xs text-[#FBF7F0]/80">
-              {t({ en: 'Text Size', te: 'అక్షర పరిమాణం' })}
+              {t({ en: 'Text Size', te: 'అక్షర పరిమాణం',
+  hi: 'अक्षर आकार' })}
             </span>
             <div className="grid grid-cols-3 gap-1.5">
               {(['base', 'lg', 'xl'] as const).map((s) => (
@@ -79,7 +81,8 @@ export const AccessibilityPanel: React.FC = () => {
               aria-pressed={highContrast}
               className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-[#2E0B14] text-xs font-medium cursor-pointer"
             >
-              <span>{t({ en: 'High Contrast', te: 'అధిక కాంట్రాస్ట్' })}</span>
+              <span>{t({ en: 'High Contrast', te: 'అధిక కాంట్రాస్ట్',
+  hi: 'उच्च कंट्रास्ट' })}</span>
               <span className="text-[#F5A623] font-bold">{highContrast ? 'ON' : 'OFF'}</span>
             </button>
 
@@ -89,7 +92,8 @@ export const AccessibilityPanel: React.FC = () => {
               aria-pressed={reducedMotion}
               className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-[#2E0B14] text-xs font-medium cursor-pointer"
             >
-              <span>{t({ en: 'Reduced Motion', te: 'తక్కువ యానిమేషన్' })}</span>
+              <span>{t({ en: 'Reduced Motion', te: 'తక్కువ యానిమేషన్',
+  hi: 'कम एनिमेशन' })}</span>
               <span className="text-[#F5A623] font-bold">{reducedMotion ? 'ON' : 'OFF'}</span>
             </button>
           </div>
@@ -100,7 +104,8 @@ export const AccessibilityPanel: React.FC = () => {
             className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 text-xs text-[#F5A623] hover:underline cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>{t({ en: 'Reset Preferences', te: 'రీసెట్ చేయండి' })}</span>
+            <span>{t({ en: 'Reset Preferences', te: 'రీసెట్ చేయండి',
+  hi: 'सेटिंग रीसेट करें' })}</span>
           </button>
         </div>
       )}

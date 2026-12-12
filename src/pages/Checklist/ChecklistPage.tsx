@@ -60,7 +60,8 @@ export const ChecklistPage: React.FC = () => {
           en: 'A printable checklist of what to bring, the dress code, and temple rules, compiled from official Devasthanam information.',
           te: 'తీసుకువెళ్లాల్సినవి, వస్త్రధారణ మరియు ఆలయ నియమాల ప్రింట్ చేసుకోగల జాబితా, అధికారిక దేవస్థానం సమాచారం ఆధారంగా.',
         }}
-        breadcrumb={{ en: 'Pilgrim Checklist', te: 'యాత్రికుల జాబితా' }}
+        breadcrumb={{ en: 'Pilgrim Checklist', te: 'యాత్రికుల జాబితా',
+  hi: 'तीर्थयात्री सूची' }}
         image="/images/temple/entrance-arch.webp"
       />
 

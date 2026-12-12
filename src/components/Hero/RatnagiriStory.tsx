@@ -23,33 +23,42 @@ interface StoryState {
 const STORY_STATES: StoryState[] = [
   {
     id: 'sacred-hill',
-    eyebrow: { en: 'STATE 01 · THE SACRED HILL', te: 'దశ 01 · పవిత్ర కొండ' },
-    title: { en: 'Ratnagiri, Hill of the Sacred Gem', te: 'రత్నగిరి, దివ్య రత్న కొండ' },
+    eyebrow: { en: 'STATE 01 · THE SACRED HILL', te: 'దశ 01 · పవిత్ర కొండ',
+  hi: 'चरण 01 · पवित्र पर्वत' },
+    title: { en: 'Ratnagiri, Hill of the Sacred Gem', te: 'రత్నగిరి, దివ్య రత్న కొండ',
+  hi: 'रत्नगिरि, पवित्र रत्न का पर्वत' },
     body: {
       en: 'About 300 feet above the Godavari plains, with the sacred Pampa River at its foothills, Ratnagiri has drawn pilgrims since the temple was consecrated in 1891.',
       te: 'గోదావరి మైదానానికి సుమారు 300 అడుగుల ఎత్తులో, పవిత్ర పంపా నది అడుగున, 1891లో ఆలయ ప్రతిష్ఠ జరిగినప్పటి నుండి రత్నగిరి యాత్రికులను ఆకర్షిస్తోంది.',
+  hi: 'गोदावरी के मैदानों से लगभग 300 फुट ऊपर, तलहटी में पवित्र पम्पा नदी के साथ, 1891 में मंदिर की प्रतिष्ठा के बाद से रत्नगिरि तीर्थयात्रियों को अपनी ओर खींचता रहा है।',
     },
     image: '/images/temple/ratnagiri-hill-view.webp',
     alt: 'Ratnagiri Hill rising above the Godavari plains',
   },
   {
     id: 'the-temple',
-    eyebrow: { en: 'STATE 02 · THE TEMPLE', te: 'దశ 02 · ఆలయం' },
-    title: { en: 'A Chariot of Stone and Light', te: 'రాతి రథాకార ఆలయం' },
+    eyebrow: { en: 'STATE 02 · THE TEMPLE', te: 'దశ 02 · ఆలయం',
+  hi: 'चरण 02 · मंदिर' },
+    title: { en: 'A Chariot of Stone and Light', te: 'రాతి రథాకార ఆలయం',
+  hi: 'पत्थर और प्रकाश का रथ' },
     body: {
       en: 'The two-tier shrine is built like a cosmic chariot, a carved stone wheel at each corner, standing against the Eastern Ghats sky.',
       te: 'రెండు అంతస్తుల ఈ ఆలయం విశ్వ రథంలా నిర్మించబడింది, నాలుగు మూలలా పొరిగిన రాతి చక్రాలతో తూర్పు కనుమల ఆకాశానికి ఎదురుగా నిలుస్తుంది.',
+  hi: 'दो मंज़िला मंदिर ब्रह्मांडीय रथ की तरह बना है, हर कोने पर तराशा हुआ पत्थर का पहिया, पूर्वी घाट के आकाश के सामने खड़ा।',
     },
     image: '/images/temple/complex-view.webp',
     alt: 'Chariot-shaped main temple complex atop Ratnagiri Hill',
   },
   {
     id: 'divine-destination',
-    eyebrow: { en: 'STATE 03 · THE DIVINE DESTINATION', te: 'దశ 03 · దివ్య గమ్యం' },
-    title: { en: 'The Lord of Truth Himself', te: 'సత్య స్వరూపుడైన స్వామి' },
+    eyebrow: { en: 'STATE 03 · THE DIVINE DESTINATION', te: 'దశ 03 · దివ్య గమ్యం',
+  hi: 'चरण 03 · दिव्य गंतव्य' },
+    title: { en: 'The Lord of Truth Himself', te: 'సత్య స్వరూపుడైన స్వామి',
+  hi: 'स्वयं सत्य के स्वामी' },
     body: {
       en: 'Inside the sanctum, Sri Veera Venkata Satyanarayana Swamy manifests in the rare Trimurtyatmaka form, flanked by Anantha Lakshmi Satyavati Ammavaru and Lord Shiva.',
       te: 'గర్భాలయంలో శ్రీ వీర వెంకట సత్యనారాయణ స్వామి అరుదైన త్రిమూర్త్యాత్మక రూపంలో, అనంత లక్ష్మీ సత్యవతి అమ్మవారు మరియు పరమేశ్వరులతో కొలువై ఉన్నారు.',
+  hi: 'गर्भगृह में श्री वीर वेंकट सत्यनारायण स्वामी दुर्लभ त्रिमूर्त्यात्मक स्वरूप में विराजमान हैं, दोनों ओर अनंत लक्ष्मी सत्यवती अम्मावारु और भगवान शिव।',
     },
     image: '/images/temple/sanctum-deities.webp',
     alt: 'Sri Veera Venkata Satyanarayana Swamy with Anantha Lakshmi Satyavati Ammavaru and Lord Shiva in the sanctum',
@@ -57,11 +66,14 @@ const STORY_STATES: StoryState[] = [
   },
   {
     id: 'the-pilgrimage',
-    eyebrow: { en: 'STATE 04 · THE PILGRIMAGE', te: 'దశ 04 · యాత్ర' },
-    title: { en: 'Every Step Becomes a Vow', te: 'ప్రతి అడుగూ ఒక మొక్కు' },
+    eyebrow: { en: 'STATE 04 · THE PILGRIMAGE', te: 'దశ 04 · యాత్ర',
+  hi: 'चरण 04 · तीर्थयात्रा' },
+    title: { en: 'Every Step Becomes a Vow', te: 'ప్రతి అడుగూ ఒక మొక్కు',
+  hi: 'हर कदम एक व्रत बन जाता है' },
     body: {
       en: 'Climb the stone steps or ride the Ghat Road, join the daily Vratham, and share the free Annadanam meal served to every pilgrim on the hill.',
       te: 'రాతి మెట్లు ఎక్కండి లేదా ఘాట్ రోడ్డులో చేరండి, రోజువారీ వ్రతంలో పాల్గొనండి, కొండపై ప్రతి యాత్రికుడికి అందించే ఉచిత అన్నదానాన్ని పంచుకోండి.',
+  hi: 'पत्थर की सीढ़ियाँ चढ़िए या घाट रोड से जाइए, प्रतिदिन के व्रत में सम्मिलित हों, और पर्वत पर हर तीर्थयात्री को दिए जाने वाले निःशुल्क अन्नदान भोजन में सहभागी बनें।',
     },
     image: '/images/temple/temple-steps.webp',
     alt: 'Stone steps climbing Ratnagiri Hill to the temple',
@@ -203,7 +215,8 @@ export const RatnagiriStory: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      aria-label={t({ en: 'The story of Ratnagiri', te: 'రత్నగిరి కథ' })}
+      aria-label={t({ en: 'The story of Ratnagiri', te: 'రత్నగిరి కథ',
+  hi: 'रत्नगिरि की कथा' })}
       className={`relative bg-[#2E0B14] text-[#FBF7F0] overflow-hidden ${pinned ? 'h-screen' : ''}`}
     >
       {pinned ? (

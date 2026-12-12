@@ -34,7 +34,8 @@ export const NotFoundPage: React.FC = () => {
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-[#FBF7F0] text-[#2E0B14] border border-[#2E0B14]/35 text-xs font-semibold"
           >
             <Compass className="w-3.5 h-3.5 text-[#F5A623]" />
-            <span>{t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు' })}</span>
+            <span>{t({ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు',
+  hi: 'दर्शन एवं सेवाएं' })}</span>
           </Link>
         </div>
       </div>

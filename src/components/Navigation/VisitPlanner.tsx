@@ -56,7 +56,8 @@ export const VisitPlanner: React.FC = () => {
       note: { en: 'Batches 6:00 AM–6:00 PM (around 1 hour)', te: 'ఉదయం 6:00–సాయంత్రం 6:00 బ్యాచ్‌లు' },
     },
     kalyanam: {
-      label: { en: 'Sri Vari Nitya Kalyanam', te: 'శ్రీ వారి నిత్య కల్యాణం' },
+      label: { en: 'Sri Vari Nitya Kalyanam', te: 'శ్రీ వారి నిత్య కల్యాణం',
+  hi: 'श्री वारि नित्य कल्याणम्' },
       note: { en: 'Daily at 9:30 AM (Verify ticket at counter/portal)', te: 'ప్రతిరోజూ ఉదయం 9:30 (కౌంటర్‌లో తనిఖీ చేయండి)' },
     },
     suprabhata: {
@@ -130,7 +131,8 @@ export const VisitPlanner: React.FC = () => {
                 onChange={(e) => setSeva(e.target.value as typeof seva)}
                 className="w-full px-3 py-2.5 rounded-lg bg-[#FBF7F0] border border-[#2E0B14]/35 text-xs sm:text-sm text-[#2E0B14]"
               >
-                <option value="vratham">{t({ en: 'Satyanarayana Vratham', te: 'సత్యనారాయణ వ్రతం' })}</option>
+                <option value="vratham">{t({ en: 'Satyanarayana Vratham', te: 'సత్యనారాయణ వ్రతం',
+  hi: 'सत्यनारायण व्रत' })}</option>
                 <option value="kalyanam">{t({ en: 'Nitya Kalyanam (9:30 AM)', te: 'నిత్య కల్యాణం (9:30 AM)' })}</option>
                 <option value="suprabhata">{t({ en: 'Suprabhata Seva (3:30 AM)', te: 'సుప్రభాత సేవ (3:30 AM)' })}</option>
                 <option value="none">{t({ en: 'Darshan Only', te: 'దర్శనం మాత్రమే' })}</option>

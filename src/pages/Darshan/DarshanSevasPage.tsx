@@ -53,7 +53,8 @@ export const DarshanSevasPage: React.FC = () => {
           en: 'Verified daily schedule, darshan queues, Satyanarayana Swamy Vratham tiers, Godhuma Ravva Prasadam, and official booking links.',
           te: 'ధృవీకరించబడిన రోజువారీ వేళలు, దర్శన క్యూలు, సత్యనారాయణ వ్రత టికెట్లు మరియు అధికారిక బుకింగ్ వివరాలు.',
         }}
-        breadcrumb={{ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు' }}
+        breadcrumb={{ en: 'Darshan & Sevas', te: 'దర్శనం & సేవలు',
+  hi: 'दर्शन एवं सेवाएं' }}
         image="/images/temple/east-gopuram-01.webp"
       />
 

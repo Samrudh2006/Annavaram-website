@@ -48,11 +48,13 @@ export const VisitorCount: React.FC = () => {
       title={t({
         en: 'Anonymous visit count, no personal tracking',
         te: 'అనామక సందర్శనల లెక్క, వ్యక్తిగత ట్రాకింగ్ లేదు',
+  hi: 'गुमनाम आगंतुक गणना, कोई व्यक्तिगत ट्रैकिंग नहीं',
       })}
     >
       {t({
         en: `${formatted} pilgrim visits so far`,
         te: `ఇప్పటి వరకు ${formatted} యాత్రికుల సందర్శనలు`,
+  hi: `अब तक ${formatted} तीर्थयात्री आगमन`,
       })}
     </p>
   );

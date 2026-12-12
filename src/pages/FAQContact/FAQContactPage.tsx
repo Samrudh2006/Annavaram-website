@@ -70,7 +70,8 @@ export const FAQContactPage: React.FC = () => {
           en: 'Search verified answers on Darshan, Vrathams, accommodation, and travel, or reach official Devasthanam helplines.',
           te: 'దర్శనం, వ్రతాలు, వసతి మరియు ప్రయాణంపై ధృవీకరించబడిన సమాధానాలు మరియు అధికారిక ఫోన్ నంబర్లు.',
         }}
-        breadcrumb={{ en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు' }}
+        breadcrumb={{ en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు',
+  hi: 'प्रश्न एवं संपर्क' }}
         image="/images/temple/pampa-dam-view.webp"
       />
 

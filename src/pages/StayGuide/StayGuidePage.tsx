@@ -82,7 +82,8 @@ export const StayGuidePage: React.FC = () => {
           en: 'Verified hilltop guest houses, Central Reservation Office details, dress code, and interactive Ratnagiri map.',
           te: 'రత్నగిరి కొండపై దేవస్థానం వసతి గృహాలు, సమాచార కేంద్రం వివరాలు, వస్త్రధారణ మరియు ఇంటరాక్టివ్ మ్యాప్.',
         }}
-        breadcrumb={{ en: 'Stay & Guide', te: 'వసతి & మార్గదర్శి' }}
+        breadcrumb={{ en: 'Stay & Guide', te: 'వసతి & మార్గదర్శి',
+  hi: 'ठहरना एवं मार्गदर्शन' }}
         image="/images/official/accomdation.webp"
       />
 
