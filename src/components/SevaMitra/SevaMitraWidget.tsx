@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Mic, Minus, Settings, RotateCcw, Send, ShieldAlert, Square, Volume2, VolumeX, X } from 'lucide-react';
 import { FAQ_LIST } from '../../data/faq';
 import { OFFICIAL_CONTACTS } from '../../data/officialLinks';
-import { useDockVisible } from '../../lib/useDockVisible';
 
 type MitraLang = 'en' | 'te' | 'tenglish';
 
@@ -247,7 +245,6 @@ export const SevaMitraWidget: React.FC = () => {
   const inputRef = React.useRef<HTMLInputElement>(null);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
-  const dockVisible = useDockVisible();
 
   React.useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -635,23 +632,17 @@ export const SevaMitraWidget: React.FC = () => {
 
   return (
     <div
-      className={`seva-dock fixed right-3 z-[60] sm:right-5 transition-transform duration-300 ${
-        !open && !dockVisible ? 'translate-y-[130%] pointer-events-none' : ''
-      }`}
+      className="seva-dock fixed right-3 z-[60] sm:right-5"
     >
-      <AnimatePresence>
         {open && (
-          <motion.div
+          <div
             ref={panelRef}
             id="seva-mitra-panel"
             role="dialog"
             aria-modal="true"
             aria-labelledby="seva-mitra-title"
             tabIndex={-1}
-            initial={{ opacity: 0, y: 20, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.98 }}
-            className="fixed inset-x-0 bottom-0 z-[70] flex max-h-[85dvh] flex-col overflow-hidden rounded-t-2xl border-2 border-[#F5A623] bg-[#FBF7F0] shadow-2xl outline-none sm:static sm:z-auto sm:mb-3 sm:w-96 sm:max-h-[min(34rem,80dvh)] sm:rounded-lg"
+            className="seva-panel fixed inset-x-0 bottom-0 z-[70] flex max-h-[85dvh] flex-col overflow-hidden rounded-t-2xl border-2 border-[#F5A623] bg-[#FBF7F0] shadow-2xl outline-none sm:static sm:z-auto sm:mb-3 sm:w-96 sm:max-h-[min(34rem,80dvh)] sm:rounded-lg"
           >
             {/* Header */}
             <div data-mitra-head className="bg-[#2E0B14] text-[#FBF7F0] px-4 py-3 flex items-center justify-between shrink-0">
@@ -660,7 +651,7 @@ export const SevaMitraWidget: React.FC = () => {
                   data-mitra-avatar
                   loading="lazy"
                   decoding="async"
-                  src="/images/brand/seva-mitra-garuda.webp"
+                  src={`${import.meta.env.BASE_URL}images/brand/seva-mitra-garuda.webp`}
                   alt=""
                   className="w-9 h-9 rounded-full bg-[#FBF7F0] p-0.5 object-contain border border-[#F5A623]"
                 />
@@ -944,9 +935,8 @@ export const SevaMitraWidget: React.FC = () => {
                 </div>
               </>
             )}
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
 
       {/* Mascot trigger. Hidden while the panel is open; tucks away on scroll like the other dock buttons. */}
       {!open && (
@@ -965,20 +955,21 @@ export const SevaMitraWidget: React.FC = () => {
           aria-expanded={open}
           aria-controls="seva-mitra-panel"
           aria-haspopup="dialog"
-          className="group relative flex flex-col items-end sm:flex-row gap-0.5 sm:gap-1.5 bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 rounded-lg"
+          className="group relative flex min-h-11 items-center gap-1.5 bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 rounded-lg"
         >
-          <span className="mb-0 sm:mb-12 inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-md bg-[#F5A623] group-hover:bg-[#F5A623] text-[#2E0B14] text-[13px] sm:text-sm font-semibold tracking-wide shadow-[0_10px_24px_rgba(23,16,15,0.45)] border border-[#FBF7F0]/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 group-hover:-translate-y-0.5">
+          <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-md bg-[#F5A623] text-[#2E0B14] text-[12px] sm:text-[13px] font-semibold tracking-wide shadow-[0_6px_16px_rgba(23,16,15,0.38)] border border-[#FBF7F0]/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 group-hover:-translate-y-0.5">
             <span className="w-2 h-2 rounded-full bg-[#2E0B14] animate-pulse" aria-hidden="true" />
             <span>{mitraLang === 'te' ? 'సేవా మిత్ర' : 'Seva Mitra'}</span>
           </span>
           <img
-            loading="lazy"
+            loading="eager"
+            fetchPriority="high"
             decoding="async"
-            src="/images/brand/seva-mitra-garuda-full.webp"
-            srcSet="/images/brand/seva-mitra-garuda-full-320.webp 320w, /images/brand/seva-mitra-garuda-full.webp 530w"
-            sizes="(min-width: 640px) 288px, 64px"
+            src={`${import.meta.env.BASE_URL}images/brand/seva-mitra-garuda-full.webp`}
+            srcSet={`${import.meta.env.BASE_URL}images/brand/seva-mitra-garuda-full-320.webp 320w, ${import.meta.env.BASE_URL}images/brand/seva-mitra-garuda-full.webp 530w`}
+            sizes="(min-width: 640px) 96px, 40px"
             alt=""
-            className="h-16 sm:h-32 w-auto object-contain drop-shadow-[0_16px_28px_rgba(23,16,15,0.55)] transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1 select-none"
+            className="h-10 sm:h-16 w-auto object-contain drop-shadow-[0_8px_16px_rgba(23,16,15,0.45)] transition-transform duration-300 group-hover:scale-105 select-none"
           />
         </button>
       )}

@@ -130,3 +130,13 @@ button, a, summary { touch-action: manipulation; }
   }
 }
 
+/* The assistant panel opens with a CSS transition rather than an animation
+   library, so the dock's chunk stays small enough to load with the first paint. */
+@keyframes seva-panel-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.seva-panel { animation: seva-panel-in 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .seva-panel { animation: none; }
+}
