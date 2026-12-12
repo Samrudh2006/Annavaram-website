@@ -269,7 +269,7 @@ export const CinematicHero: React.FC = () => {
             })}
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4">
+          <div data-hero-cta className="pt-2 flex flex-wrap items-center gap-4">
             <Link
               to="/about"
               className="px-7 py-3.5 rounded-md bg-[#F5A623] hover:bg-[#F5A623]/90 text-[#2E0B14] font-semibold text-sm tracking-wide transition-transform active:scale-[0.98]"

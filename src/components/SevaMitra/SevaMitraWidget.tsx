@@ -227,6 +227,15 @@ export const SevaMitraWidget: React.FC = () => {
           offset = Math.max(offset, Math.round(window.innerHeight - r.top) + 12);
         }
       }
+      // A large mascot would otherwise reach into the hero's buttons, so lift the
+      // whole unit above them rather than shrinking it.
+      const cta = document.querySelector('[data-hero-cta]');
+      if (cta) {
+        const c = cta.getBoundingClientRect();
+        if (c.top < window.innerHeight && c.bottom > 0) {
+          offset = Math.max(offset, Math.round(window.innerHeight - c.top) + 12);
+        }
+      }
       setDockBottom(offset);
     };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(measure); };
@@ -987,9 +996,9 @@ export const SevaMitraWidget: React.FC = () => {
           aria-expanded={open}
           aria-controls="seva-mitra-panel"
           aria-haspopup="dialog"
-          className="group relative flex min-h-11 items-center gap-1.5 bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 rounded-lg"
+          className="group relative flex min-h-11 items-center gap-1.5 bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 rounded-lg sm:gap-2"
         >
-          <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-md bg-[#F5A623] text-[#2E0B14] text-[12px] sm:text-[13px] font-semibold tracking-wide shadow-[0_6px_16px_rgba(23,16,15,0.38)] border border-[#FBF7F0]/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 group-hover:-translate-y-0.5">
+          <span className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-md bg-[#F5A623] text-[#2E0B14] text-[13px] sm:text-sm font-semibold tracking-wide shadow-[0_6px_16px_rgba(23,16,15,0.38)] border border-[#FBF7F0]/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 group-hover:-translate-y-0.5">
             <span className="w-2 h-2 rounded-full bg-[#2E0B14] animate-pulse" aria-hidden="true" />
             <span>{mitraLang === 'te' ? 'సేవా మిత్ర' : 'Seva Mitra'}</span>
           </span>
@@ -999,9 +1008,9 @@ export const SevaMitraWidget: React.FC = () => {
             decoding="async"
             src={`${import.meta.env.BASE_URL}images/brand/seva-mitra-garuda-full.webp`}
             srcSet={`${import.meta.env.BASE_URL}images/brand/seva-mitra-garuda-full-320.webp 320w, ${import.meta.env.BASE_URL}images/brand/seva-mitra-garuda-full.webp 530w`}
-            sizes="(min-width: 640px) 96px, 40px"
+            sizes="(min-width: 640px) 200px, 120px"
             alt=""
-            className="h-10 sm:h-16 w-auto object-contain drop-shadow-[0_8px_16px_rgba(23,16,15,0.45)] transition-transform duration-300 group-hover:scale-105 select-none"
+            className="h-28 sm:h-48 w-auto object-contain drop-shadow-[0_10px_22px_rgba(23,16,15,0.5)] transition-transform duration-300 group-hover:scale-105 select-none"
           />
         </button>
       )}
