@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
-import { computeTodayPanchang, istYmd, type TodayPanchang } from '../../lib/panchang';
+import { istYmd } from '../../lib/istDate';
+import type { TodayPanchang } from '../../lib/panchang';
 import { FESTIVALS_2027 } from '../../data/festivals2027';
 import { VERIFICATION_DATE } from '../../data/officialLinks';
 import { BrandIcon } from '../Brand/BrandIcon';
@@ -13,21 +14,38 @@ export const TodayDarshanCard: React.FC = () => {
   const [now] = useState(() => new Date());
   const [p, setP] = useState<TodayPanchang | null>(null);
 
+  const cardRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     let alive = true;
-    // The tithi needs astronomy-engine, 41 KB over the wire. It is one small
-    // line below the fold, so wait for an idle moment instead of competing
-    // with the hero image for the first paint.
+    // The tithi needs astronomy-engine, 41 KB over the wire, and the card is
+    // below the fold on a phone. Load the panchanga module only once the card
+    // is about to be seen, so it never competes with the hero for the first
+    // paint, and not at all for a visitor who leaves before scrolling.
     const run = () => {
-      computeTodayPanchang(now)
+      import('../../lib/panchang')
+        .then((m) => m.computeTodayPanchang(now))
         .then((r) => alive && setP(r))
         .catch(() => alive && setP(null));
     };
-    const idle = typeof requestIdleCallback === 'function' ? requestIdleCallback(run, { timeout: 2500 }) : window.setTimeout(run, 1200);
+    const el = cardRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      run();
+      return () => {
+        alive = false;
+      };
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        run();
+      },
+      { rootMargin: '300px 0px' },
+    );
+    io.observe(el);
     return () => {
       alive = false;
-      if (typeof cancelIdleCallback === 'function') cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
+      io.disconnect();
     };
   }, [now]);
 
@@ -67,6 +85,7 @@ export const TodayDarshanCard: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <section
+        ref={cardRef}
         aria-label={t({ en: 'Today at Ratnagiri', te: 'ఈ రోజు రత్నగిరిలో', hi: 'आज रत्नगिरि में' })}
         className="rounded-lg border border-[#8A5A00]/40 bg-[#FBF7F0] p-4 sm:p-5 text-[#2E0B14]"
       >

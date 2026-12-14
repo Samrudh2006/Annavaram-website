@@ -171,9 +171,10 @@ function routeShells(): Plugin {
   };
 }
 
-// Preload the faces the first screen uses, so they arrive before first paint instead
-// of swapping in later and shifting the hero. The Telugu face is a tiny subset of the
-// hero eyebrow's glyphs, so this costs about 8 KB rather than the full 121 KB family.
+// Preload the one face the first screen actually needs: the Spectral headline.
+// Inter and the Telugu faces load with font-display: swap from the stylesheet, so
+// preloading them as well only made three font requests compete with the hero
+// photograph for the first paint.
 function preloadFirstScreenFonts(): Plugin {
   return {
     name: 'annavaram-preload-fonts',
@@ -185,7 +186,7 @@ function preloadFirstScreenFonts(): Plugin {
       const assetsDir = path.join(dist, 'assets');
       const indexHtml = path.join(dist, 'index.html');
       if (!fs.existsSync(assetsDir) || !fs.existsSync(indexHtml)) return;
-      const wanted = [/^Spectral-600-.*\.woff2$/, /^Inter-400-.*\.woff2$/, /^NotoSansTelugu-400-hero-.*\.woff2$/];
+      const wanted = [/^Spectral-600-.*\.woff2$/];
       const files = fs.readdirSync(assetsDir).filter((f) => wanted.some((re) => re.test(f)));
       if (!files.length) return;
       const links = files

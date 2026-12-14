@@ -6,19 +6,20 @@ import { useAccessibility } from '../../context/AccessibilityContext';
  *
  * The bell mesh is an original procedural model (lathe + hanging ring)
  * generated in-repo, exported as GLB - no third-party model licence needed.
- * Environment lighting uses the CC0 HDRI "brown_photostudio_03" from
- * Poly Haven (https://polyhaven.com/a/brown_photostudio_03, CC0 - no
- * attribution required, credit kept here for provenance).
  *
  * Cost decides the default. The still is 16KB and reads better at this size
- * than the model does; the 3D path is 773KB of three.js plus a 1.5MB HDR and a
- * 1.3MB GLB (about 790KB over the wire, 3.7MB decoded). So:
+ * than the model does, so the still renders on every visit, cold, with no
+ * three.js request at all. The 3D path loads only after an explicit
+ * "Turn the bell" tap, and it is kept small on purpose:
  *
- * - The still renders on every visit, cold, with no three.js request at all.
- * - three.js and the model load only after an explicit "Turn the bell" tap.
- * - The still stays behind the canvas as a poster, and if the model's own
- *   textures fail to load the canvas is dropped and the still remains, so a
- *   visitor never sees an untextured white bell.
+ * - the model is meshopt-compressed and its textures are WebP: 240KB instead
+ *   of 1.37MB, decoded by the ~15KB meshopt decoder that ships with three;
+ * - lighting comes from three's procedural room environment, so there is no
+ *   HDR file to download (that file alone used to be 1.5MB);
+ * - the still stays behind the canvas as a poster, a "preparing the bell"
+ *   state covers the download, and if the model's textures fail to load the
+ *   canvas is dropped and the still remains, so a visitor never sees an
+ *   untextured white bell.
  * - Reduced motion: a single static frame is rendered (no animation loop).
  * - Mobile keeps the still only: it is the same image, and the tap would cost
  *   a phone visitor the whole download for a drag gesture.
@@ -36,6 +37,7 @@ export function TempleBell({ className = '' }: { className?: string }) {
   const base = import.meta.env.BASE_URL || '/';
   const canOffer3d = !isMobileDevice();
   const show3d = wanted && !failed && canOffer3d;
+  const loading = wanted && !ready && !failed;
 
   useEffect(() => {
     const host = hostRef.current;
@@ -48,7 +50,8 @@ export function TempleBell({ className = '' }: { className?: string }) {
       try {
         const THREE = await import('three');
         const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
-        const { RGBELoader } = await import('three/examples/jsm/loaders/RGBELoader.js');
+        const { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js');
+        const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
         if (disposed) return;
 
         const width = host.clientWidth;
@@ -69,13 +72,17 @@ export function TempleBell({ className = '' }: { className?: string }) {
         scene.add(key);
         scene.add(new THREE.AmbientLight(0x402a18, 0.5));
 
+        // A small procedural studio environment (no download) gives the brass
+        // its reflections; the directional key still shapes the bell body.
         const pmrem = new THREE.PMREMGenerator(renderer);
-        const hdr = await new RGBELoader().loadAsync(`${base}env/brown_photostudio_03_1k.hdr`);
-        scene.environment = pmrem.fromEquirectangular(hdr).texture;
-        scene.environmentIntensity = 1.0;
-        hdr.dispose();
+        const room = new RoomEnvironment();
+        scene.environment = pmrem.fromScene(room, 0.04).texture;
+        scene.environmentIntensity = 0.85;
+        room.dispose?.();
 
-        const gltf = await new GLTFLoader().loadAsync(`${base}models/bell-v6.glb`);
+        const loader = new GLTFLoader();
+        loader.setMeshoptDecoder(MeshoptDecoder);
+        const gltf = await loader.loadAsync(`${base}models/bell-v6.glb`);
         if (disposed) return;
 
         // A model whose textures failed to decode renders as a plain white
@@ -90,7 +97,7 @@ export function TempleBell({ className = '' }: { className?: string }) {
           if (map.image && (map.image.width ?? 0) > 0) textured += 1;
           else missing += 1;
         });
-        if (missing > 0) {
+        if (missing > 0 || textured === 0) {
           pmrem.dispose();
           renderer.dispose();
           setFailed(true);
@@ -224,6 +231,19 @@ export function TempleBell({ className = '' }: { className?: string }) {
         aria-label={ready ? 'Interactive 3D brass temple bell - drag to rotate' : undefined}
         aria-hidden={ready ? undefined : true}
       />
+      {loading && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="absolute inset-x-0 bottom-0 mx-auto flex w-max items-center gap-2 rounded-md border border-[#F5A623]/60 bg-[#2E0B14]/85 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#F5A623] backdrop-blur-sm"
+        >
+          <span
+            aria-hidden="true"
+            className="h-3 w-3 animate-spin rounded-full border border-[#F5A623]/40 border-t-[#F5A623]"
+          />
+          Preparing the bell
+        </div>
+      )}
       {canOffer3d && !wanted && !failed && (
         <button
           type="button"

@@ -130,6 +130,25 @@ export const Footer: React.FC = () => {
             </ul>
 
             <h4 className="text-xs uppercase tracking-widest text-[#F5A623] mt-6 mb-2.5">
+              {t({ en: 'Devasthanam Records', te: 'దేవస్థానం నివేదికలు',
+  hi: 'देवस्थानम रिकॉर्ड' })}
+            </h4>
+            <ul className="space-y-1.5 text-sm text-[#FBF7F0]/85">
+              <li><Link to="/donations" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'Donations', te: 'విరాళాలు',
+  hi: 'दान' })}</Link></li>
+              <li><Link to="/notices" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'Notices', te: 'ప్రకటనలు',
+  hi: 'सूचनाएं' })}</Link></li>
+              <li><Link to="/tenders" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'Tenders', te: 'టెండర్లు',
+  hi: 'निविदाएं' })}</Link></li>
+              <li><Link to="/rti" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'Right to Information', te: 'సమాచార హక్కు',
+  hi: 'सूचना का अधिकार' })}</Link></li>
+              <li><Link to="/trust-board" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'Trust Board', te: 'ట్రస్ట్ బోర్డు',
+  hi: 'ट्रस्ट बोर्ड' })}</Link></li>
+              <li><Link to="/video-gallery" className="inline-block py-1 hover:text-[#F5A623] transition-colors">{t({ en: 'Video Gallery', te: 'వీడియో గ్యాలరీ',
+  hi: 'वीडियो गैलरी' })}</Link></li>
+            </ul>
+
+            <h4 className="text-xs uppercase tracking-widest text-[#F5A623] mt-6 mb-2.5">
               {t({ en: 'Verified Channels', te: 'అధికారిక ఛానల్స్',
   hi: 'सत्यापित चैनल' })}
             </h4>

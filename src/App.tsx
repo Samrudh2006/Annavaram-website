@@ -35,6 +35,15 @@ const FAQContactPage = lazy(() => import('./pages/FAQContact/FAQContactPage').th
 const PaatasalaPage = lazy(() => import('./pages/Paatasala/PaatasalaPage').then((m) => ({ default: m.PaatasalaPage })));
 const AdminPortalPage = lazy(() => import('./pages/Admin/AdminPortalPage').then((m) => ({ default: m.AdminPortalPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFound/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+// The Devasthanam records (donations, notices, tenders, RTI, trust board, video
+// gallery) share one lazy chunk: they are visited rarely, and grouping them keeps
+// six small page modules out of the first-load bundle.
+const DonationsPage = lazy(() => import('./pages/Official/OfficialPages').then((m) => ({ default: m.DonationsPage })));
+const NoticesPage = lazy(() => import('./pages/Official/OfficialPages').then((m) => ({ default: m.NoticesPage })));
+const TendersPage = lazy(() => import('./pages/Official/OfficialPages').then((m) => ({ default: m.TendersPage })));
+const RtiPage = lazy(() => import('./pages/Official/OfficialPages').then((m) => ({ default: m.RtiPage })));
+const TrustBoardPage = lazy(() => import('./pages/Official/OfficialPages').then((m) => ({ default: m.TrustBoardPage })));
+const VideoGalleryPage = lazy(() => import('./pages/Official/OfficialPages').then((m) => ({ default: m.VideoGalleryPage })));
 
 const ROUTE_META: Record<string, { title: string; description: string }> = {
   '/': {
@@ -81,6 +90,36 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
     title: 'Smartha Agama Paatasala | Annavaram Devasthanam',
     description:
       'The devasthanam Vedic and Agama school on Ratnagiri hill: what the official site publishes, what its principal describes, and what is still unverified.',
+  },
+  '/donations': {
+    title: 'Donations, Annadanam & Bank Details | Annavaram Devasthanam',
+    description:
+      'Donation schemes, bank accounts and UPI details published by Sri Veera Venkata Satyanarayana Swamy Vari Devasthanam, with the official page linked for each scheme.',
+  },
+  '/notices': {
+    title: 'Temple Notices | Annavaram Devasthanam',
+    description:
+      'Standing announcements from the Annavaram Devasthanam, with what the official site publishes and what it does not.',
+  },
+  '/tenders': {
+    title: 'Tenders | Annavaram Devasthanam',
+    description:
+      'Where tenders for the Annavaram Devasthanam appear, and an honest note that the temple site publishes no tender list today.',
+  },
+  '/rti': {
+    title: 'Right to Information | Annavaram Devasthanam',
+    description:
+      'How a right-to-information request reaches the Annavaram Devasthanam, the address to write to, and what the official RTI page publishes.',
+  },
+  '/trust-board': {
+    title: 'Trust Board | Annavaram Devasthanam',
+    description:
+      'The trust board the Endowments Department constituted for the Annavaram Devasthanam under Section 15(1) of the AP Endowments Act, 1987.',
+  },
+  '/video-gallery': {
+    title: 'Video Gallery | Annavaram Devasthanam',
+    description:
+      'Utsavams, sevas and temple life from the official Annavaram Devasthanam YouTube channel, played on this page.',
   },
   '/admin': {
     title: 'Admin Portal | Annavaram Devasthanam',
@@ -173,6 +212,12 @@ function LanguageRoutes() {
       <Route path="/gallery" element={<GalleryPage />} />
       <Route path="/faq-contact" element={<FAQContactPage />} />
       <Route path="/paatasala" element={<PaatasalaPage />} />
+      <Route path="/donations" element={<DonationsPage />} />
+      <Route path="/notices" element={<NoticesPage />} />
+      <Route path="/tenders" element={<TendersPage />} />
+      <Route path="/rti" element={<RtiPage />} />
+      <Route path="/trust-board" element={<TrustBoardPage />} />
+      <Route path="/video-gallery" element={<VideoGalleryPage />} />
       <Route path="/admin" element={<AdminPortalPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
