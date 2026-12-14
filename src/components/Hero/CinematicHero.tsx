@@ -11,6 +11,15 @@ import { currentMoodTheme, type VeilLevel } from '../../lib/moodTheme';
 
 const DEFAULT_HERO_SRC = '/images/temple/hero-gopuram.webp';
 
+// The hero is a full-bleed 16:9 photograph. It ships 800 and 1200 wide
+// variants beside the 1280 master so a phone does not download desktop pixels.
+const heroSrcSet = (src: string) => {
+  const base = src.replace(/\.webp$/, '');
+  return src === DEFAULT_HERO_SRC
+    ? `${base}-800.webp 800w, ${src} 1280w`
+    : `${base}-800.webp 800w, ${base}-1200.webp 1200w, ${src} 1280w`;
+};
+
 // Hero veil strength per mood: lighter where the mode's own lighting must read.
 const VEIL_LEFT: Record<VeilLevel, string> = {
   strong: 'absolute inset-0 bg-gradient-to-r from-[#2E0B14]/85 via-[#2E0B14]/45 to-transparent',
@@ -72,16 +81,10 @@ export const CinematicHero: React.FC = () => {
   const [heroSrc, setHeroSrc] = useState(() => mood.heroImage ?? DEFAULT_HERO_SRC);
   useEffect(() => {
     document.documentElement.dataset.mood = mood.key;
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.as = 'image';
-    link.href = heroSrc;
-    document.head.appendChild(link);
     return () => {
       delete document.documentElement.dataset.mood;
-      link.remove();
     };
-  }, [mood.key, heroSrc]);
+  }, [mood.key]);
 
   // Reel effect 2 (user-approved): subtle cursor-follow tilt on the hero title.
   // GSAP quickTo lerps a few degrees of rotation toward the pointer; desktop
@@ -188,6 +191,8 @@ export const CinematicHero: React.FC = () => {
       {/* Full-bleed atmospheric photo of Annavaram Temple */}
       <img
         src={heroSrc}
+        srcSet={heroSrcSet(heroSrc)}
+        sizes="100vw"
         onError={() => {
           if (heroSrc !== DEFAULT_HERO_SRC) setHeroSrc(DEFAULT_HERO_SRC);
         }}

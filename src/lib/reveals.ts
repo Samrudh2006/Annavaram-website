@@ -18,14 +18,14 @@ const CSS = `
 [data-reveal] img{transition:transform 1.35s cubic-bezier(.25,.46,.45,.94)}
 [data-reveal="clip"].rv-hidden{clip-path:inset(0 0 88% 0)}
 [data-reveal="clip"].rv-hidden img{transform:scale(1.12)}
-[data-reveal="fade"].rv-hidden,[data-reveal="fade-up"].rv-hidden{opacity:0;visibility:hidden}
+[data-reveal="fade"].rv-hidden,[data-reveal="fade-up"].rv-hidden{opacity:0}
 [data-reveal="fade-up"].rv-hidden{transform:translate3d(0,26px,0)}
 [data-reveal-words] .reveal-word{display:inline-block;transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
 [data-reveal-words].rv-hidden .reveal-word{opacity:0;transform:translateY(.85em)}
 @media (max-width:767px){[data-reveal="fade-up"].rv-hidden{transform:translate3d(0,16px,0)}}
 @media (prefers-reduced-motion:reduce){
   [data-reveal],[data-reveal] img,[data-reveal-words] .reveal-word{transition:none!important}
-  [data-reveal].rv-hidden,[data-reveal-words].rv-hidden .reveal-word{opacity:1!important;visibility:visible!important;transform:none!important;clip-path:none!important}
+  [data-reveal].rv-hidden,[data-reveal-words].rv-hidden .reveal-word{opacity:1!important;transform:none!important;clip-path:none!important}
 }
 `;
 

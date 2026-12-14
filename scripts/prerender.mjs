@@ -121,6 +121,10 @@ for (const { route, lang, url } of urls) {
     // Some URLs are already percent-encoded in the DOM, such as the WhatsApp share
     // link, so swap the encoded form of the origin as well.
     const html = captured
+      // The hero preload is injected at runtime from public/hero-preload.js so
+      // it matches the season and hour of the visit. A build-time copy would go
+      // stale the moment the mood changed, so drop it from the snapshot.
+      .replace(/\s*<link[^>]*data-hero-preload[^>]*>/g, '')
       .split(origin)
       .join(publicOrigin)
       .split(encodeURIComponent(origin))

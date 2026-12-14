@@ -37,6 +37,10 @@
     />
     <meta name="twitter:image" content="https://samrudh2006.github.io/Annavaram-website/og-card.jpg" />
     <meta name="theme-color" content="#2E0B14" />
+    <!-- Picks this visit's hero photograph and preloads it at the right width
+         before the stylesheet and the app load. Runs from a file, not inline,
+         because the Content-Security-Policy allows this origin's scripts only. -->
+    <script src="/hero-preload.js"></script>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json">

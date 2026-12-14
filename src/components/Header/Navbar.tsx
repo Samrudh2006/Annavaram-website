@@ -37,6 +37,18 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/festivals', label: { en: 'Festivals', te: 'ఉత్సవాలు', hi: 'उत्सव' } },
   { to: '/stay-guide', label: { en: 'Stay & Guide', te: 'వసతి & మార్గదర్శి', hi: 'आवास और मार्गदर्शिका' } },
   { to: '/gallery', label: { en: 'Gallery', te: 'చిత్రమాలిక', hi: 'चित्रावली' } },
+  {
+    to: '/donations',
+    label: { en: 'Temple Office', te: 'ఆలయ కార్యాలయం', hi: 'मंदिर कार्यालय' },
+    children: [
+      { to: '/donations', label: { en: 'Donations', te: 'విరాళాలు', hi: 'दान' } },
+      { to: '/notices', label: { en: 'Notices', te: 'ప్రకటనలు', hi: 'सूचनाएं' } },
+      { to: '/tenders', label: { en: 'Tenders', te: 'టెండర్లు', hi: 'निविदाएं' } },
+      { to: '/rti', label: { en: 'Right to Information', te: 'సమాచార హక్కు', hi: 'सूचना का अधिकार' } },
+      { to: '/trust-board', label: { en: 'Trust Board', te: 'ట్రస్ట్ బోర్డు', hi: 'ट्रस्ट बोर्ड' } },
+      { to: '/video-gallery', label: { en: 'Video Gallery', te: 'వీడియో గ్యాలరీ', hi: 'वीडियो गैलरी' } },
+    ],
+  },
   { to: '/faq-contact', label: { en: 'FAQ & Contact', te: 'సందేహాలు & సంప్రదింపు', hi: 'प्रश्न और संपर्क' } },
 ];
 

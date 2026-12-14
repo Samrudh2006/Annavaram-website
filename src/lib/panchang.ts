@@ -14,11 +14,8 @@ export interface TodayPanchang {
   nearChange: boolean; // tithi changes within about 2 hours of sunrise
 }
 
-export function istYmd(now: Date = new Date()): { y: number; m: number; d: number } {
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
-  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value);
-  return { y: get('year'), m: get('month'), d: get('day') };
-}
+import { istYmd } from './istDate';
+export { istYmd };
 
 export function describeTithi(n: number, elongation: number) {
   let tithi: { en: string; te: string; hi?: string };
