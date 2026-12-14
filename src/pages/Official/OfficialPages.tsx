@@ -41,7 +41,16 @@ const SourceLine: React.FC<{ href: string; label: string }> = ({ href, label }) 
 
 /* ------------------------------------------------------------------ donations */
 
-const DONATION_SCHEMES = [
+// Mirrors the Devasthanam's own donations table row for row: same order, same
+// scheme names, same bank, IFSC, account and UPI or online-portal column. Do not
+// edit a digit here without reading it back off the official page first.
+const DONATION_SCHEMES: Array<{
+  scheme: { en: string; te: string };
+  bank: string;
+  ifsc: string;
+  account: string;
+  upi?: string;
+}> = [
   {
     scheme: { en: 'Satya Deva Donations Scheme', te: 'సత్యదేవ విరాళాల పథకం' },
     bank: 'State Bank of India, Annavaram',
@@ -54,35 +63,37 @@ const DONATION_SCHEMES = [
     bank: 'State Bank of India',
     ifsc: 'SBIN0021804',
     account: '37460007010',
-    upi: '—',
   },
   {
-    scheme: { en: 'Gosamrakshana Scheme (cow protection)', te: 'గోసంరక్షణ పథకం' },
+    scheme: { en: 'Gosamrakshana Scheme', te: 'గోసంరక్షణ పథకం' },
     bank: 'State Bank of India',
     ifsc: 'SBIN0002690',
     account: '35271817412',
-    upi: '—',
   },
   {
     scheme: { en: 'Diamond Crown Scheme', te: 'డైమండ్ కిరీట పథకం' },
     bank: 'State Bank of India',
     ifsc: 'SBIN0002690',
     account: '35271817412',
-    upi: '—',
   },
   {
     scheme: { en: 'E-Hundi', te: 'ఇ-హుండీ' },
-    bank: 'State Bank of India, Annavaram / Union Bank of India',
-    ifsc: 'SBIN0002690 / UBIN0800295',
-    account: '11313336151 / 002912010000037',
+    bank: 'State Bank of India, Annavaram',
+    ifsc: 'SBIN0002690',
+    account: '11313336151',
     upi: 'eosvvsd@sbi',
   },
   {
-    scheme: { en: 'Sri Swami Vari Abhishekam (Makha Nakshatram day)', te: 'శ్రీ స్వామివారి అభిషేకం (మఖ నక్షత్రం రోజు)' },
-    bank: 'HDFC Bank',
+    scheme: { en: 'E-Hundi', te: 'ఇ-హుండీ' },
+    bank: 'Union Bank Of India',
+    ifsc: 'UBIN0800295',
+    account: '002912010000037',
+  },
+  {
+    scheme: { en: 'Sri Swami Vari Abhishekam (On the day of Makha Nakshatram)', te: 'శ్రీ స్వామివారి అభిషేకం (మఖ నక్షత్రం రోజు)' },
+    bank: 'HDFC BANK',
     ifsc: 'HDFC0004010',
     account: '50100143509400',
-    upi: '—',
   },
 ];
 
@@ -128,17 +139,28 @@ export const DonationsPage: React.FC = () => {
                 <th className="p-3">{t({ en: 'Bank', te: 'బ్యాంకు' })}</th>
                 <th className="p-3">IFSC</th>
                 <th className="p-3">{t({ en: 'Account number', te: 'ఖాతా సంఖ్య' })}</th>
-                <th className="p-3">UPI</th>
+                <th className="p-3">{t({ en: 'UPI / online', te: 'UPI / ఆన్‌లైన్' })}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#2E0B14]/15 bg-[#FBF7F0]">
-              {DONATION_SCHEMES.map((row) => (
-                <tr key={row.scheme.en}>
+              {DONATION_SCHEMES.map((row, i) => (
+                <tr key={`${row.scheme.en}-${i}`}>
                   <td className={`p-3 font-medium text-[#2E0B14] ${telugu}`}>{t(row.scheme)}</td>
                   <td className="p-3 text-[#2E0B14]/80">{row.bank}</td>
                   <td className="p-3 font-mono text-[11px] text-[#2E0B14]">{row.ifsc}</td>
                   <td className="p-3 font-mono text-[11px] text-[#2E0B14]">{row.account}</td>
-                  <td className="p-3 font-mono text-[11px] text-[#2E0B14]">{row.upi}</td>
+                  <td className="p-3 font-mono text-[11px] text-[#2E0B14]">
+                    {row.upi ?? (
+                      <a
+                        href={OFFICIAL_PORTALS.apTemplesBooking}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline hover:text-[#F5A623]"
+                      >
+                        {t({ en: 'AP Temples portal', te: 'ఏపీ టెంపుల్స్ పోర్టల్' })}
+                      </a>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
