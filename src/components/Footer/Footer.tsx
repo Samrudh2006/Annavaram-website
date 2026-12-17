@@ -295,6 +295,14 @@ export const Footer: React.FC = () => {
           </div>
           <div className="shrink-0 flex items-center gap-3">
             <InstallButton />
+            <nav className="flex items-center gap-3" aria-label="Legal">
+              <a href={`${import.meta.env.BASE_URL}privacy.html`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
+                {t({ en: 'Privacy', te: 'గోప్యతా విధానం', hi: 'गोपनीयता' })}
+              </a>
+              <a href={`${import.meta.env.BASE_URL}terms.html`} className="hover:text-[#F5A623] underline-offset-2 hover:underline">
+                {t({ en: 'Terms', te: 'నిబంధనలు', hi: 'शर्तें' })}
+              </a>
+            </nav>
             <p>© 2026 Ratnagiri Heritage Showcase</p>
           </div>
         </div>
