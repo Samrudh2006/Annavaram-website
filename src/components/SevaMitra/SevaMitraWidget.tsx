@@ -23,7 +23,10 @@ const SUPABASE_PUBLISHABLE_KEY =
   (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ||
   'sb_publishable_tUyvRtJpH-pTQMbObegYrQ_-93nuq1V';
 const ASSISTANT_URL = `${SUPABASE_URL}/functions/v1/seva-mitra`;
-const REQUEST_TIMEOUT_MS = 9000;
+// The model chain takes 17-19 s when the curated knowledge-base match is just
+// under the verbatim threshold, and the old 9 s abort made the widget answer
+// "no verified answer" while a correct sourced reply was still on its way.
+const REQUEST_TIMEOUT_MS = 25000;
 const TTS_URL = `${SUPABASE_URL}/functions/v1/seva-mitra-tts`;
 
 /** Server-side neural voices. Female is the default, switchable in the widget. */
